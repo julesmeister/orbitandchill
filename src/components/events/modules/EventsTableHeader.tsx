@@ -49,19 +49,19 @@ export function EventsTableHeader({
               </div>
             </div>
             {hideChallengingDates && (
-              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border">
+              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border rounded-xl">
                 <div className="w-2 h-2 bg-orange-500 border border-separator-border mr-2"></div>
                 Challenging Hidden
               </span>
             )}
             {showCombosOnly && (
-              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-indigo-50 text-text-primary border border-separator-border">
+              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-indigo-50 text-text-primary border border-separator-border rounded-xl">
                 <div className="w-2 h-2 bg-indigo-500 border border-separator-border mr-2"></div>
                 Combos Only
               </span>
             )}
           </div>
-          <div className="border border-separator-border p-1 inline-flex bg-background-primary-default">
+          <div className="border border-separator-border p-1 inline-flex bg-background-primary-default rounded-xl">
             {(['all', 'benefic', 'challenging', 'neutral'] as const).map((type, index) => (
               <button
                 key={type}
@@ -110,13 +110,13 @@ export function EventsTableHeader({
           {(hideChallengingDates || showCombosOnly) && (
             <div className="flex flex-wrap gap-2 mt-3">
               {hideChallengingDates && (
-                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border">
+                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border rounded-full">
                   <div className="w-1.5 h-1.5 bg-orange-500 border border-separator-border mr-1.5"></div>
                   Challenging Hidden
                 </span>
               )}
               {showCombosOnly && (
-                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-indigo-50 text-text-primary border border-separator-border">
+                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-indigo-50 text-text-primary border border-separator-border rounded-full">
                   <div className="w-1.5 h-1.5 bg-indigo-500 border border-separator-border mr-1.5"></div>
                   Combos Only
                 </span>

@@ -95,10 +95,10 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Types of Transit Aspects</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Harmonious Aspects</div>
                   <p className="text-text-primary text-sm mb-2">Supportive, flowing energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -108,7 +108,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Generally feel easier to navigate</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Challenging Aspects</div>
                   <p className="text-text-primary text-sm mb-2">Growth-oriented, dynamic tension</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -203,7 +203,7 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Working with Personal Planet Transits</div>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -277,10 +277,10 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Major Life Cycle Transits</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Saturn Return (Ages 29, 58, 87)</div>
                   <p className="text-text-primary text-sm mb-2">Major life restructuring and maturation</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -290,7 +290,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Facing reality and limitations</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Uranus Opposition (Age 42)</div>
                   <p className="text-text-primary text-sm mb-2">Midlife awakening and liberation</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -300,7 +300,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Breaking free from limitations</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Neptune Square (Age 42)</div>
                   <p className="text-text-primary text-sm mb-2">Spiritual crisis and dissolution</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -310,7 +310,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Letting go of ego attachments</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Pluto Square (Ages 36-45)</div>
                   <p className="text-text-primary text-sm mb-2">Deep transformation and empowerment</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -381,10 +381,10 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Timing Guidelines for Life Events</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Good Times to Start</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter making positive aspects to personal planets</li>
@@ -394,7 +394,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Venus supporting relationship or financial ventures</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Times to Wait or Revise</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Mercury retrograde for contracts or communication</li>
@@ -466,10 +466,10 @@ export default function TransitsAndTimingGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Transit Tracking Priorities</div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Daily Tracking</div>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Moon phases and sign changes</li>
@@ -478,7 +478,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Daily emotional and energy patterns</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Monthly Tracking</div>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• New and Full Moon themes</li>
@@ -487,7 +487,7 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Upcoming retrograde periods</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Yearly Tracking</div>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter and Saturn major aspects</li>
@@ -499,9 +499,9 @@ export default function TransitsAndTimingGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Transit Journal Template</h3>
-              <div className="bg-background-primary-default border border-separator-border p-6">
+              <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
                 <div className="space-y-4">
                   <div className="border-b border-separator-border pb-2">
                     <h5 className=" font-bold text-text-primary">Date: ___________</h5>
@@ -511,11 +511,11 @@ export default function TransitsAndTimingGuidePage() {
                     <p className="text-text-primary text-sm"><strong>Aspect Type:</strong> ________________</p>
                     <p className="text-text-primary text-sm"><strong>Life Area Affected:</strong> ________________</p>
                     <p className="text-text-primary text-sm"><strong>How I'm Experiencing It:</strong></p>
-                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary rounded-xl">
                       Write about events, feelings, opportunities, or challenges...
                     </div>
                     <p className="text-text-primary text-sm"><strong>Actions Taken:</strong></p>
-                    <div className="border border-border-button-default p-2 h-12 text-sm text-text-tertiary">
+                    <div className="border border-border-button-default p-2 h-12 text-sm text-text-tertiary rounded-xl">
                       How did I respond or what did I do?
                     </div>
                   </div>

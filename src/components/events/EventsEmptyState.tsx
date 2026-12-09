@@ -71,13 +71,13 @@ export default function EventsEmptyState({
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => setShowAddForm(true)}
-              className="group relative inline-flex items-center justify-center px-8 py-4 bg-accent-600 text-text-white font-semibold text-base border border-separator-border transition-all duration-300 overflow-hidden"
+              className="group relative inline-flex items-center justify-center px-8 py-4 bg-accent-600 text-text-white font-semibold text-base border border-separator-border transition-all duration-300 overflow-hidden rounded-xl"
             >
               {/* Animated gradient effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               
               <div className="relative flex items-center">
-                <div className="bg-background-primary-default text-text-primary p-1.5 mr-3 border border-separator-border">
+                <div className="bg-background-primary-default text-text-primary p-1.5 mr-3 border border-separator-border rounded-xl">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                   </svg>

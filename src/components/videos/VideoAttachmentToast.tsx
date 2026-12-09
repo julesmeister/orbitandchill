@@ -114,7 +114,7 @@ export default function VideoAttachmentToast({
               <button
                 onClick={handleClose}
                 disabled={isLoading}
-                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50"
+                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50 rounded-xl"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -162,7 +162,7 @@ export default function VideoAttachmentToast({
 
             {/* Video Preview */}
             {validation.isValid && previewThumbnail && validation.platform && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
                 <div className="flex items-start gap-3">
                   <div className="relative flex-shrink-0">
                     <img
@@ -217,7 +217,7 @@ export default function VideoAttachmentToast({
                 type="button"
                 onClick={handleClose}
                 disabled={isLoading}
-                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50"
+                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50 rounded-xl"
               >
                 Cancel
               </button>

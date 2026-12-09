@@ -68,7 +68,7 @@ export default function UserEditModal({
               type="text"
               value={formData.username}
               onChange={(e) => onFormChange({ username: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring rounded-xl"
             />
           </div>
           {user.email && (
@@ -80,7 +80,7 @@ export default function UserEditModal({
                 type="email"
                 value={formData.email}
                 onChange={(e) => onFormChange({ email: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring"
+                className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring rounded-xl"
               />
             </div>
           )}
@@ -121,7 +121,7 @@ export default function UserEditModal({
           <button
             onClick={onSave}
             disabled={isLoading}
-            className="w-full px-4 py-2 text-sm font-medium text-text-white bg-green-600 border border-green-600 hover:bg-green-700 disabled:opacity-50 transition-colors"
+            className="w-full px-4 py-2 text-sm font-medium text-text-white bg-green-600 border border-green-600 hover:bg-green-700 disabled:opacity-50 transition-colors rounded-xl"
           >
             {isLoading ? 'Saving...' : 'Save Changes'}
           </button>

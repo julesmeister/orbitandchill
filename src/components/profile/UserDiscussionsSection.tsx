@@ -133,7 +133,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
                 <Link
                   key={discussion.id}
                   href={`/discussions/${discussion.slug || discussion.id}`}
-                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group"
+                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group rounded-2xl"
                 >
                   <div className="flex items-start justify-between mb-2">
                     <h4 className=" text-sm font-semibold text-text-primary group-hover:underline">
@@ -173,7 +173,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
                 <Link
                   key={reply.id}
                   href={`/discussions/${reply.discussionSlug || reply.discussionId}`}
-                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group"
+                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group rounded-2xl"
                 >
                   <div className="mb-2">
                     <span className=" text-xs text-text-tertiary">Replied to:</span>

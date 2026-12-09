@@ -35,7 +35,7 @@ export default function DiscussionList({
   // Show loading state
   if (isLoading && discussions.length === 0) {
     return (
-      <div className="bg-background-primary-default border border-separator-border p-12 text-center">
+      <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
         <div className="flex flex-col items-center">
           <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
           <h3 className=" font-semibold text-text-primary mb-2">Loading discussions...</h3>
@@ -50,7 +50,7 @@ export default function DiscussionList({
   // Show empty state when not loading and no discussions
   if (discussions.length === 0 && !isLoading && currentPage === 1) {
     return (
-      <div className="bg-background-primary-default border border-separator-border p-12 text-center">
+      <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
         <svg className="w-16 h-16 mx-auto mb-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
         </svg>
@@ -81,10 +81,10 @@ export default function DiscussionList({
               <div className="flex-1">
                 <div className="flex items-center gap-3 mb-2">
                   <h3 className=" font-semibold text-text-primary">{discussion.title}</h3>
-                  <span className="px-2 py-1 text-xs bg-background-secondary-default text-text-primary border border-border-button-default">
+                  <span className="px-2 py-1 text-xs bg-background-secondary-default text-text-primary border border-border-button-default rounded-full">
                     {discussion.category}
                   </span>
-                  <span className="px-2 py-1 text-xs bg-green-100 text-state-success-text border border-green-300">
+                  <span className="px-2 py-1 text-xs bg-green-100 text-state-success-text border border-green-300 rounded-full">
                     {discussion.replies} replies
                   </span>
                 </div>
@@ -125,7 +125,7 @@ export default function DiscussionList({
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
               >
                 Previous
               </button>
@@ -163,7 +163,7 @@ export default function DiscussionList({
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed"
+                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
               >
                 Next
               </button>

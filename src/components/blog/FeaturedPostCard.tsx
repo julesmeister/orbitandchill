@@ -21,7 +21,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
   return (
     <article className="bg-background-primary-default border border-separator-border rounded-none overflow-hidden transition-shadow duration-300 relative">
       {/* Featured Badge */}
-      <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-separator-border px-3 py-1 flex items-center">
+      <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-separator-border px-3 py-1 flex items-center rounded-xl">
         <Star className="w-4 h-4 mr-1 fill-black" />
         <span className="text-sm font-bold uppercase">Featured</span>
       </div>
@@ -113,7 +113,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
             {/* Read More Button */}
             <Link
               href={`/discussions/${post.slug}`}
-              className="px-6 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors duration-200 border border-separator-border"
+              className="px-6 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors duration-200 border border-separator-border rounded-xl"
             >
               Read Full Article
             </Link>

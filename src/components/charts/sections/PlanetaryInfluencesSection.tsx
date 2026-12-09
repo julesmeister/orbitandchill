@@ -134,7 +134,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                                 planetColors[planet.name] || 'from-slate-400 to-gray-500'
                               );
                             }}
-                            className="group relative inline-flex items-center gap-1 px-3 py-1.5 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden"
+                            className="group relative inline-flex items-center gap-1 px-3 py-1.5 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden rounded-xl"
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                             <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
@@ -182,7 +182,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                               planetColors[planet.name] || 'from-slate-400 to-gray-500'
                             );
                           }}
-                          className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden"
+                          className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden rounded-xl"
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                           <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-sm group-hover:scale-110 transition-all duration-300" />

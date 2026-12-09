@@ -282,7 +282,7 @@ export default function DiscussionForm({
               value={formData.title}
               onChange={handleInputChange}
               placeholder={`What would you like to ${showBlogPostToggle ? 'write about' : 'discuss'}?`}
-              className="w-full px-4 py-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-lg placeholder:text-text-placeholder border-b-0"
+              className="w-full px-4 py-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-lg placeholder:text-text-placeholder border-b-0 rounded-xl"
               required
             />
             
@@ -298,7 +298,7 @@ export default function DiscussionForm({
                     value={formData.slug}
                     onChange={handleInputChange}
                     onBlur={handleSlugBlur}
-                    className="flex-1 text-xs font-mono px-2 py-1 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-1 focus:ring-border-focus-ring"
+                    className="flex-1 text-xs font-mono px-2 py-1 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-1 focus:ring-border-focus-ring rounded-full"
                     autoFocus
                   />
                 ) : (
@@ -508,7 +508,7 @@ export default function DiscussionForm({
                   <button
                     type="button"
                     onClick={() => setIsExcerptCollapsed(!isExcerptCollapsed)}
-                    className="group relative px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
+                    className="group relative px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden rounded-xl"
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                     <div className="relative flex items-center">
@@ -558,7 +558,7 @@ export default function DiscussionForm({
                     {formData.category && (
                       <>
                         <span>•</span>
-                        <span className="px-2 py-1 bg-background-secondary-default border border-separator-border text-xs">
+                        <span className="px-2 py-1 bg-background-secondary-default border border-separator-border text-xs rounded-full">
                           {formData.category}
                         </span>
                       </>
@@ -645,7 +645,7 @@ export default function DiscussionForm({
                           {formData.tags.map((tag, index) => (
                             <span 
                               key={index}
-                              className="inline-flex items-center px-3 py-1 bg-text-primary text-text-white text-sm border border-separator-border"
+                              className="inline-flex items-center px-3 py-1 bg-text-primary text-text-white text-sm border border-separator-border rounded-xl"
                             >
                               <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
@@ -717,7 +717,7 @@ export default function DiscussionForm({
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Brief description of the post..."
-                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-vertical placeholder:text-text-placeholder"
+                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-vertical placeholder:text-text-placeholder rounded-xl"
                 />
               </div>
             )}
@@ -730,7 +730,7 @@ export default function DiscussionForm({
             </label>
 
             {(categoriesLoading || loadingData) ? (
-              <div className="flex items-center gap-2 p-4 border border-separator-border">
+              <div className="flex items-center gap-2 p-4 border border-separator-border rounded-2xl">
                 <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-separator-border"></div>
                 <span className="text-sm text-text-secondary">
                   Loading categories{categoriesFallback && " (offline mode)"}...
@@ -768,16 +768,16 @@ export default function DiscussionForm({
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagInputKeyDown}
               placeholder="Type a tag and press Enter..."
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring placeholder:text-text-placeholder mb-4"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring placeholder:text-text-placeholder mb-4 rounded-xl"
             />
 
             {/* Tag Display */}
             {formData.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 p-4 bg-background-primary-default border border-separator-border mb-4">
+              <div className="flex flex-wrap gap-2 p-4 bg-background-primary-default border border-separator-border mb-4 rounded-2xl">
                 {formData.tags.map((tag, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center px-3 py-1 text-sm bg-text-primary text-text-white border border-separator-border"
+                    className="inline-flex items-center px-3 py-1 text-sm bg-text-primary text-text-white border border-separator-border rounded-xl"
                   >
                     #{tag}
                     <button
@@ -793,7 +793,7 @@ export default function DiscussionForm({
             )}
 
             {/* Popular tags */}
-            <div className="border border-separator-border p-4">
+            <div className="border border-separator-border p-4 rounded-2xl">
               <p className="text-sm font-bold text-text-primary mb-3">Popular tags:</p>
               {loadingData ? (
                 <div className="flex items-center gap-2">
@@ -807,7 +807,7 @@ export default function DiscussionForm({
                       key={tag.id}
                       type="button"
                       onClick={() => handleAddTag(tag.name)}
-                      className="bg-background-primary-default text-text-primary px-3 py-1 text-sm border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
+                      className="bg-background-primary-default text-text-primary px-3 py-1 text-sm border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 rounded-xl"
                       title={tag.description}
                     >
                       #{tag.name} {tag.usageCount > 10 && <span className="text-xs opacity-70">({tag.usageCount})</span>}

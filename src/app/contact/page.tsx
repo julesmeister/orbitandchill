@@ -66,7 +66,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors rounded-xl"
                         placeholder="Your full name"
                       />
                     </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors rounded-xl"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                       required
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring transition-colors"
+                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring transition-colors rounded-xl"
                     >
                       <option value="">Select a topic</option>
                       <option value="general">General Question</option>
@@ -120,14 +120,14 @@ export default function ContactPage() {
                       rows={6}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors rounded-xl"
                       placeholder="Tell us how we can help you..."
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-accent-600 text-text-white py-4 px-8 border border-separator-border font-semibold transition-all duration-300 flex items-center justify-center space-x-2"
+                    className="w-full bg-accent-600 text-text-white py-4 px-8 border border-separator-border font-semibold transition-all duration-300 flex items-center justify-center space-x-2 rounded-xl"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -175,7 +175,7 @@ export default function ContactPage() {
                   </div>
 
                   {/* FAQ Section */}
-                  <div className="bg-background-primary-default border border-separator-border p-6">
+                  <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
                     <div className=" text-xl font-bold text-text-primary mb-4">Quick Answers</div>
                     <div className="space-y-3">
                       <div>

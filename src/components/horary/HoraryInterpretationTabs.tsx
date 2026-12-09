@@ -150,7 +150,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
   );
 
   const DataBox = ({ label, value, description }: { label: string; value: string | number | null; description: string }) => (
-    <div className="bg-background-primary-default border border-separator-border p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
       <div className="flex items-center justify-between mb-2">
         <span className="text-text-primary font-bold text-sm">{label}</span>
         <span className="text-text-primary font-bold text-sm">{value || 'N/A'}</span>
@@ -160,7 +160,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
   );
 
   const MessageBox = ({ icon, title, message, color }: { icon: string; title: string; message: string; color: string }) => (
-    <div className="border border-separator-border p-4" style={{ backgroundColor: color }}>
+    <div className="border border-separator-border p-4 rounded-2xl" style={{ backgroundColor: color }}>
       <div className="flex items-start space-x-4">
         <div className="w-12 h-12 bg-text-primary flex items-center justify-center flex-shrink-0">
           <span className="text-text-white text-lg">{icon}</span>
@@ -309,7 +309,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                 <SectionHeader icon="📖" title="Astrological Interpretation" size="sm" />
 
                 {question?.interpretation && (
-                  <div className="mb-6 p-6 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+                  <div className="mb-6 p-6 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-text-primary flex items-center justify-center flex-shrink-0">
                         <span className="text-text-white text-lg">🔮</span>

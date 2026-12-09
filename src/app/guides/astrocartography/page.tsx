@@ -286,10 +286,10 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Location Considerations</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">For Career Growth</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter MC or ASC lines</li>
@@ -298,7 +298,7 @@ export default function AstrocartographyGuidePage() {
                     <li>• Mars lines for entrepreneurship</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">For Love & Relationships</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Venus DSC or ASC lines</li>
@@ -307,7 +307,7 @@ export default function AstrocartographyGuidePage() {
                     <li>• Sun DSC for attracting partners</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">For Creativity & Spirituality</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Neptune lines</li>
@@ -356,7 +356,7 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">

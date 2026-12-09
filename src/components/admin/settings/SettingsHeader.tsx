@@ -32,7 +32,7 @@ export default function SettingsHeader({
 
         <div className="flex items-center gap-2">
           {hasUnsavedChanges && (
-            <div className="px-2 py-1 text-xs font-medium text-text-primary bg-background-primary-default border border-separator-border">
+            <div className="px-2 py-1 text-xs font-medium text-text-primary bg-background-primary-default border border-separator-border rounded-full">
               {editedSettingsCount} unsaved change{editedSettingsCount !== 1 ? 's' : ''}
             </div>
           )}

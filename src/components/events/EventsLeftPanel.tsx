@@ -131,7 +131,7 @@ export default function EventsLeftPanel({
               disabled={selectedPriorities.length === 0 || isTimingGenerating}
               isLoading={isTimingGenerating}
               variant="primary"
-              className="px-6 py-3 border"
+              className="px-6 py-3 border rounded-xl"
             >
               Generate Recommendations
             </ActionButton>
@@ -185,7 +185,7 @@ export default function EventsLeftPanel({
                   type="button"
                   onClick={() => setShowAddForm(false)}
                   variant="secondary"
-                  className="px-2 py-1.5 border text-xs"
+                  className="px-2 py-1.5 border text-xs rounded-xl"
                 >
                   Cancel
                 </ActionButton>
@@ -202,7 +202,7 @@ export default function EventsLeftPanel({
                     });
                   }}
                   variant="secondary"
-                  className="px-2 py-1.5 border text-xs"
+                  className="px-2 py-1.5 border text-xs rounded-xl"
                 >
                   Now
                 </ActionButton>
@@ -212,7 +212,7 @@ export default function EventsLeftPanel({
                 disabled={isAnalyzingEvent}
                 isLoading={isAnalyzingEvent}
                 variant="primary"
-                className="w-full px-3 py-1.5 border text-xs font-medium"
+                className="w-full px-3 py-1.5 border text-xs font-medium rounded-xl"
               >
                 Add Event
               </ActionButton>
@@ -242,7 +242,7 @@ export default function EventsLeftPanel({
                 <button
                   onClick={() => setIsElectionalExpanded(!isElectionalExpanded)}
                   onMouseEnter={playHoverSound}
-                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200"
+                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200 rounded-xl"
                 >
                   <svg 
                     className={`w-4 h-4 text-text-primary transition-transform duration-200 ${
@@ -262,7 +262,7 @@ export default function EventsLeftPanel({
             <div className={`sm:block ${isElectionalExpanded ? 'block pt-4' : 'hidden'}`}>
             {/* Month Selector */}
             <div className="mb-4">
-              <div className="bg-background-primary-default border border-separator-border p-1 flex items-center">
+              <div className="bg-background-primary-default border border-separator-border p-1 flex items-center rounded-xl">
                 <button
                   onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))}
                   onMouseEnter={playHoverSound}
@@ -339,7 +339,7 @@ export default function EventsLeftPanel({
                 <button
                   onClick={() => setIsActionsViewsExpanded(!isActionsViewsExpanded)}
                   onMouseEnter={playHoverSound}
-                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200"
+                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200 rounded-xl"
                 >
                   <svg 
                     className={`w-4 h-4 text-text-primary transition-transform duration-200 ${
@@ -365,7 +365,7 @@ export default function EventsLeftPanel({
                     onClick={() => setShowTimingOptions(true)}
                     onMouseEnter={playHoverSound}
                     disabled={isTimingGenerating}
-                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
                   >
                     <VertexCorners show={!isTimingGenerating} />
                     <span className="relative z-10 flex items-center justify-center gap-1">
@@ -377,7 +377,7 @@ export default function EventsLeftPanel({
                   <button
                     onClick={() => setShowAddForm(true)}
                     onMouseEnter={playHoverSound}
-                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200"
+                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200 rounded-xl"
                   >
                     <VertexCorners />
                     <span className="relative z-10 flex items-center justify-center gap-1">
@@ -463,7 +463,7 @@ export default function EventsLeftPanel({
 
       {/* Error Display */}
       {error && (
-        <div className="bg-background-tertiary-error border border-border-error-default p-4">
+        <div className="bg-background-tertiary-error border border-border-error-default p-4 rounded-2xl">
           <p className="text-text-error-primary text-sm">{error}</p>
           <button
             onClick={() => setError(null)}

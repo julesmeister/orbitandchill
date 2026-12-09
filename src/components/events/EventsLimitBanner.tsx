@@ -42,7 +42,7 @@ export default function EventsLimitBanner() {
               <h3 className=" text-lg font-bold text-text-primary mb-2">Limit Reached</h3>
               <p className=" text-sm text-text-primary mb-4">{limits.limitMessage}</p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold text-sm border border-separator-border transition-all duration-300">
+                <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold text-sm border border-separator-border transition-all duration-300 rounded-xl">
                   🚀 Upgrade to Premium
                 </button>
                 <span className=" text-sm text-text-primary font-medium">
@@ -59,7 +59,7 @@ export default function EventsLimitBanner() {
         <div className="p-6 border-b-2 border-separator-border">
           <div className="flex items-center justify-between">
             <h3 className=" text-xl font-bold text-text-primary">Your Event Limits</h3>
-            <div className="px-3 py-1 bg-text-primary border border-separator-border">
+            <div className="px-3 py-1 bg-text-primary border border-separator-border rounded-xl">
               <span className=" text-xs text-text-white font-bold uppercase tracking-wide">Free Plan</span>
             </div>
           </div>
@@ -200,25 +200,25 @@ export default function EventsLimitBanner() {
           </div>
           <div className="flex flex-wrap gap-3 mb-4">
             {!limits.canAccessTimeWindows && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border">
+              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
                 <span className="text-sm">🕐</span>
                 <span className=" text-xs text-text-primary font-medium">Time Windows</span>
               </div>
             )}
             {!limits.canAccessElectionalData && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border">
+              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
                 <span className="text-sm">📊</span>
                 <span className=" text-xs text-text-primary font-medium">Electional Data</span>
               </div>
             )}
             {!limits.canExportEvents && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border">
+              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
                 <span className="text-sm">📤</span>
                 <span className=" text-xs text-text-primary font-medium">Export Events</span>
               </div>
             )}
           </div>
-          <button className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-text-primary font-semibold text-sm border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white">
+          <button className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-text-primary font-semibold text-sm border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl">
             View Premium Benefits →
           </button>
         </div>

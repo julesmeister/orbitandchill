@@ -82,14 +82,14 @@ export default function PostFormModal({
     >
       <div className="max-w-none mx-auto">
         {/* Header */}
-        <div className="bg-background-primary-default border border-separator-border p-4 mb-4">
+        <div className="bg-background-primary-default border border-separator-border p-4 mb-4 rounded-2xl">
           <div className="flex justify-between items-center">
             <h2 className=" text-3xl font-bold text-text-primary">
               {editingPost ? 'Edit Post' : 'Create New Post'}
             </h2>
             <button
               onClick={onCancel}
-              className="group relative p-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
+              className="group relative p-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden rounded-xl"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <svg className="relative w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -149,7 +149,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
     if (!house) return null;
 
     return (
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between mb-4">
           <h3 className=" font-bold text-xl">
             {house.houseNumber}th House: {house.name}
@@ -220,7 +220,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
   };
 
   const ChartTurningPanel = () => (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-4">
         <h3 className=" font-bold text-xl">Chart Turning Guide</h3>
         <button 
@@ -237,7 +237,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
           Always count the starting house as "1" and count forward from there.
         </p>
         
-        <div className="bg-accent-50 p-4 border border-accent-200">
+        <div className="bg-accent-50 p-4 border border-accent-200 rounded-2xl">
           <div className="font-bold text-sm mb-2">How to Turn the Chart:</div>
           <ol className="text-sm space-y-1">
             <li>1. Identify the person (e.g., "my daughter" = 5th house)</li>
@@ -251,7 +251,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
       <h4 className=" font-bold mb-3">Common Turning Examples</h4>
       <div className="grid md:grid-cols-2 gap-4">
         {CHART_TURNING_EXAMPLES.map((example, index) => (
-          <div key={index} className="border border-separator-border p-4">
+          <div key={index} className="border border-separator-border p-4 rounded-2xl">
             <div className="font-bold text-sm mb-1">{example.from}</div>
             <div className="text-sm text-accent-600 mb-1">{example.to}</div>
             <div className="text-xs text-text-secondary mb-2">{example.calculation}</div>
@@ -302,7 +302,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
 
 
       {/* Context-specific interpretations */}
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <SectionHeader icon="🎯" title="Question Context" size="sm" />
         <div className="text-sm text-text-secondary">
           <p className="mb-3">

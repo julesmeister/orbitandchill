@@ -45,13 +45,13 @@ export default function UserDeletionModal({
             This action cannot be undone. Choose deletion type:
           </p>
           <div className="space-y-3">
-            <div className="p-3 bg-yellow-50 border border-yellow-300">
+            <div className="p-3 bg-yellow-50 border border-yellow-300 rounded-xl">
               <h4 className=" text-sm font-medium text-text-primary">Soft Delete (Recommended)</h4>
               <p className=" text-xs text-text-secondary mt-1">
                 Marks account as deleted and removes sensitive data. Preserves content for recovery.
               </p>
             </div>
-            <div className="p-3 bg-background-tertiary-error border border-border-error-default">
+            <div className="p-3 bg-background-tertiary-error border border-border-error-default rounded-xl">
               <h4 className=" text-sm font-medium text-text-primary">Hard Delete (Permanent)</h4>
               <p className=" text-xs text-text-secondary mt-1">
                 Permanently removes all user data. Anonymizes forum posts. Cannot be undone.
@@ -63,21 +63,21 @@ export default function UserDeletionModal({
           <button
             onClick={() => onDelete(user.id, 'soft')}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors rounded-xl"
           >
             {isLoading ? 'Processing...' : 'Soft Delete'}
           </button>
           <button
             onClick={() => onDelete(user.id, 'hard')}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors rounded-xl"
           >
             {isLoading ? 'Processing...' : 'Hard Delete'}
           </button>
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors rounded-xl"
           >
             Cancel
           </button>

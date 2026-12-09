@@ -136,7 +136,7 @@ const InterpretationModal: React.FC<InterpretationModalProps> = ({
                         {mainText}
                       </h3>
                       {parenthesesText && (
-                        <span className="inline-flex items-center px-2 sm:px-3 py-1 text-xs font-medium bg-black/10 text-text-primary border border-separator-border self-start sm:self-auto">
+                        <span className="inline-flex items-center px-2 sm:px-3 py-1 text-xs font-medium bg-black/10 text-text-primary border border-separator-border self-start sm:self-auto rounded-full">
                           {parenthesesText}
                         </span>
                       )}

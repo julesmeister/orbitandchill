@@ -5,7 +5,7 @@ export default function HoraryIntroSection() {
   return (
     <div className="space-y-8">
       {/* Hero Card */}
-      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+      <div className="border border-separator-border p-8 mb-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">🔮</span>
@@ -23,7 +23,7 @@ export default function HoraryIntroSection() {
       </div>
 
       {/* Foundation Principle */}
-      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+      <div className="border border-separator-border p-8 mb-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <h3 className=" text-2xl font-bold text-text-primary mb-4">The Foundation Principle</h3>
         <p className="text-text-primary leading-relaxed">Every genuine question arises at a cosmically significant moment. The planetary positions at that instant reflect not just the question itself, but also contain the information needed to answer it. This is why horary astrology can be remarkably accurate when applied correctly.</p>
       </div>
@@ -49,7 +49,7 @@ export default function HoraryIntroSection() {
               </div>
               <span className=" font-bold text-text-primary text-lg">Question-specific</span>
             </div>
-            <div className="bg-background-primary-default border border-separator-border p-3">
+            <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
               <p className="text-text-primary text-sm">Each chart answers one particular question</p>
             </div>
           </div>
@@ -60,7 +60,7 @@ export default function HoraryIntroSection() {
               </div>
               <span className=" font-bold text-text-primary text-lg">Time-sensitive</span>
             </div>
-            <div className="bg-background-primary-default border border-separator-border p-3">
+            <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
               <p className="text-text-primary text-sm">Uses the exact moment of questioning</p>
             </div>
           </div>
@@ -71,7 +71,7 @@ export default function HoraryIntroSection() {
               </div>
               <span className=" font-bold text-text-primary text-lg">Binary outcomes</span>
             </div>
-            <div className="bg-background-primary-default border border-separator-border p-3">
+            <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
               <p className="text-text-primary text-sm">Often provides clear yes/no answers</p>
             </div>
           </div>
@@ -82,7 +82,7 @@ export default function HoraryIntroSection() {
               </div>
               <span className=" font-bold text-text-primary text-lg">Detailed timing</span>
             </div>
-            <div className="bg-background-primary-default border border-separator-border p-3">
+            <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
               <p className="text-text-primary text-sm">Can predict when events will occur</p>
             </div>
           </div>
@@ -105,7 +105,7 @@ export default function HoraryIntroSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           <div className="border-r border-separator-border p-8">
             <h4 className=" font-bold text-text-primary mb-4 text-lg">Clear & Specific</h4>
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="space-y-3 text-text-primary">
                 <div>• "Will I get the job I interviewed for?"</div>
                 <div>• "Should I move to Los Angeles?"</div>
@@ -115,7 +115,7 @@ export default function HoraryIntroSection() {
           </div>
           <div className="p-8">
             <h4 className=" font-bold text-text-primary mb-4 text-lg">Important & Sincere</h4>
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="space-y-3 text-text-primary">
                 <div>• "Will my relationship with John work out?"</div>
                 <div>• "Is this business deal worth pursuing?"</div>
@@ -142,7 +142,7 @@ export default function HoraryIntroSection() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           <div className="border-r border-separator-border p-8">
             <h4 className=" font-bold text-text-primary mb-4 text-lg">Problematic Structure</h4>
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="space-y-3 text-text-primary">
                 <div>• Overly general: "What should I do with my life?"</div>
                 <div>• Multiple questions: "Will I get married and have children?"</div>
@@ -152,7 +152,7 @@ export default function HoraryIntroSection() {
           </div>
           <div className="p-8">
             <h4 className=" font-bold text-text-primary mb-4 text-lg">Ethical Issues</h4>
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="space-y-3 text-text-primary">
                 <div>• Questions you don't genuinely care about</div>
                 <div>• Invasion of others' privacy</div>
@@ -180,7 +180,7 @@ export default function HoraryIntroSection() {
                   <span className="text-text-white text-sm">🎯</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Precise</h4>
-                <div className="bg-background-primary-default border border-separator-border p-2">
+                <div className="bg-background-primary-default border border-separator-border p-2 rounded-xl">
                   <p className="text-text-primary text-sm">Answers specific questions with remarkable accuracy</p>
                 </div>
               </div>
@@ -189,7 +189,7 @@ export default function HoraryIntroSection() {
                   <span className="text-text-white text-sm">🛠️</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Practical</h4>
-                <div className="bg-background-primary-default border border-separator-border p-2">
+                <div className="bg-background-primary-default border border-separator-border p-2 rounded-xl">
                   <p className="text-text-primary text-sm">Provides actionable guidance for real-world decisions</p>
                 </div>
               </div>
@@ -198,7 +198,7 @@ export default function HoraryIntroSection() {
                   <span className="text-text-white text-sm">💡</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Clarifying</h4>
-                <div className="bg-background-primary-default border border-separator-border p-2">
+                <div className="bg-background-primary-default border border-separator-border p-2 rounded-xl">
                   <p className="text-text-primary text-sm">Cuts through confusion to reveal clear direction</p>
                 </div>
               </div>

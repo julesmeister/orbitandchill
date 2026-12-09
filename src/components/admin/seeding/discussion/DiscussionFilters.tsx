@@ -21,7 +21,7 @@ export default function DiscussionFilters({
   onRefresh
 }: DiscussionFiltersProps) {
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <div className="flex flex-col lg:flex-row gap-4 mb-4">
         <div className="flex-1">
           <input
@@ -29,14 +29,14 @@ export default function DiscussionFilters({
             placeholder="Search discussions..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="w-full px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
           />
         </div>
         <div className="flex gap-2">
           <select
             value={filter}
             onChange={(e) => setFilter(e.target.value as 'all' | 'forum' | 'recent')}
-            className="px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary"
+            className="px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary rounded-xl"
           >
             <option value="all">All Discussions</option>
             <option value="forum">Forum Only</option>
@@ -45,7 +45,7 @@ export default function DiscussionFilters({
           {filter === 'forum' && (
             <button
               onClick={onRefresh}
-              className="px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors flex items-center gap-2"
+              className="px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors flex items-center gap-2 rounded-xl"
               title="Refresh discussions"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

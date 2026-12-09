@@ -99,7 +99,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
             </div>
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-background-tertiary-hover border border-separator-border transition-colors"
+              className="p-2 hover:bg-background-tertiary-hover border border-separator-border transition-colors rounded-xl"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -213,7 +213,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
           </div>
 
           {/* Current Level Description */}
-          <div className="p-4 bg-background-secondary-default border border-separator-border">
+          <div className="p-4 bg-background-secondary-default border border-separator-border rounded-2xl">
             <h4 className=" font-bold text-text-primary mb-2">
               About {levelConfig.name}
             </h4>

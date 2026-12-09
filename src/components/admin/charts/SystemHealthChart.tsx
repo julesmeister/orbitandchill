@@ -73,7 +73,7 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
   };
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <h3 className=" text-lg font-bold text-text-primary mb-4">System Health</h3>
       
       <div className="grid grid-cols-2 gap-6">
@@ -118,7 +118,7 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
         {/* Status Indicators */}
         <div className="space-y-3">
           {/* Overall System Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border">
+          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
             <span className=" text-sm text-text-primary">System</span>
             <div className="flex items-center space-x-2">
               <div 
@@ -132,7 +132,7 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
           </div>
 
           {/* Database Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border">
+          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
             <span className=" text-sm text-text-primary">Database</span>
             <div className="flex items-center space-x-2">
               <div 
@@ -146,7 +146,7 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
           </div>
 
           {/* API Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border">
+          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
             <span className=" text-sm text-text-primary">API</span>
             <div className="flex items-center space-x-2">
               <div 

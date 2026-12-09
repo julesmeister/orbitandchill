@@ -24,7 +24,7 @@ export default function DiscussionDetailHeader({
         <div className="flex items-center gap-2 flex-wrap">
           <Link
             href="/discussions"
-            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 whitespace-nowrap"
+            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 whitespace-nowrap rounded-xl"
           >
             <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -38,7 +38,7 @@ export default function DiscussionDetailHeader({
             <>
               <Link
                 href={`/discussions/new?edit=${discussion.id}`}
-                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-500 hover:text-text-white transition-all duration-300 whitespace-nowrap"
+                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-500 hover:text-text-white transition-all duration-300 whitespace-nowrap rounded-xl"
               >
                 <svg className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
@@ -49,7 +49,7 @@ export default function DiscussionDetailHeader({
               <button
                 onClick={onDeleteClick}
                 disabled={isDeleting}
-                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-white bg-red-600 border border-red-600 hover:bg-red-700 hover:border-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 whitespace-nowrap"
+                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-white bg-red-600 border border-red-600 hover:bg-red-700 hover:border-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 whitespace-nowrap rounded-xl"
               >
                 {isDeleting ? (
                   <>
@@ -82,7 +82,7 @@ export default function DiscussionDetailHeader({
               </svg>
             )}
             <span 
-              className="px-3 py-1 text-xs font-medium border border-separator-border"
+              className="px-3 py-1 text-xs font-medium border border-separator-border rounded-xl"
               style={{ 
                 backgroundColor: getCategoryColor(discussion.category),
                 color: getCategoryTextColor(discussion.category)

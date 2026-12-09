@@ -32,7 +32,7 @@ export default function ExistingReplies({
   if (!selectedDiscussion) return null;
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <div className="flex justify-between items-center mb-4">
         <h3 className=" font-semibold text-text-primary">
           Existing Replies ({replies.length})
@@ -79,7 +79,7 @@ function ReplyCard({ reply }: { reply: Reply }) {
   const showAvatar = reply.avatar && (reply.avatar.startsWith('/avatars/') || reply.avatar.startsWith('http'));
   
   return (
-    <div className="bg-background-secondary-default p-4 border border-separator-border">
+    <div className="bg-background-secondary-default p-4 border border-separator-border rounded-2xl">
       <div className="flex items-start gap-3">
         {showAvatar ? (
           <img

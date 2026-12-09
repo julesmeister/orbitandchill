@@ -87,7 +87,7 @@ export default function PlanetaryHours() {
   return (
     <div className="space-y-8">
       {/* Location and Day Information */}
-      <div className="border border-separator-border bg-background-primary-default p-6">
+      <div className="border border-separator-border bg-background-primary-default p-6 rounded-2xl">
         <h3 className=" text-2xl font-bold text-text-primary mb-4">
           Planetary Hours for {format(currentTime, 'EEEE, MMMM d, yyyy')}
         </h3>
@@ -115,7 +115,7 @@ export default function PlanetaryHours() {
 
       {/* Current Planetary Hour */}
       {currentHour && (
-        <div className="border border-separator-border bg-background-primary-default p-6">
+        <div className="border border-separator-border bg-background-primary-default p-6 rounded-2xl">
           <h3 className=" text-2xl font-bold text-text-primary mb-6">
             Current Planetary Hour
           </h3>
@@ -146,7 +146,7 @@ export default function PlanetaryHours() {
 
       {/* Next Planetary Hour */}
       {nextHour && (
-        <div className="border border-separator-border bg-background-secondary-default p-6">
+        <div className="border border-separator-border bg-background-secondary-default p-6 rounded-2xl">
           <h3 className=" text-xl font-bold text-text-primary mb-4">
             Next: Hour of {nextHour.planet}
           </h3>
@@ -170,7 +170,7 @@ export default function PlanetaryHours() {
       )}
 
       {/* Today's Full Schedule */}
-      <div className="border border-separator-border bg-background-primary-default p-6">
+      <div className="border border-separator-border bg-background-primary-default p-6 rounded-2xl">
         <h3 className=" text-2xl font-bold text-text-primary mb-6">
           Complete 24-Hour Schedule
         </h3>
@@ -323,7 +323,7 @@ export default function PlanetaryHours() {
       </div>
 
       {/* Information Box */}
-      <div className="border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-6">
+      <div className="border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-6 rounded-2xl">
         <h3 className=" text-xl font-bold text-text-primary mb-4">
           About Planetary Hours
         </h3>

@@ -311,7 +311,7 @@ export default function AuthorAutocomplete({
         <button
           type="button"
           onClick={handleSelectMe}
-          className="group relative px-2 py-1 border border-separator-border bg-[var(--color-brand-sky)] text-text-primary hover:bg-[#5ac8ec] transition-all duration-200 font-medium text-xs overflow-hidden whitespace-nowrap"
+          className="group relative px-2 py-1 border border-separator-border bg-[var(--color-brand-sky)] text-text-primary hover:bg-[#5ac8ec] transition-all duration-200 font-medium text-xs overflow-hidden whitespace-nowrap rounded-full"
           title={`Set author to: ${currentUser.username}`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -376,7 +376,7 @@ export default function AuthorAutocomplete({
                         {user.username}
                       </span>
                       {user.id === currentUser?.id && (
-                        <span className="px-3 py-1.5 text-sm bg-[var(--color-brand-sky)] text-text-primary border border-separator-border font-medium">
+                        <span className="px-3 py-1.5 text-sm bg-[var(--color-brand-sky)] text-text-primary border border-separator-border font-medium rounded-xl">
                           You
                         </span>
                       )}

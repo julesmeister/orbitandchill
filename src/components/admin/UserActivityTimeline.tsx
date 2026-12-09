@@ -174,11 +174,11 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
             </button>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="bg-background-primary-default p-2 text-center border border-separator-border">
+            <div className="bg-background-primary-default p-2 text-center border border-separator-border rounded-xl">
               <div className=" font-bold text-lg text-text-primary">{summary.totalActivities}</div>
               <div className=" text-xs text-text-secondary">Total</div>
             </div>
-            <div className="p-2 text-center border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="p-2 text-center border border-separator-border rounded-xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" font-bold text-lg text-text-primary">{summary.chartActivities}</div>
               <div className=" text-xs text-text-secondary">Charts</div>
             </div>
@@ -193,7 +193,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
           <select 
             value={filter} 
             onChange={(e) => setFilter(e.target.value)}
-            className=" text-xs bg-background-primary-default border border-separator-border px-2 py-1"
+            className=" text-xs bg-background-primary-default border border-separator-border px-2 py-1 rounded-full"
           >
             <option value="all">All</option>
             <option value="charts">Charts</option>
@@ -262,7 +262,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
                       </p>
                     </div>
                     <div className="mt-1">
-                      <span className="inline-flex items-center px-2 py-0.5 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary">
+                      <span className="inline-flex items-center px-2 py-0.5 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary rounded-full">
                         {getActivityType(activity)?.replace(/_/g, ' ') || 'Unknown'}
                       </span>
                     </div>

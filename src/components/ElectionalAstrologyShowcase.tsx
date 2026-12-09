@@ -155,7 +155,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
         {/* Header */}
         <div className="text-center mb-10">
           <div className="mb-3">
-            <span className="inline-block px-3 py-1 bg-background-secondary-default text-text-secondary text-xs font-semibold border border-separator-border">
+            <span className="inline-block px-3 py-1 bg-background-secondary-default text-text-secondary text-xs font-semibold border border-separator-border rounded-xl">
               Electional Astrology
             </span>
           </div>
@@ -283,7 +283,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               </p>
               <Link
                 href="/electional"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
               >
                 <span>📅</span>
                 Explore Electional Dashboard
@@ -296,7 +296,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
         <FeatureHighlights />
 
         {/* Pro Tip Section */}
-        <div className="mt-10 bg-background-secondary-default border border-separator-border p-6 text-center">
+        <div className="mt-10 bg-background-secondary-default border border-separator-border p-6 text-center rounded-2xl">
           <h4 className="text-lg font-bold text-text-primary mb-3">Pro Tip</h4>
           <p className="text-text-secondary text-sm mb-4 max-w-2xl mx-auto">
             Combine multiple favorable transits for even more powerful electional opportunities!

@@ -160,7 +160,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
   return (
     // Full width container that spans entire available space
     <div className="w-full">
-      <div className="bg-background-primary-default border border-separator-border p-8">
+      <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
         {/* Header with time period controls */}
         <div className="flex items-center justify-between mb-8">
           <h3 className=" text-xl font-bold text-text-primary">Activity Timeline</h3>
@@ -207,7 +207,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
 
                 {/* Activity content with more breathing room */}
                 <div className="flex-1 min-w-0">
-                  <div className="p-6 border border-separator-border bg-background-primary-default">
+                  <div className="p-6 border border-separator-border bg-background-primary-default rounded-2xl">
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
                         <h4 className=" text-lg font-bold text-text-primary mb-2">

@@ -106,7 +106,7 @@ export default function ApiKeyInput({
           value={apiKey}
           onChange={(e) => onApiKeyChange(e.target.value)}
           placeholder="Enter your AI API key..."
-          className="w-full p-2 pr-40 border border-separator-border"
+          className="w-full p-2 pr-40 border border-separator-border rounded-xl"
         />
         <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
           {/* Paste Button */}

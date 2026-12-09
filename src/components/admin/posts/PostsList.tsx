@@ -219,7 +219,7 @@ export default function PostsList({
               <button
                 onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
                 disabled={currentPage === 1}
-                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
               >
                 <svg className="w-4 h-4 md:mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -274,7 +274,7 @@ export default function PostsList({
               <button
                 onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
                 disabled={currentPage === totalPages}
-                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
               >
                 <span className="hidden md:inline">Next</span>
                 <svg className="w-4 h-4 md:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -292,7 +292,7 @@ export default function PostsList({
                   const newPostsPerPage = parseInt(e.target.value, 10);
                   onPostsPerPageChange(newPostsPerPage);
                 }}
-                className="text-xs md:text-sm border border-separator-border px-1 md:px-2 py-1 bg-background-primary-default hover:bg-background-secondary-hover focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                className="text-xs md:text-sm border border-separator-border px-1 md:px-2 py-1 bg-background-primary-default hover:bg-background-secondary-hover focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-full"
               >
                 <option value={5}>5</option>
                 <option value={10}>10</option>

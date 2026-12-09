@@ -33,7 +33,7 @@ export default function TarotFreemiumModal({
 
   return (
     <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-background-primary-default border border-separator-border p-8 max-w-md w-full">
+      <div className="bg-background-primary-default border border-separator-border p-8 max-w-md w-full rounded-2xl">
         <div className="text-center">
           {remainingPlays > 0 ? (
             <>
@@ -42,7 +42,7 @@ export default function TarotFreemiumModal({
               <h2 className="text-2xl font-bold mb-4 text-text-primary">
                 Welcome to Tarot Learning!
               </h2>
-              <div className="bg-accent-50 border border-accent-200 p-4 mb-6">
+              <div className="bg-accent-50 border border-accent-200 p-4 mb-6 rounded-2xl">
                 <p className="text-accent-800 font-inter">
                   <strong>Free Daily Limit:</strong> You can play <strong>{remainingPlays}</strong> more interpretation{remainingPlays !== 1 ? 's' : ''} today!
                 </p>
@@ -58,7 +58,7 @@ export default function TarotFreemiumModal({
               <h2 className="text-2xl font-bold mb-4 text-text-primary">
                 Daily Limit Reached
               </h2>
-              <div className="bg-orange-50 border border-orange-200 p-4 mb-6">
+              <div className="bg-orange-50 border border-orange-200 p-4 mb-6 rounded-2xl">
                 <p className="text-orange-800 font-inter">
                   You've used your <strong>1 free interpretation</strong> for today.
                 </p>
@@ -110,7 +110,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-colors"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                 >
                   Upgrade
                 </button>
@@ -119,7 +119,7 @@ export default function TarotFreemiumModal({
               <>
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-background-secondary-hover transition-colors"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-background-secondary-hover transition-colors rounded-xl"
                 >
                   Maybe Later
                 </button>

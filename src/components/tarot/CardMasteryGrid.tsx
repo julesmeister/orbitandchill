@@ -253,7 +253,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
         <div className="flex gap-2">
           <button
             onClick={() => setShowMatchingExercise(true)}
-            className="text-sm px-4 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors"
+            className="text-sm px-4 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors rounded-xl"
           >
             🎯 Practice Matching
           </button>
@@ -263,7 +263,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 setSuitFilter('all');
                 setMasteryFilter('all');
               }}
-              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
+              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
             >
               Clear Filters
             </button>
@@ -373,7 +373,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
       {/* Card Detail Modal */}
       {selectedCard && (
         <div className="fixed inset-0 bg-transparent flex items-center justify-center p-4 z-50">
-          <div className="bg-background-primary-default  p-6 max-w-md w-full border border-separator-border max-h-[90vh] overflow-y-auto">
+          <div className="bg-background-primary-default  p-6 max-w-md w-full border border-separator-border max-h-[90vh] overflow-y-auto rounded-2xl">
             <div className="flex items-start justify-between mb-4">
               <div>
                 <h3 className="text-xl font-bold text-text-primary">{selectedCard.name}</h3>
@@ -407,7 +407,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   <div className="group relative">
                     <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-green-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
                         {Math.round(cardProgress[selectedCard.id].masteryPercentage)}%
                       </span>
                       <span className="font-medium text-xs text-text-primary text-center">
@@ -420,7 +420,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   <div className="group relative">
                     <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-accent-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
                         {Math.round(cardProgress[selectedCard.id].averageScore)}%
                       </span>
                       <span className="font-medium text-xs text-text-primary text-center">
@@ -433,7 +433,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   <div className="group relative">
                     <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-purple-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
                         {cardProgress[selectedCard.id].totalAttempts}
                       </span>
                       <span className="font-medium text-xs text-text-primary text-center">
@@ -446,7 +446,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   <div className="group relative">
                     <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-orange-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 capitalize">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 capitalize rounded-full">
                         {cardProgress[selectedCard.id].familiarityLevel}
                       </span>
                       <span className="font-medium text-xs text-text-primary text-center">
@@ -460,7 +460,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                     <div className="group relative">
                       <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-separator-border transition-all duration-200 hover:pl-5">
                         <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-emerald-500" />
-                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
+                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
                           {Math.round(cardProgress[selectedCard.id].uprightAverage)}%
                         </span>
                         <span className="font-medium text-xs text-text-primary text-center">
@@ -475,7 +475,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                     <div className="group relative">
                       <div className={`flex flex-col items-center justify-center px-3 py-4 transition-all duration-200 hover:pl-5 ${cardProgress[selectedCard.id].uprightAttempts > 0 ? '' : 'border-r border-separator-border'}`}>
                         <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-red-500" />
-                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
+                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
                           {Math.round(cardProgress[selectedCard.id].reversedAverage)}%
                         </span>
                         <span className="font-medium text-xs text-text-primary text-center">
@@ -487,7 +487,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 </div>
               </div>
             ) : (
-              <div className="bg-yellow-50 border border-yellow-200  p-4 mb-4 text-center">
+              <div className="bg-yellow-50 border border-yellow-200  p-4 mb-4 text-center rounded-2xl">
                 <p className="text-yellow-800 text-sm">
                   You haven't practiced this card yet. Start playing to track your progress!
                 </p>

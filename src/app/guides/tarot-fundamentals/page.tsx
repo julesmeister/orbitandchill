@@ -95,10 +95,10 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Choosing Your First Deck</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Popular Beginner Decks</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Rider-Waite-Smith:</strong> Classic imagery, widely studied</li>
@@ -107,7 +107,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• <strong>Radiant Rider-Waite:</strong> Enhanced colors, clear symbols</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">What to Look For</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Images that speak to you intuitively</li>
@@ -119,7 +119,7 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Tarot Myths Debunked</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -221,10 +221,10 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Reading Process</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Before the Reading</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Set clear intention and question</li>
@@ -233,7 +233,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• Ground yourself and center your energy</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">During the Reading</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Observe first impressions of each card</li>
@@ -242,7 +242,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• Trust your intuitive insights</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">After the Reading</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Summarize key messages and guidance</li>
@@ -328,10 +328,10 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Celtic Cross Spread</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Positions 1-6: The Cross</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>1. Present situation:</strong> Current circumstances</li>
@@ -342,7 +342,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• <strong>6. Near future:</strong> Immediate next steps</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Positions 7-10: The Staff</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>7. Your approach:</strong> How you're handling things</li>
@@ -354,7 +354,7 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Creating Your Own Spreads</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -442,10 +442,10 @@ export default function TarotFundamentalsGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Developing Your Intuitive Abilities</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Daily Practices</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Morning meditation and centering</li>
@@ -454,7 +454,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• Paying attention to synchronicities</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Intuition Exercises</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Blind card reading (feel before looking)</li>
@@ -480,7 +480,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Overcoming Intuitive Blocks</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -556,10 +556,10 @@ export default function TarotFundamentalsGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Ethics and Boundaries</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Healthy Boundaries</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Don't read for others without permission</li>
@@ -568,7 +568,7 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• Respect others' privacy and boundaries</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Empowering Approach</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Focus on guidance, not fixed predictions</li>
@@ -580,9 +580,9 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Tarot Reading Checklist</h3>
-              <div className="bg-background-primary-default border border-separator-border p-6">
+              <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
                 <div className="space-y-4">
                   <div className="border-b border-separator-border pb-2">
                     <h5 className=" font-bold text-text-primary">Before Reading</h5>

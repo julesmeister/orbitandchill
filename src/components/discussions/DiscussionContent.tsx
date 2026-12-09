@@ -268,7 +268,7 @@ export default function DiscussionContent({
           <>
             {/* DEBUG: Show raw HTML for debugging */}
             {process.env.NODE_ENV === 'development' && (
-              <details className="mb-4 p-2 bg-yellow-100 border border-yellow-400 text-xs">
+              <details className="mb-4 p-2 bg-yellow-100 border border-yellow-400 text-xs rounded-xl">
                 <summary>🐛 DEBUG: Raw HTML Structure</summary>
                 <pre className="mt-2 whitespace-pre-wrap">{normalizedContent}</pre>
               </details>
@@ -442,7 +442,7 @@ export default function DiscussionContent({
               {discussion.tags.map((tag, index) => (
                 <span 
                   key={index}
-                  className="inline-flex items-center px-2 sm:px-3 py-1 bg-accent-600 text-text-white text-xs sm:text-sm border border-separator-border hover:bg-accent-700 transition-colors cursor-pointer min-h-[44px] sm:min-h-auto"
+                  className="inline-flex items-center px-2 sm:px-3 py-1 bg-accent-600 text-text-white text-xs sm:text-sm border border-separator-border hover:bg-accent-700 transition-colors cursor-pointer min-h-[44px] sm:min-h-auto rounded-full"
                   itemProp="keywords"
                   title={`View more discussions about ${tag}`}
                 >

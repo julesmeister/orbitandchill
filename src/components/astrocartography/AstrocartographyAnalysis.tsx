@@ -107,7 +107,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
             </div>
             <button
               onClick={onClose}
-              className="group relative px-3 py-1.5 bg-slate-700 hover:bg-slate-600 transition-colors border border-slate-500 hover:border-slate-400"
+              className="group relative px-3 py-1.5 bg-slate-700 hover:bg-slate-600 transition-colors border border-slate-500 hover:border-slate-400 rounded-xl"
             >
               <span className="text-xs font-mono text-text-white uppercase tracking-wider">CLOSE</span>
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>

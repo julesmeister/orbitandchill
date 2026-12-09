@@ -76,7 +76,7 @@ Understanding Saturn Return
 I'm 28 and hearing about Saturn return everywhere. Can someone explain what this means? I've been going through major life changes lately...
 
 [More content can be pasted here]"
-                className="w-full h-64 p-3 border border-separator-border text-sm resize-none"
+                className="w-full h-64 p-3 border border-separator-border text-sm resize-none rounded-xl"
               />
             </div>
             <div className="text-sm text-text-secondary">
@@ -111,11 +111,11 @@ I'm going through this right now and it's been the most challenging but transfor
 My therapist explained that Saturn return is like a cosmic reality check where you have to face who you really are.
 
 Can confirm - lost my job, ended a toxic relationship, and moved cities all during my Saturn return. Best thing that ever happened to me though!"
-                className="w-full h-64 p-3 border border-separator-border text-sm resize-none"
+                className="w-full h-64 p-3 border border-separator-border text-sm resize-none rounded-xl"
               />
             </div>
             
-            <div className="bg-green-50 p-4 border border-green-200">
+            <div className="bg-green-50 p-4 border border-green-200 rounded-2xl">
               <h4 className=" font-semibold text-state-success-text mb-2">Comments Mode Features:</h4>
               <ul className="text-sm text-state-success-text space-y-1">
                 <li>• AI will rephrase each comment to make it unique</li>

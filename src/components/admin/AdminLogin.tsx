@@ -54,7 +54,7 @@ export default function AdminLogin() {
   if (checkingUserAdmin || authLoading) {
     return (
       <div className="min-h-screen bg-background-primary-default flex items-center justify-center">
-        <div className="p-12 border border-separator-border bg-background-primary-default max-w-md w-full">
+        <div className="p-12 border border-separator-border bg-background-primary-default max-w-md w-full rounded-2xl">
           <LoadingSpinner
             variant="dots"
             size="md"
@@ -96,7 +96,7 @@ export default function AdminLogin() {
             // Current user is admin - show ONLY the button as requested
             <div className="text-center">
               {/* User Info */}
-              <div className="mb-8 p-8 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+              <div className="mb-8 p-8 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
                 <p className=" text-lg font-semibold text-text-primary mb-2">
                   Signed in as {user.username}
                 </p>
@@ -109,7 +109,7 @@ export default function AdminLogin() {
               <button
                 onClick={handleAccessAdmin}
                 disabled={authLoading}
-                className="inline-flex items-center gap-3 px-12 py-6 bg-accent-600 text-text-white font-semibold text-lg border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0"
+                className="inline-flex items-center gap-3 px-12 py-6 bg-accent-600 text-text-white font-semibold text-lg border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0 rounded-xl"
               >
                 {authLoading ? 'Accessing...' : 'Access Admin Dashboard'}
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

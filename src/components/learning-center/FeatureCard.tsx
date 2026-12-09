@@ -41,7 +41,7 @@ export default function FeatureCard({
         </div>
         <div className="flex-1">
           <h3 className=" text-2xl font-bold text-text-primary mb-2">{title}</h3>
-          <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-background-primary-default text-text-primary text-xs font-semibold border border-separator-border">
+          <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-background-primary-default text-text-primary text-xs font-semibold border border-separator-border rounded-xl">
             <span className={`w-2 h-2 bg-text-primary ${badge.animated ? 'animate-pulse' : ''}`}></span>
             <span>{badge.text}</span>
           </div>
@@ -64,7 +64,7 @@ export default function FeatureCard({
         </ol>
       </div>
 
-      <div className="bg-background-primary-default p-4 border border-separator-border">
+      <div className="bg-background-primary-default p-4 border border-separator-border rounded-2xl">
         <p className=" text-sm text-text-primary">
           <strong>💡 Pro tip:</strong> {proTip}
         </p>

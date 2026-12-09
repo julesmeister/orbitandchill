@@ -123,7 +123,7 @@ export class ErrorBoundary extends Component<Props, State> {
                   <summary className="cursor-pointer text-sm font-semibold text-text-primary border-b border-separator-border pb-1 mb-3">
                     Error Details (Development)
                   </summary>
-                  <div className="bg-background-secondary-default border border-separator-border p-4 text-xs font-mono text-text-secondary overflow-auto max-h-40">
+                  <div className="bg-background-secondary-default border border-separator-border p-4 text-xs font-mono text-text-secondary overflow-auto max-h-40 rounded-2xl">
                     <div className="font-bold mb-2">{this.state.error.message}</div>
                     <div className="whitespace-pre-wrap">{this.state.error.stack}</div>
                   </div>
@@ -134,7 +134,7 @@ export class ErrorBoundary extends Component<Props, State> {
               <div className="flex flex-col sm:flex-row gap-4 items-center justify-center mb-8">
                 <button
                   onClick={this.handleRetry}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -144,7 +144,7 @@ export class ErrorBoundary extends Component<Props, State> {
                 
                 <button
                   onClick={this.handleReload}
-                  className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                  className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v16h16V4H4zm8 10l-4-4h3V6h2v4h3l-4 4z" />
@@ -198,7 +198,7 @@ export function ComponentErrorBoundary({
   return (
     <ErrorBoundary
       fallback={
-        <div className="bg-background-primary-default border border-separator-border p-4 my-4">
+        <div className="bg-background-primary-default border border-separator-border p-4 my-4 rounded-2xl">
           <div className="flex items-center">
             <div className="flex-shrink-0">
               <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center">

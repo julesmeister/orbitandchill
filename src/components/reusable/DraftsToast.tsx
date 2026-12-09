@@ -117,7 +117,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
             
             <button
               onClick={onHide}
-              className="group relative p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
+              className="group relative p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden rounded-xl"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <svg className="relative w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -139,7 +139,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
               <div className="text-text-error-primary mb-3 text-sm">{error}</div>
               <button 
                 onClick={fetchDrafts}
-                className="px-3 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors text-sm"
+                className="px-3 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors text-sm rounded-xl"
               >
                 Retry
               </button>
@@ -160,7 +160,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
                   router.push('/discussions/new');
                   onHide();
                 }}
-                className="inline-flex items-center gap-1 px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 hover:bg-accent-700 text-xs"
+                className="inline-flex items-center gap-1 px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 hover:bg-accent-700 text-xs rounded-xl"
               >
                 Start Writing
               </button>
@@ -168,7 +168,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
           ) : (
             <div className="space-y-3">
               {drafts.map((draft) => (
-                <div key={draft.id} className="border border-separator-border bg-background-primary-default p-3">
+                <div key={draft.id} className="border border-separator-border bg-background-primary-default p-3 rounded-xl">
                   <div className="mb-2">
                     <h4 className=" text-sm font-bold text-text-primary mb-1 line-clamp-1">
                       {draft.title || 'Untitled Draft'}
@@ -186,7 +186,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
                         {draft.tags.slice(0, 2).map((tag, index) => (
                           <span 
                             key={index}
-                            className="inline-flex items-center px-1 py-0.5 bg-text-primary text-text-white text-xs border border-separator-border"
+                            className="inline-flex items-center px-1 py-0.5 bg-text-primary text-text-white text-xs border border-separator-border rounded-full"
                           >
                             #{tag}
                           </span>

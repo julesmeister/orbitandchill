@@ -41,7 +41,7 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
               type="number"
               value={discussionsToGenerate}
               onChange={(e) => onDiscussionsChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-separator-border"
+              className="w-full p-2 border border-separator-border rounded-xl"
             />
           </div>
           <div>
@@ -50,7 +50,7 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
               type="number"
               value={repliesPerDiscussion.min}
               onChange={(e) => onMinRepliesChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-separator-border"
+              className="w-full p-2 border border-separator-border rounded-xl"
             />
           </div>
           <div>
@@ -59,7 +59,7 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
               type="number"
               value={repliesPerDiscussion.max}
               onChange={(e) => onMaxRepliesChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-separator-border"
+              className="w-full p-2 border border-separator-border rounded-xl"
             />
           </div>
           <div>
@@ -68,7 +68,7 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
               type="number"
               value={maxNestingDepth}
               onChange={(e) => onMaxNestingChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-separator-border"
+              className="w-full p-2 border border-separator-border rounded-xl"
             />
           </div>
         </div>

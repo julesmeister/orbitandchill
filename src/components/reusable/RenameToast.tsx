@@ -61,7 +61,7 @@ export default function RenameToast({
               value={newTitle}
               onChange={(e) => setNewTitle(e.target.value)}
               onKeyDown={handleKeyDown}
-              className="w-full px-3 py-2 border border-separator-border text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+              className="w-full px-3 py-2 border border-separator-border text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent rounded-xl"
               placeholder="Enter new event title"
               autoFocus
               maxLength={100}
@@ -72,14 +72,14 @@ export default function RenameToast({
             <button
               type="submit"
               disabled={!newTitle.trim() || newTitle.trim() === currentTitle}
-              className="flex-1 px-3 py-2 bg-accent-600 text-text-white font-medium text-xs border border-separator-border hover:bg-accent-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-3 py-2 bg-accent-600 text-text-white font-medium text-xs border border-separator-border hover:bg-accent-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
             >
               Rename
             </button>
             <button
               type="button"
               onClick={onCancel}
-              className="flex-1 px-3 py-2 bg-background-primary-default text-text-primary font-medium text-xs border border-separator-border hover:bg-background-secondary-hover transition-colors"
+              className="flex-1 px-3 py-2 bg-background-primary-default text-text-primary font-medium text-xs border border-separator-border hover:bg-background-secondary-hover transition-colors rounded-xl"
             >
               Cancel
             </button>

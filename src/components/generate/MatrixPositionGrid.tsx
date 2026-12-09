@@ -79,7 +79,7 @@ export default function MatrixPositionGrid({
                 type="text"
                 value={values[position.key] || 1}
                 onChange={(e) => onChange(position.key, parseInt(e.target.value) || 1)}
-                className="w-20 px-3 py-2 border border-separator-border text-center font-bold bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors"
+                className="w-20 px-3 py-2 border border-separator-border text-center font-bold bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors rounded-xl"
                 style={{ borderRadius: '0' }}
               />
             </div>

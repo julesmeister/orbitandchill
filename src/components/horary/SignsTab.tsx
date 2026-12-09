@@ -145,7 +145,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
     const questionAnalysis = analyzeSignForQuestion(sign, question.question);
 
     return (
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center">
             <div className="mr-4">
@@ -239,7 +239,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
         {questionAnalysis.relevantCharacteristics.length > 0 && (
           <div className="mt-6 pt-6 border-t border-separator-border">
             <h4 className=" font-bold mb-3">Relevance to Current Question</h4>
-            <div className="bg-accent-50 p-4 border border-accent-200">
+            <div className="bg-accent-50 p-4 border border-accent-200 rounded-2xl">
               <div className="text-sm mb-2">
                 <strong>Interpretation:</strong> {questionAnalysis.interpretation}
               </div>
@@ -266,12 +266,12 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
     <div className="space-y-6">
       <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
         {/* Elements */}
-        <div className="border border-separator-border p-4">
+        <div className="border border-separator-border p-4 rounded-2xl">
           <h4 className=" font-bold mb-3">Elements</h4>
           {ELEMENT_CHARACTERISTICS.map((element) => (
             <div 
               key={element.element}
-              className="mb-3 p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="mb-3 p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification(`element-${element.element}`)}
             >
               <div className="font-bold text-sm capitalize">{element.element}</div>
@@ -282,12 +282,12 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
         </div>
 
         {/* Modes */}
-        <div className="border border-separator-border p-4">
+        <div className="border border-separator-border p-4 rounded-2xl">
           <h4 className=" font-bold mb-3">Modes</h4>
           {MODE_CHARACTERISTICS.map((mode) => (
             <div 
               key={mode.mode}
-              className="mb-3 p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="mb-3 p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification(`mode-${mode.mode}`)}
             >
               <div className="font-bold text-sm capitalize">{mode.mode}</div>
@@ -298,11 +298,11 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
         </div>
 
         {/* Special Classifications */}
-        <div className="border border-separator-border p-4">
+        <div className="border border-separator-border p-4 rounded-2xl">
           <h4 className=" font-bold mb-3">Special Groups</h4>
           <div className="space-y-2 text-sm">
             <div 
-              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification('fertility')}
             >
               <div className="font-bold">Fertility</div>
@@ -311,7 +311,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
             </div>
             
             <div 
-              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification('voice')}
             >
               <div className="font-bold">Voice</div>
@@ -320,7 +320,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
             </div>
             
             <div 
-              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification('humanity')}
             >
               <div className="font-bold">Humanity</div>
@@ -330,7 +330,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
             </div>
             
             <div 
-              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover"
+              className="p-2 border border-separator-border cursor-pointer hover:bg-background-secondary-hover rounded-xl"
               onClick={() => setActiveClassification('special')}
             >
               <div className="font-bold">Other</div>
@@ -363,7 +363,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
           <div className="space-y-4">
             <h4 className=" font-bold">Search Results:</h4>
             {searchResults.map((result, index) => (
-              <div key={index} className="border border-separator-border p-4">
+              <div key={index} className="border border-separator-border p-4 rounded-2xl">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-bold text-lg">{result.sign}</span>
                   <span className="text-sm text-text-secondary">{result.category}</span>
@@ -418,11 +418,11 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       {activeSection === 'overview' && (
         <div className="space-y-6">
           {/* Current planetary positions */}
-          <div className="bg-accent-50 border border-accent-200 p-4">
+          <div className="bg-accent-50 border border-accent-200 p-4 rounded-2xl">
             <h4 className=" font-bold mb-3">Current Planetary Positions</h4>
             <div className="grid grid-cols-2 md:grid-cols-4 gap-2 text-sm">
               {Object.entries(planetaryPositions).map(([planet, sign]) => (
-                <div key={planet} className="bg-background-primary-default p-2 border border-blue-300">
+                <div key={planet} className="bg-background-primary-default p-2 border border-blue-300 rounded-xl">
                   <div className="font-bold">{planet}</div>
                   <div className="text-text-secondary">in {sign}</div>
                 </div>
@@ -453,10 +453,10 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       {activeSection === 'search' && <SearchSection />}
       
       {activeSection === 'context' && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">Question Context Analysis</h3>
           <div className="space-y-4">
-            <div className="bg-orange-50 border border-orange-200 p-4">
+            <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl">
               <h4 className="font-bold mb-2">Current Question:</h4>
               <p className="text-sm">"{question.question}"</p>
             </div>
@@ -490,7 +490,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       )}
 
       {/* Important warnings */}
-      <div className="bg-yellow-50 border border-yellow-200 p-4">
+      <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
         <h4 className=" font-bold mb-2">Traditional vs. Modern Astrology</h4>
         <p className="text-sm text-text-secondary">
           Traditional signs do NOT have the "rounded personalities" of modern astrology. 

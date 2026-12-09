@@ -34,7 +34,7 @@ export default function CalendarHeader({ currentDate, setCurrentDate, onClearAll
             <div className="relative group">
               <button
                 onClick={onClearAllEvents}
-                className="bg-background-tertiary-error border border-border-error-default text-text-error-primary px-4 py-2 font-medium hover:bg-red-200 transition-all duration-200 flex items-center space-x-2 h-[42px]"
+                className="bg-background-tertiary-error border border-border-error-default text-text-error-primary px-4 py-2 font-medium hover:bg-red-200 transition-all duration-200 flex items-center space-x-2 h-[42px] rounded-xl"
                 title="Clear all generated events from calendar"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

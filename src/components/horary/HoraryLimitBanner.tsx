@@ -27,7 +27,7 @@ export default function HoraryLimitBanner() {
     <div className="mb-6">
       {/* Limit Reached Banner */}
       {!limits.canAskQuestion && (
-        <div className="bg-yellow-50 border border-yellow-300 p-4 mb-4">
+        <div className="bg-yellow-50 border border-yellow-300 p-4 mb-4 rounded-2xl">
           <div className="flex items-start gap-3">
             <FontAwesomeIcon icon={faLock} className="text-yellow-600 mt-1" />
             <div className="flex-1">
@@ -48,7 +48,7 @@ export default function HoraryLimitBanner() {
       )}
       
       {/* Usage Stats */}
-      <div className="bg-background-primary-default border border-separator-border p-4">
+      <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
         <div className="flex items-center justify-between mb-3">
           <h3 className="font-semibold text-text-primary">Your Question Limits</h3>
           <span className="text-xs text-text-tertiary uppercase tracking-wide">Free Plan</span>

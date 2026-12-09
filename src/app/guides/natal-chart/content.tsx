@@ -222,22 +222,22 @@ export const renderNatalChartContent = (currentSection: number) => {
               </h4>
               
               <div className="space-y-4">
-                <div className="p-3 bg-background-primary-default border border-separator-border">
+                <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                   <div className="font-bold text-text-primary text-sm mb-1">Left (around 1st house):</div>
                   <div className="text-text-primary text-sm font-medium">Your Ascendant (ASC)</div>
                   <div className="text-text-primary text-xs mt-1 opacity-80">How you appear, your rising sign, first impressions</div>
                 </div>
-                <div className="p-3 bg-background-primary-default border border-separator-border">
+                <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                   <div className="font-bold text-text-primary text-sm mb-1">Top (around 10th house):</div>
                   <div className="text-text-primary text-sm font-medium">Your Midheaven (MC)</div>
                   <div className="text-text-primary text-xs mt-1 opacity-80">Career, reputation, public image, life direction</div>
                 </div>
-                <div className="p-3 bg-background-primary-default border border-separator-border">
+                <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                   <div className="font-bold text-text-primary text-sm mb-1">Right (around 7th house):</div>
                   <div className="text-text-primary text-sm font-medium">Your Descendant (DSC)</div>
                   <div className="text-text-primary text-xs mt-1 opacity-80">Relationships, partnerships, what you attract</div>
                 </div>
-                <div className="p-3 bg-background-primary-default border border-separator-border">
+                <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                   <div className="font-bold text-text-primary text-sm mb-1">Bottom (around 4th house):</div>
                   <div className="text-text-primary text-sm font-medium">Your IC (Imum Coeli)</div>
                   <div className="text-text-primary text-xs mt-1 opacity-80">Roots, family, private self, inner foundation</div>
@@ -294,7 +294,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                   { number: "5th", name: "Creativity", keywords: "Romance, children, self-expression" },
                   { number: "6th", name: "Daily Life", keywords: "Work, health, routines" }
                 ].map((house, index) => (
-                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
+                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
@@ -320,7 +320,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                   { number: "11th", name: "Community", keywords: "Friends, groups, hopes and dreams" },
                   { number: "12th", name: "Spirituality", keywords: "Subconscious, hidden things, sacrifice" }
                 ].map((house, index) => (
-                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
+                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="flex items-center space-x-3">
                       <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
@@ -368,9 +368,9 @@ export const renderNatalChartContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+          <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Sample Mini-Reading</h3>
-            <div className="bg-background-primary-default border border-separator-border p-6">
+            <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
               <div className="text-text-primary text-sm leading-relaxed italic">
                 "I have a Gemini Sun in the 10th house, Cancer Moon in the 11th house, and Virgo Rising. I have 4 planets in air signs and 3 in earth signs, with most planets in the upper half of my chart.
                 <br/><br/>

@@ -63,7 +63,7 @@ export default function BulkActionsBar({
   const showUnfeatureButton = featuredCount > 0;
 
   return (
-    <div className="bg-[var(--color-brand-sky)] border border-separator-border p-4">
+    <div className="bg-[var(--color-brand-sky)] border border-separator-border p-4 rounded-2xl">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <span className="font-medium text-text-primary">
@@ -80,20 +80,20 @@ export default function BulkActionsBar({
         <div className="flex gap-2">
           <button
             onClick={onBulkPublish}
-            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Publish Selected
           </button>
           <button
             onClick={onBulkUnpublish}
-            className="bg-[var(--color-brand-yellow)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-yellow)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Move to Drafts
           </button>
           {showFeatureButton && (
             <button
               onClick={onBulkFeature}
-              className="bg-[#a855f7] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#9333ea] transition-colors duration-200 border border-separator-border"
+              className="bg-[#a855f7] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#9333ea] transition-colors duration-200 border border-separator-border rounded-xl"
             >
               Feature Selected
             </button>
@@ -101,14 +101,14 @@ export default function BulkActionsBar({
           {showUnfeatureButton && (
             <button
               onClick={onBulkUnfeature}
-              className="bg-[#64748b] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#475569] transition-colors duration-200 border border-separator-border"
+              className="bg-[#64748b] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#475569] transition-colors duration-200 border border-separator-border rounded-xl"
             >
               Unfeature Selected
             </button>
           )}
           <button
             onClick={onBulkDelete}
-            className="bg-red-500 text-text-white px-4 py-2 text-sm font-medium hover:bg-red-600 transition-colors duration-200 border border-separator-border"
+            className="bg-red-500 text-text-white px-4 py-2 text-sm font-medium hover:bg-red-600 transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Delete Selected
           </button>

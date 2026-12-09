@@ -88,7 +88,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         <div className="space-y-4">
           {/* Loading skeleton for replies */}
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-background-primary-default border border-separator-border p-4 animate-pulse">
+            <div key={i} className="bg-background-primary-default border border-separator-border p-4 animate-pulse rounded-2xl">
               <div className="flex space-x-4">
                 {/* Avatar skeleton */}
                 <div className="w-12 h-12 border border-separator-border bg-background-tertiary-default flex items-center justify-center">
@@ -152,7 +152,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
           <p className="text-text-tertiary">{error}</p>
           <button 
             onClick={() => window.location.reload()}
-            className="mt-4 px-4 py-2 border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
+            className="mt-4 px-4 py-2 border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
           >
             Try Again
           </button>
@@ -239,7 +239,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         </h2>
         <button 
           onClick={() => refreshReplies()}
-          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 rounded-xl"
           title="Refresh replies"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -253,7 +253,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         {replies.map((reply) => (
           <div key={reply.id} className="space-y-4">
             {/* Main Reply */}
-            <article className="bg-background-primary-default border border-separator-border p-4" itemScope itemType="https://schema.org/Comment">
+            <article className="bg-background-primary-default border border-separator-border p-4 rounded-2xl" itemScope itemType="https://schema.org/Comment">
               <div className="flex space-x-4">
                 <div className="w-12 h-12 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
                   {(() => {
@@ -317,7 +317,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                       
                       <button
                         onClick={() => onReplyToComment(reply.id, reply.author)}
-                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:shadow-lg"
+                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:shadow-lg rounded-xl"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -340,7 +340,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                       isLastChild={childIndex === (reply.children?.length ?? 0) - 1}
                       hasMoreSiblings={childIndex < (reply.children?.length ?? 0) - 1}
                     />
-                    <article className="bg-background-primary-default border border-separator-border p-3 ml-4">
+                    <article className="bg-background-primary-default border border-separator-border p-3 ml-4 rounded-xl">
                       <div className="flex space-x-3">
                         <div className="w-10 h-10 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
                           {(() => {
@@ -405,7 +405,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                             
                             <button
                               onClick={() => onReplyToComment(childReply.id, childReply.author)}
-                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-text-primary font-medium text-xs border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-text-primary font-medium text-xs border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                             >
                               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />

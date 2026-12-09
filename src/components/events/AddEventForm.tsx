@@ -20,7 +20,7 @@ export default function AddEventForm({
   isAnalyzing
 }: AddEventFormProps) {
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6" data-add-form>
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl" data-add-form>
       <div className="flex items-center justify-between mb-4">
         <h3 className=" text-lg font-bold text-text-primary">
           Add Manual Event
@@ -44,7 +44,7 @@ export default function AddEventForm({
             type="text"
             value={newEvent.title}
             onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             placeholder="Enter event title..."
             required
           />
@@ -58,7 +58,7 @@ export default function AddEventForm({
             type="date"
             value={newEvent.date}
             onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             required
           />
         </div>
@@ -71,7 +71,7 @@ export default function AddEventForm({
             type="time"
             value={newEvent.time}
             onChange={(e) => setNewEvent({ ...newEvent, time: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
           />
         </div>
         
@@ -82,7 +82,7 @@ export default function AddEventForm({
           <textarea
             value={newEvent.description}
             onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             placeholder="Brief description..."
             rows={3}
           />
@@ -91,7 +91,7 @@ export default function AddEventForm({
         <button
           type="submit"
           disabled={isAnalyzing}
-          className="w-full px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+          className="w-full px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
         >
           {isAnalyzing ? (
             <>

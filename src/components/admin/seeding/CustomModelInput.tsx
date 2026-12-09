@@ -21,7 +21,7 @@ export default function CustomModelInput({
         value={customModel}
         onChange={(e) => setCustomModel(e.target.value)}
         placeholder="e.g., anthropic/claude-3-sonnet:beta"
-        className="flex-1 p-2 border border-border-button-default text-sm"
+        className="flex-1 p-2 border border-border-button-default text-sm rounded-xl"
         onKeyPress={(e) => e.key === 'Enter' && onAddModel()}
       />
       <button

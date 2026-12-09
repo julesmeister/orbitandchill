@@ -95,10 +95,10 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">The Sacred Geometry of Astrology</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Four Elements (Triplicities)</div>
                   <p className="text-text-primary text-sm mb-2">Each element contains three signs</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -108,7 +108,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• <strong>Water:</strong> Cancer, Scorpio, Pisces</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className=" font-bold text-text-primary mb-2">Three Modalities (Quadruplicities)</div>
                   <p className="text-text-primary text-sm mb-2">Each modality contains four signs</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -225,10 +225,10 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Characteristics</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Fire & Air (Yang/Masculine)</h4>
                   <p className="text-text-primary text-sm mb-2">Extroverted, active, outwardly focused</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -238,7 +238,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• Need stimulation and external interaction</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Earth & Water (Yin/Feminine)</h4>
                   <p className="text-text-primary text-sm mb-2">Introverted, receptive, inwardly focused</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -330,10 +330,10 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Modality Patterns in Life</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Cardinal Seasons</h4>
                   <p className="text-text-primary text-sm mb-2">Season beginnings, equinoxes and solstices</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -343,7 +343,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• <strong>Capricorn:</strong> Winter solstice, structure</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Fixed Seasons</h4>
                   <p className="text-text-primary text-sm mb-2">Season peaks, stable energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -353,7 +353,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• <strong>Aquarius:</strong> Deep winter, innovation</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Mutable Seasons</h4>
                   <p className="text-text-primary text-sm mb-2">Season transitions, change energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -392,42 +392,42 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Complete Zodiac Matrix</h3>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
                     <tr className="bg-text-primary text-text-white">
-                      <th className="border border-separator-border p-2 text-left">Element</th>
-                      <th className="border border-separator-border p-2 text-center">Cardinal</th>
-                      <th className="border border-separator-border p-2 text-center">Fixed</th>
-                      <th className="border border-separator-border p-2 text-center">Mutable</th>
+                      <th className="border border-separator-border p-2 text-left rounded-xl">Element</th>
+                      <th className="border border-separator-border p-2 text-center rounded-xl">Cardinal</th>
+                      <th className="border border-separator-border p-2 text-center rounded-xl">Fixed</th>
+                      <th className="border border-separator-border p-2 text-center rounded-xl">Mutable</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="bg-background-tertiary-error">
-                      <td className="border border-separator-border p-2 font-semibold">Fire</td>
-                      <td className="border border-separator-border p-2 text-center">♈ Aries</td>
-                      <td className="border border-separator-border p-2 text-center">♌ Leo</td>
-                      <td className="border border-separator-border p-2 text-center">♐ Sagittarius</td>
+                      <td className="border border-separator-border p-2 font-semibold rounded-xl">Fire</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♈ Aries</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♌ Leo</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♐ Sagittarius</td>
                     </tr>
                     <tr className="bg-green-100">
-                      <td className="border border-separator-border p-2 font-semibold">Earth</td>
-                      <td className="border border-separator-border p-2 text-center">♑ Capricorn</td>
-                      <td className="border border-separator-border p-2 text-center">♉ Taurus</td>
-                      <td className="border border-separator-border p-2 text-center">♍ Virgo</td>
+                      <td className="border border-separator-border p-2 font-semibold rounded-xl">Earth</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♑ Capricorn</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♉ Taurus</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♍ Virgo</td>
                     </tr>
                     <tr className="bg-accent-100">
-                      <td className="border border-separator-border p-2 font-semibold">Air</td>
-                      <td className="border border-separator-border p-2 text-center">♎ Libra</td>
-                      <td className="border border-separator-border p-2 text-center">♒ Aquarius</td>
-                      <td className="border border-separator-border p-2 text-center">♊ Gemini</td>
+                      <td className="border border-separator-border p-2 font-semibold rounded-xl">Air</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♎ Libra</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♒ Aquarius</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♊ Gemini</td>
                     </tr>
                     <tr className="bg-purple-100">
-                      <td className="border border-separator-border p-2 font-semibold">Water</td>
-                      <td className="border border-separator-border p-2 text-center">♋ Cancer</td>
-                      <td className="border border-separator-border p-2 text-center">♏ Scorpio</td>
-                      <td className="border border-separator-border p-2 text-center">♓ Pisces</td>
+                      <td className="border border-separator-border p-2 font-semibold rounded-xl">Water</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♋ Cancer</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♏ Scorpio</td>
+                      <td className="border border-separator-border p-2 text-center rounded-xl">♓ Pisces</td>
                     </tr>
                   </tbody>
                 </table>
@@ -466,7 +466,7 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Understanding Sign Combinations</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -555,10 +555,10 @@ export default function ElementsAndModalitiesGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Balancing Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Strengthening Weak Elements</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Fire:</strong> Exercise, dance, adventure, creative projects</li>
@@ -567,7 +567,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• <strong>Water:</strong> Meditation, art, therapy, emotional expression</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Balancing Excess Elements</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Too much Fire:</strong> Grounding practices, patience exercises</li>
@@ -579,10 +579,10 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Modal Balancing Strategies</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Developing Cardinal Energy</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Practice leadership skills</li>
@@ -591,7 +591,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• Start new ventures</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Developing Fixed Energy</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Build consistent routines</li>
@@ -600,7 +600,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     <li>• Develop expertise in chosen areas</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Developing Mutable Energy</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Practice flexibility</li>
@@ -612,7 +612,7 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Elemental Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">

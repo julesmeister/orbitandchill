@@ -11,7 +11,7 @@ interface HeroCardProps {
 
 export function HeroCard({ icon, title, description, backgroundColor = '#6bdbff' }: HeroCardProps) {
   return (
-    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
           <span className="text-text-white text-3xl">{icon}</span>
@@ -41,7 +41,7 @@ interface InfoGridProps {
 
 export function InfoGrid({ title, items, backgroundColor = '#f2e356' }: InfoGridProps) {
   return (
-    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">✨</span>
@@ -121,7 +121,7 @@ interface IntegrationCardProps {
 
 export function IntegrationCard({ title, description, children, exampleText }: IntegrationCardProps) {
   return (
-    <div className="border border-separator-border p-8 bg-background-primary-default">
+    <div className="border border-separator-border p-8 bg-background-primary-default rounded-2xl">
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🔄</span>
@@ -136,7 +136,7 @@ export function IntegrationCard({ title, description, children, exampleText }: I
       {children}
       
       {exampleText && (
-        <div className="border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+        <div className="border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <div className="flex items-center mb-4">
             <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
               <span className="text-text-white text-sm">📝</span>
@@ -168,7 +168,7 @@ interface AssessmentExerciseProps {
 
 export function AssessmentExercise({ title, description, items, backgroundColor = '#f2e356' }: AssessmentExerciseProps) {
   return (
-    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🔍</span>
@@ -217,7 +217,7 @@ interface VisualChartProps {
 
 export function VisualChart({ title, description, points, centerContent }: VisualChartProps) {
   return (
-    <div className="mt-6 p-6 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+    <div className="mt-6 p-6 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
       <div className="text-center">
         <div className="text-text-primary font-medium text-sm mb-6">{title}</div>
         <div className="py-8 px-10">
@@ -284,7 +284,7 @@ export function SymbolGrid({ title, subtitle, items, backgroundColor = '#ff91e9'
         </div>
         <div className="grid grid-cols-1 gap-2">
           {items.map((item, index) => (
-            <div key={index} className="border border-separator-border p-3 bg-background-primary-default">
+            <div key={index} className="border border-separator-border p-3 bg-background-primary-default rounded-xl">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
@@ -320,7 +320,7 @@ interface NextStepsProps {
 
 export function NextSteps({ title, description, steps, backgroundColor = '#51bd94' }: NextStepsProps) {
   return (
-    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🚀</span>
@@ -334,7 +334,7 @@ export function NextSteps({ title, description, steps, backgroundColor = '#51bd9
       
       <div className="space-y-4">
         {steps.map((step) => (
-          <div key={step.number} className="flex items-start space-x-4 p-4 bg-background-primary-default border border-separator-border">
+          <div key={step.number} className="flex items-start space-x-4 p-4 bg-background-primary-default border border-separator-border rounded-2xl">
             <div className="w-8 h-8 bg-text-primary flex items-center justify-center flex-shrink-0">
               <span className="text-text-white text-sm font-bold">{step.number}</span>
             </div>

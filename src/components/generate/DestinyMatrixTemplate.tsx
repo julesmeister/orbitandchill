@@ -115,7 +115,7 @@ export default function DestinyMatrixTemplate({
           <div className="text-center">
             <button
               onClick={onReset}
-              className="px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:bg-background-primary-hover hover:text-text-primary"
+              className="px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:bg-background-primary-hover hover:text-text-primary rounded-xl"
               style={{ borderRadius: '0' }}
             >
               Reset to Default Values

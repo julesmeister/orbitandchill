@@ -762,7 +762,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
 
       {/* Introduction */}
       <div className="py-6 border-t border-separator-border">
-        <div className="bg-background-primary-default border border-separator-border p-4">
+        <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
           <h3 className=" text-lg font-bold text-text-primary mb-3">
             Understanding Natal Aspect Activation
           </h3>
@@ -815,7 +815,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
               className="w-64"
             />
           </div>
-          <div className="px-3 py-2 bg-background-secondary-default border border-border-button-default text-sm font-medium text-text-secondary flex items-center">
+          <div className="px-3 py-2 bg-background-secondary-default border border-border-button-default text-sm font-medium text-text-secondary flex items-center rounded-xl">
             {getFilteredActivations().length} activations
           </div>
         </div>
@@ -834,14 +834,14 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
         </div>
 
         {!chartData?.aspects ? (
-          <div className="border border-separator-border bg-background-secondary-default p-6 text-center">
+          <div className="border border-separator-border bg-background-secondary-default p-6 text-center rounded-2xl">
             <h4 className="font-semibold text-text-primary mb-2">Natal Chart Required</h4>
             <p className="text-sm text-text-secondary">
               Your natal chart data is needed to compare with current planetary positions. Please ensure your chart is loaded.
             </p>
           </div>
         ) : getFilteredActivations().length === 0 && !isLoading ? (
-          <div className="border border-separator-border bg-background-primary-default p-6 text-center">
+          <div className="border border-separator-border bg-background-primary-default p-6 text-center rounded-2xl">
             <h4 className="font-semibold text-text-primary mb-2">No Strong Activations</h4>
             <p className="text-sm text-text-secondary">
               Your natal aspects are in a relatively quiet phase right now. Check back later or lower the intensity filter to see subtle activations.
@@ -866,7 +866,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                         <span className={`px-3 py-1.5 text-sm font-semibold border ${getActivationColor(activation.activationLevel)}`}>
                           {activation.activationLevel}
                         </span>
-                        <span className="px-3 py-1.5 text-sm bg-purple-100 text-purple-800 font-medium border border-purple-200">
+                        <span className="px-3 py-1.5 text-sm bg-purple-100 text-purple-800 font-medium border border-purple-200 rounded-xl">
                           Natal Orb: {activation.natalAspect.orb.toFixed(1)}°
                         </span>
                       </div>
@@ -909,7 +909,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                   {isExpanded && (
                     <div className="border-t border-separator-border p-6 space-y-4">
                       {/* Natal Aspect Definition */}
-                      <div className="p-4 bg-accent-50 border border-accent-200">
+                      <div className="p-4 bg-accent-50 border border-accent-200 rounded-2xl">
                         <h5 className="font-semibold text-text-primary mb-2">Your Natal Aspect:</h5>
                         <div className="text-sm text-text-secondary">
                           {(() => {
@@ -928,7 +928,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Hybrid Model Summary */}
-                      <div className="p-3 bg-background-secondary-default border border-separator-border">
+                      <div className="p-3 bg-background-secondary-default border border-separator-border rounded-xl">
                         <h5 className="font-semibold text-text-primary mb-2">Activation Analysis:</h5>
                         <div className="flex items-center gap-4 text-sm">
                           <div className="flex items-center gap-2">
@@ -947,7 +947,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Current Transits Causing Activation */}
-                      <div className="bg-background-secondary-default border border-separator-border p-4">
+                      <div className="bg-background-secondary-default border border-separator-border p-4 rounded-2xl">
                         <h6 className="font-semibold text-text-primary mb-3">Current Transit Triggers:</h6>
                         <div className="space-y-2">
                           {activation.activationFactors.map((factor, idx) => {
@@ -987,7 +987,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Duration */}
-                      <div className="border border-separator-border bg-background-primary-default p-4">
+                      <div className="border border-separator-border bg-background-primary-default p-4 rounded-2xl">
                         <div className="flex justify-between items-center text-sm">
                           <div>
                             <span className="font-semibold text-text-primary">Duration:</span>
@@ -1023,21 +1023,21 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
         <h3 className=" text-lg font-bold text-text-primary mb-3">Working with Activated Natal Aspects</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-3 text-sm">
-            <div className="p-3 bg-background-primary-default border border-separator-border">
+            <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
               <h4 className="font-semibold text-text-primary mb-1">Conscious Integration</h4>
               <p className="text-text-secondary text-xs">When aspects are activated, you have more conscious access to these personality patterns. Use this awareness for growth.</p>
             </div>
-            <div className="p-3 bg-background-primary-default border border-separator-border">
+            <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
               <h4 className="font-semibold text-text-primary mb-1">Timing Opportunities</h4>
               <p className="text-text-secondary text-xs">Strong activations are ideal times to work with therapists, coaches, or engage in self-reflection around these themes.</p>
             </div>
           </div>
           <div className="space-y-3 text-sm">
-            <div className="p-3 bg-background-primary-default border border-separator-border">
+            <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
               <h4 className="font-semibold text-text-primary mb-1">Life Area Focus</h4>
               <p className="text-text-secondary text-xs">Pay attention to which life areas are being highlighted when these aspects are active - relationships, career, creativity, etc.</p>
             </div>
-            <div className="p-3 bg-background-primary-default border border-separator-border">
+            <div className="p-3 bg-background-primary-default border border-separator-border rounded-xl">
               <h4 className="font-semibold text-text-primary mb-1">Evolution Over Time</h4>
               <p className="text-text-secondary text-xs">How you express activated aspects evolves as you grow. Each activation is a chance to integrate these energies more maturely.</p>
             </div>

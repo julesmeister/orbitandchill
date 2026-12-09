@@ -150,7 +150,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
               </Link>
               <div className="w-1 h-6 bg-text-primary"></div>
               <span 
-                className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border"
+                className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border rounded-xl"
                 style={{ backgroundColor: getLevelColor(guide.level) }}
               >
                 {getLevelIcon(guide.level)} {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
@@ -265,7 +265,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {!completedSections.has(currentSection) && (
                       <button
                         onClick={() => handleSectionComplete(currentSection)}
-                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                       >
                         Mark Complete
                       </button>
@@ -274,7 +274,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {currentSection < guide.sections.length - 1 ? (
                       <button
                         onClick={() => navigateToSection(currentSection + 1)}
-                        className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2"
+                        className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2 rounded-xl"
                       >
                         <span>Next Section</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -286,7 +286,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                         <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                         <Link
                           href="/guides"
-                          className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2"
+                          className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2 rounded-xl"
                         >
                           <span>More Guides</span>
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

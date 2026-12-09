@@ -41,7 +41,7 @@ export default function MobileSearchFilters({
             placeholder="Search discussions..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder:text-text-placeholder focus:outline-none border border-separator-border bg-transparent text-base"
+            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder:text-text-placeholder focus:outline-none border border-separator-border bg-transparent text-base rounded-xl"
           />
         </div>
 
@@ -58,7 +58,7 @@ export default function MobileSearchFilters({
           
           <Link 
             href="/discussions/new"
-            className="px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 text-sm flex-shrink-0"
+            className="px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 text-sm flex-shrink-0 rounded-xl"
           >
             New
           </Link>

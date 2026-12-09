@@ -261,7 +261,7 @@ export default function LocationRequestToast({
             <button
               onClick={handleEnableGPS}
               disabled={gpsStatus === 'requesting'}
-              className="w-full mb-3 px-4 py-2 bg-accent-600 text-text-white hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-bold border border-separator-border"
+              className="w-full mb-3 px-4 py-2 bg-accent-600 text-text-white hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-bold border border-separator-border rounded-xl"
             >
               {gpsStatus === 'requesting' ? (
                 <span className="flex items-center justify-center">
@@ -287,7 +287,7 @@ export default function LocationRequestToast({
               value={searchQuery}
               onChange={handleSearchChange}
               placeholder="Search for your city..."
-              className="w-full px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+              className="w-full px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             />
             
             {isSearching && (
@@ -318,7 +318,7 @@ export default function LocationRequestToast({
 
           {/* No Results */}
           {showResults && searchQuery.length >= 3 && searchResults.length === 0 && !isSearching && (
-            <div className="mt-2 p-3 text-sm text-text-tertiary border border-border-button-default bg-background-secondary-default">
+            <div className="mt-2 p-3 text-sm text-text-tertiary border border-border-button-default bg-background-secondary-default rounded-xl">
               No locations found. Try a different search term.
             </div>
           )}

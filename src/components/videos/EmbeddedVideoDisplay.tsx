@@ -119,7 +119,7 @@ export default function EmbeddedVideoDisplay({
               {/* View More Button */}
               <button
                 onClick={handleViewMore}
-                className="w-full py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
+                className="w-full py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
               >
                 Watch Video
               </button>
@@ -188,7 +188,7 @@ export default function EmbeddedVideoDisplay({
                     {video.tags.slice(0, 5).map((tag, index) => (
                       <span 
                         key={index}
-                        className="text-xs bg-background-secondary-default border border-border-button-default px-2 py-1"
+                        className="text-xs bg-background-secondary-default border border-border-button-default px-2 py-1 rounded-full"
                       >
                         {tag}
                       </span>
@@ -203,7 +203,7 @@ export default function EmbeddedVideoDisplay({
           {isPreview && isExpanded && (
             <button
               onClick={() => setIsExpanded(false)}
-              className="w-full mt-4 py-2 border border-separator-border bg-background-secondary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold text-sm"
+              className="w-full mt-4 py-2 border border-separator-border bg-background-secondary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold text-sm rounded-xl"
             >
               Show Less
             </button>
@@ -240,7 +240,7 @@ export default function EmbeddedVideoDisplay({
                 </h2>
                 <button
                   onClick={() => setShowVideoModal(false)}
-                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors"
+                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors rounded-xl"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -281,7 +281,7 @@ export default function EmbeddedVideoDisplay({
                     href={video.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
+                    className="inline-flex items-center px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
                   >
                     Watch on {video.platform.charAt(0).toUpperCase() + video.platform.slice(1)}
                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

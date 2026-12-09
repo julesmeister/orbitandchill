@@ -196,7 +196,7 @@ function NewDiscussionContent() {
         <div className="flex items-start justify-between">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center px-6 py-3 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
+            className="inline-flex items-center px-6 py-3 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 rounded-xl"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -359,7 +359,7 @@ function NewDiscussionContent() {
                           <button 
                             key={category.id}
                             onClick={() => router.push(`/discussions?category=${encodeURIComponent(category.name)}`)}
-                            className="group relative p-4 bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-all duration-300 cursor-pointer w-full"
+                            className="group relative p-4 bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-all duration-300 cursor-pointer w-full rounded-2xl"
                           >
                             {/* Color indicator bar */}
                             <div 

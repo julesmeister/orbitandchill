@@ -30,7 +30,7 @@ export default function PostsFilters({ threads, currentFilter, onFilterChange }:
   ];
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
       <div className="flex flex-wrap gap-2">
         {filterOptions.map(({ key, label, count }) => (
           <button

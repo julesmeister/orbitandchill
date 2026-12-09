@@ -5,7 +5,7 @@ export default function HoraryTraditionalMethodsSection() {
   return (
     <div className="space-y-8">
       {/* Introduction */}
-      <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+      <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">📚</span>
@@ -67,7 +67,7 @@ export default function HoraryTraditionalMethodsSection() {
                     <div className=" font-bold text-text-primary text-sm">{item.title}</div>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="text-text-primary text-sm leading-relaxed">{item.meaning}</div>
                 </div>
                 
@@ -109,7 +109,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -118,7 +118,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -142,7 +142,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -151,7 +151,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -160,7 +160,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -169,7 +169,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -193,7 +193,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -202,7 +202,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -211,7 +211,7 @@ export default function HoraryTraditionalMethodsSection() {
                   </div>
                 </div>
               </div>
-              <div className="bg-background-primary-default border border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                 <div className="flex items-start space-x-3">
                   <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
@@ -225,7 +225,7 @@ export default function HoraryTraditionalMethodsSection() {
 
           {/* Connection Flow */}
           <div className="p-8 col-span-full">
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="flex items-center justify-center space-x-4 text-text-primary">
                 <div className="flex items-center space-x-2">
                   <svg className="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 20 20">
@@ -286,25 +286,25 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Chart is Radical When</h5>
               </div>
               <div className="space-y-3 text-text-primary text-sm">
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Ascendant between 3° and 27° of any sign</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Question is sincere and important to querent</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Astrologer feels confident about timing</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-green-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Question not asked repeatedly</span>
@@ -320,25 +320,25 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Avoid Judgment When</h5>
               </div>
               <div className="space-y-3 text-text-primary text-sm">
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-red-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Ascendant in first 3° or last 3° of sign</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-red-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Moon is void of course (with exceptions)</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-red-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Saturn in 1st or 7th house (traditional caution)</span>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-red-600 rounded-full mt-2 flex-shrink-0"></div>
                     <span>Question is not genuine or repeated</span>
@@ -370,31 +370,31 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Essential Dignity</h5>
               </div>
               <div className="space-y-3 text-text-primary text-sm">
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Ruler</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400">Strongest</span>
+                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Strongest</span>
                   </div>
                   <div className="text-xs mt-1">Planet in its own sign</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Exaltation</span>
-                    <span className="text-xs bg-accent-100 px-2 py-1 border border-blue-400">Very Strong</span>
+                    <span className="text-xs bg-accent-100 px-2 py-1 border border-blue-400 rounded-full">Very Strong</span>
                   </div>
                   <div className="text-xs mt-1">Planet in exaltation sign</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Triplicity</span>
-                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400">Moderate</span>
+                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400 rounded-full">Moderate</span>
                   </div>
                   <div className="text-xs mt-1">Elemental rulership</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Terms</span>
-                    <span className="text-xs bg-background-secondary-default px-2 py-1 border border-gray-400">Mild</span>
+                    <span className="text-xs bg-background-secondary-default px-2 py-1 border border-gray-400 rounded-full">Mild</span>
                   </div>
                   <div className="text-xs mt-1">Degree-based rulership</div>
                 </div>
@@ -408,24 +408,24 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Accidental Dignity</h5>
               </div>
               <div className="space-y-3 text-text-primary text-sm">
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Angular</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400">Strongest</span>
+                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Strongest</span>
                   </div>
                   <div className="text-xs mt-1">Houses 1, 4, 7, 10</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Succedent</span>
-                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400">Moderate</span>
+                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400 rounded-full">Moderate</span>
                   </div>
                   <div className="text-xs mt-1">Houses 2, 5, 8, 11</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Cadent</span>
-                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400">Weakest</span>
+                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400 rounded-full">Weakest</span>
                   </div>
                   <div className="text-xs mt-1">Houses 3, 6, 9, 12</div>
                 </div>
@@ -448,7 +448,7 @@ export default function HoraryTraditionalMethodsSection() {
           </div>
           <div className="space-y-6">
             {/* Applying vs Separating */}
-            <div className="border border-separator-border p-8 group hover:bg-white/30 transition-colors">
+            <div className="border border-separator-border p-8 group hover:bg-white/30 transition-colors rounded-2xl">
               <div className="flex items-center mb-6">
                 <div className="w-10 h-10 bg-orange-600 flex items-center justify-center mr-3 group-hover:bg-orange-700 transition-colors">
                   <span className="text-text-white text-lg">⏳</span>
@@ -456,7 +456,7 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Applying vs Separating</h5>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex items-center mb-3">
                     <div className="w-8 h-8 bg-green-600 flex items-center justify-center mr-3">
                       <span className="text-text-white text-sm">→</span>
@@ -469,7 +469,7 @@ export default function HoraryTraditionalMethodsSection() {
                     <div>• Shows what will happen</div>
                   </div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex items-center mb-3">
                     <div className="w-8 h-8 bg-gray-600 flex items-center justify-center mr-3">
                       <span className="text-text-white text-sm">←</span>
@@ -486,7 +486,7 @@ export default function HoraryTraditionalMethodsSection() {
             </div>
             
             {/* Perfect Aspects */}
-            <div className="border border-separator-border p-8 group hover:bg-white/30 transition-colors">
+            <div className="border border-separator-border p-8 group hover:bg-white/30 transition-colors rounded-2xl">
               <div className="flex items-center mb-6">
                 <div className="w-10 h-10 bg-indigo-600 flex items-center justify-center mr-3 group-hover:bg-indigo-700 transition-colors">
                   <span className="text-text-white text-lg">⚡</span>
@@ -494,31 +494,31 @@ export default function HoraryTraditionalMethodsSection() {
                 <h5 className=" font-bold text-text-primary text-lg">Perfect Aspects</h5>
               </div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Conjunction (0°)</span>
-                    <span className="text-xs bg-purple-100 px-2 py-1 border border-purple-400">Union</span>
+                    <span className="text-xs bg-purple-100 px-2 py-1 border border-purple-400 rounded-full">Union</span>
                   </div>
                   <div className="text-xs text-text-primary">Planets work together intensively</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Trine (120°)</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400">Harmony</span>
+                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Harmony</span>
                   </div>
                   <div className="text-xs text-text-primary">Natural flow and ease</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Square (90°)</span>
-                    <span className="text-xs bg-orange-100 px-2 py-1 border border-orange-400">Friction</span>
+                    <span className="text-xs bg-orange-100 px-2 py-1 border border-orange-400 rounded-full">Friction</span>
                   </div>
                   <div className="text-xs text-text-primary">Dynamic tension, action required</div>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Opposition (180°)</span>
-                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400">Separation</span>
+                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400 rounded-full">Separation</span>
                   </div>
                   <div className="text-xs text-text-primary">Balance through contrast</div>
                 </div>

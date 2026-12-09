@@ -53,7 +53,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
 
       <button
         onClick={startGame}
-        className="w-full mt-8 bg-accent-600 text-text-white px-8 py-4 font-semibold text-lg border border-separator-border transition-all duration-300 font-inter"
+        className="w-full mt-8 bg-accent-600 text-text-white px-8 py-4 font-semibold text-lg border border-separator-border transition-all duration-300 font-inter rounded-xl"
       >
         Start Learning Journey
       </button>

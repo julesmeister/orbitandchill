@@ -83,7 +83,7 @@ const PersonFormModal = memo(function PersonFormModal({
         </div>
         <button
           onClick={onCancel}
-          className="group p-3 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border"
+          className="group p-3 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border rounded-xl"
         >
           <svg className="w-5 h-5 group-hover:rotate-90 transition-transform duration-300 ease-out" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

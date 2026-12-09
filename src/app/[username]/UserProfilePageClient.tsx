@@ -393,7 +393,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
             </p>
             <Link 
               href="/"
-              className="inline-block px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-medium border border-separator-border"
+              className="inline-block px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-medium border border-separator-border rounded-xl"
             >
               Go Home
             </Link>
@@ -412,7 +412,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
             <div className="lg:col-span-3 p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center space-x-4 mb-4">
                 <div className="relative">
-                  <div className="w-16 h-16 border border-separator-border bg-background-primary-default p-1">
+                  <div className="w-16 h-16 border border-separator-border bg-background-primary-default p-1 rounded-xl">
                     <Image
                       src={getCurrentAvatar()}
                       alt={profileUser.username}
@@ -457,11 +457,11 @@ export default function UserProfilePageClient({ params }: PageProps) {
                 Quick Stats
               </h3>
               <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
-                <div className="p-3 border border-separator-border text-center lg:text-left">
+                <div className="p-3 border border-separator-border text-center lg:text-left rounded-xl">
                   <div className="text-xs font-semibold text-text-primary mb-1">CHARTS</div>
                   <div className=" text-xl font-bold text-text-primary">{chartCount}</div>
                 </div>
-                <div className="p-3 border border-separator-border text-center lg:text-left">
+                <div className="p-3 border border-separator-border text-center lg:text-left rounded-xl">
                   <div className="text-xs font-semibold text-text-primary mb-1">JOINED</div>
                   <div className=" text-xs font-medium text-text-primary">
                     {new Date(profileUser.createdAt).toLocaleDateString('en-US', {
@@ -470,7 +470,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     })}
                   </div>
                 </div>
-                <div className="p-3 border border-separator-border text-center lg:text-left">
+                <div className="p-3 border border-separator-border text-center lg:text-left rounded-xl">
                   <div className="text-xs font-semibold text-text-primary mb-1">STATUS</div>
                   <div className=" text-xs font-medium text-text-primary">
                     {profileUser.birthData ? 'Complete' : 'Incomplete'}
@@ -498,7 +498,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   </div>
                   <button
                     onClick={() => toggleSection('account')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors"
+                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                     aria-label={collapsedSections.account ? 'Expand section' : 'Collapse section'}
                   >
                     <svg 
@@ -515,7 +515,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
               {!collapsedSections.account && (
               <div className="p-4 space-y-3">
                 {/* Username Field */}
-                <div className="border border-separator-border p-2">
+                <div className="border border-separator-border p-2 rounded-xl">
                   <div className="flex items-center justify-between mb-1">
                     <div className="text-xs font-semibold text-text-primary">USERNAME</div>
                     {isOwnProfile && !editingUsername && (
@@ -524,7 +524,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                           setEditingUsername(true);
                           setUsernameInput(profileUser.username);
                         }}
-                        className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs"
+                        className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs rounded-full"
                       >
                         Edit
                       </button>
@@ -564,21 +564,21 @@ export default function UserProfilePageClient({ params }: PageProps) {
                 </div>
                 
                 {/* Account Type */}
-                <div className="border border-separator-border p-2">
+                <div className="border border-separator-border p-2 rounded-xl">
                   <div className="text-xs font-semibold text-text-primary mb-1">TYPE</div>
                   <div className=" text-sm font-semibold text-text-primary capitalize">{profileUser.authProvider}</div>
                 </div>
 
                 {/* Email (only show for own profile) */}
                 {isOwnProfile && profileUser.email && (
-                  <div className="border border-separator-border p-2">
+                  <div className="border border-separator-border p-2 rounded-xl">
                     <div className="text-xs font-semibold text-text-primary mb-1">EMAIL</div>
                     <div className=" text-xs font-medium text-text-primary break-all">{profileUser.email}</div>
                   </div>
                 )}
 
                 {/* Member Since */}
-                <div className="border border-separator-border p-2">
+                <div className="border border-separator-border p-2 rounded-xl">
                   <div className="text-xs font-semibold text-text-primary mb-1">JOINED</div>
                   <div className=" text-xs font-medium text-text-primary">
                     {new Date(profileUser.createdAt).toLocaleDateString('en-US', {
@@ -602,7 +602,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   </div>
                   <button
                     onClick={() => toggleSection('birthData')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors"
+                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                     aria-label={collapsedSections.birthData ? 'Expand section' : 'Collapse section'}
                   >
                     <svg 
@@ -621,7 +621,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   <div className="mb-3">
                     <div className="flex items-center space-x-2 mb-2">
                       {profileUser.birthData && (
-                        <div className="px-2 py-1 text-xs font-semibold text-text-primary border border-separator-border" style={{ backgroundColor: '#e7fff6' }}>
+                        <div className="px-2 py-1 text-xs font-semibold text-text-primary border border-separator-border rounded-full" style={{ backgroundColor: '#e7fff6' }}>
                           Complete
                         </div>
                       )}
@@ -629,14 +629,14 @@ export default function UserProfilePageClient({ params }: PageProps) {
                         <div className="flex space-x-2">
                           <button
                             onClick={() => setEditingBirthData(!editingBirthData)}
-                            className="px-3 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs"
+                            className="px-3 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs rounded-xl"
                           >
                             {editingBirthData ? 'Cancel' : 'Edit'}
                           </button>
                           {profileUser?.birthData && (
                             <button
                               onClick={forceRecalculateStelliums}
-                              className="px-3 py-1 bg-yellow-400 text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-yellow-500 text-xs"
+                              className="px-3 py-1 bg-yellow-400 text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-yellow-500 text-xs rounded-xl"
                               title="Force recalculate sun sign and stelliums"
                             >
                               Recalc
@@ -660,7 +660,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                           {/* Only show birth data if user has made it public or it's own profile */}
                           {(isOwnProfile || profileUser.privacy?.showBirthInfoPublicly) && (
                             <>
-                              <div className="border border-separator-border p-2">
+                              <div className="border border-separator-border p-2 rounded-xl">
                                 <div className="text-xs font-semibold text-text-primary mb-1">BIRTH DATE</div>
                                 <div className=" text-xs font-medium text-text-primary">
                                   {new Date(profileUser.birthData.dateOfBirth).toLocaleDateString('en-US', {
@@ -671,12 +671,12 @@ export default function UserProfilePageClient({ params }: PageProps) {
                                 </div>
                               </div>
                               
-                              <div className="border border-separator-border p-2">
+                              <div className="border border-separator-border p-2 rounded-xl">
                                 <div className="text-xs font-semibold text-text-primary mb-1">BIRTH TIME</div>
                                 <div className=" text-xs font-medium text-text-primary">{profileUser.birthData.timeOfBirth}</div>
                               </div>
 
-                              <div className="border border-separator-border p-2">
+                              <div className="border border-separator-border p-2 rounded-xl">
                                 <div className="text-xs font-semibold text-text-primary mb-1">LOCATION</div>
                                 <div className=" text-xs font-medium text-text-primary break-words">{profileUser.birthData.locationOfBirth}</div>
                               </div>
@@ -685,7 +685,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
                           {/* Always show sun sign if public or own profile */}
                           {(isOwnProfile || profileUser.privacy?.showZodiacPublicly) && profileUser.sunSign && (
-                            <div className="border border-separator-border p-2">
+                            <div className="border border-separator-border p-2 rounded-xl">
                               <div className="text-xs font-semibold text-text-primary mb-1">SUN SIGN</div>
                               <div className=" text-xs font-medium text-text-primary capitalize">{profileUser.sunSign}</div>
                             </div>
@@ -731,19 +731,19 @@ export default function UserProfilePageClient({ params }: PageProps) {
                 <div className="p-4 space-y-2">
                   <Link
                     href="/chart"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm rounded-xl"
                   >
                     Generate Chart
                   </Link>
                   <Link
                     href="/settings"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm rounded-xl"
                   >
                     Settings
                   </Link>
                   <Link
                     href="/discussions"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm rounded-xl"
                   >
                     Join Discussions
                   </Link>

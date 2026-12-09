@@ -80,7 +80,7 @@ export default function ImageUploadModal({
           </h3>
           <button
             onClick={handleClose}
-            className="p-1 hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border"
+            className="p-1 hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
             aria-label="Close"
           >
             <FontAwesomeIcon icon={faTimes} className="w-4 h-4" />
@@ -91,7 +91,7 @@ export default function ImageUploadModal({
         {/* Content */}
         <div className="p-6">
           {/* ImgBB Recommendation - Synapsas Style */}
-          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:shadow-lg transition-all duration-300">
+          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:shadow-lg transition-all duration-300 rounded-2xl">
             <div className="flex items-start space-x-4">
               <div className="flex-shrink-0 w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
                 <FontAwesomeIcon icon={faExternalLinkAlt} className="w-5 h-5 text-accent-600" />
@@ -118,7 +118,7 @@ export default function ImageUploadModal({
 
           {/* Error Message */}
           {error && (
-            <div className="mb-4 p-3 bg-background-tertiary-error border border-border-error-default text-text-error-primary text-sm">
+            <div className="mb-4 p-3 bg-background-tertiary-error border border-border-error-default text-text-error-primary text-sm rounded-xl">
               {error}
             </div>
           )}
@@ -138,7 +138,7 @@ export default function ImageUploadModal({
                   setError(null);
                 }}
                 placeholder="https://i.ibb.co/example/image.jpg"
-                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     handleUrlSubmit();
@@ -156,7 +156,7 @@ export default function ImageUploadModal({
                 value={imageAlt}
                 onChange={(e) => setImageAlt(e.target.value)}
                 placeholder="Describe the image"
-                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     handleUrlSubmit();

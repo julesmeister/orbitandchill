@@ -148,7 +148,7 @@ export default function NextBookmarkedEventCountdown({
   };
 
   return (
-    <div className="border border-separator-border p-4" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+    <div className="border border-separator-border p-4 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
       <div className="flex items-center gap-2 mb-2">
         <span className="text-lg">{getEventTypeIcon(nextEvent)}</span>
         <span className="text-xs font-semibold text-text-primary uppercase tracking-wider">

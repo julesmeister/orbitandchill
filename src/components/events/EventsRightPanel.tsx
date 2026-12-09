@@ -152,7 +152,7 @@ export default function EventsRightPanel({
 
       {/* Empty State for Generated Events */}
       {events.filter(e => e.isGenerated).length === 0 && viewMode === 'list' && (
-        <div className="bg-background-primary-default border border-separator-border p-12 text-center">
+        <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
           <div className="max-w-md mx-auto">
             <div className="text-6xl mb-4">✨</div>
             <h3 className=" text-xl font-bold text-text-primary mb-2">
@@ -163,7 +163,7 @@ export default function EventsRightPanel({
             </p>
             <button
               onClick={() => setShowTimingOptions(true)}
-              className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+              className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
             >
               Generate Recommendations
             </button>

@@ -13,10 +13,10 @@ interface UsageInsightsProps {
 
 export default function UsageInsights({ analytics }: UsageInsightsProps) {
   return (
-    <div className="bg-background-primary-default border border-separator-border p-8">
+    <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
       <h3 className=" text-lg font-bold text-text-primary mb-6">Usage Insights</h3>
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="text-center p-6 border border-separator-border">
+        <div className="text-center p-6 border border-separator-border rounded-2xl">
           <div className="text-3xl font-bold text-text-primary mb-2">
             {getGeneratedPercentage(analytics)}%
           </div>
@@ -26,7 +26,7 @@ export default function UsageInsights({ analytics }: UsageInsightsProps) {
           </div>
         </div>
         
-        <div className="text-center p-6 border border-separator-border">
+        <div className="text-center p-6 border border-separator-border rounded-2xl">
           <div className="text-3xl font-bold text-text-primary mb-2">
             {getBeneficPercentage(analytics)}%
           </div>
@@ -36,7 +36,7 @@ export default function UsageInsights({ analytics }: UsageInsightsProps) {
           </div>
         </div>
         
-        <div className="text-center p-6 border border-separator-border">
+        <div className="text-center p-6 border border-separator-border rounded-2xl">
           <div className="text-3xl font-bold text-text-primary mb-2">
             {getBookmarkPercentage(analytics)}%
           </div>

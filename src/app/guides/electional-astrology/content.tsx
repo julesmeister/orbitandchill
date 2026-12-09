@@ -142,11 +142,11 @@ export const renderElectionalContent = (currentSection: number) => {
             />
           </div>
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+          <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Moon Phase Timing Guide</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
                     <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">●</span>
                     New Moon
@@ -154,7 +154,7 @@ export const renderElectionalContent = (currentSection: number) => {
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Fresh starts, planting seeds, setting intentions</p>
                   <p className="text-text-primary text-xs opacity-80">Quiet energy perfect for planning and beginning new ventures</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
                     <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">◐</span>
                     Waxing Moon
@@ -164,7 +164,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
                     <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">○</span>
                     Full Moon
@@ -172,7 +172,7 @@ export const renderElectionalContent = (currentSection: number) => {
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Launches, celebrations, culminations</p>
                   <p className="text-text-primary text-xs opacity-80">Peak energy for maximum visibility and impact</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
                     <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">◑</span>
                     Waning Moon
@@ -229,10 +229,10 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+          <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Timing Examples by Activity</h3>
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">💼</span>
                   Business Launch
@@ -245,7 +245,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
               </div>
               
-              <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">💒</span>
                   Wedding
@@ -258,7 +258,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
               </div>
               
-              <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">📄</span>
                   Signing Contracts
@@ -290,7 +290,7 @@ export const renderElectionalContent = (currentSection: number) => {
             backgroundColor="#ff91e9"
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+          <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Daily Planetary Rulers</h3>
             <div className="grid md:grid-cols-7 gap-2">
               {[
@@ -302,7 +302,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 { day: "Friday", planet: "♀", name: "Venus", color: "#ec4899", theme: "Love, beauty, partnerships" },
                 { day: "Saturday", planet: "♄", name: "Saturn", color: "#374151", theme: "Structure, discipline, endings" }
               ].map((item) => (
-                <div key={item.day} className="bg-background-primary-default border border-separator-border p-3 text-center">
+                <div key={item.day} className="bg-background-primary-default border border-separator-border p-3 text-center rounded-xl">
                   <div className="text-text-primary font-bold text-xs mb-1">{item.day}</div>
                   <div className="text-2xl mb-1" style={{ color: item.color }}>{item.planet}</div>
                   <div className="text-text-primary text-xs font-medium mb-2">{item.name}</div>
@@ -347,7 +347,7 @@ export const renderElectionalContent = (currentSection: number) => {
                   { planet: "♀ Venus Hour", activity: "Romance, art creation, beauty treatments" },
                   { planet: "♄ Saturn Hour", activity: "Serious work, endings, discipline" }
                 ].map((item, index) => (
-                  <div key={index} className="bg-background-primary-default border border-separator-border p-2">
+                  <div key={index} className="bg-background-primary-default border border-separator-border p-2 rounded-xl">
                     <div className="font-bold text-text-primary text-xs mb-1">{item.planet}</div>
                     <div className="text-text-primary text-xs">{item.activity}</div>
                   </div>
@@ -398,7 +398,7 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+          <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">

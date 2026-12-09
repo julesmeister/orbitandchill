@@ -235,7 +235,7 @@ const PlanetAlignment: React.FC = () => {
       {/* Header */}
       <div className="text-center mb-8">
         <div className="mb-4">
-          <span className="inline-block px-4 py-2 bg-background-secondary-default text-text-secondary text-sm font-semibold border border-separator-border">
+          <span className="inline-block px-4 py-2 bg-background-secondary-default text-text-secondary text-sm font-semibold border border-separator-border rounded-xl">
             Live Solar System
           </span>
         </div>
@@ -336,7 +336,7 @@ const PlanetAlignment: React.FC = () => {
         </Canvas>
 
         {/* Controls hint */}
-        <div className="absolute bottom-4 right-4 text-text-white text-xs bg-black/50 px-3 py-2 border border-white/20">
+        <div className="absolute bottom-4 right-4 text-text-white text-xs bg-black/50 px-3 py-2 border border-white/20 rounded-xl">
           <p>🖱️ Drag to rotate • 🔍 Scroll to zoom • 🎯 Double-click to reset</p>
         </div>
       </div>
@@ -381,7 +381,7 @@ const PlanetAlignment: React.FC = () => {
       {/* Live Data Section */}
       <div className="mt-12">
         {/* Main Status Display */}
-        <div className="bg-background-primary-default border border-separator-border p-8">
+        <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
           {/* Header */}
           <div className="text-center mb-8">
             <h3 className="text-3xl font-bold text-text-primary mb-3">

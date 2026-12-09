@@ -190,7 +190,7 @@ export default function EmbeddedChartDisplay({
               {isPreview && isExpanded && (
                 <VertexBorderButton
                   onClick={() => setIsExpanded(false)}
-                  className="px-3 py-1 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent"
+                  className="px-3 py-1 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent rounded-xl"
                   cornerSize="small"
                   style={{ 
                     backgroundColor: 'white',
@@ -302,7 +302,7 @@ export default function EmbeddedChartDisplay({
                       chart.metadata.planetSummary.map((planet, index) => (
                         <span 
                           key={index}
-                          className="inline-block px-2 py-1 text-xs font-medium border bg-background-primary-default"
+                          className="inline-block px-2 py-1 text-xs font-medium border bg-background-primary-default rounded-full"
                           style={{ borderColor: '#e5e7eb', color: '#19181a' }}
                         >
                           {planet.planet} {planet.sign} {planet.house}H
@@ -317,7 +317,7 @@ export default function EmbeddedChartDisplay({
                   {/* View More Button */}
                   <VertexBorderButton
                     onClick={handleViewMore}
-                    className="w-full px-3 py-2 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent"
+                    className="w-full px-3 py-2 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent rounded-xl"
                     cornerSize="small"
                     style={{ 
                       backgroundColor: 'white',
@@ -432,7 +432,7 @@ export default function EmbeddedChartDisplay({
                 </h2>
                 <button
                   onClick={() => setShowChartModal(false)}
-                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors"
+                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors rounded-xl"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -445,7 +445,7 @@ export default function EmbeddedChartDisplay({
             <div className="p-6">
               <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                 {/* Chart SVG */}
-                <div className="border border-separator-border p-4 bg-background-secondary-default">
+                <div className="border border-separator-border p-4 bg-background-secondary-default rounded-2xl">
                   <div className="w-full h-96 flex items-center justify-center text-text-tertiary">
                     <div className="text-center">
                       {/* Three Square Loading Animation */}

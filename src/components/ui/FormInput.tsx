@@ -31,7 +31,7 @@ export default function FormInput({
         type={type}
         value={value}
         onChange={onChange}
-        className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-sm"
+        className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-sm rounded-xl"
         placeholder={placeholder}
         required={required}
       />

@@ -9,7 +9,7 @@ interface AICapabilitiesInfoProps {
 
 const AICapabilitiesInfo: React.FC<AICapabilitiesInfoProps> = ({ aiProvider }) => {
   return (
-    <div className="bg-background-secondary-default p-3 border border-border-button-default">
+    <div className="bg-background-secondary-default p-3 border border-border-button-default rounded-xl">
       <h4 className="text-sm font-semibold mb-2">AI Will:</h4>
       <ul className="text-xs text-text-secondary space-y-1">
         <li>• Rephrase content to make it unique</li>

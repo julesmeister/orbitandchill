@@ -150,7 +150,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
             </div>
 
             {/* Main Description */}
-            <div className="bg-background-secondary-default border border-separator-border p-6">
+            <div className="bg-background-secondary-default border border-separator-border p-6 rounded-2xl">
               <p className=" text-lg leading-relaxed text-text-primary">
                 {interpretation.description}
               </p>
@@ -160,25 +160,25 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
             <div className="space-y-6">
               {/* Overview & Energy */}
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-accent-50 border border-accent-200 p-4">
+                <div className="bg-accent-50 border border-accent-200 p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-2">Overview</h4>
                   <p className="text-sm text-text-secondary">{interpretation.advice.overview}</p>
                 </div>
-                <div className="bg-purple-50 border border-purple-200 p-4">
+                <div className="bg-purple-50 border border-purple-200 p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-2">Energy</h4>
                   <p className="text-sm text-text-secondary">{interpretation.advice.energy}</p>
                 </div>
               </div>
 
               {/* Timing */}
-              <div className="bg-yellow-50 border border-yellow-200 p-4">
+              <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
                 <h4 className=" font-bold text-lg mb-2">Timing</h4>
                 <p className="text-sm text-text-secondary">{interpretation.advice.timing}</p>
               </div>
 
               {/* Dos and Don'ts */}
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-green-50 border border-green-200 p-4">
+                <div className="bg-green-50 border border-green-200 p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-3 text-state-success-text">
                     ✅ What To Do
                   </h4>
@@ -192,7 +192,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   </ul>
                 </div>
                 
-                <div className="bg-background-tertiary-error border border-border-error-default p-4">
+                <div className="bg-background-tertiary-error border border-border-error-default p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-3 text-text-error-primary">
                     ❌ What To Avoid
                   </h4>
@@ -209,7 +209,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
 
               {/* Opportunities and Warnings */}
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-teal-50 border border-teal-200 p-4">
+                <div className="bg-teal-50 border border-teal-200 p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-3 text-teal-800">
                     🌟 Opportunities
                   </h4>
@@ -223,7 +223,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   </ul>
                 </div>
                 
-                <div className="bg-orange-50 border border-orange-200 p-4">
+                <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-3 text-orange-800">
                     ⚠️ Warnings
                   </h4>
@@ -242,7 +242,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
               {(interpretation.advice.rituals || interpretation.advice.affirmations) && (
                 <div className="grid md:grid-cols-2 gap-6">
                   {interpretation.advice.rituals && (
-                    <div className="bg-indigo-50 border border-indigo-200 p-4">
+                    <div className="bg-indigo-50 border border-indigo-200 p-4 rounded-2xl">
                       <h4 className=" font-bold text-lg mb-3 text-indigo-800">
                         🕯️ Rituals & Practices
                       </h4>
@@ -258,7 +258,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   )}
                   
                   {interpretation.advice.affirmations && (
-                    <div className="bg-pink-50 border border-pink-200 p-4">
+                    <div className="bg-pink-50 border border-pink-200 p-4 rounded-2xl">
                       <h4 className=" font-bold text-lg mb-3 text-pink-800">
                         💭 Affirmations
                       </h4>
@@ -278,7 +278,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
           </div>
         ) : (
           <div className="p-6 text-center">
-            <div className="bg-background-secondary-default border border-separator-border p-8">
+            <div className="bg-background-secondary-default border border-separator-border p-8 rounded-2xl">
               <h3 className=" text-xl font-bold mb-2">
                 General Guidance
               </h3>

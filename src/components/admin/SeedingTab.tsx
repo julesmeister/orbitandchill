@@ -435,7 +435,7 @@ const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
 
         {/* Documentation Link - Only show in Content Generation tab */}
         {activeTab === 'generation' && !areConfigSectionsHidden && (
-          <div className="mt-8 p-4 bg-accent-50 border border-accent-200">
+          <div className="mt-8 p-4 bg-accent-50 border border-accent-200 rounded-2xl">
             <p className="text-sm text-accent-800">
               📄 For detailed technical specifications, see{' '}
               <code className="bg-accent-100 px-1 rounded">DISCUSSIONS_SEEDING_PLAN.md</code>

@@ -68,7 +68,7 @@ export default function HoraryQuestionsList({
             </div>
           </div>
           {!userIsPremium && (userQuestions || []).length > 10 && (
-            <div className="mt-3 p-2 bg-yellow-100 border border-yellow-300">
+            <div className="mt-3 p-2 bg-yellow-100 border border-yellow-300 rounded-xl">
               <p className="text-xs text-yellow-800">
                 Free users see last 10 questions. <span className="font-semibold">Upgrade for full history.</span>
               </p>
@@ -154,7 +154,7 @@ export default function HoraryQuestionsList({
                             {q.answer}
                           </span>
                         ) : (
-                          <span className="px-2 py-1 text-xs text-text-primary bg-background-primary-default border border-separator-border">
+                          <span className="px-2 py-1 text-xs text-text-primary bg-background-primary-default border border-separator-border rounded-full">
                             ⏳ Analyzing...
                           </span>
                         )}
@@ -171,7 +171,7 @@ export default function HoraryQuestionsList({
                       {/* Timing row - full width for better readability */}
                       {q.timing && (
                         <div className="w-full">
-                          <span className="inline-block px-2 py-1 text-xs text-text-primary border border-separator-border w-full truncate" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+                          <span className="inline-block px-2 py-1 text-xs text-text-primary border border-separator-border w-full truncate rounded-full" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                             ⏰ {q.timing}
                           </span>
                         </div>
@@ -191,7 +191,7 @@ export default function HoraryQuestionsList({
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default rounded-xl"
               >
                 ← Previous
               </button>
@@ -217,7 +217,7 @@ export default function HoraryQuestionsList({
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default rounded-xl"
               >
                 Next →
               </button>

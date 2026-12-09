@@ -245,7 +245,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
               {/* Bottom row: Statistics (only show if available) */}
               {statistics && (
                 <div className="flex flex-wrap gap-3">
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="w-4 h-4 bg-text-primary flex items-center justify-center">
                       <svg className="w-2.5 h-2.5 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
@@ -255,7 +255,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                     <span className=" text-sm font-bold text-text-primary">{statistics.totalLogs.toLocaleString()}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="w-4 h-4 bg-green-600 flex items-center justify-center">
                       <svg className="w-2.5 h-2.5 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
@@ -265,7 +265,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                     <span className=" text-sm font-bold text-text-primary">{statistics.logsByAction.create || 0}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="w-4 h-4 bg-red-600 flex items-center justify-center">
                       <svg className="w-2.5 h-2.5 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
@@ -275,7 +275,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                     <span className=" text-sm font-bold text-text-primary">{statistics.logsByAction.delete || 0}</span>
                   </div>
 
-                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border">
+                  <div className="flex items-center gap-2 px-3 py-1.5 bg-background-primary-default border border-separator-border rounded-xl">
                     <div className="w-4 h-4 bg-orange-600 flex items-center justify-center">
                       <svg className="w-2.5 h-2.5 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
@@ -298,12 +298,12 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
         <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <div className="px-6 py-8">
             <div className="max-w-none mx-auto">
-              <div className="bg-background-primary-default border border-separator-border p-8">
+              <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
                 <div className="flex justify-between items-center mb-6">
                 <h3 className=" text-xl font-bold text-text-primary">Filters</h3>
                 <button
                   onClick={clearFilters}
-                  className=" text-sm text-text-primary border border-separator-border px-4 py-2 hover:bg-accent-600 hover:text-text-white transition-colors"
+                  className=" text-sm text-text-primary border border-separator-border px-4 py-2 hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                 >
                   Clear all
                 </button>
@@ -347,7 +347,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                 {/* Actions */}
                 <div>
                   <label className="block text-sm font-medium text-text-primary mb-2">Actions</label>
-                  <div className="space-y-2 max-h-32 overflow-y-auto border border-separator-border p-3">
+                  <div className="space-y-2 max-h-32 overflow-y-auto border border-separator-border p-3 rounded-xl">
                     {actionOptions.map((action) => (
                       <label key={action} className="flex items-center cursor-pointer hover:bg-background-secondary-hover p-1">
                         <input
@@ -365,7 +365,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                 {/* Entity Types */}
                 <div>
                   <label className="block text-sm font-medium text-text-primary mb-2">Entity Types</label>
-                  <div className="space-y-2 max-h-32 overflow-y-auto border border-separator-border p-3">
+                  <div className="space-y-2 max-h-32 overflow-y-auto border border-separator-border p-3 rounded-xl">
                     {entityTypeOptions.map((type) => (
                       <label key={type} className="flex items-center cursor-pointer hover:bg-background-secondary-hover p-1">
                         <input
@@ -383,7 +383,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                 {/* Severities */}
                 <div>
                   <label className="block text-sm font-medium text-text-primary mb-2">Severity</label>
-                  <div className="space-y-2 border border-separator-border p-3">
+                  <div className="space-y-2 border border-separator-border p-3 rounded-xl">
                     {severityOptions.map((severity) => (
                       <label key={severity} className="flex items-center cursor-pointer hover:bg-background-secondary-hover p-1">
                         <input
@@ -408,7 +408,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
         <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <div className="px-6 py-4">
             <div className="max-w-none mx-auto">
-            <div className="bg-background-tertiary-error border border-separator-border p-6">
+            <div className="bg-background-tertiary-error border border-separator-border p-6 rounded-2xl">
               <div className="flex">
                 <svg className="w-5 h-5 text-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -483,7 +483,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                           {log.adminUsername}
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="inline-flex items-center px-3 py-1 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary">
+                          <span className="inline-flex items-center px-3 py-1 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary rounded-xl">
                             {log.action}
                           </span>
                         </td>
@@ -501,7 +501,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                           </div>
                         </td>
                         <td className="px-6 py-4 whitespace-nowrap">
-                          <span className="inline-flex items-center px-3 py-1 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary">
+                          <span className="inline-flex items-center px-3 py-1 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary rounded-xl">
                             {log.severity}
                           </span>
                         </td>
@@ -522,14 +522,14 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                   <button
                     onClick={() => setPage(page - 1)}
                     disabled={page <= 1}
-                    className="relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
+                    className="relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors rounded-xl"
                   >
                     Previous
                   </button>
                   <button
                     onClick={() => setPage(page + 1)}
                     disabled={page >= totalPages}
-                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
+                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors rounded-xl"
                   >
                     Next
                   </button>

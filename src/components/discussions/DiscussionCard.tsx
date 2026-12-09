@@ -156,7 +156,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             <span className="font-medium text-xs text-text-secondary">{discussion.author}</span>
             <div className="flex items-center gap-1.5">
               <span className={`w-2 h-2 rounded-full ${freshnessIndicator.color}`} title={`Content ${freshnessIndicator.text}`} />
-              <span className="px-1.5 py-0.5 text-xs font-medium text-text-primary border border-separator-border bg-background-primary-default">
+              <span className="px-1.5 py-0.5 text-xs font-medium text-text-primary border border-separator-border bg-background-primary-default rounded-full">
                 {discussion.category.split(' ')[0]}
               </span>
             </div>
@@ -196,13 +196,13 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             {discussion.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
+                className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border rounded-full"
               >
                 #{tag}
               </span>
             ))}
             {discussion.tags.length > 2 && (
-              <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
+              <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border rounded-full">
                 +{discussion.tags.length - 2}
               </span>
             )}
@@ -255,7 +255,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                 <span>•</span>
                 <div className="flex items-center gap-2">
                   <span className={`w-2 h-2 rounded-full ${freshnessIndicator.color}`} title={`Content ${freshnessIndicator.text}`} />
-                  <span className="px-2 py-1 text-xs font-medium text-text-primary border border-separator-border bg-background-primary-default">
+                  <span className="px-2 py-1 text-xs font-medium text-text-primary border border-separator-border bg-background-primary-default rounded-full">
                     {discussion.category}
                   </span>
                 </div>
@@ -273,13 +273,13 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                 {discussion.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
+                    className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border rounded-full"
                   >
                     #{tag}
                   </span>
                 ))}
                 {discussion.tags.length > 3 && (
-                  <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
+                  <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border rounded-full">
                     +{discussion.tags.length - 3}
                   </span>
                 )}

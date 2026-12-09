@@ -42,7 +42,7 @@ export default function QuickStats({
   ].filter(Boolean) as { label: string; value: string; color: string; }[];
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4 sm:p-6 lg:p-8">
+    <div className="bg-background-primary-default border border-separator-border p-4 sm:p-6 lg:p-8 rounded-2xl">
       <h3 className=" text-base sm:text-lg font-bold text-text-primary mb-4 sm:mb-6">
         Quick Stats
       </h3>
@@ -51,7 +51,7 @@ export default function QuickStats({
         {stats.map((stat, index) => (
           <div 
             key={index} 
-            className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" 
+            className="flex items-center justify-between p-3 sm:p-4 border border-separator-border rounded-xl" 
             style={{ backgroundColor: stat.color }}
           >
             <span className=" text-xs sm:text-sm font-medium text-text-primary">{stat.label}</span>

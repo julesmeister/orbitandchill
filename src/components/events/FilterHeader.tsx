@@ -28,14 +28,14 @@ export default function FilterHeader({ activeFiltersCount, onResetAllFilters }: 
       {/* Active Filters Indicator & Reset Button */}
       <div className="flex items-center gap-3">
         {activeFiltersCount > 0 && (
-          <div className="px-3 py-2 bg-background-primary-default border border-separator-border text-text-primary text-xs font-medium">
+          <div className="px-3 py-2 bg-background-primary-default border border-separator-border text-text-primary text-xs font-medium rounded-xl">
             🔍 {activeFiltersCount} filter{activeFiltersCount > 1 ? 's' : ''} active
           </div>
         )}
         
         <button
           onClick={onResetAllFilters}
-          className="px-4 py-2 bg-transparent text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 text-xs font-medium"
+          className="px-4 py-2 bg-transparent text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 text-xs font-medium rounded-xl"
         >
           🔄 Reset All
         </button>

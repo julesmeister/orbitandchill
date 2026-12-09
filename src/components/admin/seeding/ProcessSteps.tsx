@@ -16,7 +16,7 @@ export default function ProcessSteps({ steps, className = "" }: ProcessStepsProp
   return (
     <div className={`grid grid-cols-1 md:grid-cols-3 gap-4 ${className}`}>
       {steps.map((step) => (
-        <div key={step.number} className="bg-background-primary-default border border-separator-border p-4">
+        <div key={step.number} className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
           <div className="flex items-center mb-2">
             <div 
               className={`w-8 h-8 text-text-white rounded-full flex items-center justify-center font-bold mr-3`}

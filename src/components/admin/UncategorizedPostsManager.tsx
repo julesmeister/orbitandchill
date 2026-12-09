@@ -156,7 +156,7 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
   }
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4 space-y-4">
+    <div className="bg-background-primary-default border border-separator-border p-4 space-y-4 rounded-2xl">
       <div className="flex justify-between items-center">
         <div>
           <h3 className="text-lg font-semibold text-text-primary">
@@ -169,7 +169,7 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
         </div>
         <button
           onClick={onClose}
-          className="p-2 text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover border border-transparent hover:border-border-button-hover transition-all duration-200"
+          className="p-2 text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover border border-transparent hover:border-border-button-hover transition-all duration-200 rounded-xl"
           title="Close manager"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -184,7 +184,7 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
           <h4 className="font-medium text-text-primary">Posts to Categorize</h4>
           <div className="space-y-2">
             {Object.entries(groupedPosts).map(([categoryName, posts]) => (
-              <div key={categoryName} className="border border-border-button-default p-3 bg-background-secondary-default">
+              <div key={categoryName} className="border border-border-button-default p-3 bg-background-secondary-default rounded-xl">
                 <div className="text-sm font-medium text-text-secondary mb-2">
                   Current category: "{categoryName}" ({posts.length} posts)
                 </div>

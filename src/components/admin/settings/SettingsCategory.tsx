@@ -48,7 +48,7 @@ export default function SettingsCategory({
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className=" text-xs font-medium text-text-primary px-2 py-1 bg-background-primary-default border border-separator-border">
+            <span className=" text-xs font-medium text-text-primary px-2 py-1 bg-background-primary-default border border-separator-border rounded-full">
               {settings.length}
             </span>
             <svg

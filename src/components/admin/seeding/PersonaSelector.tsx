@@ -55,7 +55,7 @@ export default function PersonaSelector({
 
   if (loading) {
     return (
-      <div className="bg-background-primary-default border border-separator-border p-4">
+      <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
         <h3 className=" font-semibold text-text-primary mb-2">
           Active Reply Personas
         </h3>

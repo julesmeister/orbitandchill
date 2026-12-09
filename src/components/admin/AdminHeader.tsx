@@ -36,7 +36,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
               
               {/* Mobile Actions */}
               <div className="flex items-center space-x-2">
-                <div className="h-8 px-2 bg-background-primary-default border border-separator-border flex items-center" title={getSystemStatus().label}>
+                <div className="h-8 px-2 bg-background-primary-default border border-separator-border flex items-center rounded-xl" title={getSystemStatus().label}>
                   <div className={`w-2.5 h-2.5 ${getSystemStatus().color}`}></div>
                 </div>
                 

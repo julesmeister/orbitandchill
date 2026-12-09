@@ -21,7 +21,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
         <div className="flex items-center justify-between mb-6">
           <h3 className=" text-lg font-bold text-text-primary">Chart History</h3>
           <span
-            className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border"
+            className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border rounded-xl"
             style={{ backgroundColor: 'var(--color-brand-yellow)' }}
           >
             {charts.length} chart{charts.length !== 1 ? 's' : ''}
@@ -67,7 +67,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
                 <div className="flex items-center space-x-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
                   <button
                     onClick={() => onViewChart?.(chart.id)}
-                    className="p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-200"
+                    className="p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-200 rounded-xl"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -76,7 +76,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
                   </button>
                   <button
                     onClick={() => onDeleteChart(chart.id)}
-                    className="p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-red-600 hover:text-text-white hover:border-red-600 transition-all duration-200"
+                    className="p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-red-600 hover:text-text-white hover:border-red-600 transition-all duration-200 rounded-xl"
                   >
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -91,7 +91,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
         {/* View All Button */}
         {charts.length > 5 && (
           <div className="pt-4 border-t border-separator-border mt-4">
-            <button className="w-full py-3 text-text-primary font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-200">
+            <button className="w-full py-3 text-text-primary font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-200 rounded-xl">
               View all {charts.length} charts
             </button>
           </div>

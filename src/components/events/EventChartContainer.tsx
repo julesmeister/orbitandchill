@@ -32,7 +32,7 @@ export default function EventChartContainer({
 
   if (!chartData) {
     return (
-      <div className="bg-background-primary-default border border-separator-border p-12">
+      <div className="bg-background-primary-default border border-separator-border p-12 rounded-2xl">
         <div className="text-center">
           <p className="text-text-primary">Click a time option above to generate the chart</p>
         </div>

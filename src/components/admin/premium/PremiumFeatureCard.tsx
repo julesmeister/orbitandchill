@@ -21,11 +21,11 @@ export default function PremiumFeatureCard({ feature, onToggle }: PremiumFeature
               <h4 className=" text-lg font-semibold text-text-primary">
                 {feature.name}
               </h4>
-              <span className="px-2 py-1 text-xs font-medium border border-separator-border bg-background-primary-default text-text-primary capitalize">
+              <span className="px-2 py-1 text-xs font-medium border border-separator-border bg-background-primary-default text-text-primary capitalize rounded-full">
                 {feature.category}
               </span>
               {feature.component && (
-                <span className="px-2 py-1 text-xs font-medium border border-separator-border bg-background-secondary-default text-text-primary">
+                <span className="px-2 py-1 text-xs font-medium border border-separator-border bg-background-secondary-default text-text-primary rounded-full">
                   {feature.component}
                 </span>
               )}

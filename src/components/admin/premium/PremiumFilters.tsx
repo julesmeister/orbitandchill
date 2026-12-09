@@ -74,13 +74,13 @@ export default function PremiumFilters({
               <span className=" text-xs text-text-primary font-medium">Enable:</span>
               <button
                 onClick={() => onToggleAll('isEnabled', true)}
-                className="px-3 py-2 bg-green-500 text-text-white text-xs font-medium border border-separator-border hover:bg-green-600 transition-colors"
+                className="px-3 py-2 bg-green-500 text-text-white text-xs font-medium border border-separator-border hover:bg-green-600 transition-colors rounded-xl"
               >
                 All
               </button>
               <button
                 onClick={() => onToggleAll('isEnabled', false)}
-                className="px-3 py-2 bg-red-500 text-text-white text-xs font-medium border border-separator-border hover:bg-red-600 transition-colors"
+                className="px-3 py-2 bg-red-500 text-text-white text-xs font-medium border border-separator-border hover:bg-red-600 transition-colors rounded-xl"
               >
                 None
               </button>
@@ -91,13 +91,13 @@ export default function PremiumFilters({
               <span className=" text-xs text-text-primary font-medium">Premium:</span>
               <button
                 onClick={() => onToggleAll('isPremium', true)}
-                className="px-3 py-2 bg-purple-500 text-text-white text-xs font-medium border border-separator-border hover:bg-purple-600 transition-colors"
+                className="px-3 py-2 bg-purple-500 text-text-white text-xs font-medium border border-separator-border hover:bg-purple-600 transition-colors rounded-xl"
               >
                 All
               </button>
               <button
                 onClick={() => onToggleAll('isPremium', false)}
-                className="px-3 py-2 bg-accent-500 text-text-white text-xs font-medium border border-separator-border hover:bg-accent-600 transition-colors"
+                className="px-3 py-2 bg-accent-500 text-text-white text-xs font-medium border border-separator-border hover:bg-accent-600 transition-colors rounded-xl"
               >
                 None
               </button>

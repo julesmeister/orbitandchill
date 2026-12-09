@@ -91,7 +91,7 @@ export default function DiscussionCommentReplacer({
   };
 
   return (
-    <div className="bg-purple-50 border border-purple-200 mb-8 p-6">
+    <div className="bg-purple-50 border border-purple-200 mb-8 p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-4">
         <div>
           <h3 className=" font-semibold text-purple-800 mb-2">
@@ -119,7 +119,7 @@ export default function DiscussionCommentReplacer({
             <select
               value={selectedDiscussionId}
               onChange={(e) => setSelectedDiscussionId(e.target.value)}
-              className="w-full px-3 py-2 border border-purple-300 bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 border border-purple-300 bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-xl"
               disabled={isReplacing}
             >
               <option value="">-- Select a discussion --</option>

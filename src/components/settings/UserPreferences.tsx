@@ -307,13 +307,13 @@ export default function UserPreferences() {
                 maxLength={500}
               />
               <div className="space-y-4 mt-4">
-                <div className="p-3 bg-yellow-50 border border-yellow-300">
+                <div className="p-3 bg-yellow-50 border border-yellow-300 rounded-xl">
                   <h4 className=" text-sm font-medium text-text-primary">Scheduled Deletion (Recommended)</h4>
                   <p className=" text-xs text-text-secondary mt-1">
                     Schedule deletion in 30 days. You can cancel anytime before then.
                   </p>
                 </div>
-                <div className="p-3 bg-background-tertiary-error border border-border-error-default">
+                <div className="p-3 bg-background-tertiary-error border border-border-error-default rounded-xl">
                   <h4 className=" text-sm font-medium text-text-primary">Immediate Deletion</h4>
                   <p className=" text-xs text-text-secondary mt-1">
                     Request immediate deletion. Requires email confirmation.
@@ -325,21 +325,21 @@ export default function UserPreferences() {
               <button
                 onClick={() => handleAccountDeletionRequest('grace_period')}
                 disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors"
+                className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors rounded-xl"
               >
                 {isDeletionLoading ? 'Processing...' : 'Schedule Deletion'}
               </button>
               <button
                 onClick={() => handleAccountDeletionRequest('immediate')}
                 disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
+                className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors rounded-xl"
               >
                 {isDeletionLoading ? 'Processing...' : 'Delete Now'}
               </button>
               <button
                 onClick={() => setShowDeleteModal(false)}
                 disabled={isDeletionLoading}
-                className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors"
+                className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors rounded-xl"
               >
                 Cancel
               </button>
@@ -446,7 +446,7 @@ export default function UserPreferences() {
               <div className="flex-shrink-0">
                 <button
                   onClick={() => toast.info('Data export feature coming soon')}
-                  className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-colors"
+                  className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-colors rounded-xl"
                 >
                   Export Data
                 </button>
@@ -491,7 +491,7 @@ export default function UserPreferences() {
                 <div className="flex-shrink-0">
                   <button
                     onClick={() => setShowDeleteModal(true)}
-                    className="px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 transition-colors"
+                    className="px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 transition-colors rounded-xl"
                   >
                     Delete Account
                   </button>

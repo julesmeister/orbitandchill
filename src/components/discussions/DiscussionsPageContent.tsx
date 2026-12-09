@@ -47,7 +47,7 @@ export default function DiscussionsPageContent({
           <p className="text-text-error-primary mb-4">{error}</p>
           <button 
             onClick={onRetry}
-            className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors"
+            className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
           >
             Try Again
           </button>
@@ -74,7 +74,7 @@ export default function DiscussionsPageContent({
           </p>
           <Link 
             href="/discussions/new"
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border hover:bg-accent-700 transition-colors"
+            className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
           >
             Start Discussion
           </Link>

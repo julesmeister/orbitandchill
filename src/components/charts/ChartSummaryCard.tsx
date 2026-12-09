@@ -118,7 +118,7 @@ export default function ChartSummaryCard({
             <h4 className=" font-bold text-text-primary text-sm mb-2">Key Planetary Positions</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {metadata.planetSummary.slice(0, isPreview ? 4 : 8).map((planet, index) => (
-                <div key={index} className="text-xs bg-background-secondary-default p-2 border border-separator-border">
+                <div key={index} className="text-xs bg-background-secondary-default p-2 border border-separator-border rounded-xl">
                   <span className="font-bold">{planet.planet}</span> in{' '}
                   <span className="font-medium">{planet.sign}</span>{' '}
                   <span className="text-text-secondary">{planet.house}</span>
@@ -178,7 +178,7 @@ export default function ChartSummaryCard({
         {isPreview && onViewMore && (
           <button
             onClick={onViewMore}
-            className="w-full mt-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
+            className="w-full mt-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
           >
             View Full Chart Details
           </button>

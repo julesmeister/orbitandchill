@@ -50,7 +50,7 @@ export default function GenerationalLineGrid({ positions, values, onChange }: Ge
                   type="text"
                   value={values[position.key] || 1}
                   onChange={(e) => onChange(position.key, parseInt(e.target.value) || 1)}
-                  className="w-16 px-2 py-1 border border-separator-border text-center font-bold text-sm bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors mx-auto"
+                  className="w-16 px-2 py-1 border border-separator-border text-center font-bold text-sm bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors mx-auto rounded-full"
                   style={{ borderRadius: '0' }}
                 />
               </div>

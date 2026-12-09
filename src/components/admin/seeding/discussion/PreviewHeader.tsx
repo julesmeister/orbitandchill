@@ -19,7 +19,7 @@ const PreviewHeader: React.FC<PreviewHeaderProps> = ({ hasReplies, onClearAllRep
           {onClearAllReplies && hasReplies && (
             <button
               onClick={onClearAllReplies}
-              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-text-white text-sm font-medium border border-separator-border transition-colors"
+              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-text-white text-sm font-medium border border-separator-border transition-colors rounded-xl"
               title="Clear all accumulated replies"
             >
               Clear Replies

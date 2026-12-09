@@ -110,7 +110,7 @@ export default function EventsTestPage() {
         <h1 className="text-3xl font-bold mb-8">Unified Events Store Test</h1>
         
         {/* Store Statistics */}
-        <div className="bg-background-secondary-default border border-separator-border p-6 mb-6">
+        <div className="bg-background-secondary-default border border-separator-border p-6 mb-6 rounded-2xl">
           <h2 className="text-xl font-semibold mb-4">Store Statistics</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
@@ -142,14 +142,14 @@ export default function EventsTestPage() {
           </button>
           <button
             onClick={clearTests}
-            className="px-6 py-3 border border-separator-border text-text-primary font-semibold hover:bg-background-secondary-hover transition-colors"
+            className="px-6 py-3 border border-separator-border text-text-primary font-semibold hover:bg-background-secondary-hover transition-colors rounded-xl"
           >
             Clear Results
           </button>
         </div>
 
         {/* Test Results */}
-        <div className="bg-background-secondary-default border border-separator-border p-6">
+        <div className="bg-background-secondary-default border border-separator-border p-6 rounded-2xl">
           <h2 className="text-xl font-semibold mb-4">Test Results</h2>
           {testResults.length === 0 ? (
             <p className="text-text-tertiary">No tests run yet. Click "Run Tests" to start.</p>
@@ -174,7 +174,7 @@ export default function EventsTestPage() {
         </div>
 
         {/* Current Events Preview */}
-        <div className="mt-8 bg-background-secondary-default border border-separator-border p-6">
+        <div className="mt-8 bg-background-secondary-default border border-separator-border p-6 rounded-2xl">
           <h2 className="text-xl font-semibold mb-4">Current Events ({unifiedStore.getAllEvents().length})</h2>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {unifiedStore.getAllEvents().slice(0, 10).map(event => (

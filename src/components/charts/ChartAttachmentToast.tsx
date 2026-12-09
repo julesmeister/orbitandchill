@@ -311,7 +311,7 @@ export default function ChartAttachmentToast({
               <button
                 onClick={handleClose}
                 disabled={isGenerating}
-                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50"
+                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50 rounded-xl"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -399,7 +399,7 @@ export default function ChartAttachmentToast({
 
             {/* Current Chart Preview */}
             {selectedChartType === 'natal' && cachedChart && user?.birthData && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">🌟</span>
                   <span className=" font-bold text-text-primary text-xs">
@@ -413,7 +413,7 @@ export default function ChartAttachmentToast({
             )}
 
             {selectedChartType === 'horary' && questions.length > 0 && currentPageType === 'horary' && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">❓</span>
                   <span className=" font-bold text-text-primary text-xs">
@@ -427,7 +427,7 @@ export default function ChartAttachmentToast({
             )}
 
             {selectedChartType === 'event' && currentPageType === 'event' && user?.birthData && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">📅</span>
                   <span className=" font-bold text-text-primary text-xs">
@@ -446,7 +446,7 @@ export default function ChartAttachmentToast({
                 type="button"
                 onClick={handleClose}
                 disabled={isGenerating}
-                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50"
+                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50 rounded-xl"
               >
                 Cancel
               </button>
@@ -490,7 +490,7 @@ export default function ChartAttachmentToast({
                         setShowSelectionList(false);
                         handleGenerateAndAttach('horary', question);
                       }}
-                      className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
+                      className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
                     >
                       <div className=" font-bold text-sm text-text-primary truncate">
                         {question.question}
@@ -513,7 +513,7 @@ export default function ChartAttachmentToast({
                     onClick={() => {
                       setSelectedEventType('bookmarked');
                     }}
-                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
+                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
                   >
                     <div className=" font-bold text-sm text-text-primary">📋 Bookmarked Events</div>
                     <div className="text-xs text-text-tertiary">
@@ -535,7 +535,7 @@ export default function ChartAttachmentToast({
                       };
                       handleGenerateAndAttach('event', eventData);
                     }}
-                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
+                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
                   >
                     <div className=" font-bold text-sm text-text-primary">⚡ Current Moment</div>
                     <div className="text-xs text-text-tertiary">Generate chart for right now</div>
@@ -563,7 +563,7 @@ export default function ChartAttachmentToast({
                               setShowSelectionList(false);
                               handleGenerateAndAttach('event', event);
                             }}
-                            className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
+                            className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
                           >
                             <div className=" font-bold text-sm text-text-primary truncate">
                               {event.title}

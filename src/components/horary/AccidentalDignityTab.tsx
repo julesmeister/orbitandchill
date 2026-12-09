@@ -204,7 +204,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
             <span className="text-sm text-text-secondary">#{rank}</span>
           </div>
           <span 
-            className="text-xs px-2 py-1 border border-separator-border"
+            className="text-xs px-2 py-1 border border-separator-border rounded-full"
             style={getStrengthAssessmentStyle(strengthInfo.label)}
           >
             {strengthInfo.label}
@@ -281,12 +281,12 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
     const contextual = contextualAccidentalInterpretation(dignity, question.question);
 
     return (
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center">
             <h3 className=" font-bold text-2xl mr-4">{planet}</h3>
             <div 
-              className="px-3 py-1 border border-separator-border"
+              className="px-3 py-1 border border-separator-border rounded-xl"
               style={getStrengthAssessmentStyle(strengthInfo.label)}
             >
               {strengthInfo.label}
@@ -427,7 +427,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
   };
 
   const LunarConditionsPanel = () => (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <h3 className=" font-bold text-xl mb-4">Lunar Conditions</h3>
       
       <div className="grid md:grid-cols-2 gap-6">
@@ -540,7 +540,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
       {activeSection === 'overview' && (
         <div className="space-y-6">
           {/* Power ranking */}
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">Planetary Power Ranking</h4>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
               {sortedDignities.map((dignity, index) => (
@@ -578,14 +578,14 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
           </div>
 
           {/* Key principle */}
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <div className="text-center mb-6">
               <h4 className=" font-bold text-xl text-text-primary mb-2">⚽ The Football Manager Principle</h4>
               <p className="text-sm text-text-secondary">Understanding the fundamental difference between skill and performance</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-4 mb-6">
-              <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <div className="flex items-center mb-3">
                   <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                     <span className="text-text-white text-lg">🎯</span>
@@ -600,7 +600,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
                 </div>
               </div>
               
-              <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <div className="flex items-center mb-3">
                   <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                     <span className="text-text-white text-lg">⚡</span>
@@ -616,7 +616,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
               </div>
             </div>
             
-            <div className="bg-background-secondary-default border border-separator-border p-4">
+            <div className="bg-background-secondary-default border border-separator-border p-4 rounded-2xl">
               <div className="flex items-start">
                 <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3 mt-1">
                   <span className="text-text-white text-lg">💭</span>
@@ -639,7 +639,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
       {activeSection === 'lunar' && <LunarConditionsPanel />}
       
       {activeSection === 'context' && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">Contextual Analysis</h3>
           
           <div className="space-y-4">

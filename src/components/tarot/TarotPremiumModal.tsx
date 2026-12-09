@@ -13,7 +13,7 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
 
   return (
     <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-background-primary-default p-8 max-w-md w-full border border-separator-border">
+      <div className="bg-background-primary-default p-8 max-w-md w-full border border-separator-border rounded-2xl">
         <div className="text-center">
           <div className="w-16 h-16 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-4">
             ⭐
@@ -43,7 +43,7 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
           <div className="flex gap-3">
             <button
               onClick={() => setShowPremiumModal(false)}
-              className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
+              className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter rounded-xl"
             >
               Maybe Later
             </button>
@@ -52,7 +52,7 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
                 setShowPremiumModal(false);
                 // TODO: Navigate to premium upgrade page
               }}
-              className="flex-1 px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-semibold transition-all duration-300 font-inter"
+              className="flex-1 px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-semibold transition-all duration-300 font-inter rounded-xl"
             >
               Upgrade Now
             </button>

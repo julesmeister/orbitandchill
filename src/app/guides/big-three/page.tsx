@@ -95,20 +95,20 @@ export default function BigThreeGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Three Pillars of Self</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="text-2xl mb-2">☉</div>
                   <h4 className=" font-bold text-text-primary mb-2">Sun Sign</h4>
                   <p className="text-text-primary text-sm">Your core identity, ego, and life purpose. The "you" you're becoming.</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="text-2xl mb-2">☽</div>
                   <h4 className=" font-bold text-text-primary mb-2">Moon Sign</h4>
                   <p className="text-text-primary text-sm">Your emotional nature, instincts, and inner world. How you process feelings.</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="text-2xl mb-2">⬆</div>
                   <h4 className=" font-bold text-text-primary mb-2">Rising Sign</h4>
                   <p className="text-text-primary text-sm">Your outer personality, first impressions, and approach to life. Your social mask.</p>
@@ -221,10 +221,10 @@ export default function BigThreeGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Moon Sign Elements</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Fire Moons (Aries, Leo, Sagittarius)</h4>
                   <p className="text-text-primary text-sm mb-2">React quickly and intensely to emotions</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -234,7 +234,7 @@ export default function BigThreeGuidePage() {
                     <li>• Require independence and freedom</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Earth Moons (Taurus, Virgo, Capricorn)</h4>
                   <p className="text-text-primary text-sm mb-2">Seek stability and practical comfort</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -244,7 +244,7 @@ export default function BigThreeGuidePage() {
                     <li>• Process emotions slowly and steadily</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Air Moons (Gemini, Libra, Aquarius)</h4>
                   <p className="text-text-primary text-sm mb-2">Intellectualize emotions and need mental stimulation</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -254,7 +254,7 @@ export default function BigThreeGuidePage() {
                     <li>• Process emotions through communication</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Water Moons (Cancer, Scorpio, Pisces)</h4>
                   <p className="text-text-primary text-sm mb-2">Feel deeply and intuitively</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -311,10 +311,10 @@ export default function BigThreeGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Rising Sign Qualities</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Cardinal Rising (Aries, Cancer, Libra, Capricorn)</h4>
                   <p className="text-text-primary text-sm mb-2">Natural initiators and leaders</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -324,7 +324,7 @@ export default function BigThreeGuidePage() {
                     <li>• Strong presence and initiative</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Fixed Rising (Taurus, Leo, Scorpio, Aquarius)</h4>
                   <p className="text-text-primary text-sm mb-2">Steady, reliable, and determined</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -334,7 +334,7 @@ export default function BigThreeGuidePage() {
                     <li>• Memorable and distinctive presence</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Mutable Rising (Gemini, Virgo, Sagittarius, Pisces)</h4>
                   <p className="text-text-primary text-sm mb-2">Adaptable and flexible</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -393,10 +393,10 @@ export default function BigThreeGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Big Three Combinations</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Harmonious Combinations</h4>
                   <p className="text-text-primary text-sm mb-2">When your signs support each other</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -406,7 +406,7 @@ export default function BigThreeGuidePage() {
                     <li>• Signs that naturally complement each other</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Challenging Combinations</h4>
                   <p className="text-text-primary text-sm mb-2">When your signs create internal tension</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -419,7 +419,7 @@ export default function BigThreeGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Integration Strategies</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">

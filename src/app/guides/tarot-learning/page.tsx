@@ -114,7 +114,7 @@ export default function TarotLearningPage() {
                 Master the meanings of all 78 tarot cards through interactive practice and card matching
               </p>
               {!userHasPremium && (
-                <div className="mt-4 bg-accent-50 border border-accent-200 p-3 inline-block">
+                <div className="mt-4 bg-accent-50 border border-accent-200 p-3 inline-block rounded-xl">
                   <p className="text-accent-800 text-sm font-inter">
                     <strong>Free Daily Limit:</strong> {remainingPlays} interpretation{remainingPlays !== 1 ? 's' : ''} remaining today
                   </p>
@@ -148,7 +148,7 @@ export default function TarotLearningPage() {
                 />
                 
                 {!userHasPremium && (
-                  <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200">
+                  <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-2xl">
                     <h3 className="font-bold text-yellow-800 mb-2">Upgrade to Premium</h3>
                     <ul className="text-sm text-yellow-700 space-y-1 font-inter">
                       <li>• Unlimited daily interpretations</li>

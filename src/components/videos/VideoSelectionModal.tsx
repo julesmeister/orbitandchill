@@ -86,7 +86,7 @@ export default function VideoSelectionModal({
             <button
               onClick={handleClose}
               disabled={isLoading}
-              className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors disabled:opacity-50"
+              className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors disabled:opacity-50 rounded-xl"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -133,7 +133,7 @@ export default function VideoSelectionModal({
           {validation.isValid && previewThumbnail && validation.platform && (
             <div className="mb-6">
               <h3 className=" font-bold text-text-primary mb-3">Preview</h3>
-              <div className="border border-separator-border p-4 bg-background-secondary-default">
+              <div className="border border-separator-border p-4 bg-background-secondary-default rounded-2xl">
                 <div className="flex items-start gap-4">
                   <div className="relative flex-shrink-0">
                     <img
@@ -172,14 +172,14 @@ export default function VideoSelectionModal({
           <div className="mb-6">
             <h3 className=" font-bold text-text-primary text-sm mb-3">Supported Platforms</h3>
             <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default">
+              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default rounded-xl">
                 <span className="text-lg mr-3">📺</span>
                 <div>
                   <div className=" font-bold text-text-primary text-sm">YouTube</div>
                   <div className="text-xs text-text-tertiary">youtube.com, youtu.be</div>
                 </div>
               </div>
-              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default">
+              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default rounded-xl">
                 <span className="text-lg mr-3">🎬</span>
                 <div>
                   <div className=" font-bold text-text-primary text-sm">Vimeo</div>
@@ -195,7 +195,7 @@ export default function VideoSelectionModal({
               type="button"
               onClick={handleClose}
               disabled={isLoading}
-              className="px-6 py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50"
+              className="px-6 py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50 rounded-xl"
             >
               Cancel
             </button>

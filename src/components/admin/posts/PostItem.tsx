@@ -118,12 +118,12 @@ export default function PostItem({
                   <MetaSeparator />
                   <div className="flex items-center gap-1">
                     {thread.tags.slice(0, 3).map((tag: string, idx: number) => (
-                      <span key={idx} className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default">
+                      <span key={idx} className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default rounded-full">
                         {tag}
                       </span>
                     ))}
                     {thread.tags.length > 3 && (
-                      <span className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default">
+                      <span className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default rounded-full">
                         +{thread.tags.length - 3}
                       </span>
                     )}

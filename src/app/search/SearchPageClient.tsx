@@ -221,7 +221,7 @@ export default function SearchPageClient() {
               />
               <button
                 type="submit"
-                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
               >
                 Search
               </button>
@@ -287,7 +287,7 @@ export default function SearchPageClient() {
                           <div className="flex-1 min-w-0">
                             <div className="flex items-center space-x-2 mb-2">
                               <span 
-                                className="inline-block px-2 py-1 text-xs font-semibold text-text-white border border-separator-border uppercase"
+                                className="inline-block px-2 py-1 text-xs font-semibold text-text-white border border-separator-border uppercase rounded-full"
                                 style={{ backgroundColor: getCategoryColor(result.type) }}
                               >
                                 {result.type}
@@ -325,13 +325,13 @@ export default function SearchPageClient() {
                                   {result.tags.slice(0, 3).map((tag, tagIndex) => (
                                     <span 
                                       key={tagIndex}
-                                      className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
+                                      className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border rounded-full"
                                     >
                                       {tag}
                                     </span>
                                   ))}
                                   {result.tags.length > 3 && (
-                                    <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
+                                    <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border rounded-full">
                                       +{result.tags.length - 3}
                                     </span>
                                   )}
@@ -361,13 +361,13 @@ export default function SearchPageClient() {
                     Try different keywords or browse our main sections:
                   </p>
                   <div className="flex flex-wrap gap-3 justify-center">
-                    <Link href="/guides" className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300">
+                    <Link href="/guides" className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl">
                       Astrology Guides
                     </Link>
-                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white">
+                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl">
                       Community Discussions
                     </Link>
-                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white">
+                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl">
                       FAQ
                     </Link>
                   </div>

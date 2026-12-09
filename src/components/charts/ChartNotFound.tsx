@@ -41,7 +41,7 @@ export default function ChartNotFound({ onNavigateHome }: ChartNotFoundProps) {
         <div className="flex justify-center">
           <button
             onClick={handleNavigateHome}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
           >
             Create Your Own Chart
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

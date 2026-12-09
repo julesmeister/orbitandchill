@@ -181,7 +181,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
   );
 
   const PatternCard = ({ pattern }: { pattern: AspectPattern }) => (
-    <div className="border border-separator-border p-4 bg-background-primary-default">
+    <div className="border border-separator-border p-4 bg-background-primary-default rounded-2xl">
       <div className="flex items-center justify-between mb-2">
         <div className="flex items-center">
           <span className=" font-bold text-lg mr-2">
@@ -228,7 +228,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
   );
 
   const AspectDetailPanel = ({ aspect, interpretation }: { aspect: AspectAnalysis; interpretation: AspectInterpretation }) => (
-    <div className="bg-background-primary-default border border-separator-border p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-4">
         <div className="flex items-center">
           <span 
@@ -313,7 +313,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
           <ColoredBox 
             backgroundColor={getAspectTypeStyle('harmonious').background} 
             textColor={getAspectTypeStyle('harmonious').text} 
-            className="mt-4 p-4 border border-separator-border"
+            className="mt-4 p-4 border border-separator-border rounded-2xl"
           >
             <div className="font-bold text-sm mb-2">Opportunities:</div>
             <ul className="text-sm space-y-1">
@@ -329,7 +329,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
           <ColoredBox 
             backgroundColor={getAspectTypeStyle('challenging').background} 
             textColor={getAspectTypeStyle('challenging').text} 
-            className="mt-4 p-4 border border-separator-border"
+            className="mt-4 p-4 border border-separator-border rounded-2xl"
           >
             <div className="font-bold text-sm mb-2">Warnings:</div>
             <ul className="text-sm space-y-1">
@@ -345,7 +345,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
           <ColoredBox
             backgroundColor={getAspectTypeStyle('neutral').background}
             textColor={getAspectTypeStyle('neutral').text}
-            className="mt-4 p-4 border border-separator-border"
+            className="mt-4 p-4 border border-separator-border rounded-2xl"
           >
             <div className="font-bold text-sm mb-2">⚡ Action Required</div>
             <div className="text-sm">This aspect rewards conscious effort and initiative to manifest its potential.</div>
@@ -399,7 +399,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               />
               <span>Filter Aspects</span>
               {hasActiveFilters && (
-                <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1.5 py-0.5 border border-separator-border">
+                <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1.5 py-0.5 border border-separator-border rounded-full">
                   {[selectedRelevance !== 'all' ? 1 : 0, selectedOutcome !== 'all' ? 1 : 0, selectedAspectType !== 'all' ? 1 : 0].filter(Boolean).length}
                 </span>
               )}
@@ -408,7 +408,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
             {hasActiveFilters && (
               <button
                 onClick={clearFilters}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border"
+                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-xl"
               >
                 <FontAwesomeIcon icon={faTimes} className="text-xs" />
                 Clear
@@ -421,7 +421,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
       {/* Collapsible Filter System - Only show for major aspects tab */}
       {activeSection === 'major' && showFilters && (
         <div className="animate-in slide-in-from-top-2 duration-200 mb-6">
-          <div className="bg-background-primary-default border border-separator-border p-4">
+          <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
             <div className="space-y-4">
               {/* Relevance Filter */}
               <div>
@@ -606,7 +606,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
         <div className="space-y-6">
           {/* Filter Summary - Show when filters are active */}
           {hasActiveFilters && (
-            <div className="bg-yellow-100 border border-separator-border p-4">
+            <div className="bg-yellow-100 border border-separator-border p-4 rounded-2xl">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className=" font-bold text-sm">Active Filters</h4>
@@ -616,17 +616,17 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 </div>
                 <div className="flex items-center gap-2">
                   {selectedRelevance !== 'all' && (
-                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border">
+                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border rounded-full">
                       {selectedRelevance} relevance
                     </span>
                   )}
                   {selectedOutcome !== 'all' && (
-                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border">
+                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border rounded-full">
                       {selectedOutcome} outcome
                     </span>
                   )}
                   {selectedAspectType !== 'all' && (
-                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border">
+                    <span className="px-2 py-1 text-xs bg-background-primary-default border border-separator-border rounded-full">
                       {selectedAspectType}
                     </span>
                   )}
@@ -641,7 +641,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
             </div>
           )}
 
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">
               Major Aspects in Chart 
               <span className="text-sm font-normal text-text-secondary ml-2">
@@ -655,7 +655,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 ))}
               </div>
             ) : (
-              <div className="text-center py-8 border border-separator-border bg-background-secondary-default">
+              <div className="text-center py-8 border border-separator-border bg-background-secondary-default rounded-xl">
                 <div className="w-12 h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
                   <FontAwesomeIcon icon={faFilter} className="text-text-white" />
                 </div>
@@ -663,7 +663,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 <p className=" text-sm text-text-tertiary mb-4">Try adjusting your filter criteria or clear all filters</p>
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors"
+                  className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
                 >
                   Clear All Filters
                 </button>
@@ -672,7 +672,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
           </div>
 
           {/* Aspect nature guide */}
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">Traditional Aspect Natures</h4>
             <div className="grid md:grid-cols-2 gap-4">
               {Object.entries(ASPECT_NATURES).map(([aspect, nature]) => {
@@ -680,7 +680,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 const bgColor = ASPECT_COLORS_DARK[aspect as keyof typeof ASPECT_COLORS_DARK] || '#374151';
                 
                 return (
-                  <div key={aspect} className="p-3 border border-separator-border" style={{ backgroundColor: bgColor }}>
+                  <div key={aspect} className="p-3 border border-separator-border rounded-xl" style={{ backgroundColor: bgColor }}>
                     <div className="flex items-center mb-2">
                       <span className="text-text-white text-lg mr-2">{getAspectSymbol(aspect)}</span>
                       <span className="font-bold text-text-white capitalize">{aspect}</span>
@@ -697,7 +697,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
 
       {activeSection === 'patterns' && (
         <div className="space-y-6">
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">Advanced Aspect Patterns</h4>
             {aspectAnalysis.patterns.length > 0 ? (
               <div className="grid md:grid-cols-2 gap-4">
@@ -715,7 +715,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
           </div>
 
           {/* Pattern explanations */}
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">Pattern Types Explained</h4>
             <div className="space-y-4">
               {[
@@ -736,7 +736,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
       )}
 
       {activeSection === 'context' && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">Question Context Analysis</h3>
           
           <div className="space-y-4">

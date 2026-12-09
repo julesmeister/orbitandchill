@@ -222,27 +222,27 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
   if (!isVisible) return null;
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
       <div className="flex justify-between items-center mb-4">
         <h3 className="text-lg font-semibold text-text-primary">Manage Categories</h3>
         <div className="flex gap-2">
           <button
             onClick={handleResetCategories}
-            className="bg-background-secondary-default text-text-primary px-3 py-2 text-sm font-medium hover:bg-background-tertiary-hover transition-colors duration-200 border border-separator-border"
+            className="bg-background-secondary-default text-text-primary px-3 py-2 text-sm font-medium hover:bg-background-tertiary-hover transition-colors duration-200 border border-separator-border rounded-xl"
             title="Reset to default categories"
           >
             Reset to Defaults
           </button>
           <button
             onClick={handleRecalculateUsage}
-            className="bg-[var(--color-brand-green)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-green)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border rounded-xl"
             title="Recalculate usage counts based on actual posts"
           >
             Fix Usage Counts
           </button>
           <button
             onClick={handleCleanupCategoryNames}
-            className="bg-[var(--color-brand-yellow)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-yellow)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border rounded-xl"
             title="Remove trailing numbers from category names"
           >
             Clean Names
@@ -258,7 +258,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
             placeholder="Add new category..."
-            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
@@ -269,7 +269,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           <button
             onClick={handleAddCategory}
             disabled={!newCategory.trim()}
-            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
           >
             Add
           </button>
@@ -304,13 +304,13 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
             {categories.map((category) => (
-              <div key={category.id} className="flex items-center gap-2 bg-background-secondary-default border border-separator-border p-2">
+              <div key={category.id} className="flex items-center gap-2 bg-background-secondary-default border border-separator-border p-2 rounded-xl">
                 {editingCategory?.id === category.id ? (
                   <input
                     type="text"
                     value={editingCategory.value}
                     onChange={(e) => setEditingCategory({id: category.id, value: e.target.value})}
-                    className="flex-1 px-2 py-1 border border-separator-border bg-background-primary-default text-text-primary text-sm focus:outline-none"
+                    className="flex-1 px-2 py-1 border border-separator-border bg-background-primary-default text-text-primary text-sm focus:outline-none rounded-full"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -353,7 +353,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 <div className="flex gap-1">
                   <button
                     onClick={() => setEditingCategory({id: category.id, value: category.name})}
-                    className="p-1 text-text-secondary hover:text-text-primary hover:bg-background-primary-hover border border-transparent hover:border-border-button-hover transition-all duration-200"
+                    className="p-1 text-text-secondary hover:text-text-primary hover:bg-background-primary-hover border border-transparent hover:border-border-button-hover transition-all duration-200 rounded-xl"
                     title="Edit category"
                     disabled={categoriesLoading}
                   >
@@ -365,7 +365,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                   {!category.isDefault && (
                     <button
                       onClick={() => handleDeleteCategory(category.id)}
-                      className="p-1 text-text-secondary hover:text-text-error-primary hover:bg-background-primary-hover border border-transparent hover:border-red-600 transition-all duration-200"
+                      className="p-1 text-text-secondary hover:text-text-error-primary hover:bg-background-primary-hover border border-transparent hover:border-red-600 transition-all duration-200 rounded-xl"
                       title="Delete category"
                       disabled={categoriesLoading}
                     >

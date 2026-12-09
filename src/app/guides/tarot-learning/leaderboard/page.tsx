@@ -223,7 +223,7 @@ export default function TarotLeaderboardPage() {
                 placeholder="Search players..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-separator-border font-inter focus:outline-none focus:ring-2 focus:ring-black"
+                className="pl-10 pr-4 py-2 border border-separator-border font-inter focus:outline-none focus:ring-2 focus:ring-black rounded-xl"
               />
               <svg className="w-4 h-4 absolute left-3 top-3 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
@@ -242,7 +242,7 @@ export default function TarotLeaderboardPage() {
           ) : (
             <>
               {/* Table Header */}
-              <div className="bg-background-secondary-default border border-separator-border p-4 font-bold text-sm grid grid-cols-7 gap-4">
+              <div className="bg-background-secondary-default border border-separator-border p-4 font-bold text-sm grid grid-cols-7 gap-4 rounded-2xl">
                 <div>Rank</div>
                 <div className="col-span-2">Player</div>
                 <div className="text-center">Score</div>
@@ -331,7 +331,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
                     >
                       Previous
                     </button>
@@ -355,7 +355,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
                     >
                       Next
                     </button>

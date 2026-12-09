@@ -17,7 +17,7 @@ interface EventStatsCardsProps {
 export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-tertiary mb-1">Total Events</p>
@@ -33,7 +33,7 @@ export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-tertiary mb-1">This Month</p>
@@ -49,7 +49,7 @@ export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-tertiary mb-1">Active Users</p>
@@ -65,7 +65,7 @@ export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-tertiary mb-1">Average Score</p>

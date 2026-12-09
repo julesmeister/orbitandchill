@@ -156,7 +156,7 @@ export default function HoraryChartDisplay({
           <div className="flex gap-3">
             <button
               onClick={handleDownload}
-              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium"
+              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium rounded-xl"
               title="Download Chart"
             >
               <span className="mr-2">💾</span>
@@ -165,7 +165,7 @@ export default function HoraryChartDisplay({
             {onShare && (
               <button
                 onClick={onShare}
-                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium"
+                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium rounded-xl"
                 title="Share Chart"
               >
                 <span className="mr-2">📤</span>
@@ -176,7 +176,7 @@ export default function HoraryChartDisplay({
         </div>
 
         {/* Question Display */}
-        <div className="border border-separator-border bg-background-secondary-default p-6 mb-6">
+        <div className="border border-separator-border bg-background-secondary-default p-6 mb-6 rounded-2xl">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-sm font-bold">Q</span>
@@ -189,7 +189,7 @@ export default function HoraryChartDisplay({
           {question.question.length > 150 && (
             <button
               onClick={() => setShowFullQuestion(!showFullQuestion)}
-              className="text-text-primary text-sm mt-3 hover:bg-accent-600 hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium"
+              className="text-text-primary text-sm mt-3 hover:bg-accent-600 hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium rounded-xl"
             >
               {showFullQuestion ? 'Show less' : 'Show more'}
             </button>
@@ -228,7 +228,7 @@ export default function HoraryChartDisplay({
 
             {/* Timing Card */}
             {question.timing && (
-              <div className="border border-separator-border bg-accent-50 p-6">
+              <div className="border border-separator-border bg-accent-50 p-6 rounded-2xl">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                     <span className="text-text-white text-sm">⏰</span>

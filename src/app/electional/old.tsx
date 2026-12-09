@@ -775,7 +775,7 @@ export default function EventsPage() {
 
                                 {/* Location Display - Under Buttons */}
                                 <div className="flex items-center gap-2 justify-end">
-                                    <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-background-secondary-default border border-separator-border text-xs">
+                                    <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-background-secondary-default border border-separator-border text-xs rounded-full">
                                         <span className="text-sm">
                                             {locationDisplay.source === 'current' ? '📍' :
                                                 locationDisplay.source === 'birth' ? '🏠' : '🏙️'}
@@ -811,7 +811,7 @@ export default function EventsPage() {
 
                         {/* Error Display - Subtle */}
                         {error && (
-                            <div className="mt-2 p-2 bg-background-tertiary-error border border-border-error-default">
+                            <div className="mt-2 p-2 bg-background-tertiary-error border border-border-error-default rounded-xl">
                                 <p className="text-text-error-primary text-xs">{error}</p>
                                 <button
                                     onClick={() => setError(null)}
@@ -840,7 +840,7 @@ export default function EventsPage() {
                         data-timing-options
                     >
                         <div>
-                            <div className="p-8 bg-background-primary-default border border-separator-border">
+                            <div className="p-8 bg-background-primary-default border border-separator-border rounded-2xl">
                                 <div className="flex items-center justify-between mb-6">
                                     <h3 className=" text-2xl font-bold text-text-primary">
                                         Select Your Priorities
@@ -884,7 +884,7 @@ export default function EventsPage() {
                                     </div>
 
                                     {selectedPriorities.length > 0 && (
-                                        <div className="bg-background-secondary-default p-3 border border-separator-border">
+                                        <div className="bg-background-secondary-default p-3 border border-separator-border rounded-xl">
                                             <p className="text-xs font-medium text-text-secondary mb-2">Selected priorities:</p>
                                             <div className="text-sm text-text-primary space-y-1">
                                                 {selectedPriorities.map(id => {
@@ -906,7 +906,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={handleGenerateOptimalTiming}
                                         disabled={selectedPriorities.length === 0 || isTimingGenerating}
-                                        className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
                                     >
                                         {isTimingGenerating ? (
                                             <>
@@ -924,7 +924,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={() => setShowTimingOptions(false)}
                                         disabled={isTimingGenerating}
-                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
                                     >
                                         Cancel
                                     </button>
@@ -942,7 +942,7 @@ export default function EventsPage() {
                         data-add-form
                     >
                         <div>
-                            <div className="p-8 bg-background-primary-default border border-separator-border">
+                            <div className="p-8 bg-background-primary-default border border-separator-border rounded-2xl">
                                 <div className="flex items-center justify-between mb-6">
                                     <h3 className=" text-2xl font-bold text-text-primary">
                                         Add Manual Event
@@ -967,7 +967,7 @@ export default function EventsPage() {
                                                 type="text"
                                                 value={newEvent.title}
                                                 onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                                                 placeholder="Enter event title..."
                                                 required
                                             />
@@ -980,7 +980,7 @@ export default function EventsPage() {
                                                 type="date"
                                                 value={newEvent.date}
                                                 onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                                                 required
                                             />
                                         </div>
@@ -995,7 +995,7 @@ export default function EventsPage() {
                                                 type="time"
                                                 value={newEvent.time}
                                                 onChange={(e) => setNewEvent({ ...newEvent, time: e.target.value })}
-                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                                             />
                                         </div>
                                         <div>
@@ -1006,7 +1006,7 @@ export default function EventsPage() {
                                                 type="text"
                                                 value={newEvent.description}
                                                 onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
                                                 placeholder="Brief description..."
                                             />
                                         </div>
@@ -1016,7 +1016,7 @@ export default function EventsPage() {
                                         <button
                                             type="submit"
                                             disabled={isAnalyzingEvent}
-                                            className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
                                         >
                                             {isAnalyzingEvent ? (
                                                 <>
@@ -1030,7 +1030,7 @@ export default function EventsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowAddForm(false)}
-                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                                         >
                                             Cancel
                                         </button>

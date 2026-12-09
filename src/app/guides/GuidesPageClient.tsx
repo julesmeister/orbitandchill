@@ -581,12 +581,12 @@ export default function GuidesPageClient() {
 
                       <div className="flex flex-wrap gap-2 mb-5">
                         {guide.topics.slice(0, 3).map(topic => (
-                          <span key={topic} className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border">
+                          <span key={topic} className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border rounded-full">
                             {topic}
                           </span>
                         ))}
                         {guide.topics.length > 3 && (
-                          <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
+                          <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border rounded-full">
                             +{guide.topics.length - 3}
                           </span>
                         )}

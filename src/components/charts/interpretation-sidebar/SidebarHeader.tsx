@@ -33,7 +33,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
           {isReorderMode && (
             <button
               onClick={onReset}
-              className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium border border-border-button-default bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
+              className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium border border-border-button-default bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
             >
               <ResetIcon />
               Reset

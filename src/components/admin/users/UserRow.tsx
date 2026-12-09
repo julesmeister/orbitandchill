@@ -121,7 +121,7 @@ export default function UserRow({
           <div className="flex items-center space-x-2">
             <button 
               onClick={() => onViewActivity(user.id)}
-              className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border"
+              className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
               title="View Activity Timeline"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -130,7 +130,7 @@ export default function UserRow({
             </button>
             <button 
               onClick={() => onEditUser(user)}
-              className="p-2 text-text-primary hover:bg-green-600 hover:text-text-white transition-colors border border-separator-border"
+              className="p-2 text-text-primary hover:bg-green-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
               title="Edit User"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -141,7 +141,7 @@ export default function UserRow({
             {useApiData && (
               <button 
                 onClick={() => onDeleteUser(user)}
-                className="p-2 text-text-primary hover:bg-red-600 hover:text-text-white transition-colors border border-separator-border"
+                className="p-2 text-text-primary hover:bg-red-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
                 title="Delete User Account"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">

@@ -82,7 +82,7 @@ export default function HoraryQuestionForm({
               
               {/* Information about time & location when custom time is selected */}
               {useCustomTime && (
-                <div className="mt-3 p-3 border border-black/30 bg-white/90">
+                <div className="mt-3 p-3 border border-black/30 bg-white/90 rounded-xl">
                   <div className="text-xs text-text-secondary space-y-1.5">
                     <div className="font-bold text-text-primary mb-1">Why Time & Location Matter</div>
                     <p>Horary requires the exact moment and place to calculate planetary positions. The cosmic snapshot at your question's birth reveals the answer.</p>
@@ -214,7 +214,7 @@ export default function HoraryQuestionForm({
             value={question}
             onChange={(e) => setQuestion(e.target.value)}
             placeholder="Type your specific question here..."
-            className="w-full h-40 px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-none"
+            className="w-full h-40 px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-none rounded-xl"
           />
           {question.length > 0 && (
             <div className="absolute bottom-3 right-3 text-xs text-text-tertiary">

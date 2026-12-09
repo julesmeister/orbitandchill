@@ -172,18 +172,18 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 {hasActiveFilters && (
                   <div className="flex items-center gap-1">
                     <span className="text-xs">•</span>
-                    <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1 sm:px-1.5 py-0.5 border border-separator-border">
+                    <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1 sm:px-1.5 py-0.5 border border-separator-border rounded-full">
                       {[selectedCategory !== 'all' ? 1 : 0, selectedType !== 'all' ? 1 : 0].filter(Boolean).length}
                     </span>
                   </div>
                 )}
               </button>
             ) : (
-              <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-separator-border bg-background-secondary-default text-text-tertiary">
+              <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-separator-border bg-background-secondary-default text-text-tertiary rounded-xl">
                 <FontAwesomeIcon icon={faLock} className="text-xs sm:text-sm" />
                 <span className="hidden sm:inline">Premium Filtering</span>
                 <span className="sm:hidden">Premium</span>
-                <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-text-primary font-bold border border-separator-border">
+                <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-text-primary font-bold border border-separator-border rounded-full">
                   💎
                 </span>
               </div>
@@ -192,7 +192,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
             {aspectFilteringEnabled && hasActiveFilters && (
               <button
                 onClick={clearAspectFilters}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border"
+                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-full"
               >
                 <FontAwesomeIcon icon={faTimes} className="text-xs" />
                 <span className="hidden sm:inline">Clear</span>

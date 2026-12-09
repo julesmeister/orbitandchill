@@ -86,7 +86,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
           if (!info) return null;
 
           return (
-            <div key={point.name} className="border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors">
+            <div key={point.name} className="border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors rounded-2xl">
               <div className="flex items-start gap-3">
                 <div className="flex-shrink-0">
                   <div className="w-10 h-10 bg-text-primary border border-separator-border flex items-center justify-center">
@@ -118,7 +118,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
                     </p>
                     
                     {/* Dynamic interpretation based on sign */}
-                    <div className="mt-3 p-3 bg-text-primary border border-separator-border text-text-white">
+                    <div className="mt-3 p-3 bg-text-primary border border-separator-border text-text-white rounded-xl">
                       <p className=" text-sm leading-relaxed">
                         <strong>{displayNames[point.name] || point.name} in {capitalizeFirst(point.sign)}:</strong>
                       </p>
@@ -135,7 +135,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
       </div>
 
       <div className="px-3 sm:px-6 pb-3 sm:pb-6">
-        <div className="bg-background-primary-default border border-separator-border p-3">
+        <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
           <p className=" text-xs sm:text-sm text-text-primary">
             <strong>💡 Note:</strong> These celestial points provide additional layers of meaning to your chart. 
             While not planets themselves, they represent important mathematical points and calculated positions 

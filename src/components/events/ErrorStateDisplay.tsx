@@ -82,7 +82,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
           <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
             <Link
               href="/settings"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
@@ -92,7 +92,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
 
             <Link
               href="/events"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M19 3h-1V1h-2v2H8V1H6v2H5c-1.11 0-1.99.9-1.99 2L3 19c0 1.1.89 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm0 16H5V8h14v11zM7 10h5v5H7z" />
@@ -115,7 +115,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Step 1 */}
-            <div className="p-6 bg-background-primary-default border border-separator-border">
+            <div className="p-6 bg-background-primary-default border border-separator-border rounded-2xl">
               <div className="w-12 h-12 bg-text-primary text-text-white flex items-center justify-center mb-4">
                 <span className=" font-bold text-lg">1</span>
               </div>
@@ -128,7 +128,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
             </div>
 
             {/* Step 2 */}
-            <div className="p-6 bg-background-primary-default border border-separator-border">
+            <div className="p-6 bg-background-primary-default border border-separator-border rounded-2xl">
               <div className="w-12 h-12 bg-text-primary text-text-white flex items-center justify-center mb-4">
                 <span className=" font-bold text-lg">2</span>
               </div>
@@ -141,7 +141,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
             </div>
 
             {/* Step 3 */}
-            <div className="p-6 bg-background-primary-default border border-separator-border">
+            <div className="p-6 bg-background-primary-default border border-separator-border rounded-2xl">
               <div className="w-12 h-12 bg-text-primary text-text-white flex items-center justify-center mb-4">
                 <span className=" font-bold text-lg">3</span>
               </div>

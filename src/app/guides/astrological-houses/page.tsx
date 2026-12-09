@@ -95,18 +95,18 @@ export default function AstrologicalHousesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The House Wheel: A Natural Progression</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Houses 1-4: Personal Foundation</h4>
                   <p className="text-text-primary text-sm">Your identity, values, communication, and roots form the foundation of who you are.</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Houses 5-8: Social Expression</h4>
                   <p className="text-text-primary text-sm">Creative expression, relationships, and shared resources expand your world.</p>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Houses 9-12: Universal Connection</h4>
                   <p className="text-text-primary text-sm">Higher learning, purpose, and spiritual transcendence complete the journey.</p>
                 </div>
@@ -409,10 +409,10 @@ export default function AstrologicalHousesGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">House Emphasis Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Angular Houses (1, 4, 7, 10)</h4>
                   <p className="text-text-primary text-sm mb-2">Action-oriented, cardinal energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -422,7 +422,7 @@ export default function AstrologicalHousesGuidePage() {
                     <li>• Prominent in their fields</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Succedent Houses (2, 5, 8, 11)</h4>
                   <p className="text-text-primary text-sm mb-2">Resource-building, fixed energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -432,7 +432,7 @@ export default function AstrologicalHousesGuidePage() {
                     <li>• Practical approach to life</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Cadent Houses (3, 6, 9, 12)</h4>
                   <p className="text-text-primary text-sm mb-2">Learning-oriented, mutable energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -442,7 +442,7 @@ export default function AstrologicalHousesGuidePage() {
                     <li>• Bridge different worlds</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Stelliums (3+ planets in one house)</h4>
                   <p className="text-text-primary text-sm mb-2">Concentrated life focus</p>
                   <ul className="text-text-primary text-sm space-y-1">

@@ -147,7 +147,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                 <p className=" text-xl text-text-secondary mb-2">Arcana {arcanaNumber}: {arcana.name}</p>
                 {aspectType && (
                   <div
-                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-text-primary border border-separator-border"
+                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-text-primary border border-separator-border rounded-xl"
                     style={{
                       backgroundColor: '#fffbed' // Synapsas light yellow
                     }}
@@ -181,7 +181,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Overview & Strengths */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border border-separator-border"
+                      className="p-6 border border-separator-border rounded-2xl"
                       style={{
                         backgroundColor: '#91e4ff' // Synapsas blue
                       }}
@@ -193,7 +193,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                     </div>
 
                     <div
-                      className="p-6 border border-separator-border"
+                      className="p-6 border border-separator-border rounded-2xl"
                       style={{
                         backgroundColor: '#1bff6f' // Synapsas green
                       }}
@@ -208,7 +208,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Challenges & Guidance */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border border-separator-border"
+                      className="p-6 border border-separator-border rounded-2xl"
                       style={{
                         backgroundColor: 'var(--color-brand-yellow)' // Synapsas yellow
                       }}
@@ -220,7 +220,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                     </div>
 
                     <div
-                      className="p-6 border border-separator-border"
+                      className="p-6 border border-separator-border rounded-2xl"
                       style={{
                         backgroundColor: '#fccbf2' // Synapsas purple
                       }}
@@ -238,7 +238,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
             {/* No Matrix Interpretation Available */}
             {!matrixInterpretation && aspectType === null && (
               <div
-                className="p-6 border border-separator-border"
+                className="p-6 border border-separator-border rounded-2xl"
                 style={{
                   backgroundColor: '#e7fff6' // Synapsas light green
                 }}

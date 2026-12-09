@@ -150,7 +150,7 @@ export default function AstrologicalEvents() {
         {/* Secondary Type Filter Tabs */}
         {!isLoading && Object.keys(eventsByType).length > 0 && (
           <div className="mb-8">
-            <div className="bg-background-primary-default border border-separator-border p-4">
+            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
               <div className="flex items-center gap-2 mb-3">
                 <div className="w-1.5 h-1.5 bg-text-primary"></div>
                 <span className=" text-sm font-medium text-text-primary">Filter by Event Type</span>
@@ -250,7 +250,7 @@ export default function AstrologicalEvents() {
 
           {/* Calendar View Tab */}
           {!isLoading && activeTab === 'calendar' && (
-            <div className="border border-separator-border bg-background-primary-default p-8">
+            <div className="border border-separator-border bg-background-primary-default p-8 rounded-2xl">
               <div className="space-y-6">
                 <h3 className=" text-2xl font-bold text-text-primary mb-6">
                   Next 30 Days
@@ -352,7 +352,7 @@ export default function AstrologicalEvents() {
 
         {/* Real-Time Cosmic Weather Report */}
         {!isLoading && (
-          <div className="mt-12 border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-8">
+          <div className="mt-12 border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-8 rounded-2xl">
             <h3 className=" text-2xl font-bold text-text-primary mb-4">
               🌌 Real-Time Cosmic Weather
             </h3>

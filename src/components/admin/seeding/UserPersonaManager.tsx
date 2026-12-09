@@ -63,7 +63,7 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
         <div className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {SEED_PERSONA_TEMPLATES.map(user => (
-              <div key={user.id} className="border border-border-button-default p-3">
+              <div key={user.id} className="border border-border-button-default p-3 rounded-xl">
                 <label className="flex items-start space-x-3 cursor-pointer">
                   <input
                     type="checkbox"

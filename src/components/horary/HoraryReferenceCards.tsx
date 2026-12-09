@@ -10,7 +10,7 @@ export default function HoraryReferenceCards() {
         <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-0">
 
           {/* Chart Validity */}
-          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: '#4ade80' }}>
+          <div className="border-r border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: '#4ade80' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">✓</span>
@@ -38,7 +38,7 @@ export default function HoraryReferenceCards() {
           </div>
 
           {/* Moon Conditions */}
-          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+          <div className="border-r border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">☽</span>
@@ -66,7 +66,7 @@ export default function HoraryReferenceCards() {
           </div>
 
           {/* Aspects */}
-          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+          <div className="border-r border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">⚹</span>
@@ -172,7 +172,7 @@ export default function HoraryReferenceCards() {
 
       {/* Information Notice */}
       <div className="text-center">
-        <div className="border border-separator-border bg-background-primary-default p-6">
+        <div className="border border-separator-border bg-background-primary-default p-6 rounded-2xl">
           <div className="flex items-center justify-center">
             <div className="w-3 h-3 bg-text-primary rounded-full mr-3"></div>
             <span className=" font-bold text-text-primary">

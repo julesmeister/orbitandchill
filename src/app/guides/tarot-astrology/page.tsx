@@ -95,10 +95,10 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Historical Connections</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Golden Dawn System</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Established in late 1800s</li>
@@ -107,7 +107,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• Influenced Rider-Waite-Smith deck</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Modern Integration</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Most tarot decks include astrological symbols</li>
@@ -194,10 +194,10 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Astrological Influences</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Sign Energy in Readings</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Cardinal signs (Emperor, Chariot, Justice, Devil): Initiation</li>
@@ -206,7 +206,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• Look for elemental patterns in spreads</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Timing with Planets</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Mercury cards: Days to weeks</li>
@@ -308,12 +308,12 @@ export default function TarotAstrologyGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Decan Correspondences</h3>
               <div className="space-y-4">
                 <p className="text-text-primary text-sm mb-4">Each numbered Minor Arcana card (2-10) corresponds to a 10-degree segment (decan) of the zodiac:</p>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                     <h4 className=" font-bold text-text-primary mb-2">Example: Wands Decans</h4>
                     <ul className="text-text-primary text-sm space-y-1">
                       <li>• 2 of Wands: Mars in Aries (0-10° Aries)</li>
@@ -322,7 +322,7 @@ export default function TarotAstrologyGuidePage() {
                       <li>• 5 of Wands: Saturn in Leo (0-10° Leo)</li>
                     </ul>
                   </div>
-                  <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                     <h4 className=" font-bold text-text-primary mb-2">Using Decans in Reading</h4>
                     <ul className="text-text-primary text-sm space-y-1">
                       <li>• Pinpoint timing of events</li>
@@ -381,10 +381,10 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Court Cards Astrologically</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Identifying People</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Check querent's birth chart for matches</li>
@@ -393,7 +393,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• Pages represent new elemental energy</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Personality Aspects</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Kings: Mature masculine/yang expression</li>
@@ -405,10 +405,10 @@ export default function TarotAstrologyGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Court Card Modalities</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Cardinal Courts</h4>
                   <p className="text-text-primary text-sm mb-2">Initiating energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -418,7 +418,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• Queen of Pentacles (Capricorn)</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Fixed Courts</h4>
                   <p className="text-text-primary text-sm mb-2">Stabilizing energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -428,7 +428,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• King of Swords (Aquarius)</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Mutable Courts</h4>
                   <p className="text-text-primary text-sm mb-2">Adapting energy</p>
                   <ul className="text-text-primary text-sm space-y-1">
@@ -487,10 +487,10 @@ export default function TarotAstrologyGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Astrological Tarot Spreads</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">12-House Spread</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Draw one card for each astrological house</li>
@@ -499,7 +499,7 @@ export default function TarotAstrologyGuidePage() {
                     <li>• Combines natal house meanings with tarot</li>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <h4 className=" font-bold text-text-primary mb-2">Elemental Cross Spread</h4>
                   <ul className="text-text-primary text-sm space-y-1">
                     <li>• Position 1: Fire (Spirit/Inspiration)</li>
@@ -512,9 +512,9 @@ export default function TarotAstrologyGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="border border-separator-border p-8 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Sample Integrated Reading</h3>
-              <div className="bg-background-primary-default border border-separator-border p-6">
+              <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
                 <div className="space-y-4">
                   <div className="border-b border-separator-border pb-2">
                     <h5 className=" font-bold text-text-primary">Question: Career Direction</h5>

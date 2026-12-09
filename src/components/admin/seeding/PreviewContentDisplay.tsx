@@ -85,7 +85,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
               itemKeys: Object.keys(item)
             });
             return (
-              <div key={index} className="border border-border-error-default bg-background-tertiary-error p-4">
+              <div key={index} className="border border-border-error-default bg-background-tertiary-error p-4 rounded-2xl">
                 <p className="text-text-error-primary">Error: Discussion {index + 1} is missing required data.</p>
                 <p className="text-sm text-text-error-primary">Missing: {!item.transformedTitle ? 'title' : ''} {!item.transformedContent ? 'content' : ''}</p>
               </div>

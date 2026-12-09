@@ -73,7 +73,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
   return (
     <aside className="space-y-8">
       {/* Search Box */}
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <h3 className="text-lg font-bold mb-4 flex items-center">
           <Search className="w-5 h-5 mr-2" />
           Search Posts
@@ -91,7 +91,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       </div>
 
       {/* Categories */}
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <h3 className="text-lg font-bold mb-4">Categories</h3>
         <ul className="space-y-2">
           {categories.map((category) => (
@@ -115,7 +115,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       </div>
 
       {/* Popular Tags */}
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <h3 className="text-lg font-bold mb-4 flex items-center">
           <Tag className="w-5 h-5 mr-2" />
           Popular Tags
@@ -139,7 +139,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
       {/* Popular Posts */}
       {popularPosts.length > 0 && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className="text-lg font-bold mb-4 flex items-center">
             <TrendingUp className="w-5 h-5 mr-2" />
             Popular Posts
@@ -169,7 +169,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
       {/* Recent Posts */}
       {recentPosts.length > 0 && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className="text-lg font-bold mb-4 flex items-center">
             <Calendar className="w-5 h-5 mr-2" />
             Recent Posts

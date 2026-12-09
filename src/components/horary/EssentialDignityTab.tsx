@@ -307,14 +307,14 @@ export default function EssentialDignityTab({
     const dispositor = getDispositor(dignity.sign);
 
     return (
-      <div className="bg-background-primary-default border border-separator-border p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center">
             <h3 className=" font-bold text-2xl mr-4">
               {planet}
             </h3>
             <div
-              className="px-3 py-1 border border-separator-border"
+              className="px-3 py-1 border border-separator-border rounded-xl"
               style={getStrengthAssessmentStyle(strengthInfo.label)}
             >
               {strengthInfo.label}
@@ -550,7 +550,7 @@ export default function EssentialDignityTab({
 
     return (
       <div className="space-y-6">
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">
             Almuten Calculator
           </h3>
@@ -586,7 +586,7 @@ export default function EssentialDignityTab({
                 onChange={(e) =>
                   setAlmutenDegree(parseFloat(e.target.value) || 0)
                 }
-                className="w-full px-3 py-3 border border-border-button-default focus:outline-none focus:border-gray-500 font-medium text-base"
+                className="w-full px-3 py-3 border border-border-button-default focus:outline-none focus:border-gray-500 font-medium text-base rounded-xl"
                 style={{ borderRadius: 0 }}
               />
             </div>
@@ -688,7 +688,7 @@ export default function EssentialDignityTab({
           </ColoredBox>
 
           {/* Strength ranking */}
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h4 className=" font-bold mb-4">
               Planetary Strength Ranking
             </h4>
@@ -734,7 +734,7 @@ export default function EssentialDignityTab({
 
       {activeSection === "analysis" && (
         <div className="space-y-6">
-          <div className="bg-background-primary-default border border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
             <h3 className=" font-bold text-xl mb-4">
               Detailed Dignity Analysis
             </h3>
@@ -800,7 +800,7 @@ export default function EssentialDignityTab({
                 return (
                   <div
                     key={dignity.planet}
-                    className="border border-separator-border p-4"
+                    className="border border-separator-border p-4 rounded-2xl"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center">
@@ -831,7 +831,7 @@ export default function EssentialDignityTab({
       {activeSection === "almuten" && <AlmutenSection />}
 
       {activeSection === "context" && (
-        <div className="bg-background-primary-default border border-separator-border p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">
             Contextual Interpretation
           </h3>

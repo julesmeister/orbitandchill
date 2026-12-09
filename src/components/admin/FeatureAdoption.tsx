@@ -13,7 +13,7 @@ interface FeatureAdoptionProps {
 
 export default function FeatureAdoption({ analytics }: FeatureAdoptionProps) {
   return (
-    <div className="bg-background-primary-default border border-separator-border p-8">
+    <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
       <h3 className=" text-lg font-bold text-text-primary mb-4">Feature Adoption</h3>
       <div className="space-y-4">
         <div className="flex items-center justify-between">

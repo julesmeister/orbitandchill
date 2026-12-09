@@ -109,7 +109,7 @@ export default function ConfirmationToast({
           <div className="flex items-center justify-end gap-3">
             <button
               onClick={onCancel}
-              className="px-4 py-2 text-sm font-medium text-text-secondary bg-background-secondary-default border border-border-button-default hover:bg-background-tertiary-hover transition-colors duration-200"
+              className="px-4 py-2 text-sm font-medium text-text-secondary bg-background-secondary-default border border-border-button-default hover:bg-background-tertiary-hover transition-colors duration-200 rounded-xl"
             >
               {cancelText}
             </button>

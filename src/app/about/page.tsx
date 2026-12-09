@@ -119,7 +119,7 @@ export default function AboutPage() {
         {/* Technology Section */}
         <FullWidthSection className="py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            <div className="bg-background-primary-default border border-separator-border p-8">
+            <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
               <h2 className=" text-2xl font-bold text-text-primary mb-6">Powered by Astronomy-Engine</h2>
               <p className=" text-text-secondary mb-4">
                 Our calculations are powered by astronomy-engine, a modern MIT-licensed library 
@@ -142,13 +142,13 @@ export default function AboutPage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link 
                   href="/" 
-                  className="flex-1 bg-accent-600 text-text-white text-center py-4 px-8 border border-separator-border font-semibold transition-all duration-300"
+                  className="flex-1 bg-accent-600 text-text-white text-center py-4 px-8 border border-separator-border font-semibold transition-all duration-300 rounded-xl"
                 >
                   Generate Your Chart
                 </Link>
                 <Link 
                   href="/discussions" 
-                  className="flex-1 bg-transparent text-text-primary text-center py-4 px-8 border border-separator-border font-semibold transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                  className="flex-1 bg-transparent text-text-primary text-center py-4 px-8 border border-separator-border font-semibold transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                 >
                   Join Community
                 </Link>

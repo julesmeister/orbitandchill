@@ -81,13 +81,13 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
           <div className="flex items-center gap-3">
             <button
               onClick={resetToDefaults}
-              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-background-secondary-hover"
+              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-background-secondary-hover rounded-xl"
             >
               Reset to Defaults
             </button>
             <button
               onClick={saveChanges}
-              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
+              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
             >
               Save Changes
             </button>

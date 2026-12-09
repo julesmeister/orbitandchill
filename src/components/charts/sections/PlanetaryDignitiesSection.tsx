@@ -88,7 +88,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     <span>{dignityBadge.label}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border rounded-full">
                     <span>✓</span>
                     <span>Neutral</span>
                   </span>
@@ -116,7 +116,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     'from-purple-400 to-pink-500'
                   );
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -167,7 +167,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                         <span>{dignityBadge.label}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border rounded-full">
                         <span>✓</span>
                         <span>Neutral</span>
                       </span>
@@ -209,7 +209,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm">
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
               style={{ backgroundColor: '#4ade80' }}
             >
               <span>👑</span>
@@ -219,7 +219,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
               style={{ backgroundColor: 'var(--color-brand-lavender)' }}
             >
               <span>⚡</span>
@@ -229,7 +229,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
               style={{ backgroundColor: '#fffbed' }}
             >
               <span>⚠️</span>
@@ -239,7 +239,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
               style={{ backgroundColor: 'var(--color-brand-pink)' }}
             >
               <span>📉</span>
