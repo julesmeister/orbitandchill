@@ -1,27 +1,43 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState, useEffect } from 'react';
-import { useUserStore } from '@/store/userStore';
-import { useNotifications } from '@/hooks/useNotifications';
-import { ConnectionStatus } from '@/components/ui/ConnectionStatus';
-import { useRealtimeNotifications } from '@/hooks/useRealtimeNotifications';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import React, { useState, useEffect } from "react";
+import { RiCheckLine } from "@remixicon/react";
+import { useUserStore } from "@/store/userStore";
+import { useNotifications } from "@/hooks/useNotifications";
+import { ConnectionStatus } from "@/components/ui/ConnectionStatus";
+import { useRealtimeNotifications } from "@/hooks/useRealtimeNotifications";
+import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { Button } from "@/components/base/buttons/button";
+import { Skeleton } from "@/components/base/skeleton/skeleton";
+import { Switch } from "@/components/base/switch/switch";
+import { cx } from "@/utils/cx";
 
 interface NotificationPreferencesProps {
   className?: string;
 }
 
+const DIGEST_OPTIONS = [
+  { value: "daily", label: "Daily" },
+  { value: "weekly", label: "Weekly" },
+  { value: "never", label: "Never" },
+];
+
+const timeInputClass =
+  "h-10 rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-regular text-text-primary shadow-xs outline-none focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring";
+
+type ChannelKey = "socialNotifications" | "systemNotifications" | "reminderNotifications";
+
 /**
  * Notification preferences and settings component
  */
-export const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({
-  className = ''
-}) => {
+export const NotificationPreferences: React.FC<NotificationPreferencesProps> = ({ className = "" }) => {
   const { user } = useUserStore();
   const { preferences, isLoadingPreferences, updatePreferences } = useNotifications();
   const { connectionStatus, lastHeartbeat, connect, disconnect, isConnected } = useRealtimeNotifications({
     userId: user?.id,
-    autoConnect: false
+    autoConnect: false,
   });
-  
+
   const [localPreferences, setLocalPreferences] = useState(preferences);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -31,7 +47,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
   }, [preferences]);
 
   const handlePreferenceChange = (key: string, value: any) => {
-    setLocalPreferences(prev => prev ? { ...prev, [key]: value } : null);
+    setLocalPreferences((prev) => (prev ? { ...prev, [key]: value } : null));
   };
 
   const handleSave = async () => {
@@ -47,7 +63,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         setTimeout(() => setSaveSuccess(false), 3000);
       }
     } catch (error) {
-      console.error('Failed to save preferences:', error);
+      console.error("Failed to save preferences:", error);
     } finally {
       setIsSaving(false);
     }
@@ -61,16 +77,16 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
     }
   };
 
+  const card = cx("rounded-2xl border border-border-button-default bg-background-primary-default p-6 shadow-xs", className);
+
   if (isLoadingPreferences) {
     return (
-      <div className={`p-6 bg-background-primary-default rounded-lg border ${className}`}>
-        <div className="animate-pulse">
-          <div className="h-6 bg-background-tertiary-default rounded w-1/3 mb-4"></div>
-          <div className="space-y-3">
-            {[1, 2, 3, 4].map(i => (
-              <div key={i} className="h-4 bg-background-tertiary-default rounded w-full"></div>
-            ))}
-          </div>
+      <div className={card} aria-busy="true">
+        <Skeleton className="mb-4 h-6 w-1/3" />
+        <div className="space-y-3">
+          {[1, 2, 3, 4].map((i) => (
+            <Skeleton key={i} className="h-4 w-full" />
+          ))}
         </div>
       </div>
     );
@@ -78,206 +94,130 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
 
   if (!localPreferences) {
     return (
-      <div className={`p-6 bg-background-primary-default rounded-lg border ${className}`}>
-        <h3 className="text-lg font-semibold text-text-primary mb-2">Notification Preferences</h3>
-        <p className="text-text-secondary">Unable to load notification preferences.</p>
+      <div className={card}>
+        <h3 className="mb-2 text-title-3-semibold text-text-primary">Notification Preferences</h3>
+        <p className="text-body-regular text-text-secondary">Unable to load notification preferences.</p>
       </div>
     );
   }
 
+  const channelOn = (key: ChannelKey) => localPreferences[key]?.in_app !== false;
+  const setChannel = (key: ChannelKey, selected: boolean) => {
+    handlePreferenceChange(key, { ...localPreferences[key], in_app: selected });
+  };
+
   return (
-    <div className={`p-6 bg-background-primary-default rounded-lg border ${className}`}>
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-text-primary">Notification Preferences</h3>
-        <ConnectionStatus 
-          status={connectionStatus}
-          lastHeartbeat={lastHeartbeat}
-          showText={false}
-        />
+    <div className={card}>
+      <div className="mb-6 flex items-center justify-between">
+        <h3 className="text-title-3-semibold text-text-primary">Notification Preferences</h3>
+        <ConnectionStatus status={connectionStatus} lastHeartbeat={lastHeartbeat} showText={false} />
       </div>
 
       <div className="space-y-6">
         {/* Real-time Notifications */}
-        <div className="bg-accent-50 p-4 rounded-lg">
-          <div className="flex items-center justify-between mb-2">
+        <div className="rounded-xl bg-accent-50 p-4">
+          <div className="mb-2 flex items-center justify-between gap-3">
             <div>
-              <h4 className="font-medium text-text-primary">Real-time Notifications</h4>
-              <p className="text-sm text-accent-700">Get instant notifications without page refresh</p>
+              <h4 className="text-body-semibold text-text-primary">Real-time Notifications</h4>
+              <p className="text-body-2-regular text-text-secondary">Get instant notifications without page refresh</p>
             </div>
-            <button
-              onClick={handleRealtimeToggle}
-              className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
-                isConnected
-                  ? 'bg-accent-600 text-text-white hover:bg-accent-700'
-                  : 'bg-background-tertiary-default text-text-secondary hover:bg-background-tertiary-hover'
-              }`}
-            >
-              {isConnected ? 'Connected' : 'Connect'}
-            </button>
+            <Button size="small" variant={isConnected ? "primary" : "secondary"} onClick={handleRealtimeToggle}>
+              {isConnected ? "Connected" : "Connect"}
+            </Button>
           </div>
-          
-          <ConnectionStatus 
-            status={connectionStatus}
-            lastHeartbeat={lastHeartbeat}
-            showText={true}
-          />
+          <ConnectionStatus status={connectionStatus} lastHeartbeat={lastHeartbeat} showText={true} />
         </div>
 
         {/* Email Notifications */}
         <div>
-          <h4 className="font-medium text-text-primary mb-3">Email Notifications</h4>
+          <h4 className="mb-3 text-body-semibold text-text-primary">Email Notifications</h4>
           <div className="space-y-3">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.enableEmail || false}
-                onChange={(e) => handlePreferenceChange('enableEmail', e.target.checked)}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Enable email notifications</span>
-            </label>
-            
-            <label className="flex items-center ml-6">
-              <input
-                type="checkbox"
-                checked={localPreferences.dailyDigest || false}
-                onChange={(e) => handlePreferenceChange('dailyDigest', e.target.checked)}
-                disabled={!localPreferences.enableEmail}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring disabled:opacity-50"
-              />
-              <span className="ml-2 text-text-secondary">Daily email digest</span>
-            </label>
+            <Switch size="sm" isSelected={localPreferences.enableEmail || false} onChange={(selected) => handlePreferenceChange("enableEmail", selected)}>
+              Enable email notifications
+            </Switch>
+            <div className="ms-6">
+              <Switch size="sm" isSelected={localPreferences.dailyDigest || false} isDisabled={!localPreferences.enableEmail} onChange={(selected) => handlePreferenceChange("dailyDigest", selected)}>
+                Daily email digest
+              </Switch>
+            </div>
           </div>
         </div>
 
         {/* Push Notifications */}
         <div>
-          <h4 className="font-medium text-text-primary mb-3">Browser Notifications</h4>
+          <h4 className="mb-3 text-body-semibold text-text-primary">Browser Notifications</h4>
           <div className="space-y-3">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.enablePush || false}
-                onChange={(e) => handlePreferenceChange('enablePush', e.target.checked)}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Show browser notifications</span>
-            </label>
-            
-            <label className="flex items-center ml-6">
-              <input
-                type="checkbox"
-                checked={localPreferences.enableInApp || false}
-                onChange={(e) => handlePreferenceChange('enableInApp', e.target.checked)}
-                disabled={!localPreferences.enablePush}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring disabled:opacity-50"
-              />
-              <span className="ml-2 text-text-secondary">Play notification sound</span>
-            </label>
+            <Switch size="sm" isSelected={localPreferences.enablePush || false} onChange={(selected) => handlePreferenceChange("enablePush", selected)}>
+              Show browser notifications
+            </Switch>
+            <div className="ms-6">
+              <Switch size="sm" isSelected={localPreferences.enableInApp || false} isDisabled={!localPreferences.enablePush} onChange={(selected) => handlePreferenceChange("enableInApp", selected)}>
+                Play notification sound
+              </Switch>
+            </div>
           </div>
         </div>
 
         {/* Notification Types */}
         <div>
-          <h4 className="font-medium text-text-primary mb-3">Notification Types</h4>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.socialNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('socialNotifications', { ...localPreferences.socialNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Discussion replies</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.socialNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('socialNotifications', { ...localPreferences.socialNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Likes and reactions</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.socialNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('socialNotifications', { ...localPreferences.socialNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">@Mentions</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.systemNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('systemNotifications', { ...localPreferences.systemNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">System announcements</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.socialNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('socialNotifications', { ...localPreferences.socialNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Chart comments</span>
-            </label>
-            
-            <label className="flex items-center">
-              <input
-                type="checkbox"
-                checked={localPreferences.reminderNotifications?.in_app !== false}
-                onChange={(e) => handlePreferenceChange('reminderNotifications', { ...localPreferences.reminderNotifications, in_app: e.target.checked })}
-                className="rounded border-border-button-default text-accent-600 focus:ring-border-focus-ring"
-              />
-              <span className="ml-2 text-text-secondary">Event reminders</span>
-            </label>
+          <h4 className="mb-3 text-body-semibold text-text-primary">Notification Types</h4>
+          <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
+            <Switch size="sm" isSelected={channelOn("socialNotifications")} onChange={(selected) => setChannel("socialNotifications", selected)}>
+              Discussion replies
+            </Switch>
+            <Switch size="sm" isSelected={channelOn("socialNotifications")} onChange={(selected) => setChannel("socialNotifications", selected)}>
+              Likes and reactions
+            </Switch>
+            <Switch size="sm" isSelected={channelOn("socialNotifications")} onChange={(selected) => setChannel("socialNotifications", selected)}>
+              @Mentions
+            </Switch>
+            <Switch size="sm" isSelected={channelOn("systemNotifications")} onChange={(selected) => setChannel("systemNotifications", selected)}>
+              System announcements
+            </Switch>
+            <Switch size="sm" isSelected={channelOn("socialNotifications")} onChange={(selected) => setChannel("socialNotifications", selected)}>
+              Chart comments
+            </Switch>
+            <Switch size="sm" isSelected={channelOn("reminderNotifications")} onChange={(selected) => setChannel("reminderNotifications", selected)}>
+              Event reminders
+            </Switch>
           </div>
         </div>
 
         {/* Frequency Settings */}
         <div>
-          <h4 className="font-medium text-text-primary mb-3">Notification Frequency</h4>
-          <div className="space-y-3">
+          <h4 className="mb-3 text-body-semibold text-text-primary">Notification Frequency</h4>
+          <div className="space-y-4">
             <div>
-              <label className="block text-sm text-text-secondary mb-1">Digest frequency</label>
-              <select
-                value={localPreferences.weeklyDigest ? 'weekly' : (localPreferences.dailyDigest ? 'daily' : 'never')}
-                onChange={(e) => {
-                  handlePreferenceChange('dailyDigest', e.target.value === 'daily');
-                  handlePreferenceChange('weeklyDigest', e.target.value === 'weekly');
+              <span className="mb-1 block text-body-2-regular text-text-secondary">Digest frequency</span>
+              <AdminDropdown
+                options={DIGEST_OPTIONS}
+                value={localPreferences.weeklyDigest ? "weekly" : localPreferences.dailyDigest ? "daily" : "never"}
+                placeholder="Digest frequency"
+                className="w-full"
+                onChange={(value) => {
+                  handlePreferenceChange("dailyDigest", value === "daily");
+                  handlePreferenceChange("weeklyDigest", value === "weekly");
                 }}
-                className="block w-full px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
-              >
-                <option value="daily">Daily</option>
-                <option value="weekly">Weekly</option>
-                <option value="never">Never</option>
-              </select>
+              />
             </div>
-            
+
             <div>
-              <label className="block text-sm text-text-secondary mb-1">Quiet hours (no notifications)</label>
-              <div className="flex items-center space-x-2">
+              <span className="mb-1 block text-body-2-regular text-text-secondary">Quiet hours (no notifications)</span>
+              <div className="flex items-center gap-2">
                 <input
                   type="time"
-                  value={localPreferences.quietHoursStart || '22:00'}
-                  onChange={(e) => handlePreferenceChange('quietHoursStart', e.target.value)}
-                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
+                  aria-label="Quiet hours start"
+                  value={localPreferences.quietHoursStart || "22:00"}
+                  onChange={(e) => handlePreferenceChange("quietHoursStart", e.target.value)}
+                  className={timeInputClass}
                 />
-                <span className="text-text-tertiary">to</span>
+                <span className="text-body-regular text-text-tertiary">to</span>
                 <input
                   type="time"
-                  value={localPreferences.quietHoursEnd || '08:00'}
-                  onChange={(e) => handlePreferenceChange('quietHoursEnd', e.target.value)}
-                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
+                  aria-label="Quiet hours end"
+                  value={localPreferences.quietHoursEnd || "08:00"}
+                  onChange={(e) => handlePreferenceChange("quietHoursEnd", e.target.value)}
+                  className={timeInputClass}
                 />
               </div>
             </div>
@@ -285,25 +225,18 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         </div>
 
         {/* Save Button */}
-        <div className="flex items-center justify-between pt-4 border-t">
-          <div className="flex items-center space-x-2">
+        <div className="flex items-center justify-between border-t border-separator-border pt-4">
+          <div className="flex items-center gap-2">
             {saveSuccess && (
-              <span className="text-sm text-state-success-text flex items-center">
-                ✅ Preferences saved successfully
+              <span className="flex items-center gap-1 text-body-2-regular text-state-success-text">
+                <RiCheckLine aria-hidden="true" className="size-4" />
+                Preferences saved successfully
               </span>
             )}
           </div>
-          
-          <button
-            onClick={handleSave}
-            disabled={isSaving}
-            className="px-4 py-2 bg-accent-600 text-text-white rounded-md hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
-          >
-            {isSaving && (
-              <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
-            )}
-            <span>{isSaving ? 'Saving...' : 'Save Preferences'}</span>
-          </button>
+          <Button variant="primary" disabled={isSaving} onClick={handleSave}>
+            {isSaving ? "Saving..." : "Save Preferences"}
+          </Button>
         </div>
       </div>
     </div>
