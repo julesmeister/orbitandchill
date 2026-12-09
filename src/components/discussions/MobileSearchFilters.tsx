@@ -2,7 +2,8 @@
 "use client";
 
 import Link from "next/link";
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+import { SearchField } from "@/components/base/search-field/search-field";
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 interface MobileSearchFiltersProps {
   searchQuery: string;
@@ -14,10 +15,10 @@ interface MobileSearchFiltersProps {
 }
 
 const sortOptions = [
-  { value: 'recent', label: 'Recent' },
-  { value: 'popular', label: 'Popular' },
-  { value: 'replies', label: 'Replies' },
-  { value: 'views', label: 'Views' }
+  { value: "recent", label: "Recent" },
+  { value: "popular", label: "Popular" },
+  { value: "replies", label: "Replies" },
+  { value: "views", label: "Views" },
 ];
 
 export default function MobileSearchFilters({
@@ -26,39 +27,27 @@ export default function MobileSearchFilters({
   loading,
   onSearchChange,
   onSortChange,
-  onRefresh
+  onRefresh,
 }: MobileSearchFiltersProps) {
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] lg:hidden">
       <section className="px-4 py-4">
-        {/* Search Bar */}
-        <div className="relative mb-3">
-          <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-          </svg>
-          <input
-            type="text"
+        <div className="mb-3">
+          <SearchField
+            aria-label="Search discussions"
             placeholder="Search discussions..."
+            shape="rounded"
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder:text-text-placeholder focus:outline-none border border-separator-border bg-transparent text-base rounded-xl"
+            onChange={onSearchChange}
           />
         </div>
-
-        {/* Sort and Actions Row */}
         <div className="flex items-center gap-2">
           <div className="flex-1">
-            <SynapsasDropdown
-              options={sortOptions}
-              value={sortBy}
-              onChange={onSortChange}
-              className="w-full"
-            />
+            <AdminDropdown options={sortOptions} value={sortBy} onChange={onSortChange} className="w-full" />
           </div>
-          
-          <Link 
+          <Link
             href="/discussions/new"
-            className="px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 text-sm flex-shrink-0 rounded-xl"
+            className="inline-flex h-10 shrink-0 items-center rounded-xl bg-accent-600 px-4 text-body-medium text-text-white transition-colors hover:bg-accent-700"
           >
             New
           </Link>

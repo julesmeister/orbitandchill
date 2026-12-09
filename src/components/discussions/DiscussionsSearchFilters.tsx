@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { RiAddLine, RiInboxArchiveLine, RiRefreshLine } from "@remixicon/react";
 import { SearchField } from "@/components/base/search-field/search-field";
-import SynapsasDropdown from "@/components/reusable/SynapsasDropdown";
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 import DraftsToast from "@/components/reusable/DraftsToast";
 import { cx } from "@/utils/cx";
 
@@ -54,7 +54,7 @@ export default function DiscussionsSearchFilters({
             />
           </div>
           <div className="flex w-full flex-col gap-3 sm:flex-row sm:items-end lg:w-auto">
-            <SynapsasDropdown
+            <AdminDropdown
               options={sortOptions}
               value={sortBy}
               onChange={onSortChange}

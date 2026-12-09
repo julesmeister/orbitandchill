@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect } from "react";
+import { cx } from "@/utils/cx";
 
 interface StatItem {
   label: string;
@@ -13,173 +14,111 @@ interface CommunityStatsProps {
   className?: string;
 }
 
-interface DiscussionStats {
-  totalDiscussions: number;
-  totalReplies: number;
-  totalViews: number;
-  totalVotes: number;
-  uniqueAuthors: Set<string>;
-  recentActivity: number; // discussions in last 7 days
+const COLORS = {
+  members: "var(--color-brand-sky-strong)",
+  discussions: "var(--color-brand-green-strong)",
+  replies: "var(--color-brand-pink-strong)",
+  views: "var(--color-brand-yellow-strong)",
+  week: "var(--color-text-primary)",
+};
+
+function buildStats(members: string, discussions: string, replies: string, views: string, week: string): StatItem[] {
+  return [
+    { label: "Active Members", value: members, color: COLORS.members },
+    { label: "Discussions", value: discussions, color: COLORS.discussions },
+    { label: "Total Replies", value: replies, color: COLORS.replies },
+    { label: "Total Views", value: views, color: COLORS.views },
+    { label: "This Week", value: week, color: COLORS.week },
+  ];
 }
 
-export default function CommunityStats({
-  className = ''
-}: CommunityStatsProps) {
-  const [stats, setStats] = useState<StatItem[]>([
-    { label: 'Active Members', value: '...', color: '#6bdbff' },
-    { label: 'Discussions', value: '...', color: '#51bd94' },
-    { label: 'Total Replies', value: '...', color: '#ff91e9' },
-    { label: 'Total Views', value: '...', color: '#f2e356' },
-    { label: 'This Week', value: '...', color: '#19181a' }
-  ]);
+function toDate(raw: any): Date {
+  if (typeof raw === "number") {
+    return new Date(raw > 1000000000000 ? raw : raw * 1000);
+  }
+  return new Date(raw);
+}
+
+export default function CommunityStats({ className = "" }: CommunityStatsProps) {
+  const [stats, setStats] = useState<StatItem[]>(buildStats("...", "...", "...", "...", "..."));
   const [loading, setLoading] = useState(true);
 
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        // Fetch discussions data
-        const response = await fetch('/api/discussions?limit=1000&sortBy=recent');
+        const response = await fetch("/api/discussions?limit=1000&sortBy=recent");
         const data = await response.json();
-        
-        // Try to fetch replies data - this endpoint might not exist yet
-        let repliesData = { success: false, replies: [] };
+        let repliesData: any = { success: false, replies: [] };
         try {
-          const repliesResponse = await fetch('/api/discussions/replies?limit=1000');
+          const repliesResponse = await fetch("/api/discussions/replies?limit=1000");
           if (repliesResponse.ok) {
             repliesData = await repliesResponse.json();
           }
         } catch (error) {
-          console.log('Replies API not available, will use discussion data only');
+          console.log("Replies API not available, will use discussion data only");
         }
-
         if (data.success && data.discussions) {
-          const discussions = data.discussions;
-
-          // Collect all unique authors from discussions and replies
+          const discussions: any[] = data.discussions;
           const discussionAuthors = discussions.map((d: any) => d.authorId || d.author).filter(Boolean);
-          const replyAuthors = repliesData.success && repliesData.replies ? 
-            repliesData.replies.map((r: any) => r.authorId || r.author).filter(Boolean) : [];
-          
-          const allAuthors = [...discussionAuthors, ...replyAuthors];
-          const uniqueAuthors = [...new Set(allAuthors)];
-
-          // Calculate real statistics
-          const discussionStats: DiscussionStats = {
-            totalDiscussions: discussions.length,
-            totalReplies: repliesData.success && repliesData.replies ? repliesData.replies.length : 
-              discussions.reduce((sum: number, d: any) => sum + (d.replies || 0), 0),
-            totalViews: discussions.reduce((sum: number, d: any) => sum + (d.views || 0), 0),
-            totalVotes: discussions.reduce((sum: number, d: any) => sum + (d.upvotes || 0) + (d.downvotes || 0), 0),
-            uniqueAuthors: new Set(uniqueAuthors),
-            recentActivity: discussions.filter((d: any) => {
-              // Handle various date formats
-              let createdAt;
-              const rawDate = d.createdAt || d.lastActivity || d.updatedAt;
-              
-              if (typeof rawDate === 'number') {
-                // If it's a Unix timestamp, multiply by 1000 if it looks like seconds
-                createdAt = new Date(rawDate > 1000000000000 ? rawDate : rawDate * 1000);
-              } else {
-                createdAt = new Date(rawDate);
-              }
-              
-              const weekAgo = new Date();
-              weekAgo.setDate(weekAgo.getDate() - 7);
-              
-              return createdAt > weekAgo;
-            }).length
-          };
-
-          // Create stats array with real data
-          const realStats: StatItem[] = [
-            {
-              label: 'Active Members',
-              value: discussionStats.uniqueAuthors.size.toString(),
-              color: '#6bdbff'
-            },
-            {
-              label: 'Discussions',
-              value: discussionStats.totalDiscussions.toString(),
-              color: '#51bd94'
-            },
-            {
-              label: 'Total Replies',
-              value: discussionStats.totalReplies.toString(),
-              color: '#ff91e9'
-            },
-            {
-              label: 'Total Views',
-              value: discussionStats.totalViews.toString(),
-              color: '#f2e356'
-            },
-            {
-              label: 'This Week',
-              value: discussionStats.recentActivity.toString(),
-              color: '#19181a'
-            }
-          ];
-
-          setStats(realStats);
+          const replyAuthors =
+            repliesData.success && repliesData.replies
+              ? repliesData.replies.map((r: any) => r.authorId || r.author).filter(Boolean)
+              : [];
+          const uniqueAuthors = new Set([...discussionAuthors, ...replyAuthors]);
+          const totalReplies =
+            repliesData.success && repliesData.replies
+              ? repliesData.replies.length
+              : discussions.reduce((sum: number, d: any) => sum + (d.replies || 0), 0);
+          const totalViews = discussions.reduce((sum: number, d: any) => sum + (d.views || 0), 0);
+          const weekAgo = new Date();
+          weekAgo.setDate(weekAgo.getDate() - 7);
+          const recent = discussions.filter((d: any) => toDate(d.createdAt || d.lastActivity || d.updatedAt) > weekAgo).length;
+          setStats(
+            buildStats(String(uniqueAuthors.size), String(discussions.length), String(totalReplies), String(totalViews), String(recent))
+          );
         } else {
-          // Fallback to default stats if API fails
-          setStats([
-            { label: 'Active Members', value: '1', color: '#6bdbff' },
-            { label: 'Discussions', value: '1', color: '#51bd94' },
-            { label: 'Total Replies', value: '10', color: '#ff91e9' },
-            { label: 'Total Views', value: '9', color: '#f2e356' },
-            { label: 'This Week', value: '0', color: '#19181a' }
-          ]);
+          setStats(buildStats("1", "1", "10", "9", "0"));
         }
       } catch (error) {
-        console.error('Error fetching community stats:', error);
-        // Fallback to default stats
-        setStats([
-          { label: 'Active Members', value: '1', color: '#6bdbff' },
-          { label: 'Discussions', value: '1', color: '#51bd94' },
-          { label: 'Total Replies', value: '10', color: '#ff91e9' },
-          { label: 'Total Views', value: '9', color: '#f2e356' },
-          { label: 'This Week', value: '0', color: '#19181a' }
-        ]);
+        console.error("Error fetching community stats:", error);
+        setStats(buildStats("1", "1", "10", "9", "0"));
       } finally {
         setLoading(false);
       }
     };
-
     fetchStats();
   }, []);
 
   return (
-    <div className={`border-t border-separator-border ${className}`}>
-      <div className="p-4 border-b border-separator-border">
-        <h3 className=" text-base font-bold text-text-primary">Community Stats</h3>
+    <div className={cx("border-t border-separator-border", className)}>
+      <div className="px-4 py-3">
+        <h3 className="text-body-semibold text-text-primary">Community Stats</h3>
       </div>
-      
-      <div className="grid grid-cols-2">
+      <div className="grid grid-cols-2 gap-2 px-3 pb-3">
         {stats.map((stat, index) => {
-          const isLastItem = index === stats.length - 1;
-          const isOddCount = stats.length % 2 === 1;
-          const shouldSpanTwoColumns = isLastItem && isOddCount;
-          
+          const span = index === stats.length - 1 && stats.length % 2 === 1;
           return (
-            <div key={`${stat.label}-${index}`} className={`group relative ${shouldSpanTwoColumns ? 'col-span-2' : ''}`}>
-              <div className={`flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5 ${loading ? 'animate-pulse' : ''} ${
-                shouldSpanTwoColumns ? 'border-r-0' : index % 2 === 1 ? 'border-r-0' : 'border-r'
-              }`}>
-              {/* Animated accent bar on hover */}
+            <div
+              key={stat.label + "-" + index}
+              className={cx(
+                "rounded-xl border border-border-button-default bg-background-secondary-default p-3",
+                span && "col-span-2",
+                loading && "animate-pulse"
+              )}
+            >
+              <div className="flex items-center gap-2">
+                <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: stat.color }} />
+                <span className="text-caption-1-regular text-text-secondary">{stat.label}</span>
+              </div>
               <div
-                className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
-                style={{ backgroundColor: stat.color }}
-              />
-              
-              <span className={`text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 ${loading ? 'bg-background-tertiary-default text-transparent rounded' : ''}`}>
+                className={cx(
+                  "mt-1 text-title-3-semibold text-text-primary",
+                  loading && "rounded bg-background-tertiary-default text-transparent"
+                )}
+              >
                 {stat.value}
-              </span>
-              
-              <span className={`font-medium text-xs text-text-primary text-center ${loading ? 'bg-background-tertiary-default text-transparent rounded' : ''}`}>
-                {stat.label}
-              </span>
+              </div>
             </div>
-          </div>
           );
         })}
       </div>
