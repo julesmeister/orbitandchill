@@ -19,7 +19,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
   
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <header className="w-screen px-4 md:px-6 lg:px-8 py-4 md:py-6 border-b border-black" style={{ backgroundColor: '#6bdbff' }}>
+      <header className="w-full px-4 md:px-6 lg:px-8 py-4 md:py-6 border-b border-separator-border bg-background-secondary-default">
         <div>
           {/* Mobile Header Layout */}
           <div className="md:hidden">

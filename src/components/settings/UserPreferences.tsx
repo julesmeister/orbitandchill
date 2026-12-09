@@ -4,7 +4,7 @@
 import React, { useState, useEffect } from 'react';
 import { useUserStore } from '../../store/userStore';
 import { type UserPreferences as UserPreferencesType } from '../../app/api/users/preferences/route';
-import { toast } from 'sonner';
+import { toast } from "@/components/base/toast/toast";
 
 interface PreferencesSection {
   title: string;
