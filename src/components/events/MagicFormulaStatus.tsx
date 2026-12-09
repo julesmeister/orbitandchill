@@ -23,32 +23,32 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
   const { jupiterPlutoSeparation, isJupiterPlutoInOrb, nextJupiterPlutoConjunction, individualBonuses } = astronomicalContext;
 
   return (
-    <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-purple-200 rounded-lg p-4 mb-4">
+    <div className="bg-gradient-to-r from-purple-50 to-indigo-50 border border-border-button-default rounded-lg p-4 mb-4">
       <div className="flex items-start justify-between">
         <div className="flex-1">
           <h3 className="text-lg font-semibold text-purple-900 mb-2 flex items-center">
             🎭 Grace Morris Magic Formula
-            <span className="ml-2 text-sm bg-purple-100 text-purple-800 px-2 py-1 rounded-full">
+            <span className="ml-2 text-sm bg-[var(--color-brand-lavender)] text-text-primary px-2 py-1 rounded-full">
               {hasActiveFormula ? 'Active' : 'Inactive'}
             </span>
           </h3>
           
           <div className="grid md:grid-cols-2 gap-4 text-sm">
             <div>
-              <h4 className="font-medium text-purple-800 mb-1">Current Status</h4>
-              <div className="space-y-1 text-purple-700">
+              <h4 className="font-medium text-text-primary mb-1">Current Status</h4>
+              <div className="space-y-1 text-text-primary">
                 <div>Jupiter-Pluto separation: <span className="font-mono">{jupiterPlutoSeparation}°</span></div>
                 <div>In aspect orb: <span className={isJupiterPlutoInOrb ? 'text-state-success-text font-medium' : 'text-text-error-primary'}>{isJupiterPlutoInOrb ? 'Yes' : 'No'}</span></div>
-                <div className="text-xs text-purple-600 mt-2">{nextJupiterPlutoConjunction}</div>
+                <div className="text-xs text-text-primary mt-2">{nextJupiterPlutoConjunction}</div>
               </div>
             </div>
             
             <div>
-              <h4 className="font-medium text-purple-800 mb-1">Individual Planet Bonuses</h4>
-              <div className="space-y-1 text-purple-700">
+              <h4 className="font-medium text-text-primary mb-1">Individual Planet Bonuses</h4>
+              <div className="space-y-1 text-text-primary">
                 <div>Jupiter aspects: <span className="font-medium">{individualBonuses.jupiterAspects}</span> (+{(individualBonuses.jupiterAspects * 0.8).toFixed(1)} pts)</div>
                 <div>Pluto aspects: <span className="font-medium">{individualBonuses.plutoAspects}</span> (+{(individualBonuses.plutoAspects * 0.6).toFixed(1)} pts)</div>
-                <div className="font-medium text-purple-800 pt-1 border-t border-purple-200">
+                <div className="font-medium text-text-primary pt-1 border-t border-border-button-default">
                   Total bonus: +{totalIndividualBonus.toFixed(1)} points
                 </div>
               </div>
@@ -58,7 +58,7 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
         
         <div className="ml-4">
           <button 
-            className="text-purple-600 hover:text-purple-800 transition-colors"
+            className="text-text-primary hover:text-text-primary transition-colors"
             title="Learn about Grace Morris Magic Formula"
           >
             <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">

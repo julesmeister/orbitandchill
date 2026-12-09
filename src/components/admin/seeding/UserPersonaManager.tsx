@@ -23,7 +23,7 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
 }) => {
   return (
     <div className="bg-background-primary-default border border-separator-border mb-8">
-      <div className="p-4 border-b border-separator-border bg-yellow-200">
+      <div className="p-4 border-b border-separator-border bg-[var(--color-brand-yellow-strong)]">
         <div className="flex items-center justify-between">
           <h2 className=" font-semibold text-text-primary">
             User Personas ({selectedUsers.length}/{SEED_PERSONA_TEMPLATES.length})
@@ -76,7 +76,7 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
                       <span className=" font-semibold">{user.username}</span>
                       <span className={`px-2 py-1 text-xs font-semibold ${
                         user.subscriptionTier === 'premium' 
-                          ? 'bg-yellow-100 text-yellow-800' 
+                          ? 'bg-[var(--color-brand-yellow)] text-text-primary' 
                           : 'bg-background-secondary-default text-text-primary'
                       }`}>
                         {user.subscriptionTier}

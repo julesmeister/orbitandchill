@@ -160,7 +160,7 @@ export default function EventsTestPage() {
                   key={index}
                   className={`p-3 rounded ${
                     result.includes('✅') 
-                      ? 'bg-green-100 text-state-success-text' 
+                      ? 'bg-[var(--color-brand-green)] text-state-success-text' 
                       : result.includes('❌')
                       ? 'bg-background-tertiary-error text-text-error-primary'
                       : 'bg-accent-100 text-accent-800'
@@ -195,7 +195,7 @@ export default function EventsTestPage() {
                     onClick={() => unifiedStore.toggleBookmark(event.id)}
                     className={`px-2 py-1 text-xs font-semibold rounded ${
                       event.metadata.isBookmarked
-                        ? 'bg-yellow-200 text-yellow-800'
+                        ? 'bg-[var(--color-brand-yellow-strong)] text-text-primary'
                         : 'bg-background-tertiary-default text-text-primary'
                     }`}
                   >

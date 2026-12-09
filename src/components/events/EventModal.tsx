@@ -164,21 +164,21 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   <h4 className=" font-bold text-lg mb-2">Overview</h4>
                   <p className="text-sm text-text-secondary">{interpretation.advice.overview}</p>
                 </div>
-                <div className="bg-purple-50 border border-purple-200 p-4 rounded-2xl">
+                <div className="bg-[var(--color-brand-lavender)] border border-border-button-default p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-2">Energy</h4>
                   <p className="text-sm text-text-secondary">{interpretation.advice.energy}</p>
                 </div>
               </div>
 
               {/* Timing */}
-              <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
+              <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
                 <h4 className=" font-bold text-lg mb-2">Timing</h4>
                 <p className="text-sm text-text-secondary">{interpretation.advice.timing}</p>
               </div>
 
               {/* Dos and Don'ts */}
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-green-50 border border-green-200 p-4 rounded-2xl">
+                <div className="bg-[var(--color-brand-green)] border border-border-button-default p-4 rounded-2xl">
                   <h4 className=" font-bold text-lg mb-3 text-state-success-text">
                     ✅ What To Do
                   </h4>
@@ -223,14 +223,14 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
                   </ul>
                 </div>
                 
-                <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl">
-                  <h4 className=" font-bold text-lg mb-3 text-orange-800">
+                <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
+                  <h4 className=" font-bold text-lg mb-3 text-text-primary">
                     ⚠️ Warnings
                   </h4>
                   <ul className="space-y-2">
                     {interpretation.advice.warnings.map((item, index) => (
                       <li key={index} className="text-sm text-text-secondary flex items-start">
-                        <span className="text-orange-600 mr-2">•</span>
+                        <span className="text-text-primary mr-2">•</span>
                         {item}
                       </li>
                     ))}

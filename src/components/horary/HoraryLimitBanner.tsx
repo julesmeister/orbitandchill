@@ -27,9 +27,9 @@ export default function HoraryLimitBanner() {
     <div className="mb-6">
       {/* Limit Reached Banner */}
       {!limits.canAskQuestion && (
-        <div className="bg-yellow-50 border border-yellow-300 p-4 mb-4 rounded-2xl">
+        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 mb-4 rounded-2xl">
           <div className="flex items-start gap-3">
-            <FontAwesomeIcon icon={faLock} className="text-yellow-600 mt-1" />
+            <FontAwesomeIcon icon={faLock} className="text-text-primary mt-1" />
             <div className="flex-1">
               <h3 className="font-semibold text-text-primary mb-1">Question Limit Reached</h3>
               <p className="text-sm text-text-secondary mb-3">{limits.limitMessage}</p>
@@ -120,7 +120,7 @@ export default function HoraryLimitBanner() {
             <p className="text-xs text-text-secondary mb-2">
               Running low on questions? Upgrade for unlimited access.
             </p>
-            <button className="text-sm font-medium text-purple-600 hover:text-purple-700">
+            <button className="text-sm font-medium text-text-primary hover:text-text-primary">
               View Premium Benefits →
             </button>
           </div>

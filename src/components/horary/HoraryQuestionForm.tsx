@@ -143,7 +143,7 @@ export default function HoraryQuestionForm({
                   <div className="flex items-center space-x-1">
                     <div className={`w-1.5 h-1.5 rounded-full ${voidStatus.isLoading ? 'bg-gray-400 animate-pulse' : voidStatus.isVoid ? 'bg-yellow-500' : 'bg-green-500'}`}></div>
                     <span className=" font-bold text-text-secondary">☽</span>
-                    <span className={` font-bold ${voidStatus.isVoid ? 'text-yellow-700' : 'text-state-success-text'}`}>
+                    <span className={` font-bold ${voidStatus.isVoid ? 'text-text-primary' : 'text-state-success-text'}`}>
                       {voidStatus.isLoading ? 'Checking' : voidStatus.isVoid ? 'Void' : 'Active'}
                     </span>
                   </div>

@@ -62,7 +62,7 @@ export const createMatrixMouseEnterHandler = (
             <div className="font-semibold text-sm">Arcana {number}: {arcana.name}</div>
             {destinyInterpretation && (
               <div className="space-y-2">
-                <div className="font-medium text-xs text-purple-700">Destiny at This Age:</div>
+                <div className="font-medium text-xs text-text-primary">Destiny at This Age:</div>
                 <div className="text-xs text-text-secondary leading-relaxed">
                   {destinyInterpretation.general.substring(0, 200)}
                   {destinyInterpretation.general.length > 200 ? '...' : ''}

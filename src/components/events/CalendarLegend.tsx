@@ -37,7 +37,7 @@ export default function CalendarLegend({
       
       {/* Additional legend items if filters are active */}
       {hideChallengingDates && challengingEventsCount > 0 && (
-        <div className="p-4 bg-orange-50 flex items-center space-x-3 border-t border-separator-border lg:border-r">
+        <div className="p-4 bg-[var(--color-brand-yellow)] flex items-center space-x-3 border-t border-separator-border lg:border-r">
           <div className="w-3 h-3 bg-orange-500 border border-separator-border"></div>
           <span className="text-text-primary font-medium text-sm">
             ⚠️ {challengingEventsCount} challenging date{challengingEventsCount !== 1 ? 's' : ''} hidden

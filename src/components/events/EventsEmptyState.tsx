@@ -21,7 +21,7 @@ export default function EventsEmptyState({
     <div className="text-center py-20 relative">
       {/* Background decoration */}
       <div className="absolute inset-0 overflow-hidden">
-        <div className="absolute top-10 left-10 w-20 h-20 bg-purple-100 rounded-full opacity-60 animate-pulse"></div>
+        <div className="absolute top-10 left-10 w-20 h-20 bg-[var(--color-brand-lavender)] rounded-full opacity-60 animate-pulse"></div>
         <div className="absolute top-20 right-16 w-16 h-16 bg-accent-100 rounded-full opacity-40 animate-pulse delay-1000"></div>
         <div className="absolute bottom-16 left-1/3 w-12 h-12 bg-indigo-100 rounded-full opacity-50 animate-pulse delay-2000"></div>
         <div className="absolute bottom-10 right-10 w-8 h-8 bg-cyan-100 rounded-full opacity-60 animate-pulse delay-500"></div>

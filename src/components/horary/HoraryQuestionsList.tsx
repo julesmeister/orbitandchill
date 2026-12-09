@@ -68,8 +68,8 @@ export default function HoraryQuestionsList({
             </div>
           </div>
           {!userIsPremium && (userQuestions || []).length > 10 && (
-            <div className="mt-3 p-2 bg-yellow-100 border border-yellow-300 rounded-xl">
-              <p className="text-xs text-yellow-800">
+            <div className="mt-3 p-2 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-xl">
+              <p className="text-xs text-text-primary">
                 Free users see last 10 questions. <span className="font-semibold">Upgrade for full history.</span>
               </p>
             </div>

@@ -91,13 +91,13 @@ export default function DiscussionCommentReplacer({
   };
 
   return (
-    <div className="bg-purple-50 border border-purple-200 mb-8 p-6 rounded-2xl">
+    <div className="bg-[var(--color-brand-lavender)] border border-border-button-default mb-8 p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className=" font-semibold text-purple-800 mb-2">
+          <h3 className=" font-semibold text-text-primary mb-2">
             Replace Discussion Comments
           </h3>
-          <p className="text-purple-700">
+          <p className="text-text-primary">
             Replace all comments in an existing discussion with the AI-generated comments from your preview.
           </p>
         </div>
@@ -113,13 +113,13 @@ export default function DiscussionCommentReplacer({
       {showSelector && (
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-purple-800 mb-2">
+            <label className="block text-sm font-medium text-text-primary mb-2">
               Select Discussion to Update
             </label>
             <select
               value={selectedDiscussionId}
               onChange={(e) => setSelectedDiscussionId(e.target.value)}
-              className="w-full px-3 py-2 border border-purple-300 bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-xl"
+              className="w-full px-3 py-2 border border-border-button-default bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-xl"
               disabled={isReplacing}
             >
               <option value="">-- Select a discussion --</option>
@@ -132,8 +132,8 @@ export default function DiscussionCommentReplacer({
           </div>
 
           {selectedDiscussionId && (
-            <div className="bg-background-primary-default border border-purple-300 p-4 rounded">
-              <h4 className="font-semibold text-purple-800 mb-2">Preview</h4>
+            <div className="bg-background-primary-default border border-border-button-default p-4 rounded">
+              <h4 className="font-semibold text-text-primary mb-2">Preview</h4>
               <p className="text-sm text-text-secondary mb-2">
                 This will replace all existing comments in the selected discussion with{' '}
                 <strong>{previewContent[0]?.replies?.length || 0}</strong> new AI-generated comments.

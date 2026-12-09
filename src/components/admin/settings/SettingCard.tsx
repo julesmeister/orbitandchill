@@ -28,7 +28,7 @@ export default function SettingCard({
   }
 
   return (
-    <div className={`synapsas-input-group p-4 border border-separator-border ${isEdited ? 'bg-yellow-50 border-yellow-300' : 'bg-background-primary-default'}`}>
+    <div className={`synapsas-input-group p-4 border border-separator-border ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : 'bg-background-primary-default'}`}>
       <div className="flex items-center gap-2 flex-wrap mb-3">
         <label className="synapsas-label">
           {getSettingDisplayName(setting.key)}

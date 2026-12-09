@@ -12,7 +12,7 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
   if (!showPremiumModal) return null;
 
   return (
-    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center p-4 z-50">
       <div className="bg-background-primary-default p-8 max-w-md w-full border border-separator-border rounded-2xl">
         <div className="text-center">
           <div className="w-16 h-16 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-4">

@@ -184,9 +184,9 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
   // Get severity badge color
   const getSeverityColor = (severity: string) => {
     switch (severity) {
-      case 'low': return 'bg-green-100 text-state-success-text';
-      case 'medium': return 'bg-yellow-100 text-yellow-800';
-      case 'high': return 'bg-orange-100 text-orange-800';
+      case 'low': return 'bg-[var(--color-brand-green)] text-state-success-text';
+      case 'medium': return 'bg-[var(--color-brand-yellow)] text-text-primary';
+      case 'high': return 'bg-[var(--color-brand-yellow)] text-text-primary';
       case 'critical': return 'bg-background-tertiary-error text-text-error-primary';
       default: return 'bg-background-secondary-default text-text-primary';
     }
@@ -195,10 +195,10 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
   // Get action badge color
   const getActionColor = (action: string) => {
     switch (action) {
-      case 'create': return 'bg-green-100 text-state-success-text';
+      case 'create': return 'bg-[var(--color-brand-green)] text-state-success-text';
       case 'update': return 'bg-accent-100 text-accent-800';
       case 'delete': return 'bg-background-tertiary-error text-text-error-primary';
-      case 'login': case 'logout': return 'bg-purple-100 text-purple-800';
+      case 'login': case 'logout': return 'bg-[var(--color-brand-lavender)] text-text-primary';
       case 'view': return 'bg-background-secondary-default text-text-primary';
       default: return 'bg-indigo-100 text-indigo-800';
     }

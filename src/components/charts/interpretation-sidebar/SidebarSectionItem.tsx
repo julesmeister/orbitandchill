@@ -74,7 +74,7 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
                 {section.name}
               </h4>
               {section.isPremium && features.length > 0 && !shouldShowFeature(section.id, userIsPremium) && (
-                <span className="text-xs bg-yellow-100 text-yellow-800 px-1.5 py-0.5 border border-yellow-300 rounded-full">
+                <span className="text-xs bg-[var(--color-brand-yellow)] text-text-primary px-1.5 py-0.5 border border-border-button-default rounded-full">
                   PRO
                 </span>
               )}

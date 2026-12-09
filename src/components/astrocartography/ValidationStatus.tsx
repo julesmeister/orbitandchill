@@ -27,8 +27,8 @@ export default function ValidationStatus({
 
   const getConfidenceColor = (level: 'high' | 'medium' | 'low') => {
     switch (level) {
-      case 'high': return 'text-state-success-text bg-green-100 border-green-200';
-      case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
+      case 'high': return 'text-state-success-text bg-[var(--color-brand-green)] border-border-button-default';
+      case 'medium': return 'text-text-primary bg-[var(--color-brand-yellow)] border-border-button-default';
       case 'low': return 'text-text-error-primary bg-background-tertiary-error border-border-error-default';
     }
   };
@@ -49,7 +49,7 @@ export default function ValidationStatus({
         );
       case 'fair':
         return (
-          <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
         );
@@ -170,11 +170,11 @@ export default function ValidationStatus({
 
           {/* Discrepancies */}
           {details.discrepancies.length > 0 && (
-            <div className="p-3 bg-yellow-50 border border-yellow-200 rounded-lg">
-              <h6 className="font-medium text-yellow-800 mb-2">Validation Discrepancies</h6>
+            <div className="p-3 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-lg">
+              <h6 className="font-medium text-text-primary mb-2">Validation Discrepancies</h6>
               <div className="space-y-2">
                 {details.discrepancies.map((disc, index) => (
-                  <div key={index} className="text-sm text-yellow-700">
+                  <div key={index} className="text-sm text-text-primary">
                     <div className="font-medium">{disc.referenceName}</div>
                     <div>Error: {disc.distanceError.toFixed(1)} miles ({disc.severity})</div>
                   </div>

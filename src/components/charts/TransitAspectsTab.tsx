@@ -719,8 +719,8 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
 
   const getActivationColor = (level: string) => {
     if (level.includes('extremely')) return 'bg-background-tertiary-error text-text-error-primary border-border-error-default';
-    if (level.includes('strongly')) return 'bg-orange-100 text-orange-800 border-orange-200';
-    if (level.includes('moderately')) return 'bg-yellow-100 text-yellow-800 border-yellow-200';
+    if (level.includes('strongly')) return 'bg-[var(--color-brand-yellow)] text-text-primary border-border-button-default';
+    if (level.includes('moderately')) return 'bg-[var(--color-brand-yellow)] text-text-primary border-border-button-default';
     if (level.includes('lightly')) return 'bg-accent-100 text-accent-800 border-accent-200';
     return 'bg-background-secondary-default text-text-primary border-separator-border';
   };
@@ -866,7 +866,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                         <span className={`px-3 py-1.5 text-sm font-semibold border ${getActivationColor(activation.activationLevel)}`}>
                           {activation.activationLevel}
                         </span>
-                        <span className="px-3 py-1.5 text-sm bg-purple-100 text-purple-800 font-medium border border-purple-200 rounded-xl">
+                        <span className="px-3 py-1.5 text-sm bg-[var(--color-brand-lavender)] text-text-primary font-medium border border-border-button-default rounded-xl">
                           Natal Orb: {activation.natalAspect.orb.toFixed(1)}°
                         </span>
                       </div>

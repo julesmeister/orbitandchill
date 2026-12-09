@@ -251,7 +251,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
       {/* Image Modal */}
       {showImageModal && firstImage && (
         <div 
-          className="fixed inset-0 bg-text-primary bg-opacity-75 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-text-primary/75 z-50 flex items-center justify-center p-4"
           onClick={() => setShowImageModal(false)}
         >
           <div className="relative max-w-6xl max-h-[90vh]">

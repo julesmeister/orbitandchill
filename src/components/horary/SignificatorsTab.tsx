@@ -510,7 +510,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
             )}
           </div>
 
-          <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
+          <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
             <h4 className=" font-bold mb-2">Moon's Role</h4>
             <p className="text-sm text-text-secondary">
               The Moon is co-significator of the querent in this chart, weighted towards emotional aspects of the question.
@@ -528,7 +528,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">Unidentified Planet Analysis</h3>
           <div className="space-y-4">
-            <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl">
+            <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
               <h4 className="font-bold mb-2">⚠ Caution Required</h4>
               <p className="text-sm">
                 When analyzing unidentified planets, avoid writing your own stories into the chart. 

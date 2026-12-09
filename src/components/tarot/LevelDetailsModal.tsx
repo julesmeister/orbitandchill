@@ -166,7 +166,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
                       isCurrentLevel 
                         ? 'bg-text-primary text-text-white' 
                         : isCompleted 
-                          ? 'bg-green-100 text-text-primary' 
+                          ? 'bg-[var(--color-brand-green)] text-text-primary' 
                           : 'bg-background-secondary-default text-text-tertiary'
                     }`}
                   >

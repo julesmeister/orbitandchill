@@ -801,7 +801,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
       {/* Avatar Selection Modal */}
       {isOwnProfile && showAvatarModal && (
-        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50 p-4">
           <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[80vh] overflow-y-auto">
             <div className="p-6 border-b border-separator-border">
               <h3 className=" text-xl font-bold text-text-primary mb-2">Choose Avatar</h3>

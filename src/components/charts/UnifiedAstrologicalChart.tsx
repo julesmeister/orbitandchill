@@ -285,7 +285,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
           <div className="text-sm space-y-1">
             <div>Orb: <span className="font-medium">{aspect.orb.toFixed(1)}°</span></div>
             <div>Type: <span className="font-medium capitalize">{aspect.aspect}</span></div>
-            <div className={aspect.applying ? "text-state-success-text" : "text-orange-600"}>
+            <div className={aspect.applying ? "text-state-success-text" : "text-text-primary"}>
               {aspect.applying ? "Applying" : "Separating"}
             </div>
           </div>

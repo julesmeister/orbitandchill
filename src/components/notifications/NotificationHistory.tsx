@@ -175,7 +175,7 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
   const getPriorityColor = (priority: string) => {
     switch (priority) {
       case 'urgent': return 'text-text-error-primary bg-background-tertiary-error';
-      case 'high': return 'text-orange-600 bg-orange-50';
+      case 'high': return 'text-text-primary bg-[var(--color-brand-yellow)]';
       case 'medium': return 'text-accent-600 bg-accent-50';
       case 'low': return 'text-text-secondary bg-background-secondary-default';
       default: return 'text-text-secondary bg-background-secondary-default';
@@ -240,13 +240,13 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
               <div className="text-sm text-text-secondary">High Priority</div>
             </div>
             
-            <div className="text-center p-3 bg-green-50 rounded">
+            <div className="text-center p-3 bg-[var(--color-brand-green)] rounded">
               <div className="text-2xl font-bold text-state-success-text">{stats.byCategory.social || 0}</div>
               <div className="text-sm text-text-secondary">Social</div>
             </div>
             
-            <div className="text-center p-3 bg-purple-50 rounded">
-              <div className="text-2xl font-bold text-purple-600">{stats.byCategory.system || 0}</div>
+            <div className="text-center p-3 bg-[var(--color-brand-lavender)] rounded">
+              <div className="text-2xl font-bold text-text-primary">{stats.byCategory.system || 0}</div>
               <div className="text-sm text-text-secondary">System</div>
             </div>
           </div>
@@ -393,7 +393,7 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
 
       {/* Clear Archive Confirmation */}
       {showConfirmClear && (
-        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50">
           <div className="bg-background-primary-default p-6 rounded-lg max-w-md mx-4">
             <h3 className="text-lg font-semibold text-text-primary mb-4">Clear Archive</h3>
             <p className="text-text-secondary mb-4">

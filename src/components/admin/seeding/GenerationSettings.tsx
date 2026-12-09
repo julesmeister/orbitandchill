@@ -28,7 +28,7 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
 }) => {
   return (
     <div className="bg-background-primary-default border border-separator-border mb-8">
-      <div className="p-4 border-b border-separator-border bg-green-200">
+      <div className="p-4 border-b border-separator-border bg-[var(--color-brand-green-strong)]">
         <h2 className=" font-semibold text-text-primary">
           Generation Settings
         </h2>

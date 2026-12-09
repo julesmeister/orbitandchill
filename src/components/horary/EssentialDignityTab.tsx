@@ -421,7 +421,7 @@ export default function EssentialDignityTab({
                 </div>
               )}
               {dignity.debilities.fallDegree && (
-                <div className="text-xs text-orange-600 ml-5">
+                <div className="text-xs text-text-primary ml-5">
                   Super-debilitated at exact degree!
                 </div>
               )}

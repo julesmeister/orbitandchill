@@ -175,7 +175,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
       </div>
       
       {interpretation.actionRequired && (
-        <div className="text-xs text-purple-600">⚡ Action required</div>
+        <div className="text-xs text-text-primary">⚡ Action required</div>
       )}
     </div>
   );
@@ -606,7 +606,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
         <div className="space-y-6">
           {/* Filter Summary - Show when filters are active */}
           {hasActiveFilters && (
-            <div className="bg-yellow-100 border border-separator-border p-4 rounded-2xl">
+            <div className="bg-[var(--color-brand-yellow)] border border-separator-border p-4 rounded-2xl">
               <div className="flex items-center justify-between">
                 <div>
                   <h4 className=" font-bold text-sm">Active Filters</h4>

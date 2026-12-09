@@ -102,8 +102,8 @@ export default function ScoreTooltip({
     if (score >= 8) return { label: 'Excellent', color: 'text-emerald-600', bg: 'bg-emerald-50' };
     if (score >= 7) return { label: 'Very Good', color: 'text-accent-600', bg: 'bg-accent-50' };
     if (score >= 6) return { label: 'Good', color: 'text-accent-600', bg: 'bg-accent-50' };
-    if (score >= 5) return { label: 'Average', color: 'text-yellow-600', bg: 'bg-yellow-50' };
-    if (score >= 4) return { label: 'Fair', color: 'text-orange-600', bg: 'bg-orange-50' };
+    if (score >= 5) return { label: 'Average', color: 'text-text-primary', bg: 'bg-[var(--color-brand-yellow)]' };
+    if (score >= 4) return { label: 'Fair', color: 'text-text-primary', bg: 'bg-[var(--color-brand-yellow)]' };
     if (score >= 3) return { label: 'Poor', color: 'text-text-error-primary', bg: 'bg-background-tertiary-error' };
     return { label: 'Challenging', color: 'text-text-error-primary', bg: 'bg-background-tertiary-error' };
   };
@@ -161,7 +161,7 @@ export default function ScoreTooltip({
                         }}
                         className={`p-2 rounded-lg transition-all duration-200 cursor-pointer ${
                           event.isBookmarked
-                            ? 'bg-yellow-100 text-yellow-600 hover:bg-yellow-200'
+                            ? 'bg-[var(--color-brand-yellow)] text-text-primary hover:bg-[var(--color-brand-yellow-strong)]'
                             : 'bg-background-secondary-default text-text-tertiary hover:text-text-secondary hover:bg-background-tertiary-hover'
                         }`}
                         title={event.isBookmarked ? 'Remove bookmark' : 'Bookmark this event'}
@@ -204,7 +204,7 @@ export default function ScoreTooltip({
                     }}
                     className={`p-1.5 rounded-lg transition-all duration-200 cursor-pointer ${
                       event.isBookmarked
-                        ? 'bg-yellow-100 text-yellow-600 hover:bg-yellow-200'
+                        ? 'bg-[var(--color-brand-yellow)] text-text-primary hover:bg-[var(--color-brand-yellow-strong)]'
                         : 'bg-background-secondary-default text-text-tertiary hover:text-text-secondary hover:bg-background-tertiary-hover'
                     }`}
                     title={event.isBookmarked ? 'Remove bookmark' : 'Bookmark this event'}
@@ -308,7 +308,7 @@ export default function ScoreTooltip({
                               hasAnyDignity = true;
                               const color = dignity === 'rulership' || dignity === 'exaltation' 
                                 ? 'text-emerald-600 bg-emerald-50' 
-                                : 'text-orange-600 bg-orange-50';
+                                : 'text-text-primary bg-[var(--color-brand-yellow)]';
                               return (
                                 <span key={planet} className={`text-xs font-medium px-1.5 py-0.5 rounded-full ${color}`}>
                                   {dignity.charAt(0).toUpperCase() + dignity.slice(1)}

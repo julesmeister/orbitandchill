@@ -103,7 +103,7 @@ export default function TarotLeaderboardPage() {
         <div className="min-h-screen bg-background-primary-default px-6 py-12">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-3xl font-bold mb-4">Tarot Learning Leaderboard</h1>
-            <div className="bg-yellow-50 border border-yellow-400 p-8 rounded">
+            <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-8 rounded">
               <div className="text-6xl mb-4">🔒</div>
               <h2 className="text-xl font-bold mb-4">Premium Feature</h2>
               <p className="text-text-secondary mb-6 font-inter">

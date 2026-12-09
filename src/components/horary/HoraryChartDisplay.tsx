@@ -202,10 +202,10 @@ export default function HoraryChartDisplay({
             {/* Answer Card */}
             <div className={`border border-separator-border p-6 ${
               question.answer === 'Yes' 
-                ? 'bg-green-50' 
+                ? 'bg-[var(--color-brand-green)]' 
                 : question.answer === 'No' 
                 ? 'bg-background-tertiary-error' 
-                : 'bg-yellow-50'
+                : 'bg-[var(--color-brand-yellow)]'
             }`}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-text-primary flex items-center justify-center">

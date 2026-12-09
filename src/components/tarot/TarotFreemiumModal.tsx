@@ -32,7 +32,7 @@ export default function TarotFreemiumModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center p-4 z-50">
       <div className="bg-background-primary-default border border-separator-border p-8 max-w-md w-full rounded-2xl">
         <div className="text-center">
           {remainingPlays > 0 ? (
@@ -58,11 +58,11 @@ export default function TarotFreemiumModal({
               <h2 className="text-2xl font-bold mb-4 text-text-primary">
                 Daily Limit Reached
               </h2>
-              <div className="bg-orange-50 border border-orange-200 p-4 mb-6 rounded-2xl">
-                <p className="text-orange-800 font-inter">
+              <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 mb-6 rounded-2xl">
+                <p className="text-text-primary font-inter">
                   You've used your <strong>1 free interpretation</strong> for today.
                 </p>
-                <p className="text-orange-600 text-sm mt-2">
+                <p className="text-text-primary text-sm mt-2">
                   Reset in approximately {formatResetTime()}
                 </p>
               </div>

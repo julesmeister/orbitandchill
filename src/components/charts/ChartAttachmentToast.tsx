@@ -278,7 +278,7 @@ export default function ChartAttachmentToast({
     <>
       {/* Backdrop overlay for mobile */}
       <div 
-        className="fixed inset-0 bg-text-primary bg-opacity-30 z-40 md:hidden"
+        className="fixed inset-0 bg-text-primary/30 z-40 md:hidden"
         onClick={handleClose}
       />
 

@@ -70,17 +70,17 @@ export default function TarotGameInterface({
       <div className="px-6 py-12">
         {/* AI Configuration Warning */}
         {!hasValidConfig && (
-          <div className="mb-6 bg-yellow-100 border border-yellow-300 p-4 rounded-2xl">
+          <div className="mb-6 bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
             <div className="flex items-center gap-2">
               <span className="text-2xl">⚠️</span>
               <div>
-                <h3 className="font-bold text-yellow-800">AI Configuration Required</h3>
-                <p className="text-yellow-700 font-inter text-sm">
+                <h3 className="font-bold text-text-primary">AI Configuration Required</h3>
+                <p className="text-text-primary font-inter text-sm">
                   AI features are currently limited. An administrator needs to configure the AI settings 
                   with a valid API key to enable situation generation and interpretation feedback.
                 </p>
                 {aiConfig?.provider && (
-                  <p className="text-yellow-600 font-inter text-xs mt-1">
+                  <p className="text-text-primary font-inter text-xs mt-1">
                     Current config: {aiConfig.provider} - {aiConfig.model} (API key: {aiConfig.apiKey ? 'Present' : 'Missing'})
                   </p>
                 )}
@@ -199,7 +199,7 @@ export default function TarotGameInterface({
               ) : (
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-text-primary">AI Feedback</h3>
-                  <div className="bg-green-200 border border-separator-border p-6 mb-6 rounded-2xl">
+                  <div className="bg-[var(--color-brand-green-strong)] border border-separator-border p-6 mb-6 rounded-2xl">
                     <div className="text-text-primary font-inter space-y-4">
                       {gameState.feedback.split('\n\n').map((section, index) => {
                         // Clean up asterisks and markdown formatting
@@ -220,8 +220,8 @@ export default function TarotGameInterface({
                               </div>
                             ) : cleanSection.startsWith('TRADITIONAL MEANING:') ? (
                               <div>
-                                <h4 className="font-bold mb-2 text-purple-800">Card Meaning:</h4>
-                                <p className="bg-purple-50 p-3 border-l-4 border-purple-400">
+                                <h4 className="font-bold mb-2 text-text-primary">Card Meaning:</h4>
+                                <p className="bg-[var(--color-brand-lavender)] p-3 border-l-4 border-purple-400">
                                   {cleanSection.replace('TRADITIONAL MEANING:', '').trim()}
                                 </p>
                               </div>
@@ -281,8 +281,8 @@ export default function TarotGameInterface({
                 </div>
 
                 {isFirstTimeCard && (
-                  <div className="bg-yellow-100 border border-yellow-300 p-3 mb-4 rounded-xl">
-                    <p className="text-sm text-yellow-800 font-inter">
+                  <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-3 mb-4 rounded-xl">
+                    <p className="text-sm text-text-primary font-inter">
                       🔥 First time encountering this card! Take your time to study it.
                     </p>
                   </div>

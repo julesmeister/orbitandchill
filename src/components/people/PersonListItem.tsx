@@ -122,7 +122,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
               <div className="text-sm text-text-tertiary flex items-center">
                 {getRelationshipDisplay(person.relationship)}
                 {person.isDefault && (
-                  <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-state-success-text">
+                  <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-brand-green)] text-state-success-text">
                     Default
                   </span>
                 )}

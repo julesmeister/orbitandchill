@@ -84,7 +84,7 @@ export default function DiscussionList({
                   <span className="px-2 py-1 text-xs bg-background-secondary-default text-text-primary border border-border-button-default rounded-full">
                     {discussion.category}
                   </span>
-                  <span className="px-2 py-1 text-xs bg-green-100 text-state-success-text border border-green-300 rounded-full">
+                  <span className="px-2 py-1 text-xs bg-[var(--color-brand-green)] text-state-success-text border border-border-button-default rounded-full">
                     {discussion.replies} replies
                   </span>
                 </div>

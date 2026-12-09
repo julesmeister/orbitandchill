@@ -161,9 +161,9 @@ export default function DiscussionsSidebar({
           <h3 className="text-base font-semibold text-text-primary mb-3">Community Stats</h3>
           <div className="space-y-3">
             {/* Online Now */}
-            <div className="flex items-center justify-between p-2 bg-green-50 rounded-lg border border-green-100 hover:bg-green-100 transition-colors cursor-pointer">
+            <div className="flex items-center justify-between p-2 bg-[var(--color-brand-green)] rounded-lg border border-green-100 hover:bg-[var(--color-brand-green)] transition-colors cursor-pointer">
               <div className="flex items-center space-x-3">
-                <div className="w-6 h-6 bg-green-100 rounded-full flex items-center justify-center">
+                <div className="w-6 h-6 bg-[var(--color-brand-green)] rounded-full flex items-center justify-center">
                   <svg className="w-3 h-3 text-state-success-text" fill="currentColor" viewBox="0 0 20 20">
                     <circle cx="10" cy="10" r="3"/>
                   </svg>
@@ -193,19 +193,19 @@ export default function DiscussionsSidebar({
             </div>
 
             {/* This Week */}
-            <div className="flex items-center justify-between p-2 bg-purple-50 rounded-lg border border-purple-100 hover:bg-purple-100 transition-colors cursor-pointer">
+            <div className="flex items-center justify-between p-2 bg-[var(--color-brand-lavender)] rounded-lg border border-purple-100 hover:bg-[var(--color-brand-lavender)] transition-colors cursor-pointer">
               <div className="flex items-center space-x-3">
-                <div className="w-6 h-6 bg-purple-100 rounded-full flex items-center justify-center">
-                  <svg className="w-3 h-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-6 h-6 bg-[var(--color-brand-lavender)] rounded-full flex items-center justify-center">
+                  <svg className="w-3 h-3 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
                 </div>
                 <div>
-                  <p className="text-xs text-purple-700 font-medium uppercase tracking-wide">This Week</p>
-                  <p className="text-base font-bold text-purple-800">1,234</p>
+                  <p className="text-xs text-text-primary font-medium uppercase tracking-wide">This Week</p>
+                  <p className="text-base font-bold text-text-primary">1,234</p>
                 </div>
               </div>
-              <div className="text-xs text-purple-600">discussions</div>
+              <div className="text-xs text-text-primary">discussions</div>
             </div>
 
             {/* Total Members */}

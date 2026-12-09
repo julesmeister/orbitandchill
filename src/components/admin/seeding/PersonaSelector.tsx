@@ -107,7 +107,7 @@ export default function PersonaSelector({
                 key={persona.id}
                 className={`p-3 border rounded cursor-pointer transition-all ${
                   isActive
-                    ? 'border-green-500 bg-green-50'
+                    ? 'border-green-500 bg-[var(--color-brand-green)]'
                     : 'border-border-button-default bg-background-secondary-default hover:bg-background-secondary-hover'
                 }`}
                 onClick={() => onTogglePersona(persona.id)}

@@ -59,7 +59,7 @@ export function getSelectionClasses(
  */
 export function getBookmarkClasses(isBookmarked: boolean): string {
   const baseClasses = 'ml-4 p-3 rounded-xl transition-all duration-200';
-  const bookmarkedClasses = 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200';
+  const bookmarkedClasses = 'bg-[var(--color-brand-yellow)] text-text-primary hover:bg-[var(--color-brand-yellow-strong)]';
   const unbookmarkedClasses = 'bg-background-secondary-default text-text-secondary hover:bg-background-tertiary-hover';
   
   return `${baseClasses} ${isBookmarked ? bookmarkedClasses : unbookmarkedClasses}`;
@@ -114,7 +114,7 @@ export function getTimeInputClasses(
   eventTime: string
 ): string {
   const baseClasses = 'px-3 py-2 border-2 border-separator-border border-r-0 text-sm font-medium h-[38px] transition-all duration-200 focus:outline-none';
-  const optimalClasses = 'bg-yellow-50 text-text-primary';
+  const optimalClasses = 'bg-[var(--color-brand-yellow)] text-text-primary';
   const normalClasses = 'bg-background-primary-default text-text-primary focus:bg-background-secondary-default';
   
   const conditionalClasses = (isOptimal && selectedTime === eventTime) 

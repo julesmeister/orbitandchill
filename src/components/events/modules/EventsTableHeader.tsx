@@ -49,7 +49,7 @@ export function EventsTableHeader({
               </div>
             </div>
             {hideChallengingDates && (
-              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border rounded-xl">
+              <span className="inline-flex items-center px-3 py-1 text-xs font-semibold bg-[var(--color-brand-yellow)] text-text-primary border border-separator-border rounded-xl">
                 <div className="w-2 h-2 bg-orange-500 border border-separator-border mr-2"></div>
                 Challenging Hidden
               </span>
@@ -110,7 +110,7 @@ export function EventsTableHeader({
           {(hideChallengingDates || showCombosOnly) && (
             <div className="flex flex-wrap gap-2 mt-3">
               {hideChallengingDates && (
-                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-orange-50 text-text-primary border border-separator-border rounded-full">
+                <span className="inline-flex items-center px-2 py-1 text-xs font-semibold bg-[var(--color-brand-yellow)] text-text-primary border border-separator-border rounded-full">
                   <div className="w-1.5 h-1.5 bg-orange-500 border border-separator-border mr-1.5"></div>
                   Challenging Hidden
                 </span>

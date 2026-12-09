@@ -19,13 +19,13 @@ export default function SeedingStatusSection({
     <>
       {/* Seed Users Status */}
       {!seedUsersInitialized && (
-        <div className="bg-yellow-50 border border-yellow-200 mb-8 p-6 rounded-2xl">
+        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default mb-8 p-6 rounded-2xl">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className=" font-semibold text-yellow-800 mb-2">
+              <h3 className=" font-semibold text-text-primary mb-2">
                 Seed Users Required
               </h3>
-              <p className="text-yellow-700">
+              <p className="text-text-primary">
                 You need to initialize the 5 AI personas before you can start seeding discussions.
               </p>
             </div>
@@ -64,7 +64,7 @@ export default function SeedingStatusSection({
 
       {/* All Personas Complete Status */}
       {seedUsersInitialized && allPersonasComplete && showPersonasCompleteMessage && (
-        <div className="bg-green-50 border border-green-200 mb-8 p-6 rounded-2xl">
+        <div className="bg-[var(--color-brand-green)] border border-border-button-default mb-8 p-6 rounded-2xl">
           <div className="flex items-center gap-3">
             <svg className="w-6 h-6 text-state-success-text" fill="currentColor" viewBox="0 0 20 20">
               <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -83,13 +83,13 @@ export default function SeedingStatusSection({
 
       {/* Fix Avatar Paths */}
       {seedUsersInitialized && usersNeedingFix > 0 && (
-        <div className="bg-orange-50 border border-orange-200 mb-8 p-6 rounded-2xl">
+        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default mb-8 p-6 rounded-2xl">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className=" font-semibold text-orange-800 mb-2">
+              <h3 className=" font-semibold text-text-primary mb-2">
                 Fix Avatar Paths
               </h3>
-              <p className="text-orange-700">
+              <p className="text-text-primary">
                 Update any existing users with incorrect avatar file names to use the correct Avatar-X.png format from /public/avatars/.
                 {!avatarStatusLoading && (
                   <span className="block mt-1 text-sm">

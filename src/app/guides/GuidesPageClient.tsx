@@ -358,7 +358,7 @@ export default function GuidesPageClient() {
                     
                     <Link
                       href="/guides/tarot-learning"
-                      className="inline-flex items-center gap-3 bg-background-primary-default text-purple-700 px-6 py-3 rounded-xl font-semibold hover:bg-purple-50 transition-all duration-300 w-full justify-center"
+                      className="inline-flex items-center gap-3 bg-background-primary-default text-text-primary px-6 py-3 rounded-xl font-semibold hover:bg-[var(--color-brand-lavender)] transition-all duration-300 w-full justify-center"
                     >
                       <span>Start Learning Tarot</span>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -268,7 +268,7 @@ export default function DiscussionContent({
           <>
             {/* DEBUG: Show raw HTML for debugging */}
             {process.env.NODE_ENV === 'development' && (
-              <details className="mb-4 p-2 bg-yellow-100 border border-yellow-400 text-xs rounded-xl">
+              <details className="mb-4 p-2 bg-[var(--color-brand-yellow)] border border-border-button-default text-xs rounded-xl">
                 <summary>🐛 DEBUG: Raw HTML Structure</summary>
                 <pre className="mt-2 whitespace-pre-wrap">{normalizedContent}</pre>
               </details>
@@ -296,7 +296,7 @@ export default function DiscussionContent({
                 /* Text formatting */
                 [&_strong]:text-text-primary [&_strong]:font-bold
                 [&_em]:text-text-primary [&_em]:italic
-                [&_mark]:bg-yellow-200 [&_mark]:px-1 [&_mark]:py-0.5
+                [&_mark]:bg-[var(--color-brand-yellow-strong)] [&_mark]:px-1 [&_mark]:py-0.5
                 /* Lists - Mobile Responsive */
                 [&_ul]:list-disc [&_ul]:ml-4 sm:[&_ul]:ml-6 [&_ul]:pl-2 [&_ul]:mb-2 sm:[&_ul]:mb-3 [&_ul]:space-y-1 sm:[&_ul]:space-y-2
                 [&_ol]:list-decimal [&_ol]:ml-4 sm:[&_ol]:ml-6 [&_ol]:pl-2 [&_ol]:mb-2 sm:[&_ol]:mb-3 [&_ol]:space-y-1 sm:[&_ol]:space-y-2

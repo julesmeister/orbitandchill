@@ -84,7 +84,7 @@ export default function SeedingControlPanel({
             {/* Results */}
             {seedingResults && (
               <div className={`p-4 border border-separator-border mb-6 ${
-                seedingResults.success ? 'bg-green-50' : 'bg-background-tertiary-error'
+                seedingResults.success ? 'bg-[var(--color-brand-green)]' : 'bg-background-tertiary-error'
               }`}>
                 {seedingResults.restoredFromCache && (
                   <div className="mb-3 p-3 bg-accent-50 border border-accent-200 rounded">

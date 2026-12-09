@@ -340,7 +340,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   
                   {/* Streak indicator */}
                   {progress.learningStreak > 0 && (
-                    <div className="absolute top-1 right-1 text-xs text-orange-600">
+                    <div className="absolute top-1 right-1 text-xs text-text-primary">
                       {getStreakIcon(progress.learningStreak)}
                     </div>
                   )}
@@ -487,8 +487,8 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 </div>
               </div>
             ) : (
-              <div className="bg-yellow-50 border border-yellow-200  p-4 mb-4 text-center rounded-2xl">
-                <p className="text-yellow-800 text-sm">
+              <div className="bg-[var(--color-brand-yellow)] border border-border-button-default  p-4 mb-4 text-center rounded-2xl">
+                <p className="text-text-primary text-sm">
                   You haven't practiced this card yet. Start playing to track your progress!
                 </p>
               </div>

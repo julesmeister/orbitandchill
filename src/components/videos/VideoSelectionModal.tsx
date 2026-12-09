@@ -70,7 +70,7 @@ export default function VideoSelectionModal({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50 p-4">
       <div className="bg-background-primary-default border border-separator-border max-w-lg w-full">
         {/* Header */}
         <div className="p-6 border-b border-separator-border">
@@ -145,7 +145,7 @@ export default function VideoSelectionModal({
                       }}
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="bg-text-primary bg-opacity-70 rounded-full p-2">
+                      <div className="bg-text-primary/70 rounded-full p-2">
                         <svg className="w-6 h-6 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                         </svg>

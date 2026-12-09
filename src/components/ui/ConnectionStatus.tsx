@@ -70,7 +70,7 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
           className={`w-3 h-3 rounded-full ${config.color} ${config.pulse ? 'animate-pulse' : ''}`}
         />
         {status === 'connected' && (
-          <div className="absolute -top-1 -right-1 w-2 h-2 bg-green-200 rounded-full animate-ping" />
+          <div className="absolute -top-1 -right-1 w-2 h-2 bg-[var(--color-brand-green-strong)] rounded-full animate-ping" />
         )}
       </div>
       

@@ -20,7 +20,7 @@ export default function SettingInput({ setting, value, isEdited, onChange }: Set
   switch (setting.type) {
     case 'boolean':
       return (
-        <div className={`synapsas-checkbox-group ${isEdited ? 'bg-yellow-50 border-yellow-300' : ''}`}>
+        <div className={`synapsas-checkbox-group ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}>
           <input
             type="checkbox"
             checked={value}
@@ -40,7 +40,7 @@ export default function SettingInput({ setting, value, isEdited, onChange }: Set
           type="number"
           value={value}
           onChange={(e) => handleChange(Number(e.target.value))}
-          className={`synapsas-input ${isEdited ? 'bg-yellow-50 border-yellow-300' : ''}`}
+          className={`synapsas-input ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
           placeholder={getSettingPlaceholder(setting)}
         />
       );
@@ -58,7 +58,7 @@ export default function SettingInput({ setting, value, isEdited, onChange }: Set
             }
           }}
           rows={4}
-          className={`synapsas-input font-mono text-sm ${isEdited ? 'bg-yellow-50 border-yellow-300' : ''}`}
+          className={`synapsas-input font-mono text-sm ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
           placeholder={getSettingPlaceholder(setting)}
           style={{ fontFamily: 'Monaco, Consolas, "Courier New", monospace' }}
         />
@@ -70,7 +70,7 @@ export default function SettingInput({ setting, value, isEdited, onChange }: Set
           type={setting.key.includes('password') ? 'password' : 'text'}
           value={value}
           onChange={(e) => handleChange(e.target.value)}
-          className={`synapsas-input ${isEdited ? 'bg-yellow-50 border-yellow-300' : ''}`}
+          className={`synapsas-input ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
           placeholder={getSettingPlaceholder(setting)}
         />
       );

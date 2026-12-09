@@ -51,7 +51,7 @@ const FeatureHighlights = React.memo(() => (
         icon="💰"
         title="Financial Growth"
         description="Make investments and financial decisions during periods of cosmic abundance."
-        bgColor="bg-green-100"
+        bgColor="bg-[var(--color-brand-green)]"
         borderRight={true}
       />
       <FeatureCard

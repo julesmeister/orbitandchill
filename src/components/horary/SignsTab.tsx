@@ -115,7 +115,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       <div 
         className={`border border-separator-border p-3 cursor-pointer transition-all duration-200 ${
           isSelected ? 'bg-accent-100 border' : 
-          hasPlanet ? 'bg-yellow-50 hover:bg-accent-50' : 
+          hasPlanet ? 'bg-[var(--color-brand-yellow)] hover:bg-accent-50' : 
           'bg-background-primary-default hover:bg-background-secondary-hover'
         }`}
         onClick={() => setSelectedSign(sign)}
@@ -125,7 +125,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
             {renderZodiacSymbol(signData.symbol)}
           </svg>
           {hasPlanet && (
-            <span className="text-xs bg-yellow-200 px-1 py-0.5 rounded">{planetName}</span>
+            <span className="text-xs bg-[var(--color-brand-yellow-strong)] px-1 py-0.5 rounded">{planetName}</span>
           )}
         </div>
         <div className=" font-bold text-sm mb-1">{sign}</div>
@@ -177,7 +177,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
               <div><strong>Voice:</strong> {signData.voice}</div>
               <div><strong>Humanity:</strong> {signData.humanity}</div>
               {signData.isDoubleBodydied && <div className="text-accent-600"><strong>Double-bodied</strong></div>}
-              {signData.isMaimed && <div className="text-orange-600"><strong>Maimed</strong></div>}
+              {signData.isMaimed && <div className="text-text-primary"><strong>Maimed</strong></div>}
             </div>
             
             <h4 className=" font-bold mb-3 mt-6">Body & Health</h4>
@@ -248,8 +248,8 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
               </div>
               <div className="text-xs mt-2">
                 <span className={`px-2 py-1 rounded ${
-                  questionAnalysis.confidence === 'high' ? 'bg-green-200 text-state-success-text' :
-                  questionAnalysis.confidence === 'medium' ? 'bg-yellow-200 text-yellow-800' :
+                  questionAnalysis.confidence === 'high' ? 'bg-[var(--color-brand-green-strong)] text-state-success-text' :
+                  questionAnalysis.confidence === 'medium' ? 'bg-[var(--color-brand-yellow-strong)] text-text-primary' :
                   'bg-red-200 text-text-error-primary'
                 }`}>
                   {questionAnalysis.confidence} confidence
@@ -456,7 +456,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
         <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className=" font-bold text-xl mb-4">Question Context Analysis</h3>
           <div className="space-y-4">
-            <div className="bg-orange-50 border border-orange-200 p-4 rounded-2xl">
+            <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
               <h4 className="font-bold mb-2">Current Question:</h4>
               <p className="text-sm">"{question.question}"</p>
             </div>
@@ -490,7 +490,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       )}
 
       {/* Important warnings */}
-      <div className="bg-yellow-50 border border-yellow-200 p-4 rounded-2xl">
+      <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 rounded-2xl">
         <h4 className=" font-bold mb-2">Traditional vs. Modern Astrology</h4>
         <p className="text-sm text-text-secondary">
           Traditional signs do NOT have the "rounded personalities" of modern astrology. 

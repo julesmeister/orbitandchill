@@ -186,7 +186,7 @@ export default function PlanetaryHours() {
                 key={hour.hour}
                 className={`border p-4 transition-all duration-300 group cursor-pointer ${
                   hour.isCurrent 
-                    ? 'border-separator-border bg-yellow-50 shadow-lg' 
+                    ? 'border-separator-border bg-[var(--color-brand-yellow)] shadow-lg' 
                     : 'border-separator-border hover:border-border-button-hover'
                 }`}
                 style={hour.isCurrent ? {} : {
@@ -259,7 +259,7 @@ export default function PlanetaryHours() {
                 key={hour.hour}
                 className={`border p-4 transition-all duration-300 group cursor-pointer ${
                   hour.isCurrent 
-                    ? 'border-separator-border bg-yellow-50 shadow-lg' 
+                    ? 'border-separator-border bg-[var(--color-brand-yellow)] shadow-lg' 
                     : 'border-separator-border hover:border-border-button-hover'
                 }`}
                 style={hour.isCurrent ? {} : {

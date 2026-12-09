@@ -59,7 +59,7 @@ export default function ChartSuccessToast({
         }
       `}
     >
-      <div className="bg-green-50 border border-green-500 shadow-lg">
+      <div className="bg-[var(--color-brand-green)] border border-green-500 shadow-lg">
         {/* Header */}
         <div className="p-3 bg-green-500">
           <div className="flex items-center justify-between">

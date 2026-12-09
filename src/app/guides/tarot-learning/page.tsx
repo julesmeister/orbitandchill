@@ -148,9 +148,9 @@ export default function TarotLearningPage() {
                 />
                 
                 {!userHasPremium && (
-                  <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-2xl">
-                    <h3 className="font-bold text-yellow-800 mb-2">Upgrade to Premium</h3>
-                    <ul className="text-sm text-yellow-700 space-y-1 font-inter">
+                  <div className="mt-6 p-4 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-2xl">
+                    <h3 className="font-bold text-text-primary mb-2">Upgrade to Premium</h3>
+                    <ul className="text-sm text-text-primary space-y-1 font-inter">
                       <li>• Unlimited daily interpretations</li>
                       <li>• Advanced progress tracking</li>
                       <li>• Future: Multi-card spreads</li>

@@ -171,7 +171,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
           <button
             onClick={forceGarbageCollection}
             disabled={isRefreshing}
-            className="flex items-center space-x-1 px-3 py-1 bg-green-100 text-state-success-text rounded-md hover:bg-green-200 transition-colors disabled:opacity-50"
+            className="flex items-center space-x-1 px-3 py-1 bg-[var(--color-brand-green)] text-state-success-text rounded-md hover:bg-[var(--color-brand-green-strong)] transition-colors disabled:opacity-50"
           >
             <Zap className="h-4 w-4" />
             <span>Force GC</span>

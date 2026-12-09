@@ -48,7 +48,7 @@ const ContentInputForm: React.FC<ContentInputFormProps> = ({
               <button
                 onClick={() => setCommentsMode(true)}
                 className={`px-3 py-1 text-sm font-semibold transition-colors border-l border-separator-border ${
-                  commentsMode ? 'bg-green-100 text-state-success-text' : 'text-text-secondary hover:bg-background-secondary-hover'
+                  commentsMode ? 'bg-[var(--color-brand-green)] text-state-success-text' : 'text-text-secondary hover:bg-background-secondary-hover'
                 }`}
               >
                 Comments Only
@@ -115,7 +115,7 @@ Can confirm - lost my job, ended a toxic relationship, and moved cities all duri
               />
             </div>
             
-            <div className="bg-green-50 p-4 border border-green-200 rounded-2xl">
+            <div className="bg-[var(--color-brand-green)] p-4 border border-border-button-default rounded-2xl">
               <h4 className=" font-semibold text-state-success-text mb-2">Comments Mode Features:</h4>
               <ul className="text-sm text-state-success-text space-y-1">
                 <li>• AI will rephrase each comment to make it unique</li>

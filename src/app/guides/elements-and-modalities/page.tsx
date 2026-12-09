@@ -411,7 +411,7 @@ export default function ElementsAndModalitiesGuidePage() {
                       <td className="border border-separator-border p-2 text-center rounded-xl">♌ Leo</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♐ Sagittarius</td>
                     </tr>
-                    <tr className="bg-green-100">
+                    <tr className="bg-[var(--color-brand-green)]">
                       <td className="border border-separator-border p-2 font-semibold rounded-xl">Earth</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♑ Capricorn</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♉ Taurus</td>
@@ -423,7 +423,7 @@ export default function ElementsAndModalitiesGuidePage() {
                       <td className="border border-separator-border p-2 text-center rounded-xl">♒ Aquarius</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♊ Gemini</td>
                     </tr>
-                    <tr className="bg-purple-100">
+                    <tr className="bg-[var(--color-brand-lavender)]">
                       <td className="border border-separator-border p-2 font-semibold rounded-xl">Water</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♋ Cancer</td>
                       <td className="border border-separator-border p-2 text-center rounded-xl">♏ Scorpio</td>

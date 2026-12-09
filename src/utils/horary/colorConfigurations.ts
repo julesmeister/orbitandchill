@@ -24,7 +24,7 @@ export const OUTCOME_COLORS = {
 // Usage: getAspectTypeStyle('harmonious').badge for badges, .background for containers
 export const ASPECT_TYPE_COLORS = {
   harmonious: {
-    badge: 'bg-green-100 text-state-success-text border-separator-border',
+    badge: 'bg-[var(--color-brand-green)] text-state-success-text border-separator-border',
     dot: 'bg-green-400',
     background: '#dcfce7', // green-100 - perfect for favorable outcomes
     text: '#15803d'        // green-700 - excellent contrast

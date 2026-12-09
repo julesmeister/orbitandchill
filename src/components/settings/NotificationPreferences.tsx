@@ -101,7 +101,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
         <div className="bg-accent-50 p-4 rounded-lg">
           <div className="flex items-center justify-between mb-2">
             <div>
-              <h4 className="font-medium text-blue-900">Real-time Notifications</h4>
+              <h4 className="font-medium text-text-primary">Real-time Notifications</h4>
               <p className="text-sm text-accent-700">Get instant notifications without page refresh</p>
             </div>
             <button

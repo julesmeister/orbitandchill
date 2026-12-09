@@ -92,7 +92,7 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
           </button>
           
           {hasPendingBatches && (
-            <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">
+            <span className="px-2 py-1 text-xs bg-[var(--color-brand-yellow)] text-text-primary rounded-full">
               {pendingCount} pending
             </span>
           )}
@@ -108,14 +108,14 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
           <div className="text-sm text-accent-700">Active Batches</div>
         </div>
         
-        <div className="bg-yellow-50 p-4 rounded-lg">
-          <div className="text-2xl font-bold text-yellow-600">
+        <div className="bg-[var(--color-brand-yellow)] p-4 rounded-lg">
+          <div className="text-2xl font-bold text-text-primary">
             {batchStats?.totalPendingNotifications || 0}
           </div>
-          <div className="text-sm text-yellow-700">Pending Notifications</div>
+          <div className="text-sm text-text-primary">Pending Notifications</div>
         </div>
         
-        <div className="bg-green-50 p-4 rounded-lg">
+        <div className="bg-[var(--color-brand-green)] p-4 rounded-lg">
           <div className="text-2xl font-bold text-state-success-text">
             {lastProcessed ? formatTime(lastProcessed) : 'Never'}
           </div>
@@ -240,7 +240,7 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
 
       {/* Help Text */}
       <div className="mt-4 p-3 bg-accent-50 rounded-lg">
-        <h5 className="text-sm font-medium text-blue-900 mb-1">How Batch Notifications Work</h5>
+        <h5 className="text-sm font-medium text-text-primary mb-1">How Batch Notifications Work</h5>
         <ul className="text-sm text-accent-800 space-y-1">
           <li>• Similar notifications are grouped together to reduce spam</li>
           <li>• Batches are processed after {batchDelay} minutes or when {maxBatchSize} events are reached</li>

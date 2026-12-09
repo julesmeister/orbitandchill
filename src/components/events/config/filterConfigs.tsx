@@ -135,7 +135,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🪐 JUPITER SECTOR TIMING: Current Jupiter in Gemini favors Transportation, Communication, Social Media, Internet companies. 'Favored' shows only current Jupiter-ruled activities. 'Avoid Saturn' excludes sectors opposed by Saturn (currently Pisces = avoid medical/pharma). Jupiter changes signs yearly - major sector shifts!",
-    bgColor: 'bg-yellow-50'
+    bgColor: 'bg-[var(--color-brand-yellow)]'
   },
   {
     key: 'magicFormulaFilter',
@@ -146,7 +146,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "✨ MAGIC FORMULA (CURRENTLY INACTIVE): Grace Morris discovered that stocks hitting $1000+ per share ALL have Sun-Jupiter-Pluto combinations. However, Jupiter and Pluto are not in aspect during 2025 (~215° apart). Last active: 2020. Next active period: ~2033-2035. This filter will return no results until astronomical conditions change.",
-    bgColor: 'bg-purple-50'
+    bgColor: 'bg-[var(--color-brand-lavender)]'
   },
   {
     key: 'voidMoonFilter',
@@ -168,7 +168,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🚀 PLANETARY INGRESS TIMING: Most powerful timing occurs within 3 weeks of major planets changing signs. '3-Week' shows optimal periods around ingresses. 'Exact' shows only exact change dates. Perfect for major launches, IPOs, business starts!",
-    bgColor: 'bg-green-50'
+    bgColor: 'bg-[var(--color-brand-green)]'
   },
   {
     key: 'economicCycleFilter',

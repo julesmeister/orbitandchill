@@ -163,7 +163,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
 
       {/* Compact Summary Section */}
       {showSummary && summary && (
-        <div className="px-3 py-2 border-b border-separator-border bg-yellow-50">
+        <div className="px-3 py-2 border-b border-separator-border bg-[var(--color-brand-yellow)]">
           <div className="flex items-center justify-between mb-2">
             <h4 className=" text-xs font-bold text-text-primary">Summary</h4>
             <button

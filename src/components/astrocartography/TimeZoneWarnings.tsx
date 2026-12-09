@@ -32,8 +32,8 @@ export default function TimeZoneWarnings({
 
   const getConfidenceColor = (level: 'high' | 'medium' | 'low') => {
     switch (level) {
-      case 'high': return 'text-state-success-text bg-green-100 border-green-200';
-      case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
+      case 'high': return 'text-state-success-text bg-[var(--color-brand-green)] border-border-button-default';
+      case 'medium': return 'text-text-primary bg-[var(--color-brand-yellow)] border-border-button-default';
       case 'low': return 'text-text-error-primary bg-background-tertiary-error border-border-error-default';
     }
   };
@@ -54,7 +54,7 @@ export default function TimeZoneWarnings({
         );
       case 'warning':
         return (
-          <svg className="w-5 h-5 text-yellow-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
         );
@@ -115,7 +115,7 @@ export default function TimeZoneWarnings({
             return (
               <div key={index} className={`flex items-start p-2 rounded-lg ${
                 level === 'error' ? 'bg-background-tertiary-error border border-border-error-default' :
-                level === 'warning' ? 'bg-yellow-50 border border-yellow-200' :
+                level === 'warning' ? 'bg-[var(--color-brand-yellow)] border border-border-button-default' :
                 'bg-accent-50 border border-accent-200'
               }`}>
                 <div className="flex-shrink-0 mr-2 mt-0.5">
@@ -123,7 +123,7 @@ export default function TimeZoneWarnings({
                 </div>
                 <div className={`text-sm ${
                   level === 'error' ? 'text-text-error-primary' :
-                  level === 'warning' ? 'text-yellow-700' :
+                  level === 'warning' ? 'text-text-primary' :
                   'text-accent-700'
                 }`}>
                   {warning}

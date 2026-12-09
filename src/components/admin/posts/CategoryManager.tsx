@@ -281,7 +281,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             <p className="text-sm text-text-secondary">
               Current categories ({categories.length})
               {categoriesFallback && (
-                <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded border border-yellow-300">
+                <span className="ml-2 text-xs bg-[var(--color-brand-yellow)] text-text-primary px-2 py-1 rounded border border-border-button-default">
                   Fallback Mode
                 </span>
               )}

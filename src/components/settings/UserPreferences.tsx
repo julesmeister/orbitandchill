@@ -290,7 +290,7 @@ export default function UserPreferences() {
     <div className="max-w-4xl mx-auto p-6">
       {/* Account Deletion Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50">
           <div className="bg-background-primary-default border-4 border-separator-border p-6 max-w-md w-full mx-4">
             <h3 className=" text-lg font-bold text-text-primary mb-4">
               Delete Your Account
@@ -307,7 +307,7 @@ export default function UserPreferences() {
                 maxLength={500}
               />
               <div className="space-y-4 mt-4">
-                <div className="p-3 bg-yellow-50 border border-yellow-300 rounded-xl">
+                <div className="p-3 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-xl">
                   <h4 className=" text-sm font-medium text-text-primary">Scheduled Deletion (Recommended)</h4>
                   <p className=" text-xs text-text-secondary mt-1">
                     Schedule deletion in 30 days. You can cancel anytime before then.
@@ -325,7 +325,7 @@ export default function UserPreferences() {
               <button
                 onClick={() => handleAccountDeletionRequest('grace_period')}
                 disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors rounded-xl"
+                className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-[var(--color-brand-yellow)] border border-separator-border hover:bg-[var(--color-brand-yellow-strong)] disabled:opacity-50 transition-colors rounded-xl"
               >
                 {isDeletionLoading ? 'Processing...' : 'Schedule Deletion'}
               </button>
@@ -464,7 +464,7 @@ export default function UserPreferences() {
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <span className="inline-flex items-center px-3 py-1 text-sm font-medium bg-green-100 text-state-success-text border border-green-300 rounded">
+                <span className="inline-flex items-center px-3 py-1 text-sm font-medium bg-[var(--color-brand-green)] text-state-success-text border border-border-button-default rounded">
                   Active
                 </span>
               </div>

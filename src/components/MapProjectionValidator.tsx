@@ -62,7 +62,7 @@ export default function MapProjectionValidator({
           </div>
         </div>
         
-        <div className="bg-green-50 p-3 rounded-lg">
+        <div className="bg-[var(--color-brand-green)] p-3 rounded-lg">
           <div className="text-sm text-state-success-text font-medium">Accuracy</div>
           <div className="text-xl font-bold text-state-success-text">
             {accuracyStats.accuracyPercentage.toFixed(1)}%
@@ -70,19 +70,19 @@ export default function MapProjectionValidator({
           <div className="text-xs text-state-success-text">within 10px</div>
         </div>
         
-        <div className="bg-yellow-50 p-3 rounded-lg">
-          <div className="text-sm text-yellow-600 font-medium">Max Error</div>
-          <div className="text-xl font-bold text-yellow-800">
+        <div className="bg-[var(--color-brand-yellow)] p-3 rounded-lg">
+          <div className="text-sm text-text-primary font-medium">Max Error</div>
+          <div className="text-xl font-bold text-text-primary">
             {accuracyStats.maxError.toFixed(1)}px
           </div>
         </div>
         
-        <div className="bg-purple-50 p-3 rounded-lg">
-          <div className="text-sm text-purple-600 font-medium">Precision</div>
-          <div className="text-xl font-bold text-purple-800">
+        <div className="bg-[var(--color-brand-lavender)] p-3 rounded-lg">
+          <div className="text-sm text-text-primary font-medium">Precision</div>
+          <div className="text-xl font-bold text-text-primary">
             {accuracyStats.within5px}/{accuracyStats.totalPoints}
           </div>
-          <div className="text-xs text-purple-600">within 5px</div>
+          <div className="text-xs text-text-primary">within 5px</div>
         </div>
       </div>
       
@@ -140,7 +140,7 @@ export default function MapProjectionValidator({
                     <td className="p-2 font-medium text-text-primary">{result.referencePoint}</td>
                     <td className="p-2 text-text-secondary capitalize">{result.zone.replace('_', ' ')}</td>
                     <td className="p-2 text-right font-mono">
-                      <span className={`${isPrecise ? 'text-state-success-text' : isAccurate ? 'text-yellow-600' : 'text-text-error-primary'}`}>
+                      <span className={`${isPrecise ? 'text-state-success-text' : isAccurate ? 'text-text-primary' : 'text-text-error-primary'}`}>
                         {result.error.distance.toFixed(1)}
                       </span>
                     </td>
@@ -152,11 +152,11 @@ export default function MapProjectionValidator({
                     </td>
                     <td className="p-2 text-center">
                       {isPrecise ? (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-state-success-text">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[var(--color-brand-green)] text-state-success-text">
                           Precise
                         </span>
                       ) : isAccurate ? (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-[var(--color-brand-yellow)] text-text-primary">
                           Accurate
                         </span>
                       ) : (
@@ -184,7 +184,7 @@ export default function MapProjectionValidator({
             </div>
           ) : accuracyStats.accuracyPercentage >= 70 ? (
             <div className="flex items-center">
-              <span className="text-yellow-600 mr-2">⚠</span>
+              <span className="text-text-primary mr-2">⚠</span>
               Good accuracy. Consider fine-tuning corrections for outlier points.
             </div>
           ) : (

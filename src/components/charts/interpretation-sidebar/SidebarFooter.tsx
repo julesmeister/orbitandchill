@@ -23,7 +23,7 @@ export const SidebarFooter: React.FC<SidebarFooterProps> = ({
       <p className="text-xs text-text-tertiary mb-2">
         {visibleCount} of {totalCount} sections visible
         {!userIsPremium && features.length > 0 && lockedCount > 0 && (
-          <span className="text-yellow-600">
+          <span className="text-text-primary">
             {' '}({lockedCount} premium)
           </span>
         )}

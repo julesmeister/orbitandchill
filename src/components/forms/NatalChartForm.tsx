@@ -112,7 +112,7 @@ const NatalChartForm = ({
             : 'Enter your birth details to discover your cosmic blueprint'
           }
           {mode === 'user' && hasStoredData && (
-            <span className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 bg-green-50 text-state-success-text text-sm font-medium rounded-lg border border-green-200">
+            <span className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 bg-[var(--color-brand-green)] text-state-success-text text-sm font-medium rounded-lg border border-border-button-default">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>

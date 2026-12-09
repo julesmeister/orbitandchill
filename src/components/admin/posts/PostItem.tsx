@@ -103,7 +103,7 @@ export default function PostItem({
                   <MetaSeparator />
                   <span 
                     title={`Updated: ${formatDetailedDateTime(thread.updatedAt)}`}
-                    className="cursor-help hover:text-text-primary transition-colors text-orange-600"
+                    className="cursor-help hover:text-text-primary transition-colors text-text-primary"
                   >
                     edited {formatRelativeTime(thread.updatedAt)}
                   </span>

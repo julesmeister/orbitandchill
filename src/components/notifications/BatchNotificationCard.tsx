@@ -47,7 +47,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
       case 'urgent':
         return 'border-l-4 border-red-500 bg-background-tertiary-error';
       case 'high':
-        return 'border-l-4 border-orange-500 bg-orange-50';
+        return 'border-l-4 border-orange-500 bg-[var(--color-brand-yellow)]';
       case 'medium':
         return 'border-l-4 border-blue-500 bg-accent-50';
       case 'low':

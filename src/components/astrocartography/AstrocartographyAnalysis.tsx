@@ -256,7 +256,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                     const distance = proximityResult.distanceKm;
                     const getInfluenceStrength = (km: number) => {
                       if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-text-error-primary' };
-                      if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-yellow-700' };
+                      if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-text-primary' };
                       return { label: 'WEAK', color: 'bg-gray-400', textColor: 'text-text-secondary' };
                     };
                     const influence = getInfluenceStrength(distance);
@@ -304,7 +304,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
               <div className="bg-gradient-to-r from-purple-500 to-pink-500 px-4 py-2">
                 <div className="flex items-center gap-2">
                   <div className="w-5 h-5 bg-background-primary-default flex items-center justify-center">
-                    <svg className="w-3 h-3 text-purple-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3 h-3 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
                     </svg>
                   </div>
@@ -360,7 +360,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
               <div className="bg-gradient-to-r from-orange-500 to-red-500 px-4 py-2">
                 <div className="flex items-center gap-2">
                   <div className="w-5 h-5 bg-background-primary-default flex items-center justify-center">
-                    <svg className="w-3 h-3 text-orange-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-3 h-3 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M8 12l4-4 4 4m0 6l-4-4-4 4" />
                     </svg>
                   </div>
@@ -372,7 +372,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   {crossings.map((crossing, index) => (
                     <div 
                       key={index}
-                      className="flex items-center justify-between p-3 bg-background-secondary-default border-l-2 border-orange-300"
+                      className="flex items-center justify-between p-3 bg-background-secondary-default border-l-2 border-border-button-default"
                     >
                       <div>
                         <span className="font-bold uppercase tracking-wide text-sm text-text-primary">
@@ -412,7 +412,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                     const distance = proximityResult.distanceKm;
                     const getInfluenceStrength = (km: number) => {
                       if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-text-error-primary' };
-                      if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-yellow-700' };
+                      if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-text-primary' };
                       return { label: 'WEAK', color: 'bg-gray-400', textColor: 'text-text-secondary' };
                     };
                     const influence = getInfluenceStrength(distance);

@@ -373,7 +373,7 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Ruler</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Strongest</span>
+                    <span className="text-xs bg-[var(--color-brand-green)] px-2 py-1 border border-border-button-default rounded-full">Strongest</span>
                   </div>
                   <div className="text-xs mt-1">Planet in its own sign</div>
                 </div>
@@ -387,7 +387,7 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Triplicity</span>
-                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400 rounded-full">Moderate</span>
+                    <span className="text-xs bg-[var(--color-brand-yellow)] px-2 py-1 border border-border-button-default rounded-full">Moderate</span>
                   </div>
                   <div className="text-xs mt-1">Elemental rulership</div>
                 </div>
@@ -411,14 +411,14 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Angular</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Strongest</span>
+                    <span className="text-xs bg-[var(--color-brand-green)] px-2 py-1 border border-border-button-default rounded-full">Strongest</span>
                   </div>
                   <div className="text-xs mt-1">Houses 1, 4, 7, 10</div>
                 </div>
                 <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Succedent</span>
-                    <span className="text-xs bg-yellow-100 px-2 py-1 border border-yellow-400 rounded-full">Moderate</span>
+                    <span className="text-xs bg-[var(--color-brand-yellow)] px-2 py-1 border border-border-button-default rounded-full">Moderate</span>
                   </div>
                   <div className="text-xs mt-1">Houses 2, 5, 8, 11</div>
                 </div>
@@ -497,21 +497,21 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Conjunction (0°)</span>
-                    <span className="text-xs bg-purple-100 px-2 py-1 border border-purple-400 rounded-full">Union</span>
+                    <span className="text-xs bg-[var(--color-brand-lavender)] px-2 py-1 border border-purple-400 rounded-full">Union</span>
                   </div>
                   <div className="text-xs text-text-primary">Planets work together intensively</div>
                 </div>
                 <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Trine (120°)</span>
-                    <span className="text-xs bg-green-100 px-2 py-1 border border-green-400 rounded-full">Harmony</span>
+                    <span className="text-xs bg-[var(--color-brand-green)] px-2 py-1 border border-border-button-default rounded-full">Harmony</span>
                   </div>
                   <div className="text-xs text-text-primary">Natural flow and ease</div>
                 </div>
                 <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Square (90°)</span>
-                    <span className="text-xs bg-orange-100 px-2 py-1 border border-orange-400 rounded-full">Friction</span>
+                    <span className="text-xs bg-[var(--color-brand-yellow)] px-2 py-1 border border-orange-400 rounded-full">Friction</span>
                   </div>
                   <div className="text-xs text-text-primary">Dynamic tension, action required</div>
                 </div>

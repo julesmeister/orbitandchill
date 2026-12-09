@@ -278,7 +278,7 @@ export default function AuthorAutocomplete({
           autoFocus={autoFocus}
           className={`w-full text-xs px-2 py-1 pr-8 border border-separator-border focus:outline-none focus:ring-1 focus:ring-border-focus-ring transition-all duration-200 ${
             isOpen && suggestions.length > 0 
-              ? 'bg-yellow-50 border-yellow-500 ring-1 ring-yellow-200' 
+              ? 'bg-[var(--color-brand-yellow)] border-yellow-500 ring-1 ring-yellow-200' 
               : 'bg-background-primary-default'
           } ${className}`}
           autoComplete="off"
@@ -300,7 +300,7 @@ export default function AuthorAutocomplete({
         
         {/* Helper text when suggestions are available */}
         {isOpen && suggestions.length > 0 && (
-          <div className="absolute top-full left-0 right-0 bg-yellow-100 border-l border-r border-yellow-500 px-4 py-2 text-xs text-yellow-800" style={{ zIndex: 99998 }}>
+          <div className="absolute top-full left-0 right-0 bg-[var(--color-brand-yellow)] border-l border-r border-yellow-500 px-4 py-2 text-xs text-text-primary" style={{ zIndex: 99998 }}>
             💡 Click on a suggestion below to select that user
           </div>
         )}

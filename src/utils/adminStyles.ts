@@ -37,9 +37,9 @@ export const adminClasses = {
   textarea: 'w-full px-3 py-2 border border-separator-border focus:outline-none focus:border-border-focus-ring resize-vertical',
   
   // Status indicators
-  statusSuccess: 'bg-green-50 border-green-200 text-state-success-text',
+  statusSuccess: 'bg-[var(--color-brand-green)] border-border-button-default text-state-success-text',
   statusError: 'bg-background-tertiary-error border-border-error-default text-text-error-primary',
-  statusWarning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
+  statusWarning: 'bg-[var(--color-brand-yellow)] border-border-button-default text-text-primary',
   statusInfo: 'bg-accent-50 border-accent-200 text-accent-800',
   
   // Typography

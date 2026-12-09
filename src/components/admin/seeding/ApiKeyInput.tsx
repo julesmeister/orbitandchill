@@ -185,7 +185,7 @@ export default function ApiKeyInput({
         </p>
       ) : (
         <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-orange-600">
+          <p className="text-xs text-text-primary">
             ⚠️ API key entered but not saved to database
           </p>
           <button

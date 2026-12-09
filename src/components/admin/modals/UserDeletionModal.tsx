@@ -32,7 +32,7 @@ export default function UserDeletionModal({
   if (!user) return null;
 
   return (
-    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
+    <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50">
       <div className="mx-4 w-full max-w-md rounded-2xl border border-border-button-default bg-background-primary-default p-6 shadow-dropdown">
         <h3 className="text-body-semibold text-text-primary mb-4">
           Delete User Account
@@ -45,7 +45,7 @@ export default function UserDeletionModal({
             This action cannot be undone. Choose deletion type:
           </p>
           <div className="space-y-3">
-            <div className="p-3 bg-yellow-50 border border-yellow-300 rounded-xl">
+            <div className="p-3 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-xl">
               <h4 className=" text-sm font-medium text-text-primary">Soft Delete (Recommended)</h4>
               <p className=" text-xs text-text-secondary mt-1">
                 Marks account as deleted and removes sensitive data. Preserves content for recovery.
@@ -63,7 +63,7 @@ export default function UserDeletionModal({
           <button
             onClick={() => onDelete(user.id, 'soft')}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors rounded-xl"
+            className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-[var(--color-brand-yellow)] border border-separator-border hover:bg-[var(--color-brand-yellow-strong)] disabled:opacity-50 transition-colors rounded-xl"
           >
             {isLoading ? 'Processing...' : 'Soft Delete'}
           </button>
