@@ -1,3 +1,4 @@
+import { Textarea } from "@/components/base/textarea/textarea";
 import { ReplyFormState } from '../../types/threads';
 import { useUserStore } from '../../store/userStore';
 import { useUserAvatar } from '../../hooks/useUserAvatar';
@@ -93,12 +94,12 @@ export default function ReplyForm({
             )}
           </div>
           <div className="flex-1">
-            <textarea
+            <Textarea
               value={newReply}
-              onChange={(e) => onReplyChange(e.target.value)}
-              className="w-full resize-none rounded-2xl border border-border-button-default bg-background-primary-default p-4 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+              onChange={(v: string) => onReplyChange(v)}
               rows={6}
               placeholder={replyingTo ? `Reply to ${replyingToAuthor}...` : "Share your thoughts and insights..."}
+              aria-label="Reply"
             />
             <div className="flex justify-between items-center mt-4">
               <span className="text-sm text-text-tertiary">

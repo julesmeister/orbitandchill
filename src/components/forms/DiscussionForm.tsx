@@ -1,5 +1,7 @@
 "use client";
 
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Input } from "@/components/base/input/input";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { Skeleton } from "@/components/base/skeleton/skeleton";
@@ -279,15 +281,13 @@ export default function DiscussionForm({
               Discussion Title <span className="text-text-error-primary">*</span>
             </label>
 
-            <input
-              type="text"
+            <Input
               id="title"
               name="title"
               value={formData.title}
-              onChange={handleInputChange}
+              onChange={(v: string) => handleInputChange({ target: { value: v, name: "title" } } as never)}
               placeholder={`What would you like to ${showBlogPostToggle ? 'write about' : 'discuss'}?`}
-              className="w-full rounded-t-xl border border-b-0 border-border-button-default bg-background-primary-default px-4 py-3 text-body-regular text-text-primary placeholder:text-text-placeholder outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-              required
+              isRequired
             />
             
             {/* Slug Editor */}
@@ -627,14 +627,13 @@ export default function DiscussionForm({
                   Excerpt <span className="text-text-tertiary text-sm">(optional)</span>
                 </label>
 
-                <textarea
+                <Textarea
                   id="excerpt"
                   name="excerpt"
                   value={formData.excerpt}
-                  onChange={handleInputChange}
+                  onChange={(v: string) => handleInputChange({ target: { value: v, name: "excerpt" } } as never)}
                   rows={3}
                   placeholder="Brief description of the post..."
-                  className="w-full px-4 py-3 border border-border-button-default bg-background-primary-default text-body-regular text-text-primary shadow-xs outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring resize-vertical placeholder:text-text-placeholder rounded-xl"
                 />
               </div>
             )}
