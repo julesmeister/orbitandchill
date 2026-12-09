@@ -68,8 +68,8 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 md:gap-12">
               {/* Brand Section */}
               <div className="md:border-r md:border-separator-border md:pr-8">
-                <h3 className="text-xl font-bold text-text-primary mb-4">Orbit and Chill</h3>
-                <p className="text-sm text-text-secondary leading-relaxed mb-6">
+                <h3 className="text-title-3-semibold text-text-primary mb-4">Orbit and Chill</h3>
+                <p className="text-body-regular text-text-secondary mb-6">
                   Professional astrology tools combining ancient wisdom with modern technology. Generate natal charts, explore horary questions, and discover your ideal locations worldwide.
                 </p>
                 <div className="flex space-x-4">
@@ -98,30 +98,30 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
               {/* Features */}
               <div className="md:border-r md:border-separator-border md:pr-8">
-                <h4 className="text-sm font-bold text-text-primary mb-6">Features</h4>
+                <h4 className="text-body-semibold text-text-primary mb-6">Features</h4>
                 <ul className="space-y-4">
                   <li>
-                    <Link href="/chart" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/chart" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Natal Charts
                     </Link>
                   </li>
                   <li>
-                    <Link href="/horary" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/horary" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Horary Astrology
                     </Link>
                   </li>
                   <li>
-                    <Link href="/astrocartography" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/astrocartography" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Astrocartography
                     </Link>
                   </li>
                   <li>
-                    <Link href="/events" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/events" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Event Planning
                     </Link>
                   </li>
                   <li>
-                    <Link href="/event-chart" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/event-chart" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Event Charts
                     </Link>
                   </li>
@@ -130,30 +130,30 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
               {/* Resources */}
               <div className="md:border-r md:border-separator-border md:pr-8">
-                <h4 className="text-sm font-bold text-text-primary mb-6">Resources</h4>
+                <h4 className="text-body-semibold text-text-primary mb-6">Resources</h4>
                 <ul className="space-y-4">
                   <li>
-                    <Link href="/learning-center" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/learning-center" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Learning Center
                     </Link>
                   </li>
                   <li>
-                    <Link href="/guides" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/guides" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Astrology Guides
                     </Link>
                   </li>
                   <li>
-                    <Link href="/discussions" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/discussions" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Community Forum
                     </Link>
                   </li>
                   <li>
-                    <Link href="/blog" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/blog" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Blog
                     </Link>
                   </li>
                   <li>
-                    <Link href="/faq" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/faq" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       FAQ
                     </Link>
                   </li>
@@ -162,25 +162,25 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
 
               {/* Company */}
               <div>
-                <h4 className="text-sm font-bold text-text-primary mb-6">Company</h4>
+                <h4 className="text-body-semibold text-text-primary mb-6">Company</h4>
                 <ul className="space-y-4">
                   <li>
-                    <Link href="/about" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/about" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       About Us
                     </Link>
                   </li>
                   <li>
-                    <Link href="/contact" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/contact" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Contact
                     </Link>
                   </li>
                   <li>
-                    <Link href="/privacy" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/privacy" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Privacy Policy
                     </Link>
                   </li>
                   <li>
-                    <Link href="/terms" className="text-sm text-text-secondary hover:text-text-primary transition-colors">
+                    <Link href="/terms" className="text-body-regular text-text-secondary hover:text-text-primary transition-colors">
                       Terms of Service
                     </Link>
                   </li>
@@ -189,16 +189,16 @@ const Layout: React.FC<LayoutProps> = ({ children }) => {
             </div>
 
             {/* Bottom Section */}
-            <div className="mt-12 pt-8 border-t border-gray-200">
+            <div className="mt-12 pt-8 border-t border-separator-border">
               <div className="flex flex-col md:flex-row justify-between items-center">
-                <p className="text-sm text-text-primary/60">
+                <p className="text-body-regular text-text-tertiary">
                   © 2025 Orbit and Chill. All rights reserved.
                 </p>
                 <div className="flex items-center space-x-6 mt-4 md:mt-0">
-                  <span className="text-sm text-text-primary/60">Made with ✨ for cosmic souls</span>
+                  <span className="text-body-regular text-text-tertiary">Made with ✨ for cosmic souls</span>
                   <div className="flex items-center space-x-2">
-                    <span className="text-xs text-text-primary/50">Powered by</span>
-                    <span className="text-xs font-semibold text-text-primary">Astronomy-Engine</span>
+                    <span className="text-caption-1-regular text-text-tertiary">Powered by</span>
+                    <span className="text-caption-1-semibold text-text-primary">Astronomy-Engine</span>
                   </div>
                 </div>
               </div>
@@ -221,23 +221,23 @@ const NewsletterSection: React.FC<{
       {!isLoading && settings.enabled && (
       <section className="px-[5%] py-16" style={{ backgroundColor: settings.backgroundColor }}>
         <div className="w-full text-center">
-          <h3 className="text-3xl font-bold text-text-primary mb-4">
+          <h3 className="text-display-4-semibold text-text-primary mb-4">
             {settings.title}
           </h3>
-          <p className="text-lg text-text-secondary mb-8 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-body-regular text-text-secondary mb-8 max-w-2xl mx-auto">
             {settings.description}
           </p>
-          <div className="flex flex-col sm:flex-row max-w-md mx-auto gap-0 border border-black">
+          <div className="mx-auto flex max-w-md flex-col gap-2 sm:flex-row">
             <input
               type="email"
               placeholder={settings.placeholderText}
-              className="flex-1 px-6 py-4 text-text-primary placeholder-black/50 focus:outline-none border-r border-black bg-white"
+              className="h-11 flex-1 rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:ring-2 focus-visible:ring-border-focus-ring"
             />
-            <button className="bg-black text-white px-8 py-4 font-semibold hover:bg-gray-800 transition-colors">
+            <button className="h-11 rounded-xl bg-accent-600 px-6 text-body-semibold text-text-white transition-colors hover:bg-accent-700">
               {settings.buttonText}
             </button>
           </div>
-          <p className="text-sm text-text-primary/60 mt-4">
+          <p className="text-body-regular text-text-tertiary mt-4">
             {settings.privacyText}
           </p>
         </div>

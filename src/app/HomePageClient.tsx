@@ -104,25 +104,25 @@ export default function HomePageClient() {
               {/* Hero Content */}
               <div className="text-left relative overflow-hidden">
                 <div className="relative z-10">
-                  <h1 className="font-space-grotesk text-4xl lg:text-6xl xl:text-6xl 2xl:text-7xl font-bold text-black mb-4 xl:mb-3">
+                  <h1 className="text-display-3-semibold lg:text-display-1-semibold 2xl:text-large-title-semibold text-text-primary mb-4 xl:mb-3">
                     Free Natal Chart Calculator &
-                    <span className="block text-blue-600">Astrology Tools</span>
+                    <span className="block text-accent-600">Astrology Tools</span>
                   </h1>
-                  <p className="font-open-sans text-lg lg:text-xl xl:text-xl 2xl:text-2xl text-black/80 leading-relaxed mb-6 xl:mb-4">
+                  <p className="text-body-regular lg:text-headline-regular text-text-secondary mb-6 xl:mb-4">
                     {BRAND.tagline} {BRAND.description}
                   </p>
 
-                  <h2 className="font-space-grotesk text-2xl lg:text-3xl xl:text-3xl 2xl:text-4xl font-bold text-black mb-3 xl:mb-2">
+                  <h2 className="text-title-1-semibold lg:text-display-4-semibold text-text-primary mb-3 xl:mb-2">
                     Explore Your Cosmic Journey
                   </h2>
-                  <p className="font-open-sans text-base lg:text-lg xl:text-lg 2xl:text-xl text-black/80 leading-relaxed">
+                  <p className="text-body-regular text-text-secondary">
                     Dive deeper into astrology with our comprehensive tools and insights
                   </p>
                 </div>
               </div>
 
               {/* Compact Grid Partition System - Responsive Design */}
-              <div className="grid grid-cols-2 gap-0 bg-white border border-black overflow-hidden xl:hidden">
+              <div className="grid grid-cols-2 gap-0 overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default xl:hidden">
                 {homepageSections.map((section) => (
                   <SectionButton
                     key={section.id}

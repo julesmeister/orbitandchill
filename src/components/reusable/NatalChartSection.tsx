@@ -35,9 +35,9 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
   return (
     <section className={`px-[5%] py-20 min-h-screen flex items-center ${className}`} id="natal-chart-section">
       <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white border border-black">
+        <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-card lg:grid-cols-2">
           {/* Left Side - Form */}
-          <div className="p-8 border-r border-black">
+          <div className="p-8 lg:border-e lg:border-separator-border">
             {shouldShowChart && cachedChart && cachedChart.svg && cachedChart.metadata?.birthData ? (
               <div className="space-y-6">
                 <ChartPreview
@@ -47,25 +47,25 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
                 />
 
                 {/* Action Buttons - Synapsas Style */}
-                <div className="flex gap-0 border border-black overflow-hidden">
+                <div className="flex gap-2">
                   <button
                     onClick={() => router.push('/chart')}
-                    className="flex-1 bg-black text-white p-4 font-space-grotesk font-semibold hover:bg-gray-800 transition-all duration-300 border-r border-black"
+                    className="h-11 flex-1 rounded-xl bg-accent-600 px-4 text-body-semibold text-text-white transition-colors hover:bg-accent-700"
                   >
                     {config.actionButtons.viewChart}
                   </button>
                   <button
                     onClick={onEditData}
-                    className="flex-1 bg-white text-black p-4 font-space-grotesk font-semibold hover:bg-black hover:text-white transition-all duration-300"
+                    className="h-11 flex-1 rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-semibold text-text-primary transition-colors hover:bg-background-secondary-hover"
                   >
                     {config.actionButtons.editData}
                   </button>
                 </div>
 
                 {/* Quick Stats */}
-                <div className="p-6 border border-black" style={{ backgroundColor: config.quickInsights.backgroundColor }}>
-                  <h4 className="font-space-grotesk font-bold text-black mb-4">{config.quickInsights.title}</h4>
-                  <div className="font-open-sans text-black space-y-2">
+                <div className="rounded-2xl border border-border-button-default p-6" style={{ backgroundColor: config.quickInsights.backgroundColor }}>
+                  <h4 className="text-body-semibold text-text-primary mb-4">{config.quickInsights.title}</h4>
+                  <div className="text-body-regular text-text-primary space-y-2">
                     {config.quickInsights.items.map((item, index) => (
                       <p key={index}>{item}</p>
                     ))}
@@ -88,12 +88,12 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
           </div>
 
           {/* Right Side - Natal Chart Information */}
-          <div className="p-8 flex flex-col justify" style={{ backgroundColor: 'black' }}>
+          <div className="flex flex-col justify-center bg-background-secondary-default p-8">
             <div className="text-left mb-8">
-              <h2 className="font-space-grotesk text-3xl lg:text-4xl font-bold text-white mb-4">
+              <h2 className="text-display-4-semibold text-text-primary mb-4">
                 {config.title}
               </h2>
-              <p className="font-open-sans text-white/80 text-lg leading-relaxed mb-4">
+              <p className="text-body-regular text-text-secondary mb-4">
                 {config.description}
               </p>
             </div>
@@ -101,15 +101,15 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
             <div className="space-y-6">
               {config.features.map((feature, index) => (
                 <div key={index} className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-white flex items-center justify-center flex-shrink-0">
+                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-background-primary-default shadow-xs">
                     <span className="text-2xl">{feature.icon}</span>
                   </div>
                   <div>
-                    <h3 className="font-space-grotesk text-lg font-bold text-white mb-2">{feature.title}</h3>
-                    <p className="font-open-sans text-white/80 text-sm leading-relaxed mb-2">
+                    <h3 className="text-body-semibold text-text-primary mb-2">{feature.title}</h3>
+                    <p className="text-body-2-regular text-text-secondary mb-2">
                       {feature.description}
                     </p>
-                    <p className="font-open-sans text-white/60 text-xs leading-relaxed">
+                    <p className="text-caption-1-regular text-text-tertiary">
                       {feature.details}
                     </p>
                   </div>
