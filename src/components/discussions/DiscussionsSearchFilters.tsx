@@ -45,7 +45,7 @@ export default function DiscussionsSearchFilters({
                 placeholder="Search discussions..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 text-text-primary placeholder:text-text-placeholder focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
+                className="h-12 w-full rounded-xl border border-border-button-default bg-background-primary-default pl-12 pr-4 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:ring-2 focus-visible:ring-border-focus-ring"
               />
             </div>
             
@@ -61,7 +61,7 @@ export default function DiscussionsSearchFilters({
               <div className="flex items-center gap-3">
                 <Link 
                   href="/discussions/new"
-                  className="px-3 py-2 bg-accent-600 text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap text-sm"
+                  className="inline-flex h-10 items-center rounded-xl bg-accent-600 px-4 text-body-medium whitespace-nowrap text-text-white transition-colors hover:bg-accent-700"
                 >
                   <div className="flex items-center gap-2">
                     Start Discussion
@@ -69,7 +69,7 @@ export default function DiscussionsSearchFilters({
                 </Link>
                 <button 
                   onClick={() => setShowDraftsToast(true)}
-                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="inline-flex h-10 items-center rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-medium whitespace-nowrap text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover"
                 >
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,7 +80,7 @@ export default function DiscussionsSearchFilters({
                 </button>
                 <Link 
                   href="/guides"
-                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="inline-flex h-10 items-center rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-medium whitespace-nowrap text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover"
                 >
                   <div className="flex items-center gap-2">
                     Browse Guides
@@ -89,7 +89,7 @@ export default function DiscussionsSearchFilters({
                 <button
                   onClick={onRefresh}
                   disabled={loading}
-                  className="p-2 bg-transparent text-text-primary border-2 border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="inline-flex size-10 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover disabled:cursor-not-allowed disabled:opacity-50"
                   title="Refresh discussions"
                 >
                   <svg 

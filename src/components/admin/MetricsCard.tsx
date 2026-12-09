@@ -1,10 +1,13 @@
-import LoadingSpinner from '../reusable/LoadingSpinner';
+import type { ReactNode } from "react";
+import { RiArrowDownLine, RiArrowUpLine } from "@remixicon/react";
+import LoadingSpinner from "../reusable/LoadingSpinner";
+import { cx } from "@/utils/cx";
 
 interface MetricsCardProps {
   title: string;
   value: string | number;
-  icon: React.ReactNode;
-  color: 'blue' | 'green' | 'purple' | 'yellow' | 'red' | 'indigo';
+  icon: ReactNode;
+  color: "blue" | "green" | "purple" | "yellow" | "red" | "indigo";
   trend?: {
     value: number;
     isPositive: boolean;
@@ -12,81 +15,78 @@ interface MetricsCardProps {
   isLoading?: boolean;
 }
 
-const synapsasColors = {
-  blue: '#6bdbff',
-  green: '#51bd94', 
-  purple: '#ff91e9',
-  yellow: '#f2e356',
-  red: '#ff91e9', // Using purple as red replacement
-  indigo: '#6bdbff' // Using blue as indigo replacement
+const brandTint = {
+  blue: "var(--color-brand-sky)",
+  green: "var(--color-brand-green)",
+  purple: "var(--color-brand-pink)",
+  yellow: "var(--color-brand-yellow)",
+  red: "var(--color-brand-pink)",
+  indigo: "var(--color-brand-sky)",
 };
 
-export default function MetricsCard({ 
-  title, 
-  value, 
-  icon, 
-  color, 
-  trend, 
-  isLoading = false 
+const brandStrong = {
+  blue: "var(--color-brand-sky-strong)",
+  green: "var(--color-brand-green-strong)",
+  purple: "var(--color-brand-pink-strong)",
+  yellow: "var(--color-brand-yellow-strong)",
+  red: "var(--color-brand-pink-strong)",
+  indigo: "var(--color-brand-sky-strong)",
+};
+
+export default function MetricsCard({
+  title,
+  value,
+  icon,
+  color,
+  trend,
+  isLoading = false,
 }: MetricsCardProps) {
-  const backgroundColor = synapsasColors[color];
-  
   const formatValue = (val: string | number) => {
-    if (typeof val === 'number') {
-      return new Intl.NumberFormat('en-US').format(val);
+    if (typeof val === "number") {
+      return new Intl.NumberFormat("en-US").format(val);
     }
     return val;
   };
 
+  const TrendIcon = trend && trend.isPositive ? RiArrowUpLine : RiArrowDownLine;
+
   return (
-    <div className="bg-background-primary-default border border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
-      <div className="p-6">
+    <div className="rounded-2xl border border-border-button-default bg-background-primary-default shadow-xs">
+      <div className="p-5">
         {isLoading ? (
-          <LoadingSpinner
-            variant="dots"
-            size="sm"
-            subtitle="Loading..."
-          />
+          <LoadingSpinner variant="dots" size="sm" subtitle="Loading..." />
         ) : (
           <>
-            <div className="flex items-center">
-              <div className="w-12 h-12 bg-text-primary flex items-center justify-center text-text-white">
+            <div className="flex items-center gap-4">
+              <div
+                className="flex size-12 shrink-0 items-center justify-center rounded-xl text-text-primary"
+                style={{ backgroundColor: brandTint[color] }}
+              >
                 {icon}
               </div>
-              <div className="ml-4 flex-1">
-                <dt className=" text-sm font-medium text-text-secondary truncate mb-1">
-                  {title}
-                </dt>
-                <dd className=" text-2xl font-bold text-text-primary leading-none">
-                  {formatValue(value)}
-                </dd>
+              <div className="min-w-0 flex-1">
+                <dt className="truncate text-body-medium text-text-secondary">{title}</dt>
+                <dd className="text-title-1-semibold text-text-primary">{formatValue(value)}</dd>
               </div>
             </div>
             {trend && (
-              <div className="flex items-center justify-center mt-4 pt-4 border-t border-separator-border">
-                <div className={`flex items-center text-xs font-medium ${
-                  trend.isPositive ? 'text-text-primary' : 'text-text-tertiary'
-                }`}>
-                  {trend.isPositive ? (
-                    <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M3.293 9.707a1 1 0 010-1.414l6-6a1 1 0 011.414 0l6 6a1 1 0 01-1.414 1.414L11 5.414V17a1 1 0 11-2 0V5.414L4.707 9.707a1 1 0 01-1.414 0z" clipRule="evenodd" />
-                    </svg>
-                  ) : (
-                    <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M16.707 10.293a1 1 0 010 1.414l-6 6a1 1 0 01-1.414 0l-6-6a1 1 0 111.414-1.414L9 14.586V3a1 1 0 012 0v11.586l4.293-4.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                    </svg>
+              <div className="mt-4 flex items-center justify-center border-t border-separator-border pt-4">
+                <span
+                  className={cx(
+                    "inline-flex items-center gap-1 text-caption-1-medium",
+                    trend.isPositive ? "text-state-success-text" : "text-text-error-primary"
                   )}
+                >
+                  <TrendIcon aria-hidden="true" className="size-3.5" />
                   {Math.abs(trend.value)}%
-                </div>
-                <span className=" text-xs text-text-tertiary ml-1">vs last month</span>
+                </span>
+                <span className="ms-1 text-caption-1-regular text-text-tertiary">vs last month</span>
               </div>
             )}
           </>
         )}
       </div>
-      
-      {/* Colored bottom border */}
-      <div className="h-2 border-t border-separator-border" style={{ backgroundColor }}></div>
+      <div className="h-1 rounded-b-2xl" style={{ backgroundColor: brandStrong[color] }} />
     </div>
   );
 }
