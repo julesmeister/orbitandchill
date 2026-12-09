@@ -203,7 +203,7 @@ export default function Navbar() {
       />
 
       {/* Main Navbar */}
-    <nav className="bg-white border-b border-black">
+    <nav className="bg-background-full border-b border-separator-border">
       {/* Desktop Layout */}
       <DesktopNav
         user={user}
@@ -221,15 +221,15 @@ export default function Navbar() {
 
       {/* Mobile/Tablet Layout */}
       <div className="lg:hidden relative">
-        <div className="bg-white border-b border-black">
+        <div className="bg-background-full border-b border-separator-border">
           <div className="flex items-center justify-between h-16 px-4">
             {/* Brand - Mobile */}
             <Link href="/" className="flex items-center space-x-2 group">
               <OrbitingLogo 
                 size="small"
-                className="text-black hover:scale-105 transition-transform duration-300"
+                className="text-text-primary transition-opacity hover:opacity-80"
               />
-              <span className="text-black text-lg font-bold font-space-grotesk">
+              <span className="text-text-primary text-body-semibold">
                 {BRAND.name}
               </span>
             </Link>
@@ -255,21 +255,10 @@ export default function Navbar() {
               {/* Mobile Menu Button */}
               <button
                 onClick={() => setIsMenuOpen(!isMenuOpen)}
-                className="text-black transition-colors p-2 bg-white relative group"
+                className="inline-flex size-9 items-center justify-center rounded-lg text-text-primary transition-colors hover:bg-background-secondary-hover"
                 aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"}
                 aria-expanded={isMenuOpen}
               >
-                {/* Vertex borders on hover - visible corners */}
-                <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-                  {/* Top-left corner */}
-                  <span className="absolute top-0 left-0 w-3 h-3 border-t-2 border-l-2 border-black"></span>
-                  {/* Top-right corner */}
-                  <span className="absolute top-0 right-0 w-3 h-3 border-t-2 border-r-2 border-black"></span>
-                  {/* Bottom-left corner */}
-                  <span className="absolute bottom-0 left-0 w-3 h-3 border-b-2 border-l-2 border-black"></span>
-                  {/* Bottom-right corner */}
-                  <span className="absolute bottom-0 right-0 w-3 h-3 border-b-2 border-r-2 border-black"></span>
-                </div>
                 <svg className="h-5 w-5 relative z-10" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                   <path
                     strokeLinecap="round"

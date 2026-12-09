@@ -1,13 +1,11 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import Image from 'next/image';
-import NavigationLink from './NavigationLink';
-import UserProfile from './UserProfile';
-import NotificationBell from './NotificationBell';
-import OrbitingLogo from './OrbitingLogo';
-import { BRAND } from '@/config/brand';
-import { User } from '@/types/user';
+import React from "react";
+import Link from "next/link";
+import NavigationLink from "./NavigationLink";
+import UserProfile from "./UserProfile";
+import NotificationBell from "./NotificationBell";
+import OrbitingLogo from "./OrbitingLogo";
+import { BRAND } from "@/config/brand";
+import { User } from "@/types/user";
 
 interface DesktopNavProps {
   user: User | null;
@@ -24,13 +22,13 @@ interface DesktopNavProps {
 }
 
 const NAVIGATION_LINKS = [
-  { href: '/guides', label: 'Guides' },
-  { href: '/chart', label: 'Chart' },
-  { href: '/astrocartography', label: 'Astrocartography' },
-  { href: '/horary', label: 'Horary' },
-  { href: '/electional', label: 'Electional' },
-  { href: '/discussions', label: 'Discussions' },
-  { href: '/blog', label: 'Blog' },
+  { href: "/guides", label: "Guides" },
+  { href: "/chart", label: "Chart" },
+  { href: "/astrocartography", label: "Astrocartography" },
+  { href: "/horary", label: "Horary" },
+  { href: "/electional", label: "Electional" },
+  { href: "/discussions", label: "Discussions" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const DesktopNav = React.memo(({
@@ -48,65 +46,49 @@ const DesktopNav = React.memo(({
 }: DesktopNavProps) => {
   return (
     <div className="hidden lg:block">
-      <div className="w-full px-[3%] xl:px-[2%]">
-        <div className="flex items-center justify-between h-20">
-          {/* Left Section - Brand and Main Navigation */}
-          <div className="flex items-center space-x-8 xl:space-x-12">
-            {/* Brand */}
-            <Link href="/" className="flex items-center space-x-3 group">
-              <OrbitingLogo
-                size="normal"
-                className="text-black hover:scale-105 transition-transform duration-300"
-              />
-              <span className="text-xl xl:text-2xl font-bold text-black font-space-grotesk">
-                {BRAND.name}
-              </span>
-            </Link>
-
-            {/* Main Navigation */}
-            <div className="hidden lg:flex items-center bg-white px-6 py-2">
-              {NAVIGATION_LINKS.map(({ href, label }, index) => (
-                <React.Fragment key={href}>
-                  <NavigationLink
-                    href={href}
-                    isLoading={loadingLink === href}
-                    isActive={isActiveLink(href)}
-                    progressWidth={progressWidth}
-                    onNavigate={onNavigate}
-                    onHoverSound={onHoverSound}
-                  >
-                    {label}
-                  </NavigationLink>
-                  {index < NAVIGATION_LINKS.length - 1 && (
-                    <div className="w-px h-4 bg-black mx-2"></div>
-                  )}
-                </React.Fragment>
-              ))}
-            </div>
-          </div>
-
-          {/* Right Section */}
-          <div className="flex items-center space-x-4 xl:space-x-6">
-            {/* Notification Bell - only show for authenticated users */}
-            {user && (
-              <NotificationBell />
-            )}
-
-            <UserProfile
-              key={`desktop-profile-${user?.id}-${forceUpdate}`}
-              user={user}
-              isLoading={isAuthLoading}
-              displayName={displayName}
-              onGoogleSignIn={onGoogleSignIn}
-              onSignOut={onSignOut}
+      <div className="mx-auto flex h-16 w-full max-w-screen-2xl items-center justify-between px-6 xl:px-8">
+        <div className="flex items-center gap-8">
+          <Link href="/" className="group flex items-center gap-3">
+            <OrbitingLogo
+              size="normal"
+              className="text-text-primary transition-opacity group-hover:opacity-80"
             />
-          </div>
+            <span className="text-body-semibold text-text-primary xl:text-title-1-semibold">
+              {BRAND.name}
+            </span>
+          </Link>
+          <nav aria-label="Main" className="flex items-center gap-1">
+            {NAVIGATION_LINKS.map(({ href, label }) => (
+              <NavigationLink
+                key={href}
+                href={href}
+                isLoading={loadingLink === href}
+                isActive={isActiveLink(href)}
+                progressWidth={progressWidth}
+                onNavigate={onNavigate}
+                onHoverSound={onHoverSound}
+              >
+                {label}
+              </NavigationLink>
+            ))}
+          </nav>
+        </div>
+        <div className="flex items-center gap-3 xl:gap-4">
+          {user && <NotificationBell />}
+          <UserProfile
+            key={["desktop-profile", user?.id, forceUpdate].join("-")}
+            user={user}
+            isLoading={isAuthLoading}
+            displayName={displayName}
+            onGoogleSignIn={onGoogleSignIn}
+            onSignOut={onSignOut}
+          />
         </div>
       </div>
     </div>
   );
 });
 
-DesktopNav.displayName = 'DesktopNav';
+DesktopNav.displayName = "DesktopNav";
 
 export default DesktopNav;
