@@ -79,7 +79,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
     return (
       <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className=" text-xl font-bold text-text-primary">
+          <h2 className="text-title-3-semibold text-text-primary">
             Replies
           </h2>
         </header>
@@ -91,32 +91,32 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
             <div key={i} className="bg-background-primary-default border border-separator-border p-4 animate-pulse rounded-2xl">
               <div className="flex space-x-4">
                 {/* Avatar skeleton */}
-                <div className="w-12 h-12 border border-separator-border bg-background-tertiary-default flex items-center justify-center">
-                  <div className="w-6 h-6 bg-background-tertiary-default"></div>
+                <div className="flex size-12 items-center justify-center rounded-full bg-background-tertiary-default">
+                  <div className="size-6 rounded-full bg-background-tertiary-default"></div>
                 </div>
                 
                 <div className="flex-1 space-y-3">
                   {/* Header skeleton */}
                   <div className="flex items-center space-x-3">
-                    <div className="h-4 bg-background-tertiary-default w-24"></div>
-                    <div className="h-3 bg-background-tertiary-default w-16"></div>
+                    <div className="h-4 w-24 rounded bg-background-tertiary-default"></div>
+                    <div className="h-3 w-16 rounded bg-background-tertiary-default"></div>
                   </div>
                   
                   {/* Content skeleton */}
                   <div className="space-y-2">
-                    <div className="h-4 bg-background-tertiary-default w-full"></div>
-                    <div className="h-4 bg-background-tertiary-default w-3/4"></div>
-                    <div className="h-4 bg-background-tertiary-default w-1/2"></div>
+                    <div className="h-4 w-full rounded bg-background-tertiary-default"></div>
+                    <div className="h-4 w-3/4 rounded bg-background-tertiary-default"></div>
+                    <div className="h-4 w-1/2 rounded bg-background-tertiary-default"></div>
                   </div>
                   
                   {/* Actions skeleton */}
                   <div className="flex items-center space-x-4 mt-4">
                     <div className="flex items-center space-x-2">
-                      <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
-                      <div className="h-3 bg-background-tertiary-default w-8"></div>
-                      <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
+                      <div className="size-8 rounded-lg bg-background-tertiary-default"></div>
+                      <div className="h-3 w-8 rounded bg-background-tertiary-default"></div>
+                      <div className="size-8 rounded-lg bg-background-tertiary-default"></div>
                     </div>
-                    <div className="h-8 bg-background-tertiary-default w-20 border border-separator-border"></div>
+                    <div className="h-8 w-20 rounded-lg bg-background-tertiary-default"></div>
                   </div>
                 </div>
               </div>
@@ -144,7 +144,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
     return (
       <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className=" text-xl font-bold text-text-primary">
+          <h2 className="text-title-3-semibold text-text-primary">
             Replies
           </h2>
         </header>
@@ -166,7 +166,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
     return (
       <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className=" text-xl font-bold text-text-primary">
+          <h2 className="text-title-3-semibold text-text-primary">
             0 Replies
           </h2>
         </header>
@@ -234,7 +234,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
   return (
     <section className="bg-background-primary-default p-4">
       <header className="mb-4 flex items-center justify-between">
-        <h2 className=" text-xl font-bold text-text-primary">
+        <h2 className="text-title-3-semibold text-text-primary">
           {totalReplies} {totalReplies === 1 ? 'Reply' : 'Replies'}
         </h2>
         <button 

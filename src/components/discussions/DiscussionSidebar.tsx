@@ -70,7 +70,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
               e.stopPropagation();
               setShowImageModal(true);
             }}
-            className="absolute bottom-2 right-2 bg-accent-600 text-text-white px-3 py-1 text-xs hover:bg-accent-700 transition-colors opacity-0 group-hover:opacity-100"
+            className="absolute bottom-2 right-2 rounded-lg bg-accent-600 px-3 py-1 text-caption-1-medium text-text-white transition-colors hover:bg-accent-700 opacity-0 group-hover:opacity-100"
           >
             View Full
           </button>
@@ -80,7 +80,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
       {/* Author Info Card */}
       <div className="bg-background-primary-default border-b border-separator-border p-4">
         <div className="flex items-center space-x-3 mb-4">
-          <div className="w-16 h-16 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
+          <div className="flex size-16 shrink-0 items-center justify-center overflow-hidden rounded-full border border-separator-border bg-background-secondary-default">
             {avatarSrc ? (
               <Image
                 src={avatarSrc}
@@ -105,8 +105,8 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             )}
           </div>
           <div>
-            <h4 className=" font-bold text-text-primary text-lg">{discussion.author}</h4>
-            <p className="text-sm text-text-tertiary">Discussion Author</p>
+            <h4 className="text-title-3-semibold text-text-primary">{discussion.author}</h4>
+            <p className="text-body-2-regular text-text-tertiary">Discussion Author</p>
           </div>
         </div>
         <div className="space-y-3 text-sm">

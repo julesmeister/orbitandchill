@@ -38,13 +38,13 @@ export default function ReplyForm({
   return (
     <section id="reply-form" className="bg-background-primary-default p-4">
       <div className="flex items-center justify-between mb-4">
-        <h3 className=" text-xl font-bold text-text-primary">
+        <h3 className="text-title-3-semibold text-text-primary">
           {replyingTo ? `Reply to ${replyingToAuthor}` : 'Add Your Reply'}
         </h3>
         {replyingTo && (
           <button
             onClick={onCancel}
-            className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border rounded-xl"
+            className="rounded-xl p-2 text-text-primary transition-colors hover:bg-background-secondary-hover"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -54,9 +54,9 @@ export default function ReplyForm({
       </div>
 
       {replyingTo && (
-        <div className="mb-4 p-3 border border-separator-border rounded-xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+        <div className="mb-4 rounded-xl border border-border-button-default p-3" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <div className="flex items-center space-x-3">
-            <div className="w-6 h-6 bg-text-primary flex items-center justify-center">
+            <div className="flex size-6 items-center justify-center rounded-full bg-text-primary">
               <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
               </svg>
@@ -68,7 +68,7 @@ export default function ReplyForm({
 
       <form onSubmit={onSubmit}>
         <div className="flex space-x-4">
-          <div className="w-12 h-12 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
+          <div className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-full border border-separator-border bg-background-secondary-default">
             {avatarSrc ? (
               <Image
                 src={avatarSrc}
@@ -96,7 +96,7 @@ export default function ReplyForm({
             <textarea
               value={newReply}
               onChange={(e) => onReplyChange(e.target.value)}
-              className="w-full p-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-none rounded-2xl"
+              className="w-full resize-none rounded-2xl border border-border-button-default bg-background-primary-default p-4 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring"
               rows={6}
               placeholder={replyingTo ? `Reply to ${replyingToAuthor}...` : "Share your thoughts and insights..."}
             />
@@ -104,12 +104,12 @@ export default function ReplyForm({
               <span className="text-sm text-text-tertiary">
                 Posting as: <span className="font-medium text-text-primary">{displayName}</span>
               </span>
-              <div className="flex gap-0">
+              <div className="flex gap-2">
                 {replyingTo && (
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium rounded-xl"
+                    className="rounded-xl border border-border-button-default bg-background-primary-default px-5 py-2.5 text-body-medium text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover"
                   >
                     Cancel
                   </button>

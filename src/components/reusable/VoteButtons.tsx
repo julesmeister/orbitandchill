@@ -25,7 +25,7 @@ const SIZE_CONFIG = {
 } as const;
 
 const LAYOUT_CONFIG = {
-  horizontal: 'flex items-stretch bg-background-primary-default border border-separator-border overflow-hidden',
+  horizontal: 'flex items-stretch overflow-hidden rounded-xl border border-border-button-default bg-background-primary-default',
   vertical: 'flex flex-col gap-2',
   compact: 'flex items-center gap-2'
 } as const;
@@ -75,8 +75,8 @@ const VoteButton = React.memo(({
   sizeConfig: typeof SIZE_CONFIG[keyof typeof SIZE_CONFIG];
 }) => {
   const getButtonClasses = () => {
-    const baseClasses = `relative flex items-center justify-center ${sizeConfig.elementPadding} transition-all duration-300 group active:scale-95`;
-    const stateClasses = isActive ? 'bg-text-primary text-text-white' : 'text-text-primary hover:bg-accent-600 hover:text-text-white';
+    const baseClasses = `relative flex items-center justify-center ${sizeConfig.elementPadding} transition-colors duration-200 group active:scale-95`;
+    const stateClasses = isActive ? 'bg-accent-600 text-text-white' : 'text-text-primary hover:bg-background-secondary-hover';
     const disabledClasses = disabled ? 'cursor-not-allowed opacity-50' : '';
 
     if (layout === 'horizontal') {
@@ -84,7 +84,7 @@ const VoteButton = React.memo(({
       return `${baseClasses} ${stateClasses} ${borderClass} ${disabledClasses}`;
     }
 
-    return `${baseClasses} ${stateClasses} border border-separator-border ${disabledClasses}`;
+    return `${baseClasses} ${stateClasses} rounded-xl border border-border-button-default ${disabledClasses}`;
   };
 
   const icon = isUpvote
