@@ -906,7 +906,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={handleGenerateOptimalTiming}
                                         disabled={selectedPriorities.length === 0 || isTimingGenerating}
-                                        className="flex-1 px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isTimingGenerating ? (
                                             <>
@@ -924,7 +924,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={() => setShowTimingOptions(false)}
                                         disabled={isTimingGenerating}
-                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Cancel
                                     </button>
@@ -1016,7 +1016,7 @@ export default function EventsPage() {
                                         <button
                                             type="submit"
                                             disabled={isAnalyzingEvent}
-                                            className="flex-1 px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             {isAnalyzingEvent ? (
                                                 <>
@@ -1030,7 +1030,7 @@ export default function EventsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowAddForm(false)}
-                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white"
+                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
                                         >
                                             Cancel
                                         </button>

@@ -36,7 +36,7 @@ export default function EventsActionBar({
       <div className="flex items-center gap-4">
         <button
           onClick={openCreateForm}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-text-white border border-separator-border font-medium hover:bg-gray-800 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium hover:bg-accent-700 transition-colors"
         >
           <Plus className="w-4 h-4" />
           Create Event

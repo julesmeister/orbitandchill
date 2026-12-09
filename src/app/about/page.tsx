@@ -142,13 +142,13 @@ export default function AboutPage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link 
                   href="/" 
-                  className="flex-1 bg-black text-text-white text-center py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                  className="flex-1 bg-accent-600 text-text-white text-center py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
                 >
                   Generate Your Chart
                 </Link>
                 <Link 
                   href="/discussions" 
-                  className="flex-1 bg-transparent text-text-primary text-center py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+                  className="flex-1 bg-transparent text-text-primary text-center py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
                 >
                   Join Community
                 </Link>

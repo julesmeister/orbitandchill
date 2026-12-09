@@ -114,7 +114,7 @@ export default function ChartWelcome({ onCreateChart, onLearnMore }: ChartWelcom
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
           <button
             onClick={handleCreateChart}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
           >
             Create Your Chart
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -124,7 +124,7 @@ export default function ChartWelcome({ onCreateChart, onLearnMore }: ChartWelcom
 
           <button
             onClick={handleLearnMore}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />

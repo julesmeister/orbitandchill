@@ -521,21 +521,21 @@ export default function TarotAstrologyGuidePage() {
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">1</div>
+                      <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs">1</div>
                       <div className="text-text-primary text-sm">
                         <strong>Current Situation: Three of Pentacles</strong><br/>
                         Mars in Capricorn - Building skills, ambitious teamwork, laying foundations
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">2</div>
+                      <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs">2</div>
                       <div className="text-text-primary text-sm">
                         <strong>Challenge: The Hermit</strong><br/>
                         Virgo - Need for analysis, perfectionism blocking progress, solo work vs collaboration
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">3</div>
+                      <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs">3</div>
                       <div className="text-text-primary text-sm">
                         <strong>Advice: Knight of Wands</strong><br/>
                         Sagittarius - Take bold action, expand horizons, pursue passion over security

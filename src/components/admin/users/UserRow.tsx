@@ -62,7 +62,7 @@ export default function UserRow({
           )}
 
           {/* Avatar */}
-          <div className="w-12 h-12 flex items-center justify-center text-text-white font-medium text-sm bg-black">
+          <div className="w-12 h-12 flex items-center justify-center text-text-white font-medium text-sm bg-text-primary">
             {isAnonymous ? (
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -79,7 +79,7 @@ export default function UserRow({
                 {isAnonymous ? 'Anonymous User' : user.username}
               </h4>
               {isAnonymous && (
-                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-black text-text-white border border-separator-border">
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-text-primary text-text-white border border-separator-border">
                   Anonymous
                 </span>
               )}

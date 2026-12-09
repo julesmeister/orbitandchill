@@ -42,7 +42,7 @@ export default function EventsLimitBanner() {
               <h3 className=" text-lg font-bold text-text-primary mb-2">Limit Reached</h3>
               <p className=" text-sm text-text-primary mb-4">{limits.limitMessage}</p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <button className="inline-flex items-center gap-2 px-6 py-3 bg-black text-text-white font-semibold text-sm border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+                <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold text-sm border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
                   🚀 Upgrade to Premium
                 </button>
                 <span className=" text-sm text-text-primary font-medium">
@@ -218,7 +218,7 @@ export default function EventsLimitBanner() {
               </div>
             )}
           </div>
-          <button className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-text-primary font-semibold text-sm border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+          <button className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-text-primary font-semibold text-sm border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
             View Premium Benefits →
           </button>
         </div>

@@ -18,7 +18,7 @@ const MatrixOfDestinyCalculationDetails: React.FC<MatrixOfDestinyCalculationDeta
 }) => {
   return (
     <div className="mt-6 max-w-2xl mx-auto">
-      <div className="bg-black text-text-white p-4 rounded">
+      <div className="bg-text-primary text-text-white p-4 rounded">
         <h4 className=" font-bold mb-2">
           Calculation from {new Date(birthData.dateOfBirth).toLocaleDateString()}
         </h4>

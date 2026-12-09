@@ -253,7 +253,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
         <div className="flex gap-2">
           <button
             onClick={() => setShowMatchingExercise(true)}
-            className="text-sm px-4 py-2 bg-black text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors"
+            className="text-sm px-4 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors"
           >
             🎯 Practice Matching
           </button>
@@ -263,7 +263,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 setSuitFilter('all');
                 setMasteryFilter('all');
               }}
-              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-colors"
+              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
             >
               Clear Filters
             </button>

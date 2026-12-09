@@ -207,25 +207,25 @@ export default function TransitsAndTimingGuidePage() {
               <div className=" text-xl font-bold text-text-primary mb-4">Working with Personal Planet Transits</div>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">☽</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">☽</div>
                   <div className="text-text-primary text-sm">
                     <strong>Moon Transits:</strong> Track your emotional rhythms and energy levels. Use New and Full Moons for intention-setting and release.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">☿</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">☿</div>
                   <div className="text-text-primary text-sm">
                     <strong>Mercury Transits:</strong> Time important communications, contracts, and learning. Be extra careful during Mercury retrograde.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">♀</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">♀</div>
                   <div className="text-text-primary text-sm">
                     <strong>Venus Transits:</strong> Focus on relationships, finances, and creative projects. Venus retrograde is time for relationship review.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">♂</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">♂</div>
                   <div className="text-text-primary text-sm">
                     <strong>Mars Transits:</strong> Channel energy into appropriate action. Mars retrograde calls for patience and strategy revision.
                   </div>

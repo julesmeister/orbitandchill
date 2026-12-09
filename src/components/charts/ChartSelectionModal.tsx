@@ -205,7 +205,7 @@ export default function ChartSelectionModal({ isOpen, onClose, onChartSelect }: 
             <button
               onClick={() => handleGenerateAndAttach(selectedChartType)}
               disabled={isGenerating || (selectedChartType === 'natal' && !user?.birthData)}
-              className="px-6 py-3 bg-black text-text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
+              className="px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
             >
               {isGenerating ? (
                 <div className="flex items-center">

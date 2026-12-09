@@ -283,7 +283,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               </p>
               <Link
                 href="/electional"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-black text-text-white font-semibold border border-separator-border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <span>📅</span>
                 Explore Electional Dashboard

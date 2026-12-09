@@ -13,7 +13,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
       <h2 className="text-2xl font-bold mb-6 text-text-primary">How to Play</h2>
       <div className="space-y-6">
         <div className="flex gap-4">
-          <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
+          <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
             1
           </div>
           <div>
@@ -22,7 +22,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
           </div>
         </div>
         <div className="flex gap-4">
-          <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
+          <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
             2
           </div>
           <div>
@@ -31,7 +31,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
           </div>
         </div>
         <div className="flex gap-4">
-          <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
+          <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
             3
           </div>
           <div>
@@ -40,7 +40,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
           </div>
         </div>
         <div className="flex gap-4">
-          <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
+          <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold flex-shrink-0 border border-separator-border">
             4
           </div>
           <div>
@@ -53,7 +53,7 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
 
       <button
         onClick={startGame}
-        className="w-full mt-8 bg-black text-text-white px-8 py-4 font-semibold text-lg border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 font-inter"
+        className="w-full mt-8 bg-accent-600 text-text-white px-8 py-4 font-semibold text-lg border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 font-inter"
       >
         Start Learning Journey
       </button>

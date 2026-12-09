@@ -109,7 +109,7 @@ export default function AdminLogin() {
               <button
                 onClick={handleAccessAdmin}
                 disabled={authLoading}
-                className="inline-flex items-center gap-3 px-12 py-6 bg-black text-text-white font-semibold text-lg border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50 disabled:hover:translate-y-0"
+                className="inline-flex items-center gap-3 px-12 py-6 bg-accent-600 text-text-white font-semibold text-lg border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50 disabled:hover:translate-y-0"
               >
                 {authLoading ? 'Accessing...' : 'Access Admin Dashboard'}
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

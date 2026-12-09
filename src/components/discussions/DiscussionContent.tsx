@@ -378,7 +378,7 @@ export default function DiscussionContent({
                 const content = paragraph.replace(/^\d+\.\s*/, '');
                 return (
                   <div key={index} className="flex items-start mb-2">
-                    <div className="bg-black text-text-white text-xs sm:text-sm font-bold w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center mr-3 sm:mr-4 mt-1 flex-shrink-0">
+                    <div className="bg-text-primary text-text-white text-xs sm:text-sm font-bold w-5 h-5 sm:w-6 sm:h-6 rounded-full flex items-center justify-center mr-3 sm:mr-4 mt-1 flex-shrink-0">
                       {number}
                     </div>
                     <p className="text-text-primary leading-relaxed text-base sm:text-lg flex-1 mb-2">{content}</p>
@@ -442,7 +442,7 @@ export default function DiscussionContent({
               {discussion.tags.map((tag, index) => (
                 <span 
                   key={index}
-                  className="inline-flex items-center px-2 sm:px-3 py-1 bg-black text-text-white text-xs sm:text-sm border border-separator-border hover:bg-gray-800 transition-colors cursor-pointer min-h-[44px] sm:min-h-auto"
+                  className="inline-flex items-center px-2 sm:px-3 py-1 bg-accent-600 text-text-white text-xs sm:text-sm border border-separator-border hover:bg-accent-700 transition-colors cursor-pointer min-h-[44px] sm:min-h-auto"
                   itemProp="keywords"
                   title={`View more discussions about ${tag}`}
                 >

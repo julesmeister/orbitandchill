@@ -34,7 +34,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Link
               href="/discussions"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -44,7 +44,7 @@ export default function NotFound() {
             
             <Link
               href="/"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -65,7 +65,7 @@ export default function NotFound() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Popular Categories */}
             <div className="p-6 bg-background-primary-default border border-separator-border">
-              <div className="w-10 h-10 bg-black text-text-white flex items-center justify-center mb-4 mx-auto">
+              <div className="w-10 h-10 bg-text-primary text-text-white flex items-center justify-center mb-4 mx-auto">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                 </svg>
@@ -82,7 +82,7 @@ export default function NotFound() {
 
             {/* Search */}
             <div className="p-6 bg-background-primary-default border border-separator-border">
-              <div className="w-10 h-10 bg-black text-text-white flex items-center justify-center mb-4 mx-auto">
+              <div className="w-10 h-10 bg-text-primary text-text-white flex items-center justify-center mb-4 mx-auto">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
@@ -99,7 +99,7 @@ export default function NotFound() {
 
             {/* New Discussion */}
             <div className="p-6 bg-background-primary-default border border-separator-border">
-              <div className="w-10 h-10 bg-black text-text-white flex items-center justify-center mb-4 mx-auto">
+              <div className="w-10 h-10 bg-text-primary text-text-white flex items-center justify-center mb-4 mx-auto">
                 <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4v16m8-8H4" />
                 </svg>

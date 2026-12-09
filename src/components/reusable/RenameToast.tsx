@@ -72,7 +72,7 @@ export default function RenameToast({
             <button
               type="submit"
               disabled={!newTitle.trim() || newTitle.trim() === currentTitle}
-              className="flex-1 px-3 py-2 bg-black text-text-white font-medium text-xs border border-separator-border hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+              className="flex-1 px-3 py-2 bg-accent-600 text-text-white font-medium text-xs border border-separator-border hover:bg-accent-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Rename
             </button>

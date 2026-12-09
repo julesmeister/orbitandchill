@@ -50,7 +50,7 @@ export default function MetricsCard({
         ) : (
           <>
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-black flex items-center justify-center text-text-white">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center text-text-white">
                 {icon}
               </div>
               <div className="ml-4 flex-1">

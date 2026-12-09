@@ -393,7 +393,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
             </p>
             <Link 
               href="/"
-              className="inline-block px-6 py-3 bg-black text-text-white hover:bg-gray-800 transition-colors font-medium border border-separator-border"
+              className="inline-block px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-medium border border-separator-border"
             >
               Go Home
             </Link>
@@ -424,7 +424,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   {isOwnProfile && (
                     <button
                       onClick={() => setShowAvatarModal(true)}
-                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-black text-text-white border border-separator-border hover:bg-gray-800 transition-colors flex items-center justify-center"
+                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors flex items-center justify-center"
                       title="Change avatar"
                     >
                       <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -498,7 +498,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   </div>
                   <button
                     onClick={() => toggleSection('account')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-colors"
+                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors"
                     aria-label={collapsedSections.account ? 'Expand section' : 'Collapse section'}
                   >
                     <svg 
@@ -524,7 +524,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                           setEditingUsername(true);
                           setUsernameInput(profileUser.username);
                         }}
-                        className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white text-xs"
+                        className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs"
                       >
                         Edit
                       </button>
@@ -546,13 +546,13 @@ export default function UserProfilePageClient({ params }: PageProps) {
                       <div className="flex space-x-0 border border-separator-border">
                         <button
                           onClick={handleUsernameUpdate}
-                          className="px-2 py-1 bg-black text-text-white font-semibold hover:bg-gray-800 border-r border-separator-border text-xs"
+                          className="px-2 py-1 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-r border-separator-border text-xs"
                         >
                           Save
                         </button>
                         <button
                           onClick={() => setEditingUsername(false)}
-                          className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold hover:bg-black hover:text-text-white text-xs"
+                          className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold hover:bg-accent-600 hover:text-text-white text-xs"
                         >
                           Cancel
                         </button>
@@ -602,7 +602,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   </div>
                   <button
                     onClick={() => toggleSection('birthData')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-colors"
+                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors"
                     aria-label={collapsedSections.birthData ? 'Expand section' : 'Collapse section'}
                   >
                     <svg 
@@ -629,7 +629,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                         <div className="flex space-x-2">
                           <button
                             onClick={() => setEditingBirthData(!editingBirthData)}
-                            className="px-3 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white text-xs"
+                            className="px-3 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs"
                           >
                             {editingBirthData ? 'Cancel' : 'Edit'}
                           </button>
@@ -731,19 +731,19 @@ export default function UserProfilePageClient({ params }: PageProps) {
                 <div className="p-4 space-y-2">
                   <Link
                     href="/chart"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
                   >
                     Generate Chart
                   </Link>
                   <Link
                     href="/settings"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
                   >
                     Settings
                   </Link>
                   <Link
                     href="/discussions"
-                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white text-center text-sm"
+                    className="block w-full px-3 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center text-sm"
                   >
                     Join Discussions
                   </Link>
@@ -833,13 +833,13 @@ export default function UserProfilePageClient({ params }: PageProps) {
                 <button
                   onClick={handleAvatarSave}
                   disabled={!selectedAvatar}
-                  className="px-4 py-2 bg-black text-text-white font-semibold hover:bg-gray-800 border-r border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="px-4 py-2 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-r border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
                 >
                   Save Avatar
                 </button>
                 <button
                   onClick={handleAvatarCancel}
-                  className="px-4 py-2 bg-background-primary-default text-text-primary font-semibold hover:bg-black hover:text-text-white"
+                  className="px-4 py-2 bg-background-primary-default text-text-primary font-semibold hover:bg-accent-600 hover:text-text-white"
                 >
                   Cancel
                 </button>

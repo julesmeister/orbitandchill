@@ -44,7 +44,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
                   <button 
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="h-8 w-8 bg-black text-text-white border border-separator-border transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
+                    className="h-8 w-8 bg-accent-600 text-text-white border border-separator-border transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
                     title="Refresh"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -53,7 +53,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
                   </button>
                 )}
                 
-                <button className="h-8 w-8 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white flex items-center justify-center" title="Notifications">
+                <button className="h-8 w-8 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white flex items-center justify-center" title="Notifications">
                   <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                   </svg>

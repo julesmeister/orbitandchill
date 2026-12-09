@@ -227,7 +227,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
         <div className="p-4 border-t border-separator-border bg-background-secondary-default">
           <button
             onClick={handleClose}
-            className="w-full px-4 py-2 bg-black text-text-white hover:bg-gray-800 transition-colors font-bold"
+            className="w-full px-4 py-2 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-bold"
           >
             Close
           </button>

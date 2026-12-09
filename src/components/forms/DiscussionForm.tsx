@@ -508,7 +508,7 @@ export default function DiscussionForm({
                   <button
                     type="button"
                     onClick={() => setIsExcerptCollapsed(!isExcerptCollapsed)}
-                    className="group relative px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
+                    className="group relative px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                     <div className="relative flex items-center">
@@ -645,7 +645,7 @@ export default function DiscussionForm({
                           {formData.tags.map((tag, index) => (
                             <span 
                               key={index}
-                              className="inline-flex items-center px-3 py-1 bg-black text-text-white text-sm border border-separator-border"
+                              className="inline-flex items-center px-3 py-1 bg-text-primary text-text-white text-sm border border-separator-border"
                             >
                               <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
@@ -680,7 +680,7 @@ export default function DiscussionForm({
                       <button
                         type="button"
                         onClick={() => setIsPreviewMode(true)}
-                        className="ml-auto text-xs text-text-primary underline hover:bg-black hover:text-text-white px-2 py-1 transition-colors"
+                        className="ml-auto text-xs text-text-primary underline hover:bg-accent-600 hover:text-text-white px-2 py-1 transition-colors"
                       >
                         View in Preview
                       </button>
@@ -777,7 +777,7 @@ export default function DiscussionForm({
                 {formData.tags.map((tag, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center px-3 py-1 text-sm bg-black text-text-white border border-separator-border"
+                    className="inline-flex items-center px-3 py-1 text-sm bg-text-primary text-text-white border border-separator-border"
                   >
                     #{tag}
                     <button
@@ -807,7 +807,7 @@ export default function DiscussionForm({
                       key={tag.id}
                       type="button"
                       onClick={() => handleAddTag(tag.name)}
-                      className="bg-background-primary-default text-text-primary px-3 py-1 text-sm border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
+                      className="bg-background-primary-default text-text-primary px-3 py-1 text-sm border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
                       title={tag.description}
                     >
                       #{tag.name} {tag.usageCount > 10 && <span className="text-xs opacity-70">({tag.usageCount})</span>}

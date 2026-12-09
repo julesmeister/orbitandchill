@@ -41,11 +41,11 @@ export default function UsersHeader({
         <div className="flex items-center space-x-3">
           <button 
             onClick={selectedUsers.length === displayUsers.length ? onClearSelection : onSelectAll}
-            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
           >
             {selectedUsers.length === displayUsers.length ? 'Deselect All' : 'Select All'}
           </button>
-          <button className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+          <button className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
             Export
           </button>
         </div>

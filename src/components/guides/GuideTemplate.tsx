@@ -265,7 +265,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {!completedSections.has(currentSection) && (
                       <button
                         onClick={() => handleSectionComplete(currentSection)}
-                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5"
+                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
                       >
                         Mark Complete
                       </button>
@@ -274,7 +274,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {currentSection < guide.sections.length - 1 ? (
                       <button
                         onClick={() => navigateToSection(currentSection + 1)}
-                        className="px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
+                        className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
                       >
                         <span>Next Section</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -286,7 +286,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                         <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                         <Link
                           href="/guides"
-                          className="px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
+                          className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
                         >
                           <span>More Guides</span>
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

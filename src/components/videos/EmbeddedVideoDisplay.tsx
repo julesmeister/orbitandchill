@@ -66,7 +66,7 @@ export default function EmbeddedVideoDisplay({
                 {video.platform.toUpperCase()}
               </span>
               {video.duration && formatDuration(video.duration) && (
-                <span className="text-xs bg-black text-text-white px-2 py-1 font-bold">
+                <span className="text-xs bg-text-primary text-text-white px-2 py-1 font-bold">
                   {formatDuration(video.duration)}
                 </span>
               )}
@@ -119,7 +119,7 @@ export default function EmbeddedVideoDisplay({
               {/* View More Button */}
               <button
                 onClick={handleViewMore}
-                className="w-full py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-colors font-bold text-sm"
+                className="w-full py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
               >
                 Watch Video
               </button>
@@ -281,7 +281,7 @@ export default function EmbeddedVideoDisplay({
                     href={video.url}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-colors font-bold text-sm"
+                    className="inline-flex items-center px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
                   >
                     Watch on {video.platform.charAt(0).toUpperCase() + video.platform.slice(1)}
                     <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">

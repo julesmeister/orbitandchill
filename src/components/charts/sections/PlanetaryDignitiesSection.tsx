@@ -116,7 +116,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     'from-purple-400 to-pink-500'
                   );
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-black text-text-white border border-separator-border hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />

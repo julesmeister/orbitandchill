@@ -72,7 +72,7 @@ export default function DiscussionCardSimple({
               {discussion.tags.slice(0, 3).map((tag, tagIndex) => (
                 <span
                   key={tagIndex}
-                  className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border"
+                  className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
                 >
                   #{tag}
                 </span>
@@ -110,12 +110,12 @@ export default function DiscussionCardSimple({
 
           {/* Quick Actions */}
           <div className="flex flex-col gap-2 ml-4">
-            <button className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border">
+            <button className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
               </svg>
             </button>
-            <button className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border">
+            <button className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>

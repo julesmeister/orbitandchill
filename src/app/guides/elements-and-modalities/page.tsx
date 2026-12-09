@@ -397,7 +397,7 @@ export default function ElementsAndModalitiesGuidePage() {
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="bg-black text-text-white">
+                    <tr className="bg-text-primary text-text-white">
                       <th className="border border-separator-border p-2 text-left">Element</th>
                       <th className="border border-separator-border p-2 text-center">Cardinal</th>
                       <th className="border border-separator-border p-2 text-center">Fixed</th>
@@ -470,25 +470,25 @@ export default function ElementsAndModalitiesGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Understanding Sign Combinations</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
                   <div className="text-text-primary text-sm">
                     <strong>Cardinal Fire (Aries):</strong> Initiates with passion and direct action
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
                   <div className="text-text-primary text-sm">
                     <strong>Fixed Earth (Taurus):</strong> Sustains through practical determination
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💨</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">💨</div>
                   <div className="text-text-primary text-sm">
                     <strong>Mutable Air (Gemini):</strong> Adapts through intellectual flexibility
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
                   <div className="text-text-primary text-sm">
                     <strong>Cardinal Water (Cancer):</strong> Initiates through emotional nurturing
                   </div>
@@ -616,25 +616,25 @@ export default function ElementsAndModalitiesGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Elemental Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
                   <div className="text-text-primary text-sm">
                     <strong>Fire Dominant:</strong> Passionate and energetic but may lack patience or persistence
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
                   <div className="text-text-primary text-sm">
                     <strong>Earth Dominant:</strong> Practical and reliable but may resist change or lack inspiration
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💨</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">💨</div>
                   <div className="text-text-primary text-sm">
                     <strong>Air Dominant:</strong> Intellectual and communicative but may lack emotional depth or grounding
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
                   <div className="text-text-primary text-sm">
                     <strong>Water Dominant:</strong> Intuitive and empathetic but may be overly emotional or impractical
                   </div>

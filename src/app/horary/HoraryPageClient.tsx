@@ -229,7 +229,7 @@ export default function HoraryPageClient() {
                   <div className="w-full">
                     <button
                       onClick={handleAskAnotherQuestion}
-                      className="w-full flex items-center justify-center px-8 py-8 bg-black text-text-white hover:bg-gray-800 transition-all duration-300 font-bold text-lg"
+                      className="w-full flex items-center justify-center px-8 py-8 bg-accent-600 text-text-white hover:bg-accent-700 transition-all duration-300 font-bold text-lg"
                     >
                       <span className="mr-3">❓</span>
                       Ask Another Question

@@ -115,7 +115,7 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
                   </div>
                 </div>
               </div>
-              <div className="px-2 py-1 bg-black text-text-white border border-separator-border">
+              <div className="px-2 py-1 bg-text-primary text-text-white border border-separator-border">
                 <span className=" text-xs font-bold">{stellium.planets.length}</span>
               </div>
             </div>
@@ -129,7 +129,7 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
             <div className="grid grid-cols-3 gap-2">
               {stellium.planets.map((planet, planetIndex) => (
                 <div key={`${planet.name}-${planetIndex}`} className="flex items-center space-x-2 p-2 border border-separator-border">
-                  <div className="w-4 h-4 bg-black text-text-white flex items-center justify-center">
+                  <div className="w-4 h-4 bg-text-primary text-text-white flex items-center justify-center">
                     <span className="text-xs">
                       {planetIcons[planet.name.toLowerCase()] || '●'}
                     </span>

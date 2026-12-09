@@ -196,7 +196,7 @@ function NewDiscussionContent() {
         <div className="flex items-start justify-between">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center px-6 py-3 text-sm text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
+            className="inline-flex items-center px-6 py-3 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />

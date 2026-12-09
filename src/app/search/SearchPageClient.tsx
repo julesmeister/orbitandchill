@@ -221,7 +221,7 @@ export default function SearchPageClient() {
               />
               <button
                 type="submit"
-                className="absolute right-2 top-2 bottom-2 px-6 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
               >
                 Search
               </button>
@@ -298,7 +298,7 @@ export default function SearchPageClient() {
                                 </span>
                               )}
                               {result.isPinned && (
-                                <span className="inline-block px-2 py-1 bg-black text-text-white text-xs font-semibold">
+                                <span className="inline-block px-2 py-1 bg-text-primary text-text-white text-xs font-semibold">
                                   PINNED
                                 </span>
                               )}
@@ -325,7 +325,7 @@ export default function SearchPageClient() {
                                   {result.tags.slice(0, 3).map((tag, tagIndex) => (
                                     <span 
                                       key={tagIndex}
-                                      className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border"
+                                      className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
                                     >
                                       {tag}
                                     </span>
@@ -361,13 +361,13 @@ export default function SearchPageClient() {
                     Try different keywords or browse our main sections:
                   </p>
                   <div className="flex flex-wrap gap-3 justify-center">
-                    <Link href="/guides" className="px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+                    <Link href="/guides" className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
                       Astrology Guides
                     </Link>
-                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
                       Community Discussions
                     </Link>
-                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
                       FAQ
                     </Link>
                   </div>

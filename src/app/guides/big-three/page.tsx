@@ -423,25 +423,25 @@ export default function BigThreeGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Integration Strategies</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">1</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">1</div>
                   <div className="text-text-primary text-sm">
                     <strong>Honor All Three:</strong> Don't try to be just one sign. You're a complex blend of all three energies.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">2</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">2</div>
                   <div className="text-text-primary text-sm">
                     <strong>Use Context Awareness:</strong> Different situations call for different aspects of your personality.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">3</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">3</div>
                   <div className="text-text-primary text-sm">
                     <strong>Develop Your Weaker Signs:</strong> Consciously work on the qualities that don't come naturally.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">4</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">4</div>
                   <div className="text-text-primary text-sm">
                     <strong>Find Your Synthesis:</strong> Create a unique blend that authentically represents who you are.
                   </div>

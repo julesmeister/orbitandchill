@@ -44,7 +44,7 @@ export default function ReplyForm({
         {replyingTo && (
           <button
             onClick={onCancel}
-            className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border"
+            className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -109,7 +109,7 @@ export default function ReplyForm({
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
+                    className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium"
                   >
                     Cancel
                   </button>

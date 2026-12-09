@@ -58,7 +58,7 @@ export default function MobileSearchFilters({
           
           <Link 
             href="/discussions/new"
-            className="px-3 py-2 bg-black text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 text-sm flex-shrink-0"
+            className="px-3 py-2 bg-accent-600 text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 text-sm flex-shrink-0"
           >
             New
           </Link>

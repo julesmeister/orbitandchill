@@ -60,7 +60,7 @@ export default function ChartSummaryCard({
             </div>
           </div>
           {metadata.chartScore && (
-            <div className="bg-black text-text-white px-2 py-1 font-bold text-sm">
+            <div className="bg-text-primary text-text-white px-2 py-1 font-bold text-sm">
               {metadata.chartScore}%
             </div>
           )}
@@ -160,7 +160,7 @@ export default function ChartSummaryCard({
               {metadata.majorAspects.slice(0, 6).map((aspect, index) => (
                 <span 
                   key={index} 
-                  className="text-xs bg-black text-text-white px-2 py-1"
+                  className="text-xs bg-text-primary text-text-white px-2 py-1"
                 >
                   {aspect}
                 </span>
@@ -178,7 +178,7 @@ export default function ChartSummaryCard({
         {isPreview && onViewMore && (
           <button
             onClick={onViewMore}
-            className="w-full mt-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-colors font-bold text-sm"
+            className="w-full mt-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm"
           >
             View Full Chart Details
           </button>

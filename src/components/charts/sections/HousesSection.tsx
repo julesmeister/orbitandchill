@@ -69,7 +69,7 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 bg-black text-text-white flex items-center justify-center text-xs font-bold">
+                  <span className="w-7 h-7 bg-text-primary text-text-white flex items-center justify-center text-xs font-bold">
                     {houseNumber}
                   </span>
                   <span className=" text-sm font-semibold text-text-primary">

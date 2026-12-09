@@ -24,7 +24,7 @@ export default function DiscussionDetailHeader({
         <div className="flex items-center gap-2 flex-wrap">
           <Link
             href="/discussions"
-            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 whitespace-nowrap"
+            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 whitespace-nowrap"
           >
             <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />

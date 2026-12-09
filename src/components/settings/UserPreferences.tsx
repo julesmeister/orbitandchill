@@ -508,7 +508,7 @@ export default function UserPreferences() {
           <button
             onClick={savePreferences}
             disabled={isSaving}
-            className="bg-black text-text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-black/90 transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="bg-accent-600 text-text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-black/90 transition-colors disabled:opacity-50 flex items-center gap-2"
           >
             {isSaving ? (
               <>

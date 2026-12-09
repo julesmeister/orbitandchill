@@ -243,7 +243,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                     <DataBox label="Sign" value={analysisData.moon.sign} description="Moon's zodiacal position" />
                     <DataBox label="House" value={analysisData.moon.house} description="Life area of focus" />
                     {(analysisData.moon.viaCombusta || analysisData.moon.voidOfCourse) && (
-                      <div className="bg-black text-text-white p-4">
+                      <div className="bg-text-primary text-text-white p-4">
                         {analysisData.moon.viaCombusta && (
                           <div className="mb-2">
                             <div className=" font-bold text-sm mb-1">⚠ Via Combusta</div>
@@ -274,7 +274,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                     value={new Date(question.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}
                     description="Moment of question"
                   />
-                  <div className="bg-black text-text-white p-4">
+                  <div className="bg-text-primary text-text-white p-4">
                     <div className=" font-bold text-sm mb-2">✨ Cosmic Influence</div>
                     <div className="text-xs">The planetary hour ruler influences the question's energy and timing of manifestation.</div>
                   </div>
@@ -294,7 +294,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                     <div className=" font-bold text-text-primary mb-4">Major Aspects</div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
                       {analysisData.aspects.slice(0, 6).map((aspect: any, i: number) => (
-                        <div key={i} className="bg-black text-text-white p-3">
+                        <div key={i} className="bg-text-primary text-text-white p-3">
                           <div className=" font-bold text-sm mb-1 capitalize">{aspect.planet1} {aspect.aspect} {aspect.planet2}</div>
                           <div className="text-xs">{aspect.applying ? '→ Applying (forming)' : '← Separating (waning)'}</div>
                         </div>

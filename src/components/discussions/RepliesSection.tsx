@@ -152,7 +152,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
           <p className="text-text-tertiary">{error}</p>
           <button 
             onClick={() => window.location.reload()}
-            className="mt-4 px-4 py-2 border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-colors"
+            className="mt-4 px-4 py-2 border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
           >
             Try Again
           </button>
@@ -239,7 +239,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         </h2>
         <button 
           onClick={() => refreshReplies()}
-          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300"
           title="Refresh replies"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -317,7 +317,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                       
                       <button
                         onClick={() => onReplyToComment(reply.id, reply.author)}
-                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/15"
+                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/15"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -405,7 +405,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                             
                             <button
                               onClick={() => onReplyToComment(childReply.id, childReply.author)}
-                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-text-primary font-medium text-xs border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5"
+                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-text-primary font-medium text-xs border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
                             >
                               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />

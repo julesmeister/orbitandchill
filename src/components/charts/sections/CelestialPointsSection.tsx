@@ -118,7 +118,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
                     </p>
                     
                     {/* Dynamic interpretation based on sign */}
-                    <div className="mt-3 p-3 bg-black border border-separator-border text-text-white">
+                    <div className="mt-3 p-3 bg-text-primary border border-separator-border text-text-white">
                       <p className=" text-sm leading-relaxed">
                         <strong>{displayNames[point.name] || point.name} in {capitalizeFirst(point.sign)}:</strong>
                       </p>

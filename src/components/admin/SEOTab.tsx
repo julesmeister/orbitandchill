@@ -479,7 +479,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://analytics.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
           >
             <span>Google Analytics</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -490,7 +490,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://search.google.com/search-console"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
           >
             <span>Search Console</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -501,7 +501,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://www.bing.com/webmasters"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
           >
             <span>Bing Webmaster</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -521,7 +521,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             <h4 className=" text-lg font-bold text-text-primary">
               Page: {path === '/' ? 'Homepage' : path}
             </h4>
-            <span className="px-3 py-1 bg-black text-text-white text-sm">{path}</span>
+            <span className="px-3 py-1 bg-text-primary text-text-white text-sm">{path}</span>
           </div>
           
           <div className="grid grid-cols-1 gap-6">
@@ -624,7 +624,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             placeholder="/new-page-path"
             className="flex-1 px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           />
-          <button className="px-6 py-3 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+          <button className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
             Add Page
           </button>
         </div>
@@ -643,14 +643,14 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <div className="space-y-3">
             <button
               onClick={generateSitemap}
-              className="w-full px-4 py-2 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
             >
               Generate Sitemap
             </button>
             <a
               href="/sitemap.xml"
               target="_blank"
-              className="block w-full px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-black hover:text-text-white text-center"
+              className="block w-full px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center"
             >
               View Current Sitemap
             </a>
@@ -665,7 +665,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <div className="space-y-3">
             <button
               onClick={testStructuredData}
-              className="w-full px-4 py-2 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
             >
               Test Structured Data
             </button>
@@ -673,7 +673,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               href="https://search.google.com/test/rich-results"
               target="_blank"
               rel="noopener noreferrer"
-              className="block w-full px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-black hover:text-text-white text-center"
+              className="block w-full px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-center"
             >
               Open Testing Tool
             </a>
@@ -1024,13 +1024,13 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={generateRobotsTxt}
-            className="w-full px-4 py-3 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="w-full px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
           >
             Generate robots.txt
           </button>
           <button
             onClick={generateSitemap}
-            className="w-full px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-black hover:text-text-white"
+            className="w-full px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
           >
             Generate sitemap.xml
           </button>
@@ -1086,7 +1086,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="px-6 py-3 bg-black text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50"
+              className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50"
             >
               {isSaving ? 'Saving...' : 'Save Changes'}
             </button>

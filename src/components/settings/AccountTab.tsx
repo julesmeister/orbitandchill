@@ -148,7 +148,7 @@ export default function AccountTab() {
             >
               <button
                 onClick={handleDataExport}
-                className="px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-colors text-sm font-semibold"
+                className="px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors text-sm font-semibold"
               >
                 Export Data
               </button>

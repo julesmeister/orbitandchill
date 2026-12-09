@@ -136,7 +136,7 @@ export default function EventsTestPage() {
         <div className="flex gap-4 mb-6">
           <button
             onClick={runTests}
-            className="px-6 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
+            className="px-6 py-3 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-colors"
           >
             Run Tests
           </button>

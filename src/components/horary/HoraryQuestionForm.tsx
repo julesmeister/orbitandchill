@@ -226,7 +226,7 @@ export default function HoraryQuestionForm({
         <button
           onClick={onSubmit}
           disabled={!question.trim() || isAnalyzing || (useCustomTime && !customTimeData)}
-          className="w-full bg-black text-text-white py-4 px-6 hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-bold text-lg"
+          className="w-full bg-accent-600 text-text-white py-4 px-6 hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-bold text-lg"
         >
           {isAnalyzing ? (
             <div className="flex items-center justify-center">

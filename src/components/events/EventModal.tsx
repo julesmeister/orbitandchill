@@ -305,7 +305,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
             </p>
             <button
               onClick={onClose}
-              className="px-6 py-2 bg-black text-text-white font-bold hover:bg-gray-800 transition-colors"
+              className="px-6 py-2 bg-accent-600 text-text-white font-bold hover:bg-accent-700 transition-colors"
             >
               Close
             </button>

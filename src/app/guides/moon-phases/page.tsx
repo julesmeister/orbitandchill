@@ -352,25 +352,25 @@ export default function MoonPhasesGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Tracking Your Personal Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📊</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">📊</div>
                   <div className="text-text-primary text-sm">
                     <strong>Energy Levels:</strong> Track how your energy fluctuates throughout the lunar cycle
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💭</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">💭</div>
                   <div className="text-text-primary text-sm">
                     <strong>Emotional Patterns:</strong> Notice recurring emotional themes during specific phases
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💤</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">💤</div>
                   <div className="text-text-primary text-sm">
                     <strong>Sleep Quality:</strong> Observe how different phases affect your sleep and dreams
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
                   <div className="text-text-primary text-sm">
                     <strong>Relationship Dynamics:</strong> Notice how lunar phases affect your interactions with others
                   </div>

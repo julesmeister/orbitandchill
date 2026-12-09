@@ -440,25 +440,25 @@ export const renderHoraryContent = (currentSection: number) => {
             <h3 className=" text-xl font-bold text-text-primary mb-4">Ethical Considerations</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
                 <div className="text-text-primary text-sm">
                   <strong>Respect privacy:</strong> Don't cast charts about others without their permission, especially for intimate or personal matters.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
                 <div className="text-text-primary text-sm">
                   <strong>Honest interpretation:</strong> Report what the chart shows, not what the querent wants to hear.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚖️</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">⚖️</div>
                 <div className="text-text-primary text-sm">
                   <strong>Professional boundaries:</strong> Horary astrology is not a substitute for medical, legal, or financial advice.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔮</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🔮</div>
                 <div className="text-text-primary text-sm">
                   <strong>Sincere practice:</strong> Approach horary with genuine respect for its traditional wisdom and proven methods.
                 </div>

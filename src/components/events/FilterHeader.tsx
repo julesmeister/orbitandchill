@@ -35,7 +35,7 @@ export default function FilterHeader({ activeFiltersCount, onResetAllFilters }: 
         
         <button
           onClick={onResetAllFilters}
-          className="px-4 py-2 bg-transparent text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 text-xs font-medium"
+          className="px-4 py-2 bg-transparent text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 text-xs font-medium"
         >
           🔄 Reset All
         </button>

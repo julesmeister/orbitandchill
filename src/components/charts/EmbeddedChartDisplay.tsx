@@ -178,7 +178,7 @@ export default function EmbeddedChartDisplay({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <span className="text-xs bg-black text-text-white px-2 py-1 font-bold">
+              <span className="text-xs bg-text-primary text-text-white px-2 py-1 font-bold">
                 {chart.chartType.toUpperCase()}
               </span>
               {chart.metadata.chartScore && (
@@ -190,7 +190,7 @@ export default function EmbeddedChartDisplay({
               {isPreview && isExpanded && (
                 <VertexBorderButton
                   onClick={() => setIsExpanded(false)}
-                  className="px-3 py-1 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-black hover:text-text-white hover:border-transparent"
+                  className="px-3 py-1 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent"
                   cornerSize="small"
                   style={{ 
                     backgroundColor: 'white',
@@ -317,7 +317,7 @@ export default function EmbeddedChartDisplay({
                   {/* View More Button */}
                   <VertexBorderButton
                     onClick={handleViewMore}
-                    className="w-full px-3 py-2 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-black hover:text-text-white hover:border-transparent"
+                    className="w-full px-3 py-2 border border-separator-border font-bold text-xs transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:border-transparent"
                     cornerSize="small"
                     style={{ 
                       backgroundColor: 'white',

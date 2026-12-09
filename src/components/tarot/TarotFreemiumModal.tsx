@@ -101,7 +101,7 @@ export default function TarotFreemiumModal({
               <>
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
+                  className="flex-1 px-4 py-3 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-colors"
                 >
                   Start Playing
                 </button>
@@ -110,7 +110,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-black hover:text-text-white transition-colors"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-colors"
                 >
                   Upgrade
                 </button>
@@ -128,7 +128,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
+                  className="flex-1 px-4 py-3 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-colors"
                 >
                   Upgrade Now
                 </button>

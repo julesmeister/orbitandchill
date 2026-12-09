@@ -102,29 +102,29 @@ export default function AstrocartographyGuidePage() {
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🏠</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">🏠</div>
                     <span className="text-text-primary font-medium">Finding ideal places to live for specific goals</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">✈️</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">✈️</div>
                     <span className="text-text-primary font-medium">Choosing supportive vacation destinations</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💼</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💼</div>
                     <span className="text-text-primary font-medium">Planning business ventures or career moves</span>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💫</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💫</div>
                     <span className="text-text-primary font-medium">Enhancing creativity and spiritual growth</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💝</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💝</div>
                     <span className="text-text-primary font-medium">Improving relationships and love life</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">⚠️</div>
+                    <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">⚠️</div>
                     <span className="text-text-primary font-medium">Avoiding challenging energy zones</span>
                   </div>
                 </div>
@@ -360,19 +360,19 @@ export default function AstrocartographyGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚠️</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">⚠️</div>
                   <div className="text-text-primary text-sm">
                     <strong>No location is perfect:</strong> Every place has its challenges. Look for locations that support your primary goals while being realistic about trade-offs.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
                   <div className="text-text-primary text-sm">
                     <strong>You are not limited by your map:</strong> Astrocartography shows influences, not restrictions. You can thrive anywhere with awareness and intention.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💫</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">💫</div>
                   <div className="text-text-primary text-sm">
                     <strong>Personal growth matters most:</strong> Sometimes challenging lines provide the exact experiences needed for your evolution.
                   </div>

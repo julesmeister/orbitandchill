@@ -69,7 +69,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
               <div className="flex gap-0 border border-separator-border ml-4">
                 <button
                   onClick={handleAccept}
-                  className="group relative px-4 py-2 bg-black text-text-white font-semibold text-sm border-r border-separator-border hover:bg-gray-800 transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-accent-600 text-text-white font-semibold text-sm border-r border-separator-border hover:bg-accent-700 transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Accept</span>
@@ -77,7 +77,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 
                 <button
                   onClick={handleDecline}
-                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-l from-transparent via-red-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
                   <span className="relative">Decline</span>
@@ -85,7 +85,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 
                 <button
                   onClick={handleDismiss}
-                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Later</span>
@@ -97,7 +97,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           {/* Expandable Data Info Section - Yellow */}
           <div className="w-64 border-r border-separator-border" style={{ backgroundColor: '#f2e356' }}>
             <details className="group">
-              <summary className="group relative cursor-pointer text-sm font-bold text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 list-none overflow-hidden h-16 flex items-center">
+              <summary className="group relative cursor-pointer text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 list-none overflow-hidden h-16 flex items-center">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                 <div className="relative px-4 flex items-center justify-between w-full">
                   <div className="flex items-center gap-2">
@@ -151,7 +151,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           {/* Dismiss Button */}
           <button
             onClick={handleDismiss}
-            className="w-12 p-4 bg-black text-text-white hover:bg-gray-800 transition-colors flex items-center justify-center"
+            className="w-12 p-4 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors flex items-center justify-center"
             aria-label="Dismiss"
           >
             <span className="text-lg leading-none">×</span>

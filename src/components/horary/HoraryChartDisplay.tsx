@@ -156,7 +156,7 @@ export default function HoraryChartDisplay({
           <div className="flex gap-3">
             <button
               onClick={handleDownload}
-              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
+              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium"
               title="Download Chart"
             >
               <span className="mr-2">💾</span>
@@ -165,7 +165,7 @@ export default function HoraryChartDisplay({
             {onShare && (
               <button
                 onClick={onShare}
-                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
+                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium"
                 title="Share Chart"
               >
                 <span className="mr-2">📤</span>
@@ -189,7 +189,7 @@ export default function HoraryChartDisplay({
           {question.question.length > 150 && (
             <button
               onClick={() => setShowFullQuestion(!showFullQuestion)}
-              className="text-text-primary text-sm mt-3 hover:bg-black hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium"
+              className="text-text-primary text-sm mt-3 hover:bg-accent-600 hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium"
             >
               {showFullQuestion ? 'Show less' : 'Show more'}
             </button>

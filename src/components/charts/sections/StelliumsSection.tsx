@@ -158,7 +158,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
               <div className="flex flex-wrap items-center gap-2">
                 {stellium.planets.map(planet => (
                   <div key={planet.name} className="flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mr-1">
+                    <span className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mr-1">
                       {planetIcons[planet.name] || '●'}
                     </span>
                     <span className=" text-xs text-text-secondary capitalize mr-2">
@@ -199,7 +199,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
               <div className="flex flex-wrap items-center gap-2">
                 {stellium.planets.map(planet => (
                   <div key={planet.name} className="flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mr-1">
+                    <span className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mr-1">
                       {planetIcons[planet.name] || '●'}
                     </span>
                     <span className=" text-xs text-text-secondary capitalize mr-2">

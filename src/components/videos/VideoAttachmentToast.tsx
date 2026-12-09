@@ -225,7 +225,7 @@ export default function VideoAttachmentToast({
                 type="button"
                 onClick={handleSubmit}
                 disabled={!validation.isValid || isLoading}
-                className="flex-1 px-3 py-2 text-xs bg-black text-text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
+                className="flex-1 px-3 py-2 text-xs bg-accent-600 text-text-white hover:bg-accent-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center">

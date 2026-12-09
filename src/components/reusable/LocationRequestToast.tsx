@@ -261,7 +261,7 @@ export default function LocationRequestToast({
             <button
               onClick={handleEnableGPS}
               disabled={gpsStatus === 'requesting'}
-              className="w-full mb-3 px-4 py-2 bg-black text-text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-bold border border-separator-border"
+              className="w-full mb-3 px-4 py-2 bg-accent-600 text-text-white hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-bold border border-separator-border"
             >
               {gpsStatus === 'requesting' ? (
                 <span className="flex items-center justify-center">

@@ -593,7 +593,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
                   <div className=" font-bold text-lg text-text-primary">Essential Dignity</div>
                 </div>
                 <div className="text-sm text-text-primary leading-relaxed mb-2">
-                  Shows if the player is <span className="font-bold bg-black text-text-white px-1">skilled</span> (good or bad)
+                  Shows if the player is <span className="font-bold bg-text-primary text-text-white px-1">skilled</span> (good or bad)
                 </div>
                 <div className="text-xs text-text-tertiary">
                   Raw talent and ability
@@ -608,7 +608,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
                   <div className=" font-bold text-lg text-text-primary">Accidental Dignity</div>
                 </div>
                 <div className="text-sm text-text-primary leading-relaxed mb-2">
-                  Shows if the player can <span className="font-bold bg-black text-text-white px-1">perform</span> (power to act)
+                  Shows if the player can <span className="font-bold bg-text-primary text-text-white px-1">perform</span> (power to act)
                 </div>
                 <div className="text-xs text-text-tertiary">
                   Current circumstances and state

@@ -479,7 +479,7 @@ export default function TarotMatchingExercise({
             
             <button
               onClick={initializeGame}
-              className="w-full bg-black text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
+              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
               disabled={filteredCards.length === 0}
             >
               {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
@@ -514,13 +514,13 @@ export default function TarotMatchingExercise({
             <div className="flex gap-3">
               <button
                 onClick={initializeGame}
-                className="flex-1 bg-black text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
+                className="flex-1 bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
               >
                 Play Again
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 bg-background-primary-default border-2 border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
+                className="flex-1 bg-background-primary-default border-2 border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
               >
                 Close
               </button>
@@ -573,7 +573,7 @@ export default function TarotMatchingExercise({
                 <h3 className="text-lg font-semibold mb-4 text-center">
                   📖 Match This Meaning
                 </h3>
-                <div className="p-6 bg-black text-text-white text-center border-2 border-separator-border">
+                <div className="p-6 bg-text-primary text-text-white text-center border-2 border-separator-border">
                   {phraseChallenges.length > 0 && currentChallengeIndex < phraseChallenges.length ? (
                     <>
                       <div className="mb-4">

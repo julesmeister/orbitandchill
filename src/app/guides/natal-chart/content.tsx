@@ -58,37 +58,37 @@ export const renderNatalChartContent = (currentSection: number) => {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💭</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💭</div>
                   <span className="text-text-primary font-medium">Core personality traits and motivations</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💝</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💝</div>
                   <span className="text-text-primary font-medium">Emotional patterns and needs</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🗣️</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">🗣️</div>
                   <span className="text-text-primary font-medium">How you communicate and think</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">⚡</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">⚡</div>
                   <span className="text-text-primary font-medium">What drives you and gives you energy</span>
                 </div>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">✨</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">✨</div>
                   <span className="text-text-primary font-medium">Natural talents and potential challenges</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💕</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">💕</div>
                   <span className="text-text-primary font-medium">Relationship patterns and compatibility</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🎯</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">🎯</div>
                   <span className="text-text-primary font-medium">Career inclinations and life direction</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🔮</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs">🔮</div>
                   <span className="text-text-primary font-medium">Understanding your highest potential</span>
                 </div>
               </div>
@@ -296,7 +296,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 ].map((house, index) => (
                   <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs font-bold">
+                      <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
                       </div>
                       <div>
@@ -322,7 +322,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 ].map((house, index) => (
                   <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs font-bold">
+                      <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
                       </div>
                       <div>

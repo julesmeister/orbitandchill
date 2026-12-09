@@ -111,7 +111,7 @@ export default function TarotLeaderboardPage() {
               </p>
               <Link 
                 href="/guides/tarot-learning"
-                className="inline-block bg-black text-text-white px-6 py-3 font-semibold hover:bg-gray-800 transition-colors"
+                className="inline-block bg-accent-600 text-text-white px-6 py-3 font-semibold hover:bg-accent-700 transition-colors"
               >
                 Back to Game
               </Link>
@@ -331,7 +331,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       Previous
                     </button>
@@ -355,7 +355,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       Next
                     </button>

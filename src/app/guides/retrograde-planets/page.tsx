@@ -539,25 +539,25 @@ export default function RetrogradePlanetsGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Retrograde Opportunities</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">✍️</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">✍️</div>
                   <div className="text-text-primary text-sm">
                     <strong>Creative Projects:</strong> Perfect time for editing, revising, and refining your creative work to new levels of excellence.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔍</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🔍</div>
                   <div className="text-text-primary text-sm">
                     <strong>Self-Reflection:</strong> Use the inward energy to gain insights about yourself and your life patterns.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
                   <div className="text-text-primary text-sm">
                     <strong>Relationship Healing:</strong> Address old wounds, have important conversations, and strengthen existing bonds.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🧘</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🧘</div>
                   <div className="text-text-primary text-sm">
                     <strong>Spiritual Practice:</strong> Deepen your meditation, contemplation, and connection to inner wisdom.
                   </div>

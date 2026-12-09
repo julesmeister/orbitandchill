@@ -266,7 +266,7 @@ export default function EventsLeftPanel({
                 <button
                   onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))}
                   onMouseEnter={playHoverSound}
-                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-200"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -278,7 +278,7 @@ export default function EventsLeftPanel({
                 <button
                   onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))}
                   onMouseEnter={playHoverSound}
-                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-200"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

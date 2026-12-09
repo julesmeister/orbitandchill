@@ -197,7 +197,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
           {recentActivities.length > 5 && (
             <button
               onClick={() => setShowAll(!showAll)}
-              className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white overflow-hidden"
+              className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <span className="relative text-sm">{showAll ? 'Show Less' : 'Show All'}</span>
@@ -269,7 +269,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
                       {activity.description}
                     </p>
                     <div className="flex items-center space-x-3">
-                      <span className="px-2 py-1 bg-black text-text-white text-xs font-semibold border border-separator-border">
+                      <span className="px-2 py-1 bg-text-primary text-text-white text-xs font-semibold border border-separator-border">
                         {(activity.activityType || 'unknown').replace('_', ' ').toUpperCase()}
                       </span>
                       <span className=" text-sm text-text-tertiary font-medium">

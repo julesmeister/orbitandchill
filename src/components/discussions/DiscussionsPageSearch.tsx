@@ -50,13 +50,13 @@ export default function DiscussionsPageSearch({
               <div className="flex items-center gap-3">
                 <Link 
                   href="/discussions/new"
-                  className="inline-flex items-center gap-2 px-6 py-4 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap"
                 >
                   Start Discussion
                 </Link>
                 <Link 
                   href="/guides"
-                  className="inline-flex items-center gap-2 px-6 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap"
+                  className="inline-flex items-center gap-2 px-6 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   Browse Guides
                 </Link>

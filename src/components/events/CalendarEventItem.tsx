@@ -61,7 +61,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {event.startDate && 
              new Date(event.startDate).toDateString() !== new Date(event.date).toDateString() &&
              !(event.endDate && new Date(event.endDate).toDateString() === new Date(event.date).toDateString()) && (
-              <span className="px-2 py-1 text-xs bg-black text-text-white">
+              <span className="px-2 py-1 text-xs bg-text-primary text-text-white">
                 Started {new Date(event.startDate).toLocaleDateString('en-US', { 
                   month: 'short', 
                   day: 'numeric',

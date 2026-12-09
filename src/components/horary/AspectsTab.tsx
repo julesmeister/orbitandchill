@@ -632,7 +632,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                   )}
                   <button
                     onClick={clearFilters}
-                    className="px-2 py-1 text-xs bg-black text-text-white hover:bg-gray-800 transition-colors"
+                    className="px-2 py-1 text-xs bg-accent-600 text-text-white hover:bg-accent-700 transition-colors"
                   >
                     Clear All
                   </button>
@@ -663,7 +663,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 <p className=" text-sm text-text-tertiary mb-4">Try adjusting your filter criteria or clear all filters</p>
                 <button
                   onClick={clearFilters}
-                  className="px-4 py-2 bg-black text-text-white font-medium border border-separator-border hover:bg-gray-800 transition-colors"
+                  className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors"
                 >
                   Clear All Filters
                 </button>

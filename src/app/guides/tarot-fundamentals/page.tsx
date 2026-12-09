@@ -123,25 +123,25 @@ export default function TarotFundamentalsGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Tarot Myths Debunked</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">❌</div>
                   <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> You must be "gifted" to read tarot. <strong>Truth:</strong> Anyone can learn with practice and study.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">❌</div>
                   <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Tarot predicts a fixed future. <strong>Truth:</strong> Tarot shows current energy and potential outcomes.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">❌</div>
                   <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Someone else must buy your first deck. <strong>Truth:</strong> Choose your own deck based on personal connection.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">❌</div>
                   <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Tarot is connected to dark forces. <strong>Truth:</strong> Tarot is a tool for self-reflection and personal growth.
                   </div>
@@ -358,25 +358,25 @@ export default function TarotFundamentalsGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Creating Your Own Spreads</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">1</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">1</div>
                   <div className="text-text-primary text-sm">
                     <strong>Define your question:</strong> What specific area of life or situation do you want to explore?
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">2</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">2</div>
                   <div className="text-text-primary text-sm">
                     <strong>Identify key aspects:</strong> What different angles or components need exploration?
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">3</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">3</div>
                   <div className="text-text-primary text-sm">
                     <strong>Create position meanings:</strong> Assign a specific focus to each card position.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">4</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">4</div>
                   <div className="text-text-primary text-sm">
                     <strong>Test and refine:</strong> Try your spread multiple times and adjust as needed.
                   </div>
@@ -484,25 +484,25 @@ export default function TarotFundamentalsGuidePage() {
               <h3 className=" text-xl font-bold text-text-primary mb-4">Overcoming Intuitive Blocks</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🚫</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🚫</div>
                   <div className="text-text-primary text-sm">
                     <strong>Overthinking:</strong> Trust your first impression rather than analyzing every detail.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">😰</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">😰</div>
                   <div className="text-text-primary text-sm">
                     <strong>Fear of being wrong:</strong> There's no "wrong" in intuitive reading - only different perspectives.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📚</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">📚</div>
                   <div className="text-text-primary text-sm">
                     <strong>Over-reliance on books:</strong> Balance traditional meanings with personal insights.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
                   <div className="text-text-primary text-sm">
                     <strong>Rushing:</strong> Take time to connect with each card before moving to the next.
                   </div>

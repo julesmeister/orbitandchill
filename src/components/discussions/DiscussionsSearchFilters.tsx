@@ -61,7 +61,7 @@ export default function DiscussionsSearchFilters({
               <div className="flex items-center gap-3">
                 <Link 
                   href="/discussions/new"
-                  className="px-3 py-2 bg-black text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-accent-600 text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     Start Discussion
@@ -69,7 +69,7 @@ export default function DiscussionsSearchFilters({
                 </Link>
                 <button 
                   onClick={() => setShowDraftsToast(true)}
-                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,7 +80,7 @@ export default function DiscussionsSearchFilters({
                 </button>
                 <Link 
                   href="/guides"
-                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     Browse Guides
@@ -89,7 +89,7 @@ export default function DiscussionsSearchFilters({
                 <button
                   onClick={onRefresh}
                   disabled={loading}
-                  className="p-2 bg-transparent text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-2 bg-transparent text-text-primary border-2 border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Refresh discussions"
                 >
                   <svg 

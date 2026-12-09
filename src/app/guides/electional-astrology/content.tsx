@@ -148,7 +148,7 @@ export const renderElectionalContent = (currentSection: number) => {
               <div className="space-y-4">
                 <div className="bg-background-primary-default border border-separator-border p-4">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">●</span>
+                    <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">●</span>
                     New Moon
                   </h4>
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Fresh starts, planting seeds, setting intentions</p>
@@ -156,7 +156,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
                 <div className="bg-background-primary-default border border-separator-border p-4">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">◐</span>
+                    <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">◐</span>
                     Waxing Moon
                   </h4>
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Building momentum, developing projects, growth</p>
@@ -166,7 +166,7 @@ export const renderElectionalContent = (currentSection: number) => {
               <div className="space-y-4">
                 <div className="bg-background-primary-default border border-separator-border p-4">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">○</span>
+                    <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">○</span>
                     Full Moon
                   </h4>
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Launches, celebrations, culminations</p>
@@ -174,7 +174,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
                 <div className="bg-background-primary-default border border-separator-border p-4">
                   <h4 className=" font-bold text-text-primary mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">◑</span>
+                    <span className="w-6 h-6 bg-text-primary text-text-white rounded-full flex items-center justify-center text-xs mr-2">◑</span>
                     Waning Moon
                   </h4>
                   <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Finishing projects, releasing, cleansing</p>
@@ -317,19 +317,19 @@ export const renderElectionalContent = (currentSection: number) => {
               <h4 className=" text-lg font-bold text-text-primary mb-4">Planetary Hour Basics</h4>
               <div className="space-y-3 text-text-primary text-sm">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">1</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">1</div>
                   <div>Each day and night is divided into 12 planetary hours</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">2</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">2</div>
                   <div>Hours vary in length by season (longer days = longer daytime hours)</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">3</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">3</div>
                   <div>First hour always matches the day ruler (Sun hour starts Sunday)</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">4</div>
+                  <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">4</div>
                   <div>Hours follow Chaldean order: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn</div>
                 </div>
               </div>
@@ -402,25 +402,25 @@ export const renderElectionalContent = (currentSection: number) => {
             <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
                 <div className="text-text-primary text-sm">
                   <strong>Action still matters most:</strong> Perfect timing with poor execution beats poor timing with great execution, but great execution with good timing is unbeatable.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
                 <div className="text-text-primary text-sm">
                   <strong>Practical constraints are real:</strong> Sometimes you must work with the time available rather than the perfect time. Do the best you can within your constraints.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📈</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">📈</div>
                 <div className="text-text-primary text-sm">
                   <strong>Experience builds wisdom:</strong> The more you practice electional timing, the more you'll develop an intuitive sense of cosmic rhythms.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌟</div>
+                <div className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mt-1">🌟</div>
                 <div className="text-text-primary text-sm">
                   <strong>Trust the process:</strong> Even when you can't feel the difference immediately, conscious timing creates subtle but real advantages over time.
                 </div>

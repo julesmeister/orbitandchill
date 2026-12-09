@@ -127,7 +127,7 @@ export default function ContactPage() {
 
                   <button
                     type="submit"
-                    className="w-full bg-black text-text-white py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center justify-center space-x-2"
+                    className="w-full bg-accent-600 text-text-white py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center justify-center space-x-2"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />

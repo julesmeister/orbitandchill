@@ -189,7 +189,7 @@ export default function GuideLayout({
                   {!completedSections.has(currentSection) && (
                     <button
                       onClick={() => onSectionComplete(currentSection)}
-                      className="bg-black text-text-white px-6 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium"
+                      className="bg-accent-600 text-text-white px-6 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium"
                     >
                       Mark Complete
                     </button>
@@ -198,7 +198,7 @@ export default function GuideLayout({
                   {currentSection < guide.sections.length - 1 ? (
                     <button
                       onClick={() => onSectionChange(currentSection + 1)}
-                      className="bg-black text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
+                      className="bg-accent-600 text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
                     >
                       <span>Next Section</span>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +210,7 @@ export default function GuideLayout({
                       <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                       <Link
                         href="/guides"
-                        className="bg-black text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
+                        className="bg-accent-600 text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
                       >
                         <span>More Guides</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

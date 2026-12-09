@@ -221,7 +221,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                 <div className="flex gap-0 border border-separator-border">
                   <button
                     onClick={() => setShowFilters(!showFilters)}
-                    className="px-4 py-2 bg-background-primary-default text-text-primary font-semibold border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 flex items-center gap-2"
+                    className="px-4 py-2 bg-background-primary-default text-text-primary font-semibold border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 flex items-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2.586a1 1 0 01-.293.707l-6.414 6.414a1 1 0 00-.293.707V17l-4 4v-6.586a1 1 0 00-.293-.707L3.293 7.293A1 1 0 013 6.586V4z" />
@@ -232,7 +232,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                   <button
                     onClick={() => loadAuditLogs(true)}
                     disabled={isLoading}
-                    className="px-4 py-2 bg-black text-text-white font-semibold hover:bg-gray-800 transition-all duration-300 disabled:opacity-50 flex items-center gap-2"
+                    className="px-4 py-2 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-all duration-300 disabled:opacity-50 flex items-center gap-2"
                   >
                     <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -303,7 +303,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                 <h3 className=" text-xl font-bold text-text-primary">Filters</h3>
                 <button
                   onClick={clearFilters}
-                  className=" text-sm text-text-primary border border-separator-border px-4 py-2 hover:bg-black hover:text-text-white transition-colors"
+                  className=" text-sm text-text-primary border border-separator-border px-4 py-2 hover:bg-accent-600 hover:text-text-white transition-colors"
                 >
                   Clear all
                 </button>
@@ -522,14 +522,14 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                   <button
                     onClick={() => setPage(page - 1)}
                     disabled={page <= 1}
-                    className="relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-black hover:text-text-white disabled:opacity-50 transition-colors"
+                    className="relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
                   >
                     Previous
                   </button>
                   <button
                     onClick={() => setPage(page + 1)}
                     disabled={page >= totalPages}
-                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-black hover:text-text-white disabled:opacity-50 transition-colors"
+                    className="ml-3 relative inline-flex items-center px-4 py-2 border border-separator-border text-sm font-medium text-text-primary bg-background-primary-default hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
                   >
                     Next
                   </button>
@@ -546,7 +546,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                       <button
                         onClick={() => setPage(page - 1)}
                         disabled={page <= 1}
-                        className="relative inline-flex items-center px-3 py-2 border-r border-separator-border bg-background-primary-default text-sm font-medium text-text-primary hover:bg-black hover:text-text-white disabled:opacity-50 transition-colors"
+                        className="relative inline-flex items-center px-3 py-2 border-r border-separator-border bg-background-primary-default text-sm font-medium text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
                       >
                         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -555,7 +555,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
                       <button
                         onClick={() => setPage(page + 1)}
                         disabled={page >= totalPages}
-                        className="relative inline-flex items-center px-3 py-2 bg-background-primary-default text-sm font-medium text-text-primary hover:bg-black hover:text-text-white disabled:opacity-50 transition-colors"
+                        className="relative inline-flex items-center px-3 py-2 bg-background-primary-default text-sm font-medium text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 transition-colors"
                       >
                         <svg className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />

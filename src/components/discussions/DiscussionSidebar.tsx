@@ -70,7 +70,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
               e.stopPropagation();
               setShowImageModal(true);
             }}
-            className="absolute bottom-2 right-2 bg-black text-text-white px-3 py-1 text-xs hover:bg-gray-800 transition-colors opacity-0 group-hover:opacity-100"
+            className="absolute bottom-2 right-2 bg-accent-600 text-text-white px-3 py-1 text-xs hover:bg-accent-700 transition-colors opacity-0 group-hover:opacity-100"
           >
             View Full
           </button>
@@ -214,7 +214,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             <Link
               key={related.id}
               href={`/discussions/${related.slug || related.id}`}
-              className="group block p-3 border border-separator-border border-b-0 last:border-b hover:bg-black hover:text-text-white transition-all duration-300"
+              className="group block p-3 border border-separator-border border-b-0 last:border-b hover:bg-accent-600 hover:text-text-white transition-all duration-300"
             >
               <div className="flex items-start space-x-3">
                 <div className="flex-shrink-0 w-8 h-8 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors">
@@ -263,7 +263,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             />
             <button
               onClick={() => setShowImageModal(false)}
-              className="absolute top-4 right-4 bg-black text-text-white p-2 hover:bg-gray-800 transition-colors"
+              className="absolute top-4 right-4 bg-accent-600 text-text-white p-2 hover:bg-accent-700 transition-colors"
               aria-label="Close modal"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

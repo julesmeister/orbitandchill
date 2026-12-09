@@ -57,7 +57,7 @@ export default function HoraryQuestionsList({
               </div>
             </div>
             <div className="flex items-center gap-2">
-              <div className="bg-black text-text-white px-3 py-1.5 font-bold text-sm">
+              <div className="bg-text-primary text-text-white px-3 py-1.5 font-bold text-sm">
                 {safeDisplayQuestions.length}
               </div>
               {!userIsPremium && (userQuestions || []).length > 10 && (
@@ -191,7 +191,7 @@ export default function HoraryQuestionsList({
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
               >
                 ← Previous
               </button>
@@ -217,7 +217,7 @@ export default function HoraryQuestionsList({
               <button
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
+                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default"
               >
                 Next →
               </button>

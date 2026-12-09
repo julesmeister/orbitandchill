@@ -362,7 +362,7 @@ export default function HoraryQuestionAnalysisSection() {
                 className={`p-6 ${!isLastRow ? 'border-b' : ''} ${!isLastColumn ? 'border-r' : ''} border-separator-border`}
               >
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold text-sm mr-3">
+                  <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold text-sm mr-3">
                     {item.step}
                   </div>
                   <div className=" font-bold text-text-primary text-sm">{item.title}</div>

@@ -456,21 +456,21 @@ export default function HoraryTimingJudgmentSection() {
             <h4 className=" font-bold text-text-primary mb-4">The Three-Part Answer</h4>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
               <div className="border-r border-separator-border p-4 text-center">
-                <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold mx-auto mb-2">1</div>
+                <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold mx-auto mb-2">1</div>
                 <div className=" font-bold text-text-primary text-sm">Direct Answer</div>
                 <div className="bg-background-primary-default border border-separator-border p-2 mt-2">
                   <div className="text-text-primary text-xs">Yes, No, or Conditional</div>
                 </div>
               </div>
               <div className="border-r border-separator-border p-4 text-center">
-                <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold mx-auto mb-2">2</div>
+                <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold mx-auto mb-2">2</div>
                 <div className=" font-bold text-text-primary text-sm">Explanation</div>
                 <div className="bg-background-primary-default border border-separator-border p-2 mt-2">
                   <div className="text-text-primary text-xs">Why this outcome is indicated</div>
                 </div>
               </div>
               <div className="p-4 text-center">
-                <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold mx-auto mb-2">3</div>
+                <div className="w-8 h-8 bg-text-primary text-text-white flex items-center justify-center font-bold mx-auto mb-2">3</div>
                 <div className=" font-bold text-text-primary text-sm">Timing</div>
                 <div className="bg-background-primary-default border border-separator-border p-2 mt-2">
                   <div className="text-text-primary text-xs">When it will occur (if applicable)</div>

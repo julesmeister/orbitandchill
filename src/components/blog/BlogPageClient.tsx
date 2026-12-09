@@ -150,7 +150,7 @@ export default function BlogPageClient() {
                     </p>
                     <button
                       onClick={() => setFilters({})}
-                      className="px-4 py-2 bg-black text-text-white font-medium hover:bg-gray-800 transition-colors"
+                      className="px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
                     >
                       Clear Filters
                     </button>

@@ -139,7 +139,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
                     <h4 className=" text-sm font-semibold text-text-primary group-hover:underline">
                       {discussion.title}
                     </h4>
-                    <span className="px-2 py-1 bg-black text-text-white text-xs font-semibold">
+                    <span className="px-2 py-1 bg-text-primary text-text-white text-xs font-semibold">
                       {discussion.category}
                     </span>
                   </div>

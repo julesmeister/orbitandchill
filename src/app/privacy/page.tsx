@@ -320,7 +320,7 @@ export default function PrivacyPage() {
         </InfoSection>
 
         {/* Footer */}
-        <section className="px-6 md:px-12 lg:px-20 py-12 bg-black text-text-white">
+        <section className="px-6 md:px-12 lg:px-20 py-12 bg-text-primary text-text-white">
           <div className="text-center">
             <p className=" text-lg">
               By using {BRAND.name}, you agree to this Privacy Policy.

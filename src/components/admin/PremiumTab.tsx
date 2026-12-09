@@ -87,7 +87,7 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
             </button>
             <button
               onClick={saveChanges}
-              className="px-6 py-2 text-sm bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
             >
               Save Changes
             </button>

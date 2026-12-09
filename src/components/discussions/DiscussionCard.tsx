@@ -196,7 +196,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             {discussion.tags.slice(0, 2).map((tag) => (
               <span
                 key={tag}
-                className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border"
+                className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
               >
                 #{tag}
               </span>
@@ -273,7 +273,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                 {discussion.tags.slice(0, 3).map((tag) => (
                   <span
                     key={tag}
-                    className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border"
+                    className="px-2 py-1 bg-text-primary text-text-white text-xs font-medium border border-separator-border"
                   >
                     #{tag}
                   </span>
