@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
-import { toast } from 'sonner';
+import { toast } from "@/components/base/toast/toast";
 import { Person, SharedChart } from '../../types/people';
 import { usePeopleAPI } from '../../hooks/usePeopleAPI';
 import { useUserStore } from '../../store/userStore';

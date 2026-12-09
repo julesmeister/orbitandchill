@@ -7,7 +7,8 @@ import Layout from "@/components/Layout"; // Import the Layout component
 import StructuredData from "@/components/SEO/StructuredData";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";
 import { BRAND } from "@/config/brand";
-import { Toaster } from "sonner";
+import { Toaster as SonnerToaster } from "sonner";
+import { Toaster } from "@/components/base/toast/toast";
 import ErrorBoundary from "@/components/ErrorBoundary";
 import { startMemoryMonitoring } from "@/utils/memoryMonitor";
 import MemoryCleanup from "@/components/MemoryCleanup";
@@ -184,7 +185,8 @@ export default function RootLayout({
         <ErrorBoundary>
           <Layout>{children}</Layout> {/* Wrap children with Layout */}
         </ErrorBoundary>
-        <Toaster 
+          <Toaster />
+        <SonnerToaster 
           position="bottom-right"
           richColors
           closeButton

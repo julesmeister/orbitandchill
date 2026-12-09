@@ -1,6 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from 'react';
-import { toast } from 'sonner';
+import { toast } from "@/components/base/toast/toast";
 
 interface UserAnalytics {
   id: string;
