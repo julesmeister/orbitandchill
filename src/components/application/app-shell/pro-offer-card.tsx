@@ -28,7 +28,7 @@ export function ProOfferCard() {
 
   useEffect(() => {
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- reading the dismissal and the motion preference after mount; neither has a render-time source
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- reading the dismissal and the motion preference after mount; neither has a render-time source
       setOpen(!window.localStorage.getItem(DISMISSED_KEY));
     } catch {
       setOpen(true);

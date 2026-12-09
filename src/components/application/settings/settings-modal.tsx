@@ -227,7 +227,7 @@ export function SettingsModal({
     if (isOpen) {
       if (unmountTimer.current) clearTimeout(unmountTimer.current);
       // Marketplace without its pane falls back to General.
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- the open transition resets the page (pre-existing pattern)
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- the open transition resets the page (pre-existing pattern)
       setPage(hasPage(defaultPage) ? defaultPage : "general");
       resetFade();
       setMounted(true);

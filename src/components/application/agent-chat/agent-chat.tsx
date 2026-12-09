@@ -115,7 +115,7 @@ export function AgentChat({
   );
   useEffect(() => {
     try {
-      // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from localStorage after mount; there is no render-time source for it
+      // eslint-disable-next-line react-hooks/exhaustive-deps -- restoring from localStorage after mount; there is no render-time source for it
       setDemo(window.localStorage.getItem(DEMO_KEY) === "on");
     } catch {
       // Storage can be blocked; the notice simply shows again.
@@ -195,7 +195,7 @@ export function AgentChat({
   // render (it does not exist while server-rendering), so this is the one
   // place state has to be set from an effect.
   useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from localStorage after mount; there is no render-time source for it
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restoring from localStorage after mount; there is no render-time source for it
     setActiveId(newThreadId());
     setThreads(orderThreads(readThreads()));
     setRestored(true);
@@ -240,7 +240,7 @@ export function AgentChat({
     const unseen = messages.filter((message) => messageAt[message.id] === undefined);
     if (unseen.length === 0) return;
     const now = Date.now();
-    // eslint-disable-next-line react-hooks/set-state-in-effect -- restoring from localStorage after mount; there is no render-time source for it
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- restoring from localStorage after mount; there is no render-time source for it
     setMessageAt((prev) => {
       const next = { ...prev };
       for (const message of unseen) next[message.id] = now;
