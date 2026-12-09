@@ -2,7 +2,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from "react";
-import SynapsasDropdown from "../reusable/SynapsasDropdown";
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 import { useUserStore } from "../../store/userStore";
 import { generateNatalChart, NatalChartData } from "../../utils/natalChart";
 import { Body, GeoVector } from 'astronomy-engine';
@@ -802,7 +802,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
         <div className="flex items-end justify-between">
           <div>
             <label className="block text-sm font-semibold text-text-primary mb-2">Activation Intensity:</label>
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'all', label: 'All Activations' },
                 { value: 'high', label: 'Strong Activations' },

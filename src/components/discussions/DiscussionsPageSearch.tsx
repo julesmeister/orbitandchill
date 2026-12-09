@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import Link from 'next/link';
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 import { sortOptions } from '@/utils/discussionsUtils';
 
 interface DiscussionsPageSearchProps {
@@ -39,7 +39,7 @@ export default function DiscussionsPageSearch({
             </div>
             
             <div className="flex items-end gap-4">
-              <SynapsasDropdown
+              <AdminDropdown
                 options={sortOptions}
                 value={sortBy}
                 onChange={onSortChange}

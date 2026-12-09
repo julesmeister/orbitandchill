@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { Counter } from "@/components/base/badges/counter";
+import { RiDeleteBinLine, RiEdit2Line } from "@remixicon/react";
 import { useState } from 'react';
 import { useCategories } from '@/hooks/useCategories';
 import { useAdminStats } from '@/hooks/useAdminStats';
@@ -224,29 +227,17 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
   return (
     <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold text-text-primary">Manage Categories</h3>
+        <h3 className="text-title-3-semibold text-text-primary">Manage Categories</h3>
         <div className="flex gap-2">
-          <button
-            onClick={handleResetCategories}
-            className="bg-background-secondary-default text-text-primary px-3 py-2 text-sm font-medium hover:bg-background-tertiary-hover transition-colors duration-200 border border-separator-border rounded-xl"
-            title="Reset to default categories"
-          >
+          <Button type="button" size="small" variant="secondary" onClick={handleResetCategories}>
             Reset to Defaults
-          </button>
-          <button
-            onClick={handleRecalculateUsage}
-            className="bg-[var(--color-brand-green)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border rounded-xl"
-            title="Recalculate usage counts based on actual posts"
-          >
+          </Button>
+          <Button type="button" size="small" variant="secondary" onClick={handleRecalculateUsage}>
             Fix Usage Counts
-          </button>
-          <button
-            onClick={handleCleanupCategoryNames}
-            className="bg-[var(--color-brand-yellow)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border rounded-xl"
-            title="Remove trailing numbers from category names"
-          >
+          </Button>
+          <Button type="button" size="small" variant="secondary" onClick={handleCleanupCategoryNames}>
             Clean Names
-          </button>
+          </Button>
         </div>
       </div>
       
@@ -258,7 +249,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
             placeholder="Add new category..."
-            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
+            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
@@ -266,13 +257,9 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
               }
             }}
           />
-          <button
-            onClick={handleAddCategory}
-            disabled={!newCategory.trim()}
-            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
-          >
+          <Button type="button" variant="primary" disabled={!newCategory.trim()} onClick={handleAddCategory}>
             Add
-          </button>
+          </Button>
         </div>
         
         {/* Categories List */}
@@ -286,19 +273,15 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 </span>
               )}
               {categoriesLoading && (
-                <span className="ml-2 text-xs bg-accent-100 text-accent-800 px-2 py-1 rounded border border-blue-300">
+                <span className="ml-2 text-xs rounded-full bg-accent-50 px-2 py-0.5 text-accent-700">
                   Loading...
                 </span>
               )}
             </p>
             {categoriesError && (
-              <button
-                onClick={refreshCategories}
-                className="text-xs bg-background-tertiary-error text-text-error-primary px-2 py-1 rounded border border-border-error-default hover:bg-red-200 transition-colors"
-                title="Retry loading categories"
-              >
+              <Button type="button" size="xs" variant="ghost" onClick={refreshCategories}>
                 Retry
-              </button>
+              </Button>
             )}
           </div>
           
@@ -341,9 +324,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                         // Use real count from admin stats instead of stale database usageCount
                         const realCount = stats.categoryCounts[category.name] || 0;
                         return (
-                          <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-medium text-text-white bg-gray-500 rounded-full">
-                            {realCount}
-                          </span>
+                          <Counter color="neutral">{realCount}</Counter>
                         );
                       })()}
                     </div>
@@ -351,28 +332,10 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 )}
                 
                 <div className="flex gap-1">
-                  <button
-                    onClick={() => setEditingCategory({id: category.id, value: category.name})}
-                    className="p-1 text-text-secondary hover:text-text-primary hover:bg-background-primary-hover border border-transparent hover:border-border-button-hover transition-all duration-200 rounded-xl"
-                    title="Edit category"
-                    disabled={categoriesLoading}
-                  >
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                    </svg>
-                  </button>
+                  <Button type="button" size="xs" variant="ghost" iconOnly leadingIcon={RiEdit2Line} aria-label="Edit category" disabled={categoriesLoading} onClick={() => setEditingCategory({ id: category.id, value: category.name })} />
                   
                   {!category.isDefault && (
-                    <button
-                      onClick={() => handleDeleteCategory(category.id)}
-                      className="p-1 text-text-secondary hover:text-text-error-primary hover:bg-background-primary-hover border border-transparent hover:border-red-600 transition-all duration-200 rounded-xl"
-                      title="Delete category"
-                      disabled={categoriesLoading}
-                    >
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                      </svg>
-                    </button>
+                    <Button type="button" size="xs" variant="ghost" iconOnly leadingIcon={RiDeleteBinLine} aria-label="Delete category" disabled={categoriesLoading} onClick={() => handleDeleteCategory(category.id)} />
                   )}
                 </div>
               </div>

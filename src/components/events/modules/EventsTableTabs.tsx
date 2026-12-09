@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import type { AstrologicalEvent } from '../../../types/events';
-import SynapsasDropdown from '../../reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 import { getTabCount } from '../../../utils/events/eventFormattingUtils';
 
 export interface EventsTableTabsProps {
@@ -110,7 +110,7 @@ export function EventsTableTabs({
         <div className="flex items-center space-x-3 px-6 py-4 border-l border-separator-border">
           <span className="text-sm text-text-primary font-medium">Show:</span>
           <div className="w-20">
-            <SynapsasDropdown
+            <AdminDropdown
               options={itemsPerPageOptions}
               value={itemsPerPage.toString()}
               onChange={(value) => handleItemsPerPageChange(parseInt(value))}
@@ -216,7 +216,7 @@ export function EventsTableTabs({
         <div className="flex items-center justify-center space-x-2 px-4 py-3 border-t border-separator-border bg-background-secondary-default">
           <span className="text-xs text-text-primary font-medium">Show:</span>
           <div className="w-16">
-            <SynapsasDropdown
+            <AdminDropdown
               options={itemsPerPageOptions}
               value={itemsPerPage.toString()}
               onChange={(value) => handleItemsPerPageChange(parseInt(value))}

@@ -3,7 +3,7 @@
 
 import React from 'react';
 import { AI_PROVIDERS } from '@/hooks/useAIConfiguration';
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 interface ProviderSelectorProps {
   aiProvider: string;
@@ -25,7 +25,7 @@ const ProviderSelector: React.FC<ProviderSelectorProps> = ({
   return (
     <div>
       <label className="block text-sm font-semibold mb-2">AI Provider</label>
-      <SynapsasDropdown
+      <AdminDropdown
         options={AI_PROVIDERS.map(provider => ({
           value: provider.id,
           label: provider.name

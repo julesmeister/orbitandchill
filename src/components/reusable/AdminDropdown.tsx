@@ -10,9 +10,13 @@ interface AdminDropdownProps {
   onChange: (value: string) => void;
   className?: string;
   label?: string;
+  /** Used as the accessible name when there is no label. */
+  placeholder?: string;
+  /** Accepted for old SynapsasDropdown call sites. BoardUI Select has one look. */
+  variant?: string;
 }
 
-export default function AdminDropdown({ options, value, onChange, className = "", label }: AdminDropdownProps) {
+export default function AdminDropdown({ options, value, onChange, className = "", label, placeholder }: AdminDropdownProps) {
   const items = (options as Option[]).map((option) => {
     const optionValue = typeof option === "string" ? option : option.value;
     const optionLabel = typeof option === "string" ? option : option.label;
@@ -21,10 +25,10 @@ export default function AdminDropdown({ options, value, onChange, className = ""
 
   return (
     <div className={cx("flex items-center gap-2", className)}>
-      {label && <span className="text-body-medium text-text-secondary">{label}</span>}
+      {label && <span className="shrink-0 text-body-medium text-text-secondary">{label}</span>}
       <Select
-        aria-label={label ?? "Select option"}
-        className="min-w-36"
+        aria-label={label ?? placeholder ?? "Select option"}
+        className="w-full min-w-36"
         selectedKey={value}
         onSelectionChange={(key) => {
           if (key !== null && key !== undefined) onChange(String(key));

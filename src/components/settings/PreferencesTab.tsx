@@ -4,7 +4,7 @@
 import React from 'react';
 import SettingsSection from './SettingsSection';
 import SettingsItem from './SettingsItem';
-import SynapsasDropdown from '../reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 export default function PreferencesTab() {
   return (
@@ -20,7 +20,7 @@ export default function PreferencesTab() {
             title="Default Chart Theme"
             description="Choose your preferred chart appearance"
           >
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'default', label: 'Default' },
                 { value: 'dark', label: 'Dark' },
@@ -37,7 +37,7 @@ export default function PreferencesTab() {
             title="Timezone"
             description="Your local timezone for accurate calculations"
           >
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },
                 { value: 'America/New_York', label: 'Eastern Time (US & Canada)' },
@@ -55,7 +55,7 @@ export default function PreferencesTab() {
             title="Language"
             description="Interface language preference"
           >
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'en', label: 'English' },
                 { value: 'es', label: 'Español' },
@@ -81,7 +81,7 @@ export default function PreferencesTab() {
             title="Chart Animation Speed"
             description="Control chart rendering animations"
           >
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'fast', label: 'Fast' },
                 { value: 'normal', label: 'Normal' },
@@ -98,7 +98,7 @@ export default function PreferencesTab() {
             title="Default View Mode"
             description="Preferred chart view when opening"
           >
-            <SynapsasDropdown
+            <AdminDropdown
               options={[
                 { value: 'wheel', label: 'Wheel View' },
                 { value: 'table', label: 'Table View' },

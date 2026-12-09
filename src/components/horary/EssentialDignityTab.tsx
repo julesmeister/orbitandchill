@@ -31,7 +31,7 @@ import {
   SectionHeader,
   TabConfig,
 } from "@/components/horary/common/HoraryComponents";
-import SynapsasDropdown from "@/components/reusable/SynapsasDropdown";
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 interface EssentialDignityTabProps {
   chartData: any;
@@ -563,7 +563,7 @@ export default function EssentialDignityTab({
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div>
               <label className="block text-sm font-bold mb-2">Sign:</label>
-              <SynapsasDropdown
+              <AdminDropdown
                 options={ESSENTIAL_DIGNITY_TABLE.map((sign) => ({
                   value: sign.sign,
                   label: sign.sign,

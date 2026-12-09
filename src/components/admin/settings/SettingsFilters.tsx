@@ -2,7 +2,7 @@
 "use client";
 
 import React from 'react';
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 import { Category, CategoryInfo } from '@/types/adminSettings';
 
@@ -37,7 +37,7 @@ export default function SettingsFilters({
                 Category
               </label>
               <div className="w-full">
-                <SynapsasDropdown
+                <AdminDropdown
                   options={[
                     { value: 'all', label: 'All Categories' },
                     ...categories.map((cat) => ({

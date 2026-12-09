@@ -4,7 +4,7 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 import { BRAND } from '@/config/brand';
 
 interface Guide {
@@ -388,14 +388,14 @@ export default function GuidesPageClient() {
               </div>
               
               <div className="flex items-end gap-4">
-                <SynapsasDropdown
+                <AdminDropdown
                   options={categoryOptions}
                   value={selectedCategory}
                   onChange={setSelectedCategory}
                   className="w-64"
                 />
                 
-                <SynapsasDropdown
+                <AdminDropdown
                   options={levelOptions}
                   value={selectedLevel}
                   onChange={setSelectedLevel}
