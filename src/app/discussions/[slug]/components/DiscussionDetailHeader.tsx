@@ -3,6 +3,14 @@
 "use client";
 
 import Link from "next/link";
+import {
+  RiArrowLeftSLine,
+  RiDeleteBinLine,
+  RiEdit2Line,
+  RiLockLine,
+  RiPushpinFill,
+} from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import { getCategoryColor, getCategoryTextColor } from "../utils";
 
 interface DiscussionDetailHeaderProps {
@@ -12,86 +20,58 @@ interface DiscussionDetailHeaderProps {
   onDeleteClick: () => void;
 }
 
+const secondaryLink =
+  "inline-flex h-9 items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-medium whitespace-nowrap text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover";
+
 export default function DiscussionDetailHeader({
   discussion,
   user,
   isDeleting,
   onDeleteClick,
 }: DiscussionDetailHeaderProps) {
+  const isAuthor = Boolean(user && discussion && user.id === discussion.authorId);
+
   return (
-    <section className="px-4 md:px-8 lg:px-12 py-4">
-      <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-4 mb-4">
-        <div className="flex items-center gap-2 flex-wrap">
-          <Link
-            href="/discussions"
-            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 whitespace-nowrap rounded-xl"
-          >
-            <svg className="w-3 h-3 sm:w-4 sm:h-4 mr-1 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-            </svg>
+    <section className="px-4 py-4 md:px-8 lg:px-12">
+      <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+        <div className="flex flex-wrap items-center gap-2">
+          <Link href="/discussions" className={secondaryLink}>
+            <RiArrowLeftSLine aria-hidden="true" className="size-4 shrink-0" />
             <span className="hidden sm:inline">Back to Discussions</span>
             <span className="sm:hidden">Back</span>
           </Link>
-
-          {/* Edit and Delete buttons for discussion author */}
-          {user && discussion && user.id === discussion.authorId && (
+          {isAuthor && (
             <>
-              <Link
-                href={`/discussions/new?edit=${discussion.id}`}
-                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-primary border border-separator-border hover:bg-accent-500 hover:text-text-white transition-all duration-300 whitespace-nowrap rounded-xl"
-              >
-                <svg className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                </svg>
+              <Link href={"/discussions/new?edit=" + discussion.id} className={secondaryLink}>
+                <RiEdit2Line aria-hidden="true" className="size-4 shrink-0" />
                 <span className="hidden sm:inline">Edit</span>
               </Link>
-              
-              <button
-                onClick={onDeleteClick}
-                disabled={isDeleting}
-                className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm sm:px-4 sm:py-2 text-text-white bg-red-600 border border-red-600 hover:bg-red-700 hover:border-red-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 whitespace-nowrap rounded-xl"
-              >
-                {isDeleting ? (
-                  <>
-                    <div className="animate-spin rounded-full h-3 w-3 sm:h-4 sm:w-4 border-b-2 border-white sm:mr-2"></div>
-                    <span className="hidden sm:inline">Deleting...</span>
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-3 h-3 sm:w-4 sm:h-4 sm:mr-2 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                    </svg>
-                    <span className="hidden sm:inline">Delete</span>
-                  </>
-                )}
-              </button>
+              <Button variant="danger" size="small" leadingIcon={RiDeleteBinLine} disabled={isDeleting} onClick={onDeleteClick}>
+                {isDeleting ? "Deleting..." : "Delete"}
+              </Button>
             </>
           )}
         </div>
-        
+
         <div className="w-full md:text-right">
-          <div className="flex items-center gap-2 mb-2 md:justify-end">
+          <div className="mb-2 flex items-center gap-2 md:justify-end">
             {Boolean(discussion.isPinned) && (
-              <svg className="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M16 12V4a1 1 0 00-1-1H9a1 1 0 00-1 1v8H5.5a1 1 0 00-.8 1.6l6.5 8.67 6.5-8.67A1 1 0 0016.5 12H16z"/>
-              </svg>
+              <RiPushpinFill aria-label="Pinned" className="size-4 text-text-primary" />
             )}
             {Boolean(discussion.isLocked) && (
-              <svg className="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
-              </svg>
+              <RiLockLine aria-label="Locked" className="size-4 text-text-primary" />
             )}
-            <span 
-              className="px-3 py-1 text-xs font-medium border border-separator-border rounded-xl"
-              style={{ 
+            <span
+              className="rounded-full border border-border-button-default px-3 py-1 text-caption-1-medium"
+              style={{
                 backgroundColor: getCategoryColor(discussion.category),
-                color: getCategoryTextColor(discussion.category)
+                color: getCategoryTextColor(discussion.category),
               }}
             >
               {discussion.category}
             </span>
           </div>
-          <h1 className=" text-xl sm:text-2xl md:text-3xl font-bold text-text-primary mb-2 md:text-right md:max-w-md md:ml-auto">
+          <h1 className="mb-2 text-title-1-semibold text-text-primary sm:text-display-4-semibold md:ml-auto md:max-w-md md:text-right">
             {discussion.title}
           </h1>
         </div>
