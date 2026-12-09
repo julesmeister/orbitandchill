@@ -25,7 +25,7 @@ export default function UsersFilters({
   onPageReset
 }: UsersFiltersProps) {
   return (
-    <div className="px-8 py-4 border-b border-black" style={{ backgroundColor: '#f2e356' }}>
+    <div className="px-8 py-4 border-b border-separator-border" style={{ backgroundColor: '#f2e356' }}>
       <div className="flex items-center space-x-4">
         <AdminDropdown
           options={['5', '10', '15', '25', '50']}
@@ -52,7 +52,7 @@ export default function UsersFilters({
             placeholder="Search users..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full px-3 py-2 font-open-sans text-sm bg-white border-2 border-black focus:outline-none focus:border-black"
+            className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-border-focus-ring"
           />
         </div>
       </div>

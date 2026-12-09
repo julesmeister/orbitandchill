@@ -41,17 +41,17 @@ export default function MatrixPositionGrid({
     
     // Desktop borders
     if (!isLastColumnLg) {
-      classes += 'lg:border-r border-black ';
+      classes += 'lg:border-r border-separator-border ';
     }
     
     // Tablet borders
     if (!isLastColumnMd) {
-      classes += 'md:border-r border-black ';
+      classes += 'md:border-r border-separator-border ';
     }
     
     // Mobile borders
     if (!isLastColumnSm) {
-      classes += 'border-r border-black ';
+      classes += 'border-r border-separator-border ';
     }
     
     return classes.trim();
@@ -59,27 +59,27 @@ export default function MatrixPositionGrid({
 
   return (
     <div className="mb-8">
-      <h5 className="font-space-grotesk text-lg font-bold text-black mb-4 text-center">
+      <h5 className=" text-lg font-bold text-text-primary mb-4 text-center">
         {title}
       </h5>
-      <div className={`grid ${getGridCols()} gap-0 bg-white rounded-2xl overflow-hidden border border-black`}>
+      <div className={`grid ${getGridCols()} gap-0 bg-background-primary-default rounded-2xl overflow-hidden border border-separator-border`}>
         {positions.map((position, index) => (
           <div 
             key={position.key} 
-            className={`group p-6 hover:bg-gray-50 transition-all duration-300 relative ${getBorderClasses(index)}`}
+            className={`group p-6 hover:bg-background-secondary-hover transition-all duration-300 relative ${getBorderClasses(index)}`}
           >
             <div className="text-center">
-              <h6 className="font-space-grotesk text-sm font-bold text-black mb-1">
+              <h6 className=" text-sm font-bold text-text-primary mb-1">
                 {position.label}
               </h6>
-              <p className="text-xs text-black/70 mb-3 leading-tight">
+              <p className="text-xs text-text-secondary mb-3 leading-tight">
                 {position.description}
               </p>
               <input
                 type="text"
                 value={values[position.key] || 1}
                 onChange={(e) => onChange(position.key, parseInt(e.target.value) || 1)}
-                className="w-20 px-3 py-2 border border-black text-center font-bold bg-white focus:outline-none focus:bg-gray-50 transition-colors"
+                className="w-20 px-3 py-2 border border-separator-border text-center font-bold bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors"
                 style={{ borderRadius: '0' }}
               />
             </div>

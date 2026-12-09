@@ -23,7 +23,7 @@ const PersonModeFields = React.memo(({
     {/* Relationship Field */}
     <div className="synapsas-input-group">
       <label className="synapsas-label">
-        Relationship <span className="text-red-500">*</span>
+        Relationship <span className="text-text-error-primary">*</span>
       </label>
       <select
         value={relationship}

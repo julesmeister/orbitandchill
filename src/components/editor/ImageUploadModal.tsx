@@ -72,15 +72,15 @@ export default function ImageUploadModal({
       />
       
       {/* Modal */}
-      <div className="fixed bottom-4 right-4 z-[100] w-[480px] max-w-[calc(100vw-2rem)] bg-white border-2 border-black shadow-2xl">
+      <div className="fixed bottom-4 right-4 z-[100] w-[480px] max-w-[calc(100vw-2rem)] bg-background-primary-default border-2 border-separator-border shadow-2xl">
         {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-black">
-          <h3 className="font-space-grotesk text-lg font-bold text-black">
+        <div className="flex items-center justify-between p-4 border-b border-separator-border">
+          <h3 className=" text-lg font-bold text-text-primary">
             Add Image
           </h3>
           <button
             onClick={handleClose}
-            className="p-1 hover:bg-black hover:text-white transition-colors border border-black"
+            className="p-1 hover:bg-black hover:text-text-white transition-colors border border-separator-border"
             aria-label="Close"
           >
             <FontAwesomeIcon icon={faTimes} className="w-4 h-4" />
@@ -91,23 +91,23 @@ export default function ImageUploadModal({
         {/* Content */}
         <div className="p-6">
           {/* ImgBB Recommendation - Synapsas Style */}
-          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-black hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
             <div className="flex items-start space-x-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-white border border-black flex items-center justify-center">
-                <FontAwesomeIcon icon={faExternalLinkAlt} className="w-5 h-5 text-blue-600" />
+              <div className="flex-shrink-0 w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
+                <FontAwesomeIcon icon={faExternalLinkAlt} className="w-5 h-5 text-accent-600" />
               </div>
               <div className="flex-1">
-                <h4 className="font-space-grotesk text-lg font-bold text-black mb-2">
+                <h4 className=" text-lg font-bold text-text-primary mb-2">
                   Need to upload an image?
                 </h4>
-                <p className="text-sm text-gray-700 mb-4 leading-relaxed">
+                <p className="text-sm text-text-secondary mb-4 leading-relaxed">
                   Upload your image to ImgBB first to get a permanent URL that works everywhere
                 </p>
                 <a
                   href="https://imgbb.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-4 py-2 bg-black text-white font-medium hover:bg-gray-800 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                  className="inline-flex items-center px-4 py-2 bg-black text-text-white font-medium hover:bg-gray-800 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
                 >
                   Go to ImgBB.com
                   <FontAwesomeIcon icon={faExternalLinkAlt} className="w-4 h-4 ml-2" />
@@ -118,7 +118,7 @@ export default function ImageUploadModal({
 
           {/* Error Message */}
           {error && (
-            <div className="mb-4 p-3 bg-red-50 border border-red-300 text-red-700 text-sm">
+            <div className="mb-4 p-3 bg-background-tertiary-error border border-red-300 text-red-700 text-sm">
               {error}
             </div>
           )}
@@ -126,8 +126,8 @@ export default function ImageUploadModal({
           {/* URL Form */}
           <div className="space-y-4">
             <div>
-              <label htmlFor="imageUrl" className="block text-sm font-medium text-black mb-2">
-                Image URL <span className="text-red-500">*</span>
+              <label htmlFor="imageUrl" className="block text-sm font-medium text-text-primary mb-2">
+                Image URL <span className="text-text-error-primary">*</span>
               </label>
               <input
                 id="imageUrl"
@@ -138,7 +138,7 @@ export default function ImageUploadModal({
                   setError(null);
                 }}
                 placeholder="https://i.ibb.co/example/image.jpg"
-                className="w-full px-3 py-2 border border-black focus:outline-none focus:ring-2 focus:ring-black/20"
+                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     handleUrlSubmit();
@@ -147,7 +147,7 @@ export default function ImageUploadModal({
               />
             </div>
             <div>
-              <label htmlFor="imageAlt" className="block text-sm font-medium text-black mb-2">
+              <label htmlFor="imageAlt" className="block text-sm font-medium text-text-primary mb-2">
                 Alt Text (optional)
               </label>
               <input
@@ -156,7 +156,7 @@ export default function ImageUploadModal({
                 value={imageAlt}
                 onChange={(e) => setImageAlt(e.target.value)}
                 placeholder="Describe the image"
-                className="w-full px-3 py-2 border border-black focus:outline-none focus:ring-2 focus:ring-black/20"
+                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                 onKeyDown={(e) => {
                   if (e.key === 'Enter') {
                     handleUrlSubmit();
@@ -167,7 +167,7 @@ export default function ImageUploadModal({
             <div className="pt-2">
               <button
                 onClick={handleUrlSubmit}
-                className="w-full px-4 py-3 bg-black text-white hover:bg-gray-800 transition-colors font-medium"
+                className="w-full px-4 py-3 bg-black text-text-white hover:bg-gray-800 transition-colors font-medium"
               >
                 Add Image
               </button>

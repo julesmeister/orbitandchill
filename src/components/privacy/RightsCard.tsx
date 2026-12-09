@@ -12,12 +12,12 @@ export default function RightsCard({
   title, 
   description, 
   backgroundColor, 
-  borderClasses = 'border border-black' 
+  borderClasses = 'border border-separator-border' 
 }: RightsCardProps) {
   return (
     <div className={`p-6 ${borderClasses}`} style={{ backgroundColor }}>
-      <h3 className="font-open-sans font-semibold text-black mb-2">{title}</h3>
-      <p className="font-open-sans text-sm text-black/80">{description}</p>
+      <h3 className=" font-semibold text-text-primary mb-2">{title}</h3>
+      <p className=" text-sm text-text-secondary">{description}</p>
     </div>
   );
 }

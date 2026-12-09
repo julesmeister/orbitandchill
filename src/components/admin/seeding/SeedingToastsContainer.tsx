@@ -70,7 +70,7 @@ export default function SeedingToastsContainer({
         <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
           <div 
             className={`
-              px-6 py-4 border-2 border-black shadow-lg max-w-sm pointer-events-auto
+              px-6 py-4 border-2 border-separator-border shadow-lg max-w-sm pointer-events-auto
               transform transition-all duration-300 ease-out
               ${mainToastVisible 
                 ? 'translate-y-0 opacity-100 scale-100' 
@@ -102,7 +102,7 @@ export default function SeedingToastsContainer({
               
               {/* Title */}
               <div className="flex-1 min-w-0">
-                <h4 className="text-sm font-bold font-space-grotesk" style={{ color: mainToastStatus === 'error' ? '#ffffff' : '#000000' }}>
+                <h4 className="text-sm font-bold" style={{ color: mainToastStatus === 'error' ? '#ffffff' : '#000000' }}>
                   {mainToastTitle}
                 </h4>
               </div>
@@ -123,7 +123,7 @@ export default function SeedingToastsContainer({
 
             {/* Message */}
             <div className="mb-3">
-              <p className="text-sm font-open-sans" style={{ color: mainToastStatus === 'error' ? '#ffffff' : '#000000' }}>
+              <p className="text-sm" style={{ color: mainToastStatus === 'error' ? '#ffffff' : '#000000' }}>
                 {mainToastMessage}
               </p>
             </div>

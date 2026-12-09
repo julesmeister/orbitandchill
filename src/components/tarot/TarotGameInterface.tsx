@@ -74,7 +74,7 @@ export default function TarotGameInterface({
             <div className="flex items-center gap-2">
               <span className="text-2xl">⚠️</span>
               <div>
-                <h3 className="font-bold text-yellow-800 font-space-grotesk">AI Configuration Required</h3>
+                <h3 className="font-bold text-yellow-800">AI Configuration Required</h3>
                 <p className="text-yellow-700 font-inter text-sm">
                   AI features are currently limited. An administrator needs to configure the AI settings 
                   with a valid API key to enable situation generation and interpretation feedback.
@@ -106,24 +106,24 @@ export default function TarotGameInterface({
                     sizes="192px"
                   />
                   {/* Orientation indicator */}
-                  <div className="absolute top-2 right-2 bg-black text-white px-2 py-1 text-xs font-inter">
+                  <div className="absolute top-2 right-2 bg-black text-text-white px-2 py-1 text-xs font-inter">
                     {gameState.cardOrientation === 'upright' ? '↑' : '↓'}
                   </div>
                 </div>
 
                 {/* Card Description */}
                 <div className="flex-1">
-                  <h2 className="text-2xl font-bold mb-2 font-space-grotesk text-black">
+                  <h2 className="text-2xl font-bold mb-2 text-text-primary">
                     {gameState.currentCard.name}
-                    <span className="ml-2 text-sm font-inter text-black/60">
+                    <span className="ml-2 text-sm font-inter text-text-tertiary">
                       ({gameState.cardOrientation})
                     </span>
                   </h2>
-                  <div className="text-black/70 mb-4 font-inter">
+                  <div className="text-text-secondary mb-4 font-inter">
                     {gameState.currentCard.type}
                     {gameState.currentCard.suit && ` • ${gameState.currentCard.suit}`}
                   </div>
-                  <div className="text-sm text-black/70 font-inter">
+                  <div className="text-sm text-text-secondary font-inter">
                     {gameState.currentCard.element && `Element: ${gameState.currentCard.element}`}
                   </div>
                 </div>
@@ -131,18 +131,18 @@ export default function TarotGameInterface({
 
               {/* Traditional Meaning - only shown after evaluation */}
               {gameState.feedback && (
-                <div className="bg-white border-2 border-black p-4 mt-6">
-                  <h4 className="font-semibold mb-2 font-space-grotesk text-black">
+                <div className="bg-background-primary-default border-2 border-separator-border p-4 mt-6">
+                  <h4 className="font-semibold mb-2 text-text-primary">
                     Traditional Meaning ({gameState.cardOrientation})
                   </h4>
-                  <p className="text-black/80 mb-3 font-inter">
+                  <p className="text-text-secondary mb-3 font-inter">
                     {gameState.cardOrientation === 'upright' 
                       ? gameState.currentCard.uprightMeaning 
                       : gameState.currentCard.reversedMeaning}
                   </p>
                   <div className="text-sm">
-                    <span className="font-semibold font-space-grotesk text-black">Keywords: </span>
-                    <span className="text-black/70 font-inter">
+                    <span className="font-semibold text-text-primary">Keywords: </span>
+                    <span className="text-text-secondary font-inter">
                       {gameState.cardOrientation === 'upright'
                         ? gameState.currentCard.keywords.upright.join(', ')
                         : gameState.currentCard.keywords.reversed.join(', ')}
@@ -155,31 +155,31 @@ export default function TarotGameInterface({
             {/* Main Content */}
             <div>
               {/* Situation */}
-              <div className="bg-blue-200 border-2 border-black p-6 mb-6">
+              <div className="bg-blue-200 border-2 border-separator-border p-6 mb-6">
                 <div className="flex items-center justify-between mb-3">
-                  <h3 className="font-semibold text-black font-space-grotesk">📖 Situation</h3>
+                  <h3 className="font-semibold text-text-primary">📖 Situation</h3>
                   <button
                     onClick={() => generateNewSituation()}
                     disabled={isGenerating || gameState.isLoading}
-                    className="px-3 py-1 text-sm bg-white text-black border border-black hover:bg-black hover:text-white disabled:bg-gray-200 disabled:cursor-not-allowed transition-all duration-300 font-inter"
+                    className="px-3 py-1 text-sm bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white disabled:bg-background-tertiary-default disabled:cursor-not-allowed transition-all duration-300 font-inter"
                   >
                     {isGenerating || gameState.isLoading ? '⏳' : '↻'}
                   </button>
                 </div>
-                <p className="text-black font-inter">{gameState.situation}</p>
+                <p className="text-text-primary font-inter">{gameState.situation}</p>
               </div>
 
               {!gameState.feedback ? (
                 <div>
-                  <h3 className="text-xl font-bold mb-4 font-space-grotesk text-black">Your Interpretation</h3>
-                  <p className="text-black/70 mb-4 font-inter">
+                  <h3 className="text-xl font-bold mb-4 text-text-primary">Your Interpretation</h3>
+                  <p className="text-text-secondary mb-4 font-inter">
                     How would you interpret this {gameState.cardOrientation} card in the given situation? Consider the traditional meanings and how they apply to the specific context.
                   </p>
                   <textarea
                     value={gameState.userInterpretation}
                     onChange={(e) => updateUserInterpretation(e.target.value)}
                     placeholder="Write your interpretation here... Consider what guidance this card would offer in this situation."
-                    className="w-full h-40 p-4 border-2 border-black font-inter resize-none focus:outline-none focus:ring-2 focus:ring-black"
+                    className="w-full h-40 p-4 border-2 border-separator-border font-inter resize-none focus:outline-none focus:ring-2 focus:ring-black"
                   />
                   {gameState.userInterpretation.trim() && (
                     <button
@@ -190,7 +190,7 @@ export default function TarotGameInterface({
                         });
                       }}
                       disabled={gameState.isLoading}
-                      className="w-full mt-4 bg-white text-black px-6 py-3 font-semibold border-2 border-black hover:bg-black hover:text-white disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 font-inter"
+                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-black hover:text-text-white disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 font-inter"
                     >
                       {gameState.isLoading ? 'Evaluating...' : 'Submit Interpretation'}
                     </button>
@@ -198,9 +198,9 @@ export default function TarotGameInterface({
                 </div>
               ) : (
                 <div>
-                  <h3 className="text-xl font-bold mb-4 font-space-grotesk text-black">AI Feedback</h3>
-                  <div className="bg-green-200 border-2 border-black p-6 mb-6">
-                    <div className="text-black font-inter space-y-4">
+                  <h3 className="text-xl font-bold mb-4 text-text-primary">AI Feedback</h3>
+                  <div className="bg-green-200 border-2 border-separator-border p-6 mb-6">
+                    <div className="text-text-primary font-inter space-y-4">
                       {gameState.feedback.split('\n\n').map((section, index) => {
                         // Clean up asterisks and markdown formatting
                         const cleanSection = section
@@ -213,8 +213,8 @@ export default function TarotGameInterface({
                           <div key={index}>
                             {cleanSection.startsWith('EXPERT EXAMPLE:') ? (
                               <div>
-                                <h4 className="font-bold mb-2 text-blue-800">Expert Example:</h4>
-                                <div className="bg-blue-50 p-3 border-l-4 border-blue-400 italic">
+                                <h4 className="font-bold mb-2 text-accent-800">Expert Example:</h4>
+                                <div className="bg-accent-50 p-3 border-l-4 border-blue-400 italic">
                                   {cleanSection.replace('EXPERT EXAMPLE:', '').trim()}
                                 </div>
                               </div>
@@ -227,8 +227,8 @@ export default function TarotGameInterface({
                               </div>
                             ) : cleanSection.startsWith('SAMPLE INTERPRETATION:') ? (
                               <div>
-                                <h4 className="font-bold mb-2 text-blue-800">Expert Example:</h4>
-                                <div className="bg-blue-50 p-3 border-l-4 border-blue-400 italic">
+                                <h4 className="font-bold mb-2 text-accent-800">Expert Example:</h4>
+                                <div className="bg-accent-50 p-3 border-l-4 border-blue-400 italic">
                                   {cleanSection.replace('SAMPLE INTERPRETATION:', '').trim()}
                                 </div>
                               </div>
@@ -252,13 +252,13 @@ export default function TarotGameInterface({
                         setSituationLoadingToast(true);
                         nextCard();
                       }}
-                      className="flex-1 bg-white text-black px-6 py-3 font-semibold border-2 border-black hover:bg-black hover:text-white transition-all duration-300 font-inter"
+                      className="flex-1 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 font-inter"
                     >
                       Next Card
                     </button>
                     <button
                       onClick={endGame}
-                      className="px-6 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-black hover:text-white transition-all duration-300 font-inter"
+                      className="px-6 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-black hover:text-text-white transition-all duration-300 font-inter"
                     >
                       End Game
                     </button>
@@ -269,12 +269,12 @@ export default function TarotGameInterface({
 
             {/* Hints Section */}
             <div>
-              <div className="bg-gray-50 border-2 border-black p-6">
+              <div className="bg-background-secondary-default border-2 border-separator-border p-6">
                 <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-lg font-bold font-space-grotesk text-black">Beginner Hints</h3>
+                  <h3 className="text-lg font-bold text-text-primary">Beginner Hints</h3>
                   <button
                     onClick={toggleHints}
-                    className="px-3 py-1 text-sm bg-black text-white border border-black hover:bg-white hover:text-black transition-all duration-300 font-inter"
+                    className="px-3 py-1 text-sm bg-black text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-inter"
                   >
                     {showHints ? 'Hide' : 'Show'}
                   </button>
@@ -291,8 +291,8 @@ export default function TarotGameInterface({
                 {showHints && (
                   <div className="space-y-4">
                     <div>
-                      <h4 className="font-semibold text-black mb-2 font-space-grotesk">Card Type</h4>
-                      <p className="text-sm text-black/70 font-inter">
+                      <h4 className="font-semibold text-text-primary mb-2">Card Type</h4>
+                      <p className="text-sm text-text-secondary font-inter">
                         {gameState.currentCard.type === 'Major Arcana'
                           ? 'Major Arcana cards represent major life themes, spiritual lessons, and karmic influences.'
                           : `Minor Arcana ${gameState.currentCard.suit} cards relate to ${gameState.currentCard.suit === 'Cups' ? 'emotions, relationships, and intuition' : gameState.currentCard.suit === 'Wands' ? 'passion, creativity, and action' : gameState.currentCard.suit === 'Pentacles' ? 'material matters, work, and resources' : 'thoughts, communication, and challenges'}.`
@@ -301,8 +301,8 @@ export default function TarotGameInterface({
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-black mb-2 font-space-grotesk">Card Meaning ({gameState.cardOrientation})</h4>
-                      <p className="text-sm text-black/70 font-inter mb-3">
+                      <h4 className="font-semibold text-text-primary mb-2">Card Meaning ({gameState.cardOrientation})</h4>
+                      <p className="text-sm text-text-secondary font-inter mb-3">
                         {gameState.cardOrientation === 'upright' 
                           ? gameState.currentCard.uprightMeaning 
                           : gameState.currentCard.reversedMeaning}
@@ -310,7 +310,7 @@ export default function TarotGameInterface({
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-black mb-2 font-space-grotesk">Key Themes ({gameState.cardOrientation})</h4>
+                      <h4 className="font-semibold text-text-primary mb-2">Key Themes ({gameState.cardOrientation})</h4>
                       <div className="flex flex-wrap gap-1">
                         {(gameState.cardOrientation === 'upright' 
                           ? gameState.currentCard.keywords.upright 
@@ -318,7 +318,7 @@ export default function TarotGameInterface({
                         ).slice(0, 4).map((keyword, index) => (
                           <span
                             key={index}
-                            className="px-2 py-1 bg-black text-white text-xs font-inter"
+                            className="px-2 py-1 bg-black text-text-white text-xs font-inter"
                           >
                             {keyword}
                           </span>
@@ -327,8 +327,8 @@ export default function TarotGameInterface({
                     </div>
 
                     <div>
-                      <h4 className="font-semibold text-black mb-2 font-space-grotesk">Interpretation Tips</h4>
-                      <ul className="text-sm text-black/70 space-y-1 font-inter">
+                      <h4 className="font-semibold text-text-primary mb-2">Interpretation Tips</h4>
+                      <ul className="text-sm text-text-secondary space-y-1 font-inter">
                         {gameState.cardOrientation === 'upright' ? (
                           <>
                             <li>• Focus on the card's positive, flowing energy</li>
@@ -349,8 +349,8 @@ export default function TarotGameInterface({
 
                     {gameState.currentCard.element && (
                       <div>
-                        <h4 className="font-semibold text-black mb-2 font-space-grotesk">Elemental Energy</h4>
-                        <p className="text-sm text-black/70 font-inter">
+                        <h4 className="font-semibold text-text-primary mb-2">Elemental Energy</h4>
+                        <p className="text-sm text-text-secondary font-inter">
                           {gameState.currentCard.element} energy: {gameState.currentCard.element === 'Fire' ? 'Passion, action, inspiration' : gameState.currentCard.element === 'Water' ? 'Emotion, intuition, relationships' : gameState.currentCard.element === 'Air' ? 'Thoughts, communication, ideas' : 'Practical matters, resources, stability'}
                         </p>
                       </div>
@@ -360,39 +360,39 @@ export default function TarotGameInterface({
               </div>
 
               {/* Game Stats */}
-              <div className="mt-6 pt-6 border-t-2 border-black">
-                <h3 className="text-lg font-bold font-space-grotesk text-black mb-4">Game Progress</h3>
+              <div className="mt-6 pt-6 border-t-2 border-separator-border">
+                <h3 className="text-lg font-bold text-text-primary mb-4">Game Progress</h3>
                 <div className="flex gap-6 mb-4">
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-black font-space-grotesk">
+                    <div className="text-2xl font-bold text-text-primary">
                       {userRanking ? `#${userRanking}` : '—'}
                     </div>
-                    <div className="text-sm text-black/50 font-inter">
+                    <div className="text-sm text-text-tertiary font-inter">
                       Rank {totalPlayers > 0 && `of ${totalPlayers}`}
                     </div>
                   </div>
                   <div className="text-center">
-                    <div className="text-2xl font-bold text-black font-space-grotesk">{gameState.cardsCompleted}</div>
-                    <div className="text-sm text-black/50 font-inter">Cards</div>
+                    <div className="text-2xl font-bold text-text-primary">{gameState.cardsCompleted}</div>
+                    <div className="text-sm text-text-tertiary font-inter">Cards</div>
                   </div>
                 </div>
               </div>
 
               {/* User Level Progress */}
-              <div className="mt-4 p-4 bg-white border-2 border-black">
-                <h4 className="font-semibold text-black mb-3 font-space-grotesk">Level Progress</h4>
+              <div className="mt-4 p-4 bg-background-primary-default border-2 border-separator-border">
+                <h4 className="font-semibold text-text-primary mb-3">Level Progress</h4>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
-                    <span className="text-sm font-inter text-black">Current Level:</span>
-                    <span className="font-bold font-space-grotesk text-black">{userProgress.level}</span>
+                    <span className="text-sm font-inter text-text-primary">Current Level:</span>
+                    <span className="font-bold text-text-primary">{userProgress.level}</span>
                   </div>
-                  <div className="w-full bg-gray-200 h-2 border border-black">
+                  <div className="w-full bg-background-tertiary-default h-2 border border-separator-border">
                     <div
                       className="bg-black h-full transition-all duration-300"
                       style={{ width: `${calculateLevelProgress(userProgress.totalScore)}%` }}
                     ></div>
                   </div>
-                  <div className="flex justify-between items-center text-xs text-black/70 font-inter">
+                  <div className="flex justify-between items-center text-xs text-text-secondary font-inter">
                     <span>{userProgress.totalScore.toLocaleString()} points</span>
                     <span>{getPointsToNextLevel(userProgress.totalScore).toLocaleString()} to next level</span>
                   </div>
@@ -402,7 +402,7 @@ export default function TarotGameInterface({
               {/* End Game Button */}
               <button
                 onClick={endGame}
-                className="w-full mt-6 px-4 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-black hover:text-white transition-all duration-300 font-inter"
+                className="w-full mt-6 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-black hover:text-text-white transition-all duration-300 font-inter"
               >
                 End Game
               </button>

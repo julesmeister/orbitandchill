@@ -51,18 +51,18 @@ const VertexButton: React.FC<VertexButtonProps> = ({
   className = '',
   cornerSize = 'w-2 h-2',
   cornerThickness = 'border-2',
-  cornerColor = 'border-black',
+  cornerColor = 'border-separator-border',
   cornerDuration = 'duration-300',
   showCorners = true
 }) => {
   // Base classes for all buttons
-  const baseClasses = 'relative overflow-hidden group font-open-sans font-medium transition-all duration-300 focus:outline-none';
+  const baseClasses = 'relative overflow-hidden group font-medium transition-all duration-300 focus:outline-none';
   
   // Variant-specific classes
   const variantClasses = {
-    primary: 'bg-black text-white border-2 border-black hover:bg-gray-800',
-    secondary: 'bg-white text-black border-2 border-black hover:bg-black hover:text-white',
-    outline: 'bg-transparent text-black border-2 border-black hover:bg-black hover:text-white'
+    primary: 'bg-black text-text-white border-2 border-separator-border hover:bg-gray-800',
+    secondary: 'bg-background-primary-default text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white',
+    outline: 'bg-transparent text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white'
   };
   
   // Size-specific classes

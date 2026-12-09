@@ -102,30 +102,30 @@ export default function AstrocartographyGuidePage() {
               <div className="grid md:grid-cols-2 gap-6 mb-6">
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">🏠</div>
-                    <span className="text-black font-medium">Finding ideal places to live for specific goals</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🏠</div>
+                    <span className="text-text-primary font-medium">Finding ideal places to live for specific goals</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">✈️</div>
-                    <span className="text-black font-medium">Choosing supportive vacation destinations</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">✈️</div>
+                    <span className="text-text-primary font-medium">Choosing supportive vacation destinations</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💼</div>
-                    <span className="text-black font-medium">Planning business ventures or career moves</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💼</div>
+                    <span className="text-text-primary font-medium">Planning business ventures or career moves</span>
                   </div>
                 </div>
                 <div className="space-y-3">
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💫</div>
-                    <span className="text-black font-medium">Enhancing creativity and spiritual growth</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💫</div>
+                    <span className="text-text-primary font-medium">Enhancing creativity and spiritual growth</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💝</div>
-                    <span className="text-black font-medium">Improving relationships and love life</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💝</div>
+                    <span className="text-text-primary font-medium">Improving relationships and love life</span>
                   </div>
                   <div className="flex items-center space-x-3">
-                    <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">⚠️</div>
-                    <span className="text-black font-medium">Avoiding challenging energy zones</span>
+                    <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">⚠️</div>
+                    <span className="text-text-primary font-medium">Avoiding challenging energy zones</span>
                   </div>
                 </div>
               </div>
@@ -136,7 +136,7 @@ export default function AstrocartographyGuidePage() {
       case 1: // Understanding Planetary Lines
         return (
           <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌅"
                 title="Ascendant Lines"
@@ -149,7 +149,7 @@ export default function AstrocartographyGuidePage() {
                   "What new aspects of myself emerge?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -168,7 +168,7 @@ export default function AstrocartographyGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌇"
                 title="Descendant Lines"
@@ -181,7 +181,7 @@ export default function AstrocartographyGuidePage() {
                   "How do others perceive me?"
                 ]}
                 backgroundColor="#51bd94"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -216,7 +216,7 @@ export default function AstrocartographyGuidePage() {
       case 2: // Planetary Line Meanings
         return (
           <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SymbolGrid
                 title="Personal Planet Lines"
                 subtitle="Core personality influences"
@@ -249,7 +249,7 @@ export default function AstrocartographyGuidePage() {
               description="Understanding how planetary energy combines with angular positions"
               exampleText="Living on your Venus Midheaven line might bring recognition for your artistic talents and beauty, while your Venus Descendant line could attract loving partnerships. Your Mars Ascendant line would make you appear more energetic and assertive."
             >
-              <div className="text-black/80">
+              <div className="text-text-secondary">
                 <p className="leading-relaxed">Living on your Venus Midheaven line might bring recognition for your artistic talents and beauty, while your Venus Descendant line could attract loving partnerships. Your Mars Ascendant line would make you appear more energetic and assertive.</p>
               </div>
             </IntegrationCard>
@@ -286,30 +286,30 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Location Considerations</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Location Considerations</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">For Career Growth</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">For Career Growth</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter MC or ASC lines</li>
                     <li>• Sun MC lines</li>
                     <li>• Saturn MC lines (with effort)</li>
                     <li>• Mars lines for entrepreneurship</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">For Love & Relationships</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">For Love & Relationships</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Venus DSC or ASC lines</li>
                     <li>• Jupiter DSC lines</li>
                     <li>• Moon lines for emotional connection</li>
                     <li>• Sun DSC for attracting partners</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">For Creativity & Spirituality</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">For Creativity & Spirituality</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Neptune lines</li>
                     <li>• Venus lines for artistic expression</li>
                     <li>• Moon lines for intuition</li>
@@ -356,24 +356,24 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Important Reminders</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">⚠️</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚠️</div>
+                  <div className="text-text-primary text-sm">
                     <strong>No location is perfect:</strong> Every place has its challenges. Look for locations that support your primary goals while being realistic about trade-offs.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🎯</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                  <div className="text-text-primary text-sm">
                     <strong>You are not limited by your map:</strong> Astrocartography shows influences, not restrictions. You can thrive anywhere with awareness and intention.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">💫</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💫</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Personal growth matters most:</strong> Sometimes challenging lines provide the exact experiences needed for your evolution.
                   </div>
                 </div>

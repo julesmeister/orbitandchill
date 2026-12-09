@@ -120,7 +120,7 @@ export default function RichTextEditor({
     },
     editorProps: {
       attributes: {
-        class: 'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] sm:min-h-[400px] p-3 sm:p-6 font-open-sans prose-headings:font-space-grotesk prose-headings:font-bold prose-headings:text-black prose-p:text-black prose-p:leading-relaxed prose-strong:text-black prose-blockquote:border-l-4 prose-blockquote:border-black prose-blockquote:bg-gray-50 prose-blockquote:italic prose-code:bg-gray-100 prose-code:px-1 sm:prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-xs sm:prose-code:text-sm prose-pre:bg-gray-900 prose-pre:text-white prose-pre:overflow-x-auto prose-pre:-mx-2 sm:prose-pre:mx-0 prose-a:text-black prose-a:underline prose-img:rounded prose-img:border prose-img:border-black prose-img:max-w-full prose-img:h-auto prose-img:block prose-img:mx-auto',
+        class: 'prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus:outline-none min-h-[300px] sm:min-h-[400px] p-3 sm:p-6 prose-headings: prose-headings:font-bold prose-headings:text-text-primary prose-p:text-text-primary prose-p:leading-relaxed prose-strong:text-text-primary prose-blockquote:border-l-4 prose-blockquote:border-separator-border prose-blockquote:bg-background-secondary-default prose-blockquote:italic prose-code:bg-background-secondary-default prose-code:px-1 sm:prose-code:px-2 prose-code:py-1 prose-code:rounded prose-code:text-xs sm:prose-code:text-sm prose-pre:bg-gray-900 prose-pre:text-text-white prose-pre:overflow-x-auto prose-pre:-mx-2 sm:prose-pre:mx-0 prose-a:text-text-primary prose-a:underline prose-img:rounded prose-img:border prose-img:border-separator-border prose-img:max-w-full prose-img:h-auto prose-img:block prose-img:mx-auto',
       },
       handleKeyDown: (view, event) => {
         // Auto-focus editor when typing
@@ -237,14 +237,14 @@ export default function RichTextEditor({
       title={title}
       onMouseDown={(e) => e.preventDefault()} // Prevent losing focus
       className={`
-        p-2 transition-all duration-150 border border-black
+        p-2 transition-all duration-150 border border-separator-border
         ${isActive 
-          ? 'bg-black text-white shadow-inner' 
-          : 'text-black hover:bg-black hover:text-white active:bg-gray-800'
+          ? 'bg-black text-text-white shadow-inner' 
+          : 'text-text-primary hover:bg-black hover:text-text-white active:bg-gray-800'
         }
         ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:shadow-md active:scale-95'}
         flex items-center justify-center min-w-[32px] sm:min-w-[36px] h-8 sm:h-9 text-xs sm:text-sm
-        focus:outline-none focus:ring-2 focus:ring-black/20
+        focus:outline-none focus:ring-2 focus:ring-border-focus-ring
       `}
     >
       {children}
@@ -252,12 +252,12 @@ export default function RichTextEditor({
   );
 
   return (
-    <div className={`border border-black bg-white ${className} ${isFullscreen ? 'fixed inset-0 z-50 flex flex-col' : ''}`}>
+    <div className={`border border-separator-border bg-background-primary-default ${className} ${isFullscreen ? 'fixed inset-0 z-50 flex flex-col' : ''}`}>
       {/* Toolbar */}
-      <div className="border-b border-black p-2 sm:p-3 bg-white">
+      <div className="border-b border-separator-border p-2 sm:p-3 bg-background-primary-default">
         <div className="flex flex-wrap gap-1">
           {/* Text Formatting */}
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             <ToolbarButton
               onClick={() => {
                 editor.chain().focus().toggleBold().run();
@@ -305,7 +305,7 @@ export default function RichTextEditor({
           </div>
 
           {/* Headings */}
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             <ToolbarButton
               onClick={() => {
                 if (editor.isActive('heading', { level: 1 })) {
@@ -362,7 +362,7 @@ export default function RichTextEditor({
           </div>
 
           {/* Lists & Blocks */}
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             <ToolbarButton
               onClick={() => {
                 editor.chain().focus().toggleBulletList().run();
@@ -417,7 +417,7 @@ export default function RichTextEditor({
           </div>
 
           {/* Media & Links */}
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             <ToolbarButton
               onClick={() => {
                 setLink();
@@ -445,7 +445,7 @@ export default function RichTextEditor({
           </div>
 
           {/* View & Actions */}
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             {showPreview && (
               <ToolbarButton
                 onClick={() => setIsPreviewMode(!isPreviewMode)}
@@ -504,15 +504,15 @@ export default function RichTextEditor({
       <div className={`relative ${isFullscreen ? 'flex-1 overflow-hidden' : 'min-h-[400px]'}`}>
         {isPreviewMode ? (
           /* Preview Mode */
-          <div className={`p-6 ${isFullscreen ? 'h-full overflow-y-auto' : 'min-h-[400px]'} bg-gray-50`}>
-            <div className="max-w-none prose prose-sm sm:prose lg:prose-lg xl:prose-xl font-open-sans">
+          <div className={`p-6 ${isFullscreen ? 'h-full overflow-y-auto' : 'min-h-[400px]'} bg-background-secondary-default`}>
+            <div className="max-w-none prose prose-sm sm:prose lg:prose-lg xl:prose-xl">
               {content ? (
                 <div 
-                  className="text-black leading-relaxed [&_h1]:font-space-grotesk [&_h1]:font-bold [&_h1]:text-black [&_h2]:font-space-grotesk [&_h2]:font-bold [&_h2]:text-black [&_h3]:font-space-grotesk [&_h3]:font-bold [&_h3]:text-black [&_p]:text-black [&_p]:leading-relaxed [&_strong]:text-black [&_blockquote]:border-l-4 [&_blockquote]:border-black [&_blockquote]:bg-white [&_blockquote]:italic [&_blockquote]:pl-4 [&_code]:bg-gray-100 [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_pre]:bg-gray-900 [&_pre]:text-white [&_pre]:p-4 [&_pre]:rounded [&_a]:text-black [&_a]:underline [&_img]:rounded [&_img]:border [&_img]:border-black [&_img]:max-w-full [&_img]:h-auto [&_img]:block [&_img]:mx-auto [&_ul]:list-disc [&_ol]:list-decimal [&_li]:mb-2"
+                  className="text-text-primary leading-relaxed [&_h1]: [&_h1]:font-bold [&_h1]:text-text-primary [&_h2]: [&_h2]:font-bold [&_h2]:text-text-primary [&_h3]: [&_h3]:font-bold [&_h3]:text-text-primary [&_p]:text-text-primary [&_p]:leading-relaxed [&_strong]:text-text-primary [&_blockquote]:border-l-4 [&_blockquote]:border-separator-border [&_blockquote]:bg-background-primary-default [&_blockquote]:italic [&_blockquote]:pl-4 [&_code]:bg-background-secondary-default [&_code]:px-2 [&_code]:py-1 [&_code]:rounded [&_pre]:bg-gray-900 [&_pre]:text-text-white [&_pre]:p-4 [&_pre]:rounded [&_a]:text-text-primary [&_a]:underline [&_img]:rounded [&_img]:border [&_img]:border-separator-border [&_img]:max-w-full [&_img]:h-auto [&_img]:block [&_img]:mx-auto [&_ul]:list-disc [&_ol]:list-decimal [&_li]:mb-2"
                   dangerouslySetInnerHTML={{ __html: content }}
                 />
               ) : (
-                <div className="text-black/50 font-open-sans italic">
+                <div className="text-text-tertiary italic">
                   {placeholder}
                 </div>
               )}
@@ -523,10 +523,10 @@ export default function RichTextEditor({
           <>
             <EditorContent 
               editor={editor}
-              className={`prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus-within:outline-none font-open-sans ${isFullscreen ? 'h-full overflow-y-auto' : ''}`}
+              className={`prose prose-sm sm:prose lg:prose-lg xl:prose-xl max-w-none focus-within:outline-none ${isFullscreen ? 'h-full overflow-y-auto' : ''}`}
             />
             {content === '' && (
-              <div className="absolute top-3 sm:top-6 left-3 sm:left-6 text-black/40 pointer-events-none font-open-sans text-sm sm:text-base italic">
+              <div className="absolute top-3 sm:top-6 left-3 sm:left-6 text-text-tertiary pointer-events-none text-sm sm:text-base italic">
                 {placeholder}
               </div>
             )}
@@ -536,27 +536,27 @@ export default function RichTextEditor({
 
       {/* Enhanced elegant footer */}
       {showWordCount && (
-        <div className="border-t border-black bg-gray-50">
+        <div className="border-t border-separator-border bg-background-secondary-default">
           {/* Main Stats Bar */}
           <div className="px-3 sm:px-6 py-3 sm:py-4">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
               {/* Left: Writing Statistics */}
-              <div className="flex items-center gap-6 font-open-sans">
+              <div className="flex items-center gap-6">
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-black"></div>
-                  <span className="text-sm font-medium text-black">
+                  <span className="text-sm font-medium text-text-primary">
                     {textStats.words} {textStats.words === 1 ? 'word' : 'words'}
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-black"></div>
-                  <span className="text-sm font-medium text-black">
+                  <span className="text-sm font-medium text-text-primary">
                     {textStats.characters} characters
                   </span>
                 </div>
                 <div className="flex items-center gap-2">
                   <div className="w-2 h-2 bg-black"></div>
-                  <span className="text-sm font-medium text-black">
+                  <span className="text-sm font-medium text-text-primary">
                     {textStats.readingTime} min read
                   </span>
                 </div>
@@ -566,33 +566,33 @@ export default function RichTextEditor({
               {showValidation && (
                 <div className="flex items-center gap-3">
                   {/* Word Count Indicator */}
-                  <div className={`flex items-center gap-2 px-3 py-2 border border-black transition-all duration-200 ${
+                  <div className={`flex items-center gap-2 px-3 py-2 border border-separator-border transition-all duration-200 ${
                     textStats.words >= minWords 
-                      ? 'bg-black text-white' 
-                      : 'bg-white text-black'
+                      ? 'bg-black text-text-white' 
+                      : 'bg-background-primary-default text-text-primary'
                   }`}>
                     <div className={`w-2 h-2 transition-all duration-200 ${
                       textStats.words >= minWords 
-                        ? 'bg-white' 
+                        ? 'bg-background-primary-default' 
                         : 'bg-black'
                     }`}></div>
-                    <span className="text-xs font-medium font-open-sans">
+                    <span className="text-xs font-medium">
                       {textStats.words >= minWords ? 'Words ✓' : `${minWords - textStats.words} more words`}
                     </span>
                   </div>
                   
                   {/* Character Count Indicator */}
-                  <div className={`flex items-center gap-2 px-3 py-2 border border-black transition-all duration-200 ${
+                  <div className={`flex items-center gap-2 px-3 py-2 border border-separator-border transition-all duration-200 ${
                     textStats.characters >= minCharacters 
-                      ? 'bg-black text-white' 
-                      : 'bg-white text-black'
+                      ? 'bg-black text-text-white' 
+                      : 'bg-background-primary-default text-text-primary'
                   }`}>
                     <div className={`w-2 h-2 transition-all duration-200 ${
                       textStats.characters >= minCharacters 
-                        ? 'bg-white' 
+                        ? 'bg-background-primary-default' 
                         : 'bg-black'
                     }`}></div>
-                    <span className="text-xs font-medium font-open-sans">
+                    <span className="text-xs font-medium">
                       {textStats.characters >= minCharacters ? 'Length ✓' : `${minCharacters - textStats.characters} more chars`}
                     </span>
                   </div>
@@ -603,12 +603,12 @@ export default function RichTextEditor({
 
           {/* Validation Messages */}
           {showValidation && !validation.isValid && (
-            <div className="border-t border-black bg-white px-3 sm:px-6 py-3">
+            <div className="border-t border-separator-border bg-background-primary-default px-3 sm:px-6 py-3">
               <div className="flex items-center gap-3">
                 <div className="w-5 h-5 bg-black flex items-center justify-center flex-shrink-0">
-                  <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-white" />
+                  <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-text-white" />
                 </div>
-                <span className="text-sm text-black font-open-sans">
+                <span className="text-sm text-text-primary">
                   {validation.errors.join(' • ')}
                 </span>
               </div>

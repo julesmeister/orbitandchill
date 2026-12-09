@@ -18,10 +18,10 @@ interface GenerationalLineGridProps {
 export default function GenerationalLineGrid({ positions, values, onChange }: GenerationalLineGridProps) {
   return (
     <div className="mb-8">
-      <h5 className="font-space-grotesk text-lg font-bold text-black mb-4 text-center">
+      <h5 className=" text-lg font-bold text-text-primary mb-4 text-center">
         Generational Lines
       </h5>
-      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-0 bg-white rounded-2xl overflow-hidden border border-black">
+      <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-8 gap-0 bg-background-primary-default rounded-2xl overflow-hidden border border-separator-border">
         {positions.map((position, index) => {
           // Desktop (lg): 8 columns - right border on items 0-6 (not on 7)
           const isLastColumnLg = (index + 1) % 8 === 0;
@@ -33,24 +33,24 @@ export default function GenerationalLineGrid({ positions, values, onChange }: Ge
           return (
             <div 
               key={position.key} 
-              className={`group p-4 hover:bg-gray-50 transition-all duration-300 relative ${
-                !isLastColumnLg ? 'lg:border-r border-black' : ''
-              } ${!isLastColumnMd ? 'md:border-r border-black' : ''} ${
-                !isLastColumnSm ? 'border-r border-black' : ''
+              className={`group p-4 hover:bg-background-secondary-hover transition-all duration-300 relative ${
+                !isLastColumnLg ? 'lg:border-r border-separator-border' : ''
+              } ${!isLastColumnMd ? 'md:border-r border-separator-border' : ''} ${
+                !isLastColumnSm ? 'border-r border-separator-border' : ''
               }`}
             >
               <div className="text-center h-full flex flex-col">
-                <h6 className="font-space-grotesk text-xs font-bold text-black mb-1">
+                <h6 className=" text-xs font-bold text-text-primary mb-1">
                   {position.label}
                 </h6>
-                <p className="text-xs text-black/60 mb-2 leading-tight flex-1">
+                <p className="text-xs text-text-tertiary mb-2 leading-tight flex-1">
                   {position.description}
                 </p>
                 <input
                   type="text"
                   value={values[position.key] || 1}
                   onChange={(e) => onChange(position.key, parseInt(e.target.value) || 1)}
-                  className="w-16 px-2 py-1 border border-black text-center font-bold text-sm bg-white focus:outline-none focus:bg-gray-50 transition-colors mx-auto"
+                  className="w-16 px-2 py-1 border border-separator-border text-center font-bold text-sm bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors mx-auto"
                   style={{ borderRadius: '0' }}
                 />
               </div>

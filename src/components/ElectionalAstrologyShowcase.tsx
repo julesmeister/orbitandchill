@@ -22,13 +22,13 @@ interface FeatureCardProps {
 }
 
 const FeatureCard = React.memo(({ icon, title, description, bgColor, borderRight = false }: FeatureCardProps) => (
-  <div className={`group p-6 hover:bg-gray-50 transition-all duration-300 relative ${borderRight ? 'md:border-r border-black' : ''}`}>
+  <div className={`group p-6 hover:bg-background-secondary-hover transition-all duration-300 relative ${borderRight ? 'md:border-r border-separator-border' : ''}`}>
     <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
     <div className={`w-12 h-12 ${bgColor} flex items-center justify-center mb-4 mx-auto`}>
       <span className="text-xl">{icon}</span>
     </div>
-    <h4 className="text-lg font-bold text-black mb-2 text-center font-space-grotesk">{title}</h4>
-    <p className="text-gray-700 text-sm text-center leading-relaxed">
+    <h4 className="text-lg font-bold text-text-primary mb-2 text-center">{title}</h4>
+    <p className="text-text-secondary text-sm text-center leading-relaxed">
       {description}
     </p>
   </div>
@@ -38,13 +38,13 @@ FeatureCard.displayName = 'FeatureCard';
 
 const FeatureHighlights = React.memo(() => (
   <div className="mt-10">
-    <h3 className="text-xs font-semibold text-black uppercase tracking-wider mb-6 text-center font-open-sans">Why Timing Matters</h3>
-    <div className="grid grid-cols-1 md:grid-cols-3 gap-0 bg-white border border-black overflow-hidden">
+    <h3 className="text-xs font-semibold text-text-primary uppercase tracking-wider mb-6 text-center">Why Timing Matters</h3>
+    <div className="grid grid-cols-1 md:grid-cols-3 gap-0 bg-background-primary-default border border-separator-border overflow-hidden">
       <FeatureCard
         icon="💼"
         title="Business Success"
         description="Launch companies, sign contracts, and make career moves when the stars align."
-        bgColor="bg-blue-100"
+        bgColor="bg-accent-100"
         borderRight={true}
       />
       <FeatureCard
@@ -129,11 +129,11 @@ const ElectionalAstrologyShowcase: React.FC = () => {
 
   const getTypeColor = (type: string) => {
     switch (type) {
-      case 'business': return 'bg-white text-black border border-black';
-      case 'finance': return 'bg-white text-black border border-black';
-      case 'relationship': return 'bg-white text-black border border-black';
-      case 'creative': return 'bg-white text-black border border-black';
-      default: return 'bg-white text-black border border-black';
+      case 'business': return 'bg-background-primary-default text-text-primary border border-separator-border';
+      case 'finance': return 'bg-background-primary-default text-text-primary border border-separator-border';
+      case 'relationship': return 'bg-background-primary-default text-text-primary border border-separator-border';
+      case 'creative': return 'bg-background-primary-default text-text-primary border border-separator-border';
+      default: return 'bg-background-primary-default text-text-primary border border-separator-border';
     }
   };
 
@@ -145,31 +145,31 @@ const ElectionalAstrologyShowcase: React.FC = () => {
 
   const getCategoryColor = (categoryId: string, isSelected: boolean) => {
     return isSelected 
-      ? 'bg-black text-white border border-black' 
-      : 'bg-white text-black border border-black hover:bg-gray-50';
+      ? 'bg-black text-text-white border border-separator-border' 
+      : 'bg-background-primary-default text-text-primary border border-separator-border hover:bg-background-secondary-hover';
   };
 
   return (
-    <div className="bg-white py-12">
+    <div className="bg-background-primary-default py-12">
       <div className="px-[5%] xl:px-[3%] 2xl:px-[2%]">
         {/* Header */}
         <div className="text-center mb-10">
           <div className="mb-3">
-            <span className="inline-block px-3 py-1 bg-gray-100 text-gray-700 text-xs font-semibold border border-black">
+            <span className="inline-block px-3 py-1 bg-background-secondary-default text-text-secondary text-xs font-semibold border border-separator-border">
               Electional Astrology
             </span>
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-black mb-4 leading-tight font-space-grotesk">
+          <h2 className="text-3xl md:text-4xl font-bold text-text-primary mb-4 leading-tight">
             Perfect Timing for Life Events
           </h2>
-          <p className="text-lg text-gray-700 max-w-2xl mx-auto leading-relaxed">
+          <p className="text-lg text-text-secondary max-w-2xl mx-auto leading-relaxed">
             Discover cosmic moments to launch your business, start relationships, or begin creative projects.
           </p>
         </div>
 
         {/* Category Filters */}
         <div className="mb-8">
-          <h3 className="text-xs font-semibold text-black uppercase tracking-wider mb-3 font-open-sans">Filter by Category</h3>
+          <h3 className="text-xs font-semibold text-text-primary uppercase tracking-wider mb-3">Filter by Category</h3>
           <div className="flex flex-wrap gap-2">
             {categories.map((category) => (
               <button
@@ -187,15 +187,15 @@ const ElectionalAstrologyShowcase: React.FC = () => {
         </div>
 
         {/* Main Events Section */}
-        <div className="bg-white border border-black overflow-hidden">
+        <div className="bg-background-primary-default border border-separator-border overflow-hidden">
           {/* Calendar Header */}
-          <div className="p-6 border-b border-black">
+          <div className="p-6 border-b border-separator-border">
             <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between">
               <div>
-                <h3 className="text-2xl font-bold text-black font-space-grotesk">June 2025</h3>
-                <p className="text-gray-700 text-sm mt-1">Electional astrology recommendations</p>
+                <h3 className="text-2xl font-bold text-text-primary">June 2025</h3>
+                <p className="text-text-secondary text-sm mt-1">Electional astrology recommendations</p>
               </div>
-              <div className="flex items-center gap-4 text-xs text-gray-700 mt-3 sm:mt-0">
+              <div className="flex items-center gap-4 text-xs text-text-secondary mt-3 sm:mt-0">
                 <div className="flex items-center gap-2">
                   <div className="w-3 h-3 bg-black"></div>
                   <span>Excellent (8-10)</span>
@@ -232,14 +232,14 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               return (
                 <div
                   key={index}
-                  className={`group p-4 hover:bg-gray-50 transition-all duration-300 relative
-                    ${!mobileIsLastRow ? 'border-b border-black' : ''} 
-                    ${!lgIsLastRow ? 'lg:border-b border-black' : 'lg:border-b-0'}
-                    ${!xlIsLastRow ? 'xl:border-b border-black' : 'xl:border-b-0'}
-                    ${!xxlIsLastRow ? '2xl:border-b border-black' : '2xl:border-b-0'}
-                    ${!lgIsLastColumn ? 'lg:border-r border-black' : ''}
-                    ${!xlIsLastColumn ? 'xl:border-r border-black' : ''}
-                    ${!xxlIsLastColumn ? '2xl:border-r border-black' : ''}
+                  className={`group p-4 hover:bg-background-secondary-hover transition-all duration-300 relative
+                    ${!mobileIsLastRow ? 'border-b border-separator-border' : ''} 
+                    ${!lgIsLastRow ? 'lg:border-b border-separator-border' : 'lg:border-b-0'}
+                    ${!xlIsLastRow ? 'xl:border-b border-separator-border' : 'xl:border-b-0'}
+                    ${!xxlIsLastRow ? '2xl:border-b border-separator-border' : '2xl:border-b-0'}
+                    ${!lgIsLastColumn ? 'lg:border-r border-separator-border' : ''}
+                    ${!xlIsLastColumn ? 'xl:border-r border-separator-border' : ''}
+                    ${!xxlIsLastColumn ? '2xl:border-r border-separator-border' : ''}
                   `}
                 >
                   {/* Hover accent */}
@@ -248,10 +248,10 @@ const ElectionalAstrologyShowcase: React.FC = () => {
                   <div className="flex items-start gap-4">
                     {/* Date */}
                     <div className="text-center flex-shrink-0">
-                      <div className="text-2xl font-bold text-black font-space-grotesk">
+                      <div className="text-2xl font-bold text-text-primary">
                         {new Date(event.date).getDate()}
                       </div>
-                      <div className="text-xs text-gray-600 uppercase tracking-wide font-open-sans font-medium">
+                      <div className="text-xs text-text-secondary uppercase tracking-wide font-medium">
                         {new Date(event.date).toLocaleDateString('en-US', { weekday: 'short' })}
                       </div>
                     </div>
@@ -259,12 +259,12 @@ const ElectionalAstrologyShowcase: React.FC = () => {
                     {/* Event Details */}
                     <div className="flex-1 min-w-0">
                       <div className="flex flex-wrap items-center gap-2 mb-2">
-                        <h4 className="font-bold text-black text-base font-space-grotesk">{event.title}</h4>
+                        <h4 className="font-bold text-text-primary text-base">{event.title}</h4>
                         <span className={`inline-flex items-center px-2 py-1 text-xs font-semibold ${getTypeColor(event.type)}`}>
                           {event.type} • {event.score}/10
                         </span>
                       </div>
-                      <p className="text-gray-700 text-sm leading-relaxed">{event.description}</p>
+                      <p className="text-text-secondary text-sm leading-relaxed">{event.description}</p>
                     </div>
                   </div>
                 </div>
@@ -273,17 +273,17 @@ const ElectionalAstrologyShowcase: React.FC = () => {
           </div>
 
           {/* Call to Action */}
-          <div className="p-6 bg-gray-50 border-t border-black">
+          <div className="p-6 bg-background-secondary-default border-t border-separator-border">
             <div className="text-center">
-              <h4 className="text-lg font-bold text-black mb-2 font-space-grotesk">
+              <h4 className="text-lg font-bold text-text-primary mb-2">
                 Ready to use electional astrology?
               </h4>
-              <p className="text-gray-700 text-sm mb-4">
+              <p className="text-text-secondary text-sm mb-4">
                 Get personalized recommendations based on your birth chart
               </p>
               <Link
                 href="/electional"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-black text-white font-semibold border border-black transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-black text-text-white font-semibold border border-separator-border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
               >
                 <span>📅</span>
                 Explore Electional Dashboard
@@ -296,14 +296,14 @@ const ElectionalAstrologyShowcase: React.FC = () => {
         <FeatureHighlights />
 
         {/* Pro Tip Section */}
-        <div className="mt-10 bg-gray-50 border border-black p-6 text-center">
-          <h4 className="text-lg font-bold text-black mb-3 font-space-grotesk">Pro Tip</h4>
-          <p className="text-gray-700 text-sm mb-4 max-w-2xl mx-auto">
+        <div className="mt-10 bg-background-secondary-default border border-separator-border p-6 text-center">
+          <h4 className="text-lg font-bold text-text-primary mb-3">Pro Tip</h4>
+          <p className="text-text-secondary text-sm mb-4 max-w-2xl mx-auto">
             Combine multiple favorable transits for even more powerful electional opportunities!
           </p>
           <Link
             href="/learning-center"
-            className="inline-flex items-center gap-2 text-black font-semibold hover:gap-3 transition-all duration-300 text-sm"
+            className="inline-flex items-center gap-2 text-text-primary font-semibold hover:gap-3 transition-all duration-300 text-sm"
           >
             <span>Learn more</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">

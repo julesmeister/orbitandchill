@@ -18,11 +18,11 @@ const EmptyState: React.FC<EmptyStateProps> = ({ showAddNew, onAddNew, onClose }
 
   return (
     <div className="p-4 text-center">
-      <div className="text-gray-500 text-sm mb-2">No people added yet</div>
+      <div className="text-text-tertiary text-sm mb-2">No people added yet</div>
       {showAddNew && onAddNew && (
         <button
           onClick={handleAddNew}
-          className="text-blue-600 hover:text-blue-700 text-sm font-medium cursor-pointer"
+          className="text-accent-600 hover:text-accent-700 text-sm font-medium cursor-pointer"
         >
           Add your first person
         </button>

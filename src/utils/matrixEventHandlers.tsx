@@ -63,11 +63,11 @@ export const createMatrixMouseEnterHandler = (
             {destinyInterpretation && (
               <div className="space-y-2">
                 <div className="font-medium text-xs text-purple-700">Destiny at This Age:</div>
-                <div className="text-xs text-gray-700 leading-relaxed">
+                <div className="text-xs text-text-secondary leading-relaxed">
                   {destinyInterpretation.general.substring(0, 200)}
                   {destinyInterpretation.general.length > 200 ? '...' : ''}
                 </div>
-                <div className="text-xs text-gray-500 italic">
+                <div className="text-xs text-text-tertiary italic">
                   Click any matrix position for full interpretation
                 </div>
               </div>
@@ -87,7 +87,7 @@ export const createMatrixMouseEnterHandler = (
         content: (
           <div className="space-y-2">
             <div className="font-semibold text-sm">Arcana {number}: {arcana.name}</div>
-            <div className="text-xs text-gray-600">{arcana.description}</div>
+            <div className="text-xs text-text-secondary">{arcana.description}</div>
           </div>
         ),
         x: x,

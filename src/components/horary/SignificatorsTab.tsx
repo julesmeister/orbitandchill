@@ -208,10 +208,10 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
       <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
-        <span className={`text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
+        <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
       </div>
       <div>
-        <h4 className="font-space-grotesk font-bold text-black text-xl">{title}</h4>
+        <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
         <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
       </div>
     </div>
@@ -232,23 +232,23 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
     housesRuled?: number[];
     inHouse?: number;
   }) => (
-    <div className={`border border-black p-4 ${isMain ? 'bg-blue-50' : 'bg-white'}`}>
+    <div className={`border border-separator-border p-4 ${isMain ? 'bg-accent-50' : 'bg-background-primary-default'}`}>
       <div className="flex items-center justify-between mb-2">
-        <span className="font-space-grotesk font-bold text-lg">{planet}</span>
+        <span className=" font-bold text-lg">{planet}</span>
         {inHouse && inHouse > 0 && (
-          <span className="text-xs bg-gray-200 px-2 py-1 rounded">
+          <span className="text-xs bg-background-tertiary-default px-2 py-1 rounded">
             House {inHouse}
           </span>
         )}
       </div>
-      <div className="text-sm text-gray-700 mb-2">{role}</div>
+      <div className="text-sm text-text-secondary mb-2">{role}</div>
       {housesRuled.length > 0 && (
-        <div className="text-xs text-gray-600 mb-1">
+        <div className="text-xs text-text-secondary mb-1">
           Rules houses: {housesRuled.join(', ')}
         </div>
       )}
       {isMain && (
-        <div className="text-xs text-blue-600 font-bold">MAIN SIGNIFICATOR</div>
+        <div className="text-xs text-accent-600 font-bold">MAIN SIGNIFICATOR</div>
       )}
     </div>
   );
@@ -258,12 +258,12 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
     if (!rulership) return null;
 
     return (
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-space-grotesk font-bold text-xl">{planet} - Natural Rulerships</h3>
+          <h3 className=" font-bold text-xl">{planet} - Natural Rulerships</h3>
           <button 
             onClick={() => setSelectedPlanet(null)}
-            className="text-gray-500 hover:text-black"
+            className="text-text-tertiary hover:text-text-primary"
           >
             ✕
           </button>
@@ -271,7 +271,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <h4 className="font-space-grotesk font-bold mb-3">Essential Qualities</h4>
+            <h4 className=" font-bold mb-3">Essential Qualities</h4>
             <div className="space-y-2 text-sm">
               <div><strong>Temperament:</strong> {rulership.temperament}</div>
               <div><strong>Gender:</strong> {rulership.gender}</div>
@@ -279,7 +279,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
               <div><strong>Age:</strong> {rulership.age}</div>
             </div>
             
-            <h4 className="font-space-grotesk font-bold mb-3 mt-6">Physical Attributes</h4>
+            <h4 className=" font-bold mb-3 mt-6">Physical Attributes</h4>
             <div className="space-y-1 text-sm">
               <div><strong>Colors:</strong> {rulership.colors.join(', ')}</div>
               <div><strong>Metals:</strong> {rulership.metals.join(', ')}</div>
@@ -288,15 +288,15 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
           </div>
           
           <div>
-            <h4 className="font-space-grotesk font-bold mb-3">Body Parts</h4>
-            <div className="text-sm text-gray-700 mb-4">
+            <h4 className=" font-bold mb-3">Body Parts</h4>
+            <div className="text-sm text-text-secondary mb-4">
               {rulership.bodyParts.join(', ')}
             </div>
             
-            <h4 className="font-space-grotesk font-bold mb-3">Key Qualities</h4>
+            <h4 className=" font-bold mb-3">Key Qualities</h4>
             <div className="flex flex-wrap gap-1">
               {rulership.qualities.slice(0, 8).map((quality, index) => (
-                <span key={index} className="text-xs bg-gray-200 px-2 py-1 rounded">
+                <span key={index} className="text-xs bg-background-tertiary-default px-2 py-1 rounded">
                   {quality}
                 </span>
               ))}
@@ -351,12 +351,12 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         {NATURAL_RULERSHIPS.map((rulership) => (
           <div 
             key={rulership.planet}
-            className="border border-black p-4 cursor-pointer hover:bg-gray-50"
+            className="border border-separator-border p-4 cursor-pointer hover:bg-background-secondary-hover"
             onClick={() => setSelectedPlanet(rulership.planet)}
           >
-            <div className="font-space-grotesk font-bold text-lg mb-2">{rulership.planet}</div>
-            <div className="text-sm text-gray-600 mb-2">{rulership.temperament}</div>
-            <div className="text-xs text-gray-700 mb-3">{rulership.age}</div>
+            <div className=" font-bold text-lg mb-2">{rulership.planet}</div>
+            <div className="text-sm text-text-secondary mb-2">{rulership.temperament}</div>
+            <div className="text-xs text-text-secondary mb-3">{rulership.age}</div>
             <div className="space-y-1">
               <div className="text-xs"><strong>Key:</strong> {rulership.qualities.slice(0, 3).join(', ')}</div>
               <div className="text-xs"><strong>Rules:</strong> {rulership.people.slice(0, 2).join(', ')}</div>
@@ -365,13 +365,13 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         ))}
       </div>
       
-      <div className="bg-blue-50 border border-blue-200 p-4">
-        <h4 className="font-space-grotesk font-bold mb-3">Seven Ages of Man</h4>
+      <div className="bg-accent-50 border border-accent-200 p-4">
+        <h4 className=" font-bold mb-3">Seven Ages of Man</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3">
           {PLANETARY_AGES.map((age, index) => (
             <div key={index} className="text-sm">
               <div className="font-bold">{age.planet}</div>
-              <div className="text-xs text-gray-600">{age.age}</div>
+              <div className="text-xs text-text-secondary">{age.age}</div>
               <div className="text-xs">{age.description}</div>
             </div>
           ))}
@@ -392,18 +392,18 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Enter object, person, concept, or animal..."
-            className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-black"
+            className="w-full px-3 py-2 border border-border-button-default rounded focus:outline-none focus:border-border-focus-ring"
           />
         </div>
         
         {searchResults.length > 0 && (
           <div className="space-y-4">
-            <h4 className="font-space-grotesk font-bold">Search Results:</h4>
+            <h4 className=" font-bold">Search Results:</h4>
             {searchResults.map((result, index) => (
-              <div key={index} className="border border-gray-200 p-4">
+              <div key={index} className="border border-separator-border p-4">
                 <div className="flex items-center justify-between mb-2">
                   <span className="font-bold text-lg">{result.planet}</span>
-                  <span className="text-sm text-gray-600">{result.category}</span>
+                  <span className="text-sm text-text-secondary">{result.category}</span>
                 </div>
                 <div className="text-sm">
                   <strong>Matches:</strong> {result.matches.join(', ')}
@@ -414,7 +414,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         )}
         
         {searchTerm && searchResults.length === 0 && (
-          <div className="text-gray-500 text-center py-8">
+          <div className="text-text-tertiary text-center py-8">
             No matches found for "{searchTerm}"
           </div>
         )}
@@ -437,10 +437,10 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
           <button
             key={tab.id}
             onClick={() => setActiveSection(tab.id as any)}
-            className={`px-4 py-2 font-space-grotesk font-bold text-sm transition-colors ${
+            className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id 
-                ? 'bg-black text-white' 
-                : 'bg-gray-200 text-black hover:bg-gray-300'
+                ? 'bg-black text-text-white' 
+                : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
             }`}
           >
             {tab.icon} {tab.label}
@@ -454,15 +454,15 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
       {/* Content sections */}
       {activeSection === 'overview' && (
         <div className="space-y-6">
-          <div className="bg-white border border-black p-6">
-            <h3 className="font-space-grotesk font-bold text-xl mb-4">Current Question Significators</h3>
-            <div className="mb-4 p-4 bg-blue-50 border border-blue-200">
+          <div className="bg-background-primary-default border border-separator-border p-6">
+            <h3 className=" font-bold text-xl mb-4">Current Question Significators</h3>
+            <div className="mb-4 p-4 bg-accent-50 border border-accent-200">
               <div className="font-bold text-sm mb-2">Question: "{question.question}"</div>
             </div>
             
             <div className="grid md:grid-cols-2 gap-6">
               <div>
-                <h4 className="font-space-grotesk font-bold mb-3">Querent (You)</h4>
+                <h4 className=" font-bold mb-3">Querent (You)</h4>
                 <div className="space-y-3">
                   <SignificatorCard 
                     planet={significators.querent.main}
@@ -481,7 +481,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
               </div>
               
               <div>
-                <h4 className="font-space-grotesk font-bold mb-3">Quesited (Matter Asked About)</h4>
+                <h4 className=" font-bold mb-3">Quesited (Matter Asked About)</h4>
                 <SignificatorCard 
                   planet={significators.quesited.main}
                   role={`${significators.quesited.description} (Lord ${significators.quesited.house})`}
@@ -493,7 +493,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
             
             {significators.otherPlanets.length > 0 && (
               <div className="mt-6">
-                <h4 className="font-space-grotesk font-bold mb-3">Other Planetary Roles</h4>
+                <h4 className=" font-bold mb-3">Other Planetary Roles</h4>
                 <div className="grid md:grid-cols-3 gap-3">
                   {significators.otherPlanets.map((planet, index) => (
                     <SignificatorCard 
@@ -511,8 +511,8 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
           </div>
 
           <div className="bg-yellow-50 border border-yellow-200 p-4">
-            <h4 className="font-space-grotesk font-bold mb-2">Moon's Role</h4>
-            <p className="text-sm text-gray-700">
+            <h4 className=" font-bold mb-2">Moon's Role</h4>
+            <p className="text-sm text-text-secondary">
               The Moon is co-significator of the querent in this chart, weighted towards emotional aspects of the question.
               Moon aspects are less convincing than those from the main significator and may need supporting testimony.
             </p>
@@ -525,8 +525,8 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
       {activeSection === 'search' && <SearchSection />}
       
       {activeSection === 'identification' && (
-        <div className="bg-white border border-black p-6">
-          <h3 className="font-space-grotesk font-bold text-xl mb-4">Unidentified Planet Analysis</h3>
+        <div className="bg-background-primary-default border border-separator-border p-6">
+          <h3 className=" font-bold text-xl mb-4">Unidentified Planet Analysis</h3>
           <div className="space-y-4">
             <div className="bg-orange-50 border border-orange-200 p-4">
               <h4 className="font-bold mb-2">⚠ Caution Required</h4>
@@ -563,15 +563,15 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
       )}
 
       {/* Outer planets warning */}
-      <div className="bg-red-50 border border-red-200 p-4">
-        <h4 className="font-space-grotesk font-bold mb-2">Outer Planets (Uranus, Neptune, Pluto)</h4>
-        <p className="text-sm text-gray-700 mb-2">
+      <div className="bg-background-tertiary-error border border-border-error-default p-4">
+        <h4 className=" font-bold mb-2">Outer Planets (Uranus, Neptune, Pluto)</h4>
+        <p className="text-sm text-text-secondary mb-2">
           Use outer planets ONLY when they are right on a relevant house cusp or in immediate aspect with main significators.
           They do not rule signs and have very limited significance in horary.
         </p>
         <div className="grid md:grid-cols-3 gap-3 text-xs">
           {Object.entries(OUTER_PLANET_ASSOCIATIONS).map(([planet, data]) => (
-            <div key={planet} className="bg-white p-2 border border-red-300">
+            <div key={planet} className="bg-background-primary-default p-2 border border-red-300">
               <div className="font-bold">{planet}</div>
               <div>{data.keywords.slice(0, 2).join(', ')}</div>
             </div>

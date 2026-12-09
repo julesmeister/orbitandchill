@@ -32,27 +32,27 @@ const EditorStats: React.FC<EditorStatsProps> = ({
   minCharacters
 }) => {
   return (
-    <div className="border-t border-black bg-gray-50">
+    <div className="border-t border-separator-border bg-background-secondary-default">
       {/* Main Stats Bar */}
       <div className="px-3 sm:px-6 py-3 sm:py-4">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4">
           {/* Left: Writing Statistics */}
-          <div className="flex items-center gap-6 font-open-sans">
+          <div className="flex items-center gap-6">
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black"></div>
-              <span className="text-sm font-medium text-black">
+              <span className="text-sm font-medium text-text-primary">
                 {textStats.words} {textStats.words === 1 ? 'word' : 'words'}
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black"></div>
-              <span className="text-sm font-medium text-black">
+              <span className="text-sm font-medium text-text-primary">
                 {textStats.characters} characters
               </span>
             </div>
             <div className="flex items-center gap-2">
               <div className="w-2 h-2 bg-black"></div>
-              <span className="text-sm font-medium text-black">
+              <span className="text-sm font-medium text-text-primary">
                 {textStats.readingTime} min read
               </span>
             </div>
@@ -62,33 +62,33 @@ const EditorStats: React.FC<EditorStatsProps> = ({
           {showValidation && (
             <div className="flex items-center gap-3">
               {/* Word Count Indicator */}
-              <div className={`flex items-center gap-2 px-3 py-2 border border-black transition-all duration-200 ${
+              <div className={`flex items-center gap-2 px-3 py-2 border border-separator-border transition-all duration-200 ${
                 textStats.words >= minWords 
-                  ? 'bg-black text-white' 
-                  : 'bg-white text-black'
+                  ? 'bg-black text-text-white' 
+                  : 'bg-background-primary-default text-text-primary'
               }`}>
                 <div className={`w-2 h-2 transition-all duration-200 ${
                   textStats.words >= minWords 
-                    ? 'bg-white' 
+                    ? 'bg-background-primary-default' 
                     : 'bg-black'
                 }`}></div>
-                <span className="text-xs font-medium font-open-sans">
+                <span className="text-xs font-medium">
                   {textStats.words >= minWords ? 'Words ✓' : `${minWords - textStats.words} more words`}
                 </span>
               </div>
               
               {/* Character Count Indicator */}
-              <div className={`flex items-center gap-2 px-3 py-2 border border-black transition-all duration-200 ${
+              <div className={`flex items-center gap-2 px-3 py-2 border border-separator-border transition-all duration-200 ${
                 textStats.characters >= minCharacters 
-                  ? 'bg-black text-white' 
-                  : 'bg-white text-black'
+                  ? 'bg-black text-text-white' 
+                  : 'bg-background-primary-default text-text-primary'
               }`}>
                 <div className={`w-2 h-2 transition-all duration-200 ${
                   textStats.characters >= minCharacters 
-                    ? 'bg-white' 
+                    ? 'bg-background-primary-default' 
                     : 'bg-black'
                 }`}></div>
-                <span className="text-xs font-medium font-open-sans">
+                <span className="text-xs font-medium">
                   {textStats.characters >= minCharacters ? 'Length ✓' : `${minCharacters - textStats.characters} more chars`}
                 </span>
               </div>
@@ -99,12 +99,12 @@ const EditorStats: React.FC<EditorStatsProps> = ({
 
       {/* Validation Messages */}
       {showValidation && !validation.isValid && (
-        <div className="border-t border-black bg-white px-3 sm:px-6 py-3">
+        <div className="border-t border-separator-border bg-background-primary-default px-3 sm:px-6 py-3">
           <div className="flex items-center gap-3">
             <div className="w-5 h-5 bg-black flex items-center justify-center flex-shrink-0">
-              <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-white" />
+              <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-text-white" />
             </div>
-            <span className="text-sm text-black font-open-sans">
+            <span className="text-sm text-text-primary">
               {validation.errors.join(' • ')}
             </span>
           </div>

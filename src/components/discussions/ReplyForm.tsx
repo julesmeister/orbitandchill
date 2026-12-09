@@ -36,15 +36,15 @@ export default function ReplyForm({
   if (isLocked) return null;
 
   return (
-    <section id="reply-form" className="bg-white p-4">
+    <section id="reply-form" className="bg-background-primary-default p-4">
       <div className="flex items-center justify-between mb-4">
-        <h3 className="font-space-grotesk text-xl font-bold text-black">
+        <h3 className=" text-xl font-bold text-text-primary">
           {replyingTo ? `Reply to ${replyingToAuthor}` : 'Add Your Reply'}
         </h3>
         {replyingTo && (
           <button
             onClick={onCancel}
-            className="p-2 text-black hover:bg-black hover:text-white transition-all duration-300 border border-black"
+            className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -54,21 +54,21 @@ export default function ReplyForm({
       </div>
 
       {replyingTo && (
-        <div className="mb-4 p-3 border border-black" style={{ backgroundColor: '#6bdbff' }}>
+        <div className="mb-4 p-3 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-black flex items-center justify-center">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
               </svg>
             </div>
-            <span className="text-sm text-black font-medium font-open-sans">Replying to {replyingToAuthor}</span>
+            <span className="text-sm text-text-primary font-medium">Replying to {replyingToAuthor}</span>
           </div>
         </div>
       )}
 
       <form onSubmit={onSubmit}>
         <div className="flex space-x-4">
-          <div className="w-12 h-12 border border-black flex items-center justify-center flex-shrink-0 bg-gray-100 overflow-hidden">
+          <div className="w-12 h-12 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
             {avatarSrc ? (
               <Image
                 src={avatarSrc}
@@ -82,12 +82,12 @@ export default function ReplyForm({
                   target.style.display = 'none';
                   const parent = target.parentElement;
                   if (parent) {
-                    parent.innerHTML = `<span class="text-black font-bold text-sm font-space-grotesk">${initials}</span>`;
+                    parent.innerHTML = `<span class="text-text-primary font-bold text-sm">${initials}</span>`;
                   }
                 }}
               />
             ) : (
-              <span className="text-black font-bold text-sm font-space-grotesk">
+              <span className="text-text-primary font-bold text-sm">
                 {initials}
               </span>
             )}
@@ -96,20 +96,20 @@ export default function ReplyForm({
             <textarea
               value={newReply}
               onChange={(e) => onReplyChange(e.target.value)}
-              className="w-full p-4 border border-black bg-white focus:outline-none focus:ring-2 focus:ring-black/20 resize-none font-open-sans"
+              className="w-full p-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-none"
               rows={6}
               placeholder={replyingTo ? `Reply to ${replyingToAuthor}...` : "Share your thoughts and insights..."}
             />
             <div className="flex justify-between items-center mt-4">
-              <span className="text-sm text-black/60 font-open-sans">
-                Posting as: <span className="font-medium text-black">{displayName}</span>
+              <span className="text-sm text-text-tertiary">
+                Posting as: <span className="font-medium text-text-primary">{displayName}</span>
               </span>
               <div className="flex gap-0">
                 {replyingTo && (
                   <button
                     type="button"
                     onClick={onCancel}
-                    className="px-6 py-3 bg-white text-black border border-black hover:bg-black hover:text-white transition-all duration-300 font-open-sans font-medium"
+                    className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
                   >
                     Cancel
                   </button>
@@ -117,10 +117,10 @@ export default function ReplyForm({
                 <button
                   type="submit"
                   disabled={!newReply.trim() || isSubmitting}
-                  className={`px-8 py-3 font-medium transition-all duration-300 border border-black font-open-sans ${
+                  className={`px-8 py-3 font-medium transition-all duration-300 border border-separator-border ${
                     !newReply.trim() || isSubmitting
-                      ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-                      : 'bg-black text-white hover:bg-gray-800'
+                      ? 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+                      : 'bg-black text-text-white hover:bg-gray-800'
                   } ${replyingTo ? 'border-l-0' : ''}`}
                 >
                   {isSubmitting ? (

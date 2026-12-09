@@ -30,7 +30,7 @@ export default function SettingsFilters({
   return (
     <section className="px-6 py-4">
       <div className="max-w-none mx-auto">
-        <div className="bg-white border border-black p-4">
+        <div className="bg-background-primary-default border border-separator-border p-4">
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-end">
             <div className="synapsas-input-group">
               <label className="synapsas-label">

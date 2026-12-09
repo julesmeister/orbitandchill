@@ -32,9 +32,9 @@ export default function TimeZoneWarnings({
 
   const getConfidenceColor = (level: 'high' | 'medium' | 'low') => {
     switch (level) {
-      case 'high': return 'text-green-700 bg-green-100 border-green-200';
+      case 'high': return 'text-state-success-text bg-green-100 border-green-200';
       case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
-      case 'low': return 'text-red-700 bg-red-100 border-red-200';
+      case 'low': return 'text-red-700 bg-red-100 border-border-error-default';
     }
   };
 
@@ -48,7 +48,7 @@ export default function TimeZoneWarnings({
     switch (level) {
       case 'error':
         return (
-          <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-text-error-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
           </svg>
         );
@@ -60,7 +60,7 @@ export default function TimeZoneWarnings({
         );
       case 'info':
         return (
-          <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         );
@@ -105,7 +105,7 @@ export default function TimeZoneWarnings({
         warning.includes('low confidence')
       ).length > 0 && (
         <div className="space-y-2">
-          <h5 className="font-medium text-slate-700 mb-2">Critical Issues:</h5>
+          <h5 className="font-medium text-text-secondary mb-2">Critical Issues:</h5>
           {warnings.filter(warning => 
             warning.includes('ERROR') || 
             warning.includes('CRITICAL') || 
@@ -114,9 +114,9 @@ export default function TimeZoneWarnings({
             const level = getWarningLevel(warning);
             return (
               <div key={index} className={`flex items-start p-2 rounded-lg ${
-                level === 'error' ? 'bg-red-50 border border-red-200' :
+                level === 'error' ? 'bg-background-tertiary-error border border-border-error-default' :
                 level === 'warning' ? 'bg-yellow-50 border border-yellow-200' :
-                'bg-blue-50 border border-blue-200'
+                'bg-accent-50 border border-accent-200'
               }`}>
                 <div className="flex-shrink-0 mr-2 mt-0.5">
                   {getWarningIcon(level)}
@@ -124,7 +124,7 @@ export default function TimeZoneWarnings({
                 <div className={`text-sm ${
                   level === 'error' ? 'text-red-700' :
                   level === 'warning' ? 'text-yellow-700' :
-                  'text-blue-700'
+                  'text-accent-700'
                 }`}>
                   {warning}
                 </div>
@@ -136,9 +136,9 @@ export default function TimeZoneWarnings({
 
       {/* Professional Accuracy Note */}
       {confidence === 'low' && (
-        <div className="mt-4 p-3 bg-slate-50 border border-slate-200 rounded-lg">
-          <h5 className="font-medium text-slate-800 mb-2">Professional Accuracy Requirements</h5>
-          <ul className="text-sm text-slate-600 space-y-1">
+        <div className="mt-4 p-3 bg-slate-50 border border-separator-border rounded-lg">
+          <h5 className="font-medium text-text-primary mb-2">Professional Accuracy Requirements</h5>
+          <ul className="text-sm text-text-secondary space-y-1">
             <li>• Birth time accurate to the minute (Ascendant changes ~1° every 4 minutes)</li>
             <li>• Time zone must account for historical DST and local variations</li>
             <li>• Source: Long-form birth certificate or hospital records preferred</li>
@@ -149,9 +149,9 @@ export default function TimeZoneWarnings({
 
       {/* Action Items */}
       {confidence !== 'high' && (
-        <div className="mt-4 p-3 bg-blue-50 border border-blue-200 rounded-lg">
-          <h5 className="font-medium text-blue-800 mb-2">Recommended Actions</h5>
-          <ul className="text-sm text-blue-700 space-y-1">
+        <div className="mt-4 p-3 bg-accent-50 border border-accent-200 rounded-lg">
+          <h5 className="font-medium text-accent-800 mb-2">Recommended Actions</h5>
+          <ul className="text-sm text-accent-700 space-y-1">
             <li>• Verify birth time from official birth certificate</li>
             <li>• Check if birth location observed DST on birth date</li>
             <li>• Consider consulting local historical time zone records</li>

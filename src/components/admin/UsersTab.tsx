@@ -139,7 +139,7 @@ export default function UsersTab({ userAnalytics, isLoading: propsLoading }: Use
         onClose={() => setEditingUser(null)}
       />
 
-      <div className="bg-white border border-black">
+      <div className="bg-background-primary-default border border-separator-border">
         <UsersHeader
           selectedUsers={selectedUsers}
           displayUsers={displayUsers}

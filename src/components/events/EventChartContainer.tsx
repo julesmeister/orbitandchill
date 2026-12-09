@@ -32,18 +32,18 @@ export default function EventChartContainer({
 
   if (!chartData) {
     return (
-      <div className="bg-white border border-black p-12">
+      <div className="bg-background-primary-default border border-separator-border p-12">
         <div className="text-center">
-          <p className="text-black">Click a time option above to generate the chart</p>
+          <p className="text-text-primary">Click a time option above to generate the chart</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-black bg-white">
+    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-separator-border bg-background-primary-default">
       {/* Main Chart */}
-      <div className="lg:col-span-4 border-black lg:border-r">
+      <div className="lg:col-span-4 border-separator-border lg:border-r">
         <NatalChartDisplay
           svgContent={chartData.svg}
           chartName={generateEventChartName(eventTitle, eventDate, selectedTime)}
@@ -57,18 +57,18 @@ export default function EventChartContainer({
       </div>
 
       {/* Sidebar */}
-      <div className="lg:col-span-2 bg-white">
+      <div className="lg:col-span-2 bg-background-primary-default">
         {/* Event Info */}
-        <div className="p-6 border-b border-black">
-          <h4 className="font-space-grotesk text-lg font-bold text-black mb-3">
+        <div className="p-6 border-b border-separator-border">
+          <h4 className=" text-lg font-bold text-text-primary mb-3">
             Event Details
           </h4>
           <div className="space-y-2">
             <div className="flex items-center text-sm">
-              <svg className="w-4 h-4 mr-2 text-black" fill="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 mr-2 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
                 <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
               </svg>
-              <span className="font-open-sans text-black">
+              <span className=" text-text-primary">
                 {formatEventDate(eventDate)} at {formatTime12Hour(selectedTime)}
               </span>
             </div>
@@ -85,7 +85,7 @@ export default function EventChartContainer({
                 element.scrollIntoView({ behavior: 'smooth', block: 'start' });
               }
             }}
-            className="border-t border-black"
+            className="border-t border-separator-border"
           />
         )}
       </div>

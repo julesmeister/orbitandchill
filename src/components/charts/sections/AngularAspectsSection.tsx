@@ -98,7 +98,7 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
   const getAspectColor = (aspect: string) => {
     const colors: Record<string, string> = {
       conjunction: 'bg-gray-900',
-      sextile: 'bg-blue-600',
+      sextile: 'bg-accent-600',
       square: 'bg-red-600',
       trine: 'bg-green-600',
       opposition: 'bg-purple-600',
@@ -117,18 +117,18 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
 
   return (
     <div className="angular-aspects-section">
-      <div className="bg-white border border-black mb-4">
-        <div className="flex items-center p-4 border-b border-black">
+      <div className="bg-background-primary-default border border-separator-border mb-4">
+        <div className="flex items-center p-4 border-b border-separator-border">
           <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-            <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
             </svg>
           </div>
           <div>
-            <h3 className="font-space-grotesk text-lg font-bold text-black">
+            <h3 className=" text-lg font-bold text-text-primary">
               Angular Aspects
             </h3>
-            <p className="font-open-sans text-sm text-black/60">
+            <p className=" text-sm text-text-tertiary">
               Planets aspecting the angles (AC, MC, DC, IC, Vertex)
             </p>
           </div>
@@ -136,12 +136,12 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
 
         <div className="p-4 space-y-4">
           {angularAspects.length === 0 ? (
-            <p className="text-black/60 font-open-sans">No significant angular aspects found in your chart.</p>
+            <p className="text-text-tertiary">No significant angular aspects found in your chart.</p>
           ) : (
             angularAspects.map((item, index) => (
               <div
                 key={index}
-                className="border border-black/20 hover:border-black transition-colors cursor-pointer"
+                className="border border-black/20 hover:border-border-button-hover transition-colors cursor-pointer"
                 onClick={() => openModal?.(
                   `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
                   `Orb: ${item.orb}°`,
@@ -153,18 +153,18 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
                 <div className="p-4">
                   <div className="flex items-center justify-between mb-2">
                     <div className="flex items-center gap-2">
-                      <span className={`${getAspectColor(item.aspect)} text-white text-xs font-bold px-2 py-1 font-space-grotesk`}>
+                      <span className={`${getAspectColor(item.aspect)} text-text-white text-xs font-bold px-2 py-1`}>
                         {formatAspectName(item.aspect)}
                       </span>
-                      <span className="font-space-grotesk font-bold text-black">
+                      <span className=" font-bold text-text-primary">
                         {formatPlanetName(item.planet)} → {item.angleLabel}
                       </span>
                     </div>
-                    <span className="text-xs text-black/40 font-open-sans">
+                    <span className="text-xs text-text-tertiary">
                       {item.orb}° orb
                     </span>
                   </div>
-                  <p className="font-open-sans text-sm text-black/80 line-clamp-2">
+                  <p className=" text-sm text-text-secondary line-clamp-2">
                     {item.interpretation}
                   </p>
                 </div>

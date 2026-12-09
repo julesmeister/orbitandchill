@@ -210,10 +210,10 @@ const PlanetAlignment: React.FC = () => {
 
   if (loading) {
     return (
-      <div className="flex items-center justify-center h-96 bg-white border border-black">
+      <div className="flex items-center justify-center h-96 bg-background-primary-default border border-separator-border">
         <div className="text-center">
-          <div className="animate-spin w-12 h-12 border-2 border-gray-300 border-t-black mx-auto mb-4"></div>
-          <p className="text-black font-medium">Calculating planetary positions...</p>
+          <div className="animate-spin w-12 h-12 border-2 border-border-button-default border-t-separator-border mx-auto mb-4"></div>
+          <p className="text-text-primary font-medium">Calculating planetary positions...</p>
         </div>
       </div>
     );
@@ -221,10 +221,10 @@ const PlanetAlignment: React.FC = () => {
 
   if (error) {
     return (
-      <div className="flex items-center justify-center h-96 bg-white border border-black">
+      <div className="flex items-center justify-center h-96 bg-background-primary-default border border-separator-border">
         <div className="text-center">
-          <p className="text-xl mb-2 text-black font-bold">⚠️ {error}</p>
-          <p className="text-sm text-gray-600">Showing approximate planetary arrangement</p>
+          <p className="text-xl mb-2 text-text-primary font-bold">⚠️ {error}</p>
+          <p className="text-sm text-text-secondary">Showing approximate planetary arrangement</p>
         </div>
       </div>
     );
@@ -235,15 +235,15 @@ const PlanetAlignment: React.FC = () => {
       {/* Header */}
       <div className="text-center mb-8">
         <div className="mb-4">
-          <span className="inline-block px-4 py-2 bg-gray-100 text-gray-700 text-sm font-semibold border border-black">
+          <span className="inline-block px-4 py-2 bg-background-secondary-default text-text-secondary text-sm font-semibold border border-separator-border">
             Live Solar System
           </span>
         </div>
-        <h2 className="text-4xl md:text-5xl font-bold text-black mb-4 font-space-grotesk">
+        <h2 className="text-4xl md:text-5xl font-bold text-text-primary mb-4">
           Current Planetary
           <span className="block">Alignment</span>
         </h2>
-        <p className="text-gray-700 text-lg">
+        <p className="text-text-secondary text-lg">
           Real-time positions of planets in our solar system • {new Date().toLocaleDateString('en-US', { 
             weekday: 'long', 
             year: 'numeric', 
@@ -254,7 +254,7 @@ const PlanetAlignment: React.FC = () => {
       </div>
 
       {/* 3D Solar System View */}
-      <div className="relative h-96 w-full bg-gradient-to-b from-slate-900 via-purple-900 to-indigo-900 border border-black overflow-hidden">
+      <div className="relative h-96 w-full bg-gradient-to-b from-slate-900 via-purple-900 to-indigo-900 border border-separator-border overflow-hidden">
         <Canvas
           camera={{ position: [30, 35, 45], fov: 60 }}
           gl={{ antialias: true, alpha: true }}
@@ -336,13 +336,13 @@ const PlanetAlignment: React.FC = () => {
         </Canvas>
 
         {/* Controls hint */}
-        <div className="absolute bottom-4 right-4 text-white text-xs bg-black/50 px-3 py-2 border border-white/20">
+        <div className="absolute bottom-4 right-4 text-text-white text-xs bg-black/50 px-3 py-2 border border-white/20">
           <p>🖱️ Drag to rotate • 🔍 Scroll to zoom • 🎯 Double-click to reset</p>
         </div>
       </div>
 
       {/* Planet Information Cards */}
-      <div className="mt-8 grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-4 bg-white">
+      <div className="mt-8 grid grid-cols-3 md:grid-cols-5 lg:grid-cols-9 gap-4 bg-background-primary-default">
         {planetData.map((planet, index) => {
           return (
             <div 
@@ -361,12 +361,12 @@ const PlanetAlignment: React.FC = () => {
               </div>
               
               {/* Planet name */}
-              <h3 className="text-black font-semibold text-xs text-center mb-2 font-space-grotesk">
+              <h3 className="text-text-primary font-semibold text-xs text-center mb-2">
                 {planet.name}
               </h3>
               
               {/* Distance indicator */}
-              <div className="flex items-center justify-center gap-2 text-xs text-gray-600">
+              <div className="flex items-center justify-center gap-2 text-xs text-text-secondary">
                 <div 
                   className="w-3 h-1"
                   style={{ backgroundColor: planet.color }}
@@ -381,98 +381,98 @@ const PlanetAlignment: React.FC = () => {
       {/* Live Data Section */}
       <div className="mt-12">
         {/* Main Status Display */}
-        <div className="bg-white border border-black p-8">
+        <div className="bg-background-primary-default border border-separator-border p-8">
           {/* Header */}
           <div className="text-center mb-8">
-            <h3 className="text-3xl font-bold text-black mb-3 font-space-grotesk">
+            <h3 className="text-3xl font-bold text-text-primary mb-3">
               Live Solar System Data
             </h3>
             <div className="flex items-center justify-center gap-2">
               <div className="w-2 h-2 bg-black animate-pulse"></div>
-              <span className="text-sm font-medium text-gray-700">Real-time calculations active</span>
+              <span className="text-sm font-medium text-text-secondary">Real-time calculations active</span>
             </div>
           </div>
 
           {/* Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 mb-8 border border-black overflow-hidden">
-            <div className="group text-center p-8 border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-0 mb-8 border border-separator-border overflow-hidden">
+            <div className="group text-center p-8 border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
-              <div className="text-6xl font-black text-black mb-3 font-space-grotesk">{planetData.length}</div>
-              <div className="text-black text-sm font-bold uppercase tracking-wider font-open-sans">Planets</div>
-              <div className="text-gray-600 text-xs mt-2">Live tracking</div>
+              <div className="text-6xl font-black text-text-primary mb-3">{planetData.length}</div>
+              <div className="text-text-primary text-sm font-bold uppercase tracking-wider">Planets</div>
+              <div className="text-text-secondary text-xs mt-2">Live tracking</div>
             </div>
-            <div className="group text-center p-8 md:border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+            <div className="group text-center p-8 md:border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
-              <div className="text-6xl font-black text-black mb-3 font-space-grotesk">360°</div>
-              <div className="text-black text-sm font-bold uppercase tracking-wider font-open-sans">View</div>
-              <div className="text-gray-600 text-xs mt-2">Full rotation</div>
+              <div className="text-6xl font-black text-text-primary mb-3">360°</div>
+              <div className="text-text-primary text-sm font-bold uppercase tracking-wider">View</div>
+              <div className="text-text-secondary text-xs mt-2">Full rotation</div>
             </div>
-            <div className="group text-center p-8 border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+            <div className="group text-center p-8 border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
-              <div className="text-6xl font-black text-black mb-3 font-space-grotesk">3D</div>
-              <div className="text-black text-sm font-bold uppercase tracking-wider font-open-sans">Space</div>
-              <div className="text-gray-600 text-xs mt-2">Interactive</div>
+              <div className="text-6xl font-black text-text-primary mb-3">3D</div>
+              <div className="text-text-primary text-sm font-bold uppercase tracking-wider">Space</div>
+              <div className="text-text-secondary text-xs mt-2">Interactive</div>
             </div>
-            <div className="group text-center p-8 hover:bg-gray-50 transition-all duration-300 relative">
+            <div className="group text-center p-8 hover:bg-background-secondary-hover transition-all duration-300 relative">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
-              <div className="text-6xl font-black text-black mb-3 font-space-grotesk">
+              <div className="text-6xl font-black text-text-primary mb-3">
                 {new Date().getDate()}
               </div>
-              <div className="text-black text-sm font-bold uppercase tracking-wider font-open-sans">
+              <div className="text-text-primary text-sm font-bold uppercase tracking-wider">
                 {new Date().toLocaleDateString('en-US', { month: 'short' }).toUpperCase()}
               </div>
-              <div className="text-gray-600 text-xs mt-2">{new Date().getFullYear()}</div>
+              <div className="text-text-secondary text-xs mt-2">{new Date().getFullYear()}</div>
             </div>
             
             {/* Features Row */}
-            <div className="group relative p-6 text-center hover:bg-gray-50 transition-all duration-300 border-r border-black border-t border-black">
+            <div className="group relative p-6 text-center hover:bg-background-secondary-hover transition-all duration-300 border-r border-separator-border border-t border-separator-border">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
               <div className="text-3xl mb-3">🪐</div>
-              <div className="text-black font-bold text-sm font-space-grotesk">Heliocentric positioning</div>
+              <div className="text-text-primary font-bold text-sm">Heliocentric positioning</div>
             </div>
-            <div className="group relative p-6 text-center hover:bg-gray-50 transition-all duration-300 md:border-r border-black border-t border-black">
+            <div className="group relative p-6 text-center hover:bg-background-secondary-hover transition-all duration-300 md:border-r border-separator-border border-t border-separator-border">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
               <div className="text-3xl mb-3">⚡</div>
-              <div className="text-black font-bold text-sm font-space-grotesk">Astronomy-engine powered</div>
+              <div className="text-text-primary font-bold text-sm">Astronomy-engine powered</div>
             </div>
-            <div className="group relative p-6 text-center hover:bg-gray-50 transition-all duration-300 border-r border-black border-t border-black">
+            <div className="group relative p-6 text-center hover:bg-background-secondary-hover transition-all duration-300 border-r border-separator-border border-t border-separator-border">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
               <div className="text-3xl mb-3">🎮</div>
-              <div className="text-black font-bold text-sm font-space-grotesk">Drag • Zoom • Explore</div>
+              <div className="text-text-primary font-bold text-sm">Drag • Zoom • Explore</div>
             </div>
-            <div className="group relative p-6 text-center hover:bg-gray-50 transition-all duration-300 border-t border-black">
+            <div className="group relative p-6 text-center hover:bg-background-secondary-hover transition-all duration-300 border-t border-separator-border">
               <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
               <div className="text-3xl mb-3">✨</div>
-              <div className="text-black font-bold text-sm font-space-grotesk">Orbital mechanics</div>
+              <div className="text-text-primary font-bold text-sm">Orbital mechanics</div>
             </div>
           </div>
         </div>
 
         {/* Quick Stats */}
-        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-0 bg-white border border-black overflow-hidden">
-          <div className="group p-6 text-center border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+        <div className="mt-8 grid grid-cols-2 md:grid-cols-4 gap-0 bg-background-primary-default border border-separator-border overflow-hidden">
+          <div className="group p-6 text-center border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
             <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
             <div className="text-3xl mb-2">☀️</div>
-            <div className="text-black font-bold text-sm mb-1 font-space-grotesk">Central Star</div>
-            <div className="text-gray-600 text-xs">Solar center</div>
+            <div className="text-text-primary font-bold text-sm mb-1">Central Star</div>
+            <div className="text-text-secondary text-xs">Solar center</div>
           </div>
-          <div className="group p-6 text-center md:border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+          <div className="group p-6 text-center md:border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
             <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
             <div className="text-3xl mb-2">🌍</div>
-            <div className="text-black font-bold text-sm mb-1 font-space-grotesk">Rocky Planets</div>
-            <div className="text-gray-600 text-xs">4 inner worlds</div>
+            <div className="text-text-primary font-bold text-sm mb-1">Rocky Planets</div>
+            <div className="text-text-secondary text-xs">4 inner worlds</div>
           </div>
-          <div className="group p-6 text-center border-r border-black hover:bg-gray-50 transition-all duration-300 relative">
+          <div className="group p-6 text-center border-r border-separator-border hover:bg-background-secondary-hover transition-all duration-300 relative">
             <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
             <div className="text-3xl mb-2">🪐</div>
-            <div className="text-black font-bold text-sm mb-1 font-space-grotesk">Gas Giants</div>
-            <div className="text-gray-600 text-xs">4 outer worlds</div>
+            <div className="text-text-primary font-bold text-sm mb-1">Gas Giants</div>
+            <div className="text-text-secondary text-xs">4 outer worlds</div>
           </div>
-          <div className="group p-6 text-center hover:bg-gray-50 transition-all duration-300 relative">
+          <div className="group p-6 text-center hover:bg-background-secondary-hover transition-all duration-300 relative">
             <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
             <div className="text-3xl mb-2">🌌</div>
-            <div className="text-black font-bold text-sm mb-1 font-space-grotesk">Dwarf Planet</div>
-            <div className="text-gray-600 text-xs">Pluto included</div>
+            <div className="text-text-primary font-bold text-sm mb-1">Dwarf Planet</div>
+            <div className="text-text-secondary text-xs">Pluto included</div>
           </div>
         </div>
       </div>

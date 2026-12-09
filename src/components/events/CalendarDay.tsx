@@ -84,20 +84,20 @@ export default function CalendarDay({
   return (
     <DayTooltip>
       <div
-        className={`relative min-h-[120px] p-3 transition-all duration-200 hover:bg-gray-50 ${
-          day.isCurrentMonth ? 'bg-white' : 'bg-gray-100'
+        className={`relative min-h-[120px] p-3 transition-all duration-200 hover:bg-background-secondary-hover ${
+          day.isCurrentMonth ? 'bg-background-primary-default' : 'bg-background-secondary-default'
         } ${
           !isLastRow ? 'border-b' : ''
         } ${
           !isLastColumn ? 'border-r' : ''
-        } border-black`}
+        } border-separator-border`}
         style={{
           backgroundColor: day.hasOptimalTiming ? '#fafffe' : (day.isCurrentMonth ? 'white' : '#f3f4f6')
         }}
       >
-        <div className={`font-open-sans text-sm font-bold ${
-          day.isCurrentMonth ? 'text-black' : 'text-black/40'
-        } ${day.hasOptimalTiming ? 'text-green-800' : ''}`}>
+        <div className={` text-sm font-bold ${
+          day.isCurrentMonth ? 'text-text-primary' : 'text-text-tertiary'
+        } ${day.hasOptimalTiming ? 'text-state-success-text' : ''}`}>
           {day.date.getDate()}
         </div>
         {day.hasOptimalTiming && (
@@ -118,7 +118,7 @@ export default function CalendarDay({
         {day.events.length > EVENT_LIMIT && (
           <button
             onClick={() => setShowAllEvents(!showAllEvents)}
-            className="w-full text-xs text-gray-600 hover:text-gray-800 hover:bg-gray-100 py-1 px-2 transition-colors duration-200 mt-1"
+            className="w-full text-xs text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover py-1 px-2 transition-colors duration-200 mt-1"
           >
             {showAllEvents ? (
               <>Show Less ({day.events.length - EVENT_LIMIT} hidden)</>
@@ -142,7 +142,7 @@ export default function CalendarDay({
         {showAspects && day.dailyAspects.length > ASPECT_LIMIT && (
           <button
             onClick={() => setShowAllAspects(!showAllAspects)}
-            className="w-full text-xs text-gray-600 hover:text-gray-800 hover:bg-gray-100 py-1 px-2 transition-colors duration-200 mt-1"
+            className="w-full text-xs text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover py-1 px-2 transition-colors duration-200 mt-1"
           >
             {showAllAspects ? (
               <>Show Less ({day.dailyAspects.length - ASPECT_LIMIT} hidden)</>

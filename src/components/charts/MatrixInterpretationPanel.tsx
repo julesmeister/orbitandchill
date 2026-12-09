@@ -125,29 +125,29 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
     <div className="margin-large padding-global">
       <div className="container-large">
         {/* Synapsas-style Card Design */}
-        <div className="bg-white border-2 border-black">
+        <div className="bg-background-primary-default border-2 border-separator-border">
           {/* Header Section with Synapsas Colors */}
           <div
-            className="px-8 py-6 border-b-2 border-black"
+            className="px-8 py-6 border-b-2 border-separator-border"
             style={{ backgroundColor: '#f0e3ff' }} // Synapsas light purple
           >
             <div className="flex items-center space-x-6">
               <div
-                className="w-20 h-20 border-2 border-black flex items-center justify-center text-white font-black"
+                className="w-20 h-20 border-2 border-separator-border flex items-center justify-center text-text-white font-black"
                 style={{
                   backgroundColor: arcana.color
                 }}
               >
-                <span className="text-2xl font-space-grotesk">{arcanaNumber}</span>
+                <span className="text-2xl">{arcanaNumber}</span>
               </div>
               <div className="flex-1">
-                <h3 className="font-space-grotesk text-3xl font-black text-black mb-1">
+                <h3 className=" text-3xl font-black text-text-primary mb-1">
                   {positionName}
                 </h3>
-                <p className="font-open-sans text-xl text-black/70 mb-2">Arcana {arcanaNumber}: {arcana.name}</p>
+                <p className=" text-xl text-text-secondary mb-2">Arcana {arcanaNumber}: {arcana.name}</p>
                 {aspectType && (
                   <div
-                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-black border-2 border-black"
+                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-text-primary border-2 border-separator-border"
                     style={{
                       backgroundColor: '#fffbed' // Synapsas light yellow
                     }}
@@ -162,10 +162,10 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
           <div className="p-8">
             {/* Basic Arcana Description */}
             <div className="margin-medium">
-              <h4 className="font-space-grotesk text-xl font-bold text-black margin-small">
+              <h4 className=" text-xl font-bold text-text-primary margin-small">
                 General Meaning
               </h4>
-              <p className="font-open-sans text-black leading-relaxed text-lg">
+              <p className=" text-text-primary leading-relaxed text-lg">
                 {arcana.description}
               </p>
             </div>
@@ -173,7 +173,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
             {/* Matrix-Specific Interpretation */}
             {matrixInterpretation && (
               <div className="space-y-6">
-                <h4 className="font-space-grotesk text-xl font-bold text-black margin-medium">
+                <h4 className=" text-xl font-bold text-text-primary margin-medium">
                   Matrix of Destiny Interpretation
                 </h4>
 
@@ -181,25 +181,25 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Overview & Strengths */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border-2 border-black"
+                      className="p-6 border-2 border-separator-border"
                       style={{
                         backgroundColor: '#91e4ff' // Synapsas blue
                       }}
                     >
-                      <h5 className="font-space-grotesk font-bold text-black margin-small">Overview</h5>
-                      <p className="font-open-sans text-black leading-relaxed">
+                      <h5 className=" font-bold text-text-primary margin-small">Overview</h5>
+                      <p className=" text-text-primary leading-relaxed">
                         {matrixInterpretation.general}
                       </p>
                     </div>
 
                     <div
-                      className="p-6 border-2 border-black"
+                      className="p-6 border-2 border-separator-border"
                       style={{
                         backgroundColor: '#1bff6f' // Synapsas green
                       }}
                     >
-                      <h5 className="font-space-grotesk font-bold text-black margin-small">Strengths</h5>
-                      <p className="font-open-sans text-black leading-relaxed">
+                      <h5 className=" font-bold text-text-primary margin-small">Strengths</h5>
+                      <p className=" text-text-primary leading-relaxed">
                         {matrixInterpretation.positive}
                       </p>
                     </div>
@@ -208,25 +208,25 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Challenges & Guidance */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border-2 border-black"
+                      className="p-6 border-2 border-separator-border"
                       style={{
                         backgroundColor: '#f2e356' // Synapsas yellow
                       }}
                     >
-                      <h5 className="font-space-grotesk font-bold text-black margin-small">Challenges</h5>
-                      <p className="font-open-sans text-black leading-relaxed">
+                      <h5 className=" font-bold text-text-primary margin-small">Challenges</h5>
+                      <p className=" text-text-primary leading-relaxed">
                         {matrixInterpretation.challenge}
                       </p>
                     </div>
 
                     <div
-                      className="p-6 border-2 border-black"
+                      className="p-6 border-2 border-separator-border"
                       style={{
                         backgroundColor: '#fccbf2' // Synapsas purple
                       }}
                     >
-                      <h5 className="font-space-grotesk font-bold text-black margin-small">Guidance</h5>
-                      <p className="font-open-sans text-black leading-relaxed">
+                      <h5 className=" font-bold text-text-primary margin-small">Guidance</h5>
+                      <p className=" text-text-primary leading-relaxed">
                         {matrixInterpretation.advice}
                       </p>
                     </div>
@@ -238,25 +238,25 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
             {/* No Matrix Interpretation Available */}
             {!matrixInterpretation && aspectType === null && (
               <div
-                className="p-6 border-2 border-black"
+                className="p-6 border-2 border-separator-border"
                 style={{
                   backgroundColor: '#e7fff6' // Synapsas light green
                 }}
               >
                 <div className="flex items-start space-x-3">
                   <div
-                    className="w-6 h-6 border-2 border-black flex items-center justify-center flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 border-2 border-separator-border flex items-center justify-center flex-shrink-0 mt-0.5"
                     style={{
                       backgroundColor: '#19181a' // Synapsas black
                     }}
                   >
-                    <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-3 h-3 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7-4a1 1 0 11-2 0 1 1 0 012 0zM9 9a1 1 0 000 2v3a1 1 0 001 1h1a1 1 0 100-2v-3a1 1 0 00-1-1H9z" clipRule="evenodd" />
                     </svg>
                   </div>
                   <div>
-                    <h5 className="font-space-grotesk font-bold text-black margin-small">Foundational Element</h5>
-                    <p className="font-open-sans text-black leading-relaxed">
+                    <h5 className=" font-bold text-text-primary margin-small">Foundational Element</h5>
+                    <p className=" text-text-primary leading-relaxed">
                       This position represents a foundational element in your Matrix of Destiny.
                       While specific interpretations for this aspect are still being developed,
                       the general arcana meaning above provides valuable insight into this energy in your life.

@@ -19,18 +19,18 @@ interface ChartShellProps {
  */
 export default function ChartShell({ initialData }: ChartShellProps) {
   return (
-    <main className="bg-white min-h-screen">
+    <main className="bg-background-primary-default min-h-screen">
       {/* Chart Section - Testing without full width breakout */}
       <section className="w-full">
         <div className="px-6 py-8 max-w-7xl mx-auto">
           <ErrorBoundary
             fallbackRender={({ error, resetErrorBoundary }) => (
-              <div className="bg-red-50 border border-red-200 rounded-lg p-6 m-4">
-                <h2 className="text-red-800 font-semibold mb-2">Chart Loading Error</h2>
-                <p className="text-red-600 mb-4">{error?.message || 'Something went wrong loading the chart'}</p>
+              <div className="bg-background-tertiary-error border border-border-error-default rounded-lg p-6 m-4">
+                <h2 className="text-text-error-primary font-semibold mb-2">Chart Loading Error</h2>
+                <p className="text-text-error-primary mb-4">{error?.message || 'Something went wrong loading the chart'}</p>
                 <button
                   onClick={resetErrorBoundary}
-                  className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700"
+                  className="px-4 py-2 bg-red-600 text-text-white rounded hover:bg-red-700"
                 >
                   Try Again
                 </button>

@@ -47,15 +47,15 @@ const MatrixValueGrid: React.FC<MatrixValueGridProps> = ({
 
     return [
       // Desktop column borders - only show right border if NOT the last column in desktop layout
-      !isLastColumnLg ? 'lg:border-r border-black' : '',
+      !isLastColumnLg ? 'lg:border-r border-separator-border' : '',
       // Desktop row borders (only if multiple rows)
-      needsRowBorderLg ? 'lg:border-b border-black' : '',
+      needsRowBorderLg ? 'lg:border-b border-separator-border' : '',
       // Tablet column borders - only show right border if NOT the last column in tablet layout  
-      !isLastColumnMd ? 'md:border-r border-black' : '',
+      !isLastColumnMd ? 'md:border-r border-separator-border' : '',
       // Tablet row borders (only if multiple rows)
-      needsRowBorderMd ? 'md:border-b border-black' : '',
+      needsRowBorderMd ? 'md:border-b border-separator-border' : '',
       // Mobile column borders - only show right border if NOT the last column in mobile layout
-      !isLastColumnSm ? 'border-r border-black' : ''
+      !isLastColumnSm ? 'border-r border-separator-border' : ''
     ].filter(Boolean).join(' ');
   };
 
@@ -63,7 +63,7 @@ const MatrixValueGrid: React.FC<MatrixValueGridProps> = ({
     const mobileClass = `grid-cols-${mobile}`;
     const tabletClass = `md:grid-cols-${tablet}`;
     const desktopClass = `lg:grid-cols-${desktop}`;
-    return `grid gap-0 bg-white rounded-2xl overflow-hidden border border-black mb-8 ${mobileClass} ${tabletClass} ${desktopClass}`;
+    return `grid gap-0 bg-background-primary-default rounded-2xl overflow-hidden border border-separator-border mb-8 ${mobileClass} ${tabletClass} ${desktopClass}`;
   };
 
   return (

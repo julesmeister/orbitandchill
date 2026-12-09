@@ -25,30 +25,30 @@ interface EventsAnalyticsProps {
 
 export default function EventsAnalyticsCard({ events }: EventsAnalyticsProps) {
   return (
-    <div className="bg-white border border-black p-4 sm:p-6 lg:p-8">
-      <h3 className="font-space-grotesk text-base sm:text-lg font-bold text-black mb-4 sm:mb-6">Events Analytics</h3>
+    <div className="bg-background-primary-default border border-separator-border p-4 sm:p-6 lg:p-8">
+      <h3 className=" text-base sm:text-lg font-bold text-text-primary mb-4 sm:mb-6">Events Analytics</h3>
       {events ? (
         <div className="space-y-3 sm:space-y-4">
-          <div className="flex items-center justify-between p-3 sm:p-4 border border-black" style={{ backgroundColor: '#6bdbff' }}>
-            <span className="font-open-sans text-xs sm:text-sm font-medium text-black">Events This Month</span>
-            <span className="font-open-sans text-xs sm:text-sm font-bold text-black">{events.eventsThisMonth}</span>
+          <div className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <span className=" text-xs sm:text-sm font-medium text-text-primary">Events This Month</span>
+            <span className=" text-xs sm:text-sm font-bold text-text-primary">{events.eventsThisMonth}</span>
           </div>
-          <div className="flex items-center justify-between p-3 sm:p-4 border border-black" style={{ backgroundColor: '#51bd94' }}>
-            <span className="font-open-sans text-xs sm:text-sm font-medium text-black">Benefic Events</span>
-            <span className="font-open-sans text-xs sm:text-sm font-bold text-black">{events.eventsByType.benefic}</span>
+          <div className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <span className=" text-xs sm:text-sm font-medium text-text-primary">Benefic Events</span>
+            <span className=" text-xs sm:text-sm font-bold text-text-primary">{events.eventsByType.benefic}</span>
           </div>
-          <div className="flex items-center justify-between p-3 sm:p-4 border border-black" style={{ backgroundColor: '#ff91e9' }}>
-            <span className="font-open-sans text-xs sm:text-sm font-medium text-black">Generated vs Manual</span>
-            <span className="font-open-sans text-xs sm:text-sm font-bold text-black">{events.generationStats.generated}/{events.generationStats.manual}</span>
+          <div className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" style={{ backgroundColor: '#ff91e9' }}>
+            <span className=" text-xs sm:text-sm font-medium text-text-primary">Generated vs Manual</span>
+            <span className=" text-xs sm:text-sm font-bold text-text-primary">{events.generationStats.generated}/{events.generationStats.manual}</span>
           </div>
-          <div className="flex items-center justify-between p-3 sm:p-4 border border-black" style={{ backgroundColor: '#f2e356' }}>
-            <span className="font-open-sans text-xs sm:text-sm font-medium text-black">Average Score</span>
-            <span className="font-open-sans text-xs sm:text-sm font-bold text-black">{events.engagementStats.averageScore}/10</span>
+          <div className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+            <span className=" text-xs sm:text-sm font-medium text-text-primary">Average Score</span>
+            <span className=" text-xs sm:text-sm font-bold text-text-primary">{events.engagementStats.averageScore}/10</span>
           </div>
         </div>
       ) : (
-        <div className="p-3 sm:p-4 border border-black bg-gray-50">
-          <p className="font-open-sans text-xs sm:text-sm text-black/60">No events data available</p>
+        <div className="p-3 sm:p-4 border border-separator-border bg-background-secondary-default">
+          <p className=" text-xs sm:text-sm text-text-tertiary">No events data available</p>
         </div>
       )}
     </div>

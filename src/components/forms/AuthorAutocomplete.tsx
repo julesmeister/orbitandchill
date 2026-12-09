@@ -192,8 +192,8 @@ export default function AuthorAutocomplete({
     if (imageError || !isLocalAvatar) {
       // Show initials for external URLs or failed images
       return (
-        <div className="w-12 h-12 rounded-full bg-white border border-black/20 flex items-center justify-center">
-          <span className="text-lg font-bold font-space-grotesk text-black">
+        <div className="w-12 h-12 rounded-full bg-background-primary-default border border-black/20 flex items-center justify-center">
+          <span className="text-lg font-bold text-text-primary">
             {userInitials}
           </span>
         </div>
@@ -217,14 +217,14 @@ export default function AuthorAutocomplete({
 
   // Get provider badge color (legacy - keeping for compatibility)
   const getProviderColor = (authProvider: string) => {
-    return authProvider === 'google' ? 'bg-blue-100 text-blue-800' : 'bg-gray-100 text-gray-800';
+    return authProvider === 'google' ? 'bg-accent-100 text-accent-800' : 'bg-background-secondary-default text-text-primary';
   };
 
   // Get provider badge style following Synapsas design
   const getProviderBadgeStyle = (authProvider: string) => {
     return authProvider === 'google' 
-      ? 'bg-[#51bd94] text-black'  // Green for Google (authenticated)
-      : 'bg-[#f2e356] text-black';  // Yellow for Anonymous
+      ? 'bg-[#51bd94] text-text-primary'  // Green for Google (authenticated)
+      : 'bg-[#f2e356] text-text-primary';  // Yellow for Anonymous
   };
 
   // Handle clear button click
@@ -276,10 +276,10 @@ export default function AuthorAutocomplete({
           onBlur={handleBlur}
           placeholder={placeholder}
           autoFocus={autoFocus}
-          className={`w-full text-xs font-open-sans px-2 py-1 pr-8 border border-black focus:outline-none focus:ring-1 focus:ring-black/20 transition-all duration-200 ${
+          className={`w-full text-xs px-2 py-1 pr-8 border border-separator-border focus:outline-none focus:ring-1 focus:ring-border-focus-ring transition-all duration-200 ${
             isOpen && suggestions.length > 0 
               ? 'bg-yellow-50 border-yellow-500 ring-1 ring-yellow-200' 
-              : 'bg-white'
+              : 'bg-background-primary-default'
           } ${className}`}
           autoComplete="off"
         />
@@ -289,7 +289,7 @@ export default function AuthorAutocomplete({
           <button
             type="button"
             onClick={handleClear}
-            className="absolute right-1 top-1/2 -translate-y-1/2 p-1 text-black/60 hover:text-black hover:bg-black/5 rounded-full transition-all duration-200 group"
+            className="absolute right-1 top-1/2 -translate-y-1/2 p-1 text-text-tertiary hover:text-text-primary hover:bg-black/5 rounded-full transition-all duration-200 group"
             title="Clear"
           >
             <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -300,7 +300,7 @@ export default function AuthorAutocomplete({
         
         {/* Helper text when suggestions are available */}
         {isOpen && suggestions.length > 0 && (
-          <div className="absolute top-full left-0 right-0 bg-yellow-100 border-l border-r border-yellow-500 px-4 py-2 text-xs font-open-sans text-yellow-800" style={{ zIndex: 99998 }}>
+          <div className="absolute top-full left-0 right-0 bg-yellow-100 border-l border-r border-yellow-500 px-4 py-2 text-xs text-yellow-800" style={{ zIndex: 99998 }}>
             💡 Click on a suggestion below to select that user
           </div>
         )}
@@ -311,7 +311,7 @@ export default function AuthorAutocomplete({
         <button
           type="button"
           onClick={handleSelectMe}
-          className="group relative px-2 py-1 border border-black bg-[#6bdbff] text-black hover:bg-[#5ac8ec] transition-all duration-200 font-space-grotesk font-medium text-xs overflow-hidden whitespace-nowrap"
+          className="group relative px-2 py-1 border border-separator-border bg-[#6bdbff] text-text-primary hover:bg-[#5ac8ec] transition-all duration-200 font-medium text-xs overflow-hidden whitespace-nowrap"
           title={`Set author to: ${currentUser.username}`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -322,7 +322,7 @@ export default function AuthorAutocomplete({
       {isOpen && (
         <div 
           ref={dropdownRef}
-          className="absolute bg-white border border-black max-h-80 overflow-y-auto shadow-2xl"
+          className="absolute bg-background-primary-default border border-separator-border max-h-80 overflow-y-auto shadow-2xl"
           style={{ 
             top: '100%',
             left: '0',
@@ -338,21 +338,21 @@ export default function AuthorAutocomplete({
           }}
         >
           {isLoading ? (
-            <div className="p-8 text-center font-open-sans">
+            <div className="p-8 text-center">
               <div className="flex items-center justify-center space-x-3 mb-4">
                 <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.3s]"></div>
                 <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
                 <div className="w-3 h-3 bg-black animate-bounce"></div>
               </div>
-              <span className="text-base text-black/70 font-space-grotesk">Searching users...</span>
+              <span className="text-base text-text-secondary">Searching users...</span>
             </div>
           ) : suggestions.length > 0 ? (
             suggestions.map((user, index) => (
               <button
                 key={user.id}
                 type="button"
-                className={`group relative w-full text-left px-8 py-6 font-open-sans hover:bg-[#f0e3ff] focus:bg-[#f0e3ff] focus:outline-none border-b border-black/10 last:border-b-0 transition-all duration-200 overflow-hidden ${
-                  index === highlightedIndex ? 'bg-[#f0e3ff]' : 'bg-white'
+                className={`group relative w-full text-left px-8 py-6 hover:bg-[#f0e3ff] focus:bg-[#f0e3ff] focus:outline-none border-b border-black/10 last:border-b-0 transition-all duration-200 overflow-hidden ${
+                  index === highlightedIndex ? 'bg-[#f0e3ff]' : 'bg-background-primary-default'
                 }`}
                 onMouseDown={(e) => {
                   e.preventDefault(); // Prevent blur event
@@ -372,20 +372,20 @@ export default function AuthorAutocomplete({
                   {/* User Info */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center space-x-4 mb-3">
-                      <span className="font-bold text-black truncate font-space-grotesk text-lg">
+                      <span className="font-bold text-text-primary truncate text-lg">
                         {user.username}
                       </span>
                       {user.id === currentUser?.id && (
-                        <span className="px-3 py-1.5 text-sm bg-[#6bdbff] text-black border border-black font-open-sans font-medium">
+                        <span className="px-3 py-1.5 text-sm bg-[#6bdbff] text-text-primary border border-separator-border font-medium">
                           You
                         </span>
                       )}
-                      <span className={`px-3 py-1.5 text-sm border border-black font-open-sans font-medium ${getProviderBadgeStyle(user.authProvider)}`}>
+                      <span className={`px-3 py-1.5 text-sm border border-separator-border font-medium ${getProviderBadgeStyle(user.authProvider)}`}>
                         {user.authProvider === 'google' ? 'Google' : 'Anonymous'}
                       </span>
                     </div>
                     {user.email && (
-                      <div className="text-base text-black/60 truncate font-open-sans">
+                      <div className="text-base text-text-tertiary truncate">
                         {user.email}
                       </div>
                     )}
@@ -394,13 +394,13 @@ export default function AuthorAutocomplete({
               </button>
             ))
           ) : searchTerm.length >= 1 ? (
-            <div className="p-8 text-center font-open-sans">
+            <div className="p-8 text-center">
               <div className="mb-4">
                 <svg className="w-12 h-12 mx-auto text-black/30" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
               </div>
-              <span className="text-base text-black/70 font-space-grotesk">No users found</span>
+              <span className="text-base text-text-secondary">No users found</span>
             </div>
           ) : null}
         </div>

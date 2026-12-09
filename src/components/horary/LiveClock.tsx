@@ -29,12 +29,12 @@ export default function LiveClock() {
       <div className="flex items-center justify-center gap-4">
         <div className="flex items-center gap-2">
           <FontAwesomeIcon icon={faClock} className="text-indigo-600" />
-          <span className="text-2xl font-mono font-bold text-slate-800">
+          <span className="text-2xl font-mono font-bold text-text-primary">
             --:--:--
           </span>
         </div>
         <div className="h-8 w-px bg-slate-300"></div>
-        <div className="text-lg text-slate-700">
+        <div className="text-lg text-text-secondary">
           Loading...
         </div>
       </div>
@@ -45,12 +45,12 @@ export default function LiveClock() {
     <div className="flex items-center justify-center gap-4">
       <div className="flex items-center gap-2">
         <FontAwesomeIcon icon={faClock} className="text-indigo-600" />
-        <span className="text-2xl font-mono font-bold text-slate-800">
+        <span className="text-2xl font-mono font-bold text-text-primary">
           {currentTime.toLocaleTimeString()}
         </span>
       </div>
       <div className="h-8 w-px bg-slate-300"></div>
-      <div className="text-lg text-slate-700">
+      <div className="text-lg text-text-secondary">
         {currentTime.toLocaleDateString('en-US', { 
           weekday: 'long', 
           year: 'numeric', 

@@ -33,16 +33,16 @@ export default function EventHeader({
         <div className="flex-shrink-0">
           <OrbitingLogo 
             size="normal"
-            className="text-black"
+            className="text-text-primary"
           />
         </div>
         <div className="flex-1">
-          <Link href="/electional" className="text-blue-600 hover:text-blue-700 mb-2 inline-block">
+          <Link href="/electional" className="text-accent-600 hover:text-accent-700 mb-2 inline-block">
             ← Back to Electional
           </Link>
-          <h1 className="text-3xl font-bold text-gray-900">{eventTitle}</h1>
+          <h1 className="text-3xl font-bold text-text-primary">{eventTitle}</h1>
           <div className="flex items-center space-x-4">
-          <p className="text-gray-600">
+          <p className="text-text-secondary">
             {formatEventDate(eventDate)} at {formatTime12Hour(selectedTime)}
           </p>
           {isOptimal && optimalScore && (
@@ -53,7 +53,7 @@ export default function EventHeader({
                 </svg>
                 Optimal Timing
               </span>
-              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-emerald-500 text-white">
+              <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-emerald-500 text-text-white">
                 {optimalScore}/10
               </span>
             </div>

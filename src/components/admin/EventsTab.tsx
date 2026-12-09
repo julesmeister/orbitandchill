@@ -122,11 +122,11 @@ export default function EventsTab({ isLoading }: EventsTabProps) {
   return (
     <div className="space-y-8">
       {/* Header */}
-      <div className="border-b border-black pb-6">
-        <h1 className="font-space-grotesk text-3xl font-bold text-black mb-2">
+      <div className="border-b border-separator-border pb-6">
+        <h1 className=" text-3xl font-bold text-text-primary mb-2">
           Events Management
         </h1>
-        <p className="font-open-sans text-black/70">
+        <p className=" text-text-secondary">
           Monitor and analyze astrological events created by users
         </p>
       </div>

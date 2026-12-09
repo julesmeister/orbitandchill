@@ -82,10 +82,10 @@ export default function TarotLeaderboardPage() {
   };
 
   const getRankStyle = (index: number) => {
-    if (index === 0) return 'bg-yellow-400 text-black border-2 border-black';
-    if (index === 1) return 'bg-gray-300 text-black border-2 border-black';
-    if (index === 2) return 'bg-orange-400 text-black border-2 border-black';
-    return 'bg-white text-black border border-black';
+    if (index === 0) return 'bg-yellow-400 text-text-primary border-2 border-separator-border';
+    if (index === 1) return 'bg-gray-300 text-text-primary border-2 border-separator-border';
+    if (index === 2) return 'bg-orange-400 text-text-primary border-2 border-separator-border';
+    return 'bg-background-primary-default text-text-primary border border-separator-border';
   };
 
 
@@ -100,18 +100,18 @@ export default function TarotLeaderboardPage() {
   if (!userHasPremium) {
     return (
       <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-        <div className="min-h-screen bg-white px-6 py-12">
+        <div className="min-h-screen bg-background-primary-default px-6 py-12">
           <div className="max-w-4xl mx-auto text-center">
-            <h1 className="text-3xl font-bold mb-4 font-space-grotesk">Tarot Learning Leaderboard</h1>
+            <h1 className="text-3xl font-bold mb-4">Tarot Learning Leaderboard</h1>
             <div className="bg-yellow-50 border-2 border-yellow-400 p-8 rounded">
               <div className="text-6xl mb-4">🔒</div>
-              <h2 className="text-xl font-bold mb-4 font-space-grotesk">Premium Feature</h2>
-              <p className="text-gray-700 mb-6 font-inter">
+              <h2 className="text-xl font-bold mb-4">Premium Feature</h2>
+              <p className="text-text-secondary mb-6 font-inter">
                 The full leaderboard is available to premium users. Upgrade to see your ranking among all tarot learners!
               </p>
               <Link 
                 href="/guides/tarot-learning"
-                className="inline-block bg-black text-white px-6 py-3 font-semibold hover:bg-gray-800 transition-colors font-space-grotesk"
+                className="inline-block bg-black text-text-white px-6 py-3 font-semibold hover:bg-gray-800 transition-colors"
               >
                 Back to Game
               </Link>
@@ -124,21 +124,21 @@ export default function TarotLeaderboardPage() {
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
         {/* Header */}
-        <section className="px-6 md:px-12 lg:px-20 py-8 border-b border-black">
+        <section className="px-6 md:px-12 lg:px-20 py-8 border-b border-separator-border">
           <div className="flex items-center justify-between">
             <div>
-              <Link href="/guides/tarot-learning" className="inline-flex items-center gap-2 text-black hover:text-black/70 font-semibold mb-4">
+              <Link href="/guides/tarot-learning" className="inline-flex items-center gap-2 text-text-primary hover:text-text-secondary font-semibold mb-4">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
                 Back to Game
               </Link>
-              <h1 className="text-3xl md:text-4xl font-bold text-black font-space-grotesk mb-2">
+              <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">
                 Tarot Learning Leaderboard 🏆
               </h1>
-              <p className="text-black/70 font-inter">
+              <p className="text-text-secondary font-inter">
                 See how you rank among tarot learners worldwide
               </p>
             </div>
@@ -147,33 +147,33 @@ export default function TarotLeaderboardPage() {
 
         {/* Stats Overview */}
         {stats && (
-          <section className="px-6 md:px-12 lg:px-20 py-8 bg-gray-50 border-b border-black">
+          <section className="px-6 md:px-12 lg:px-20 py-8 bg-background-secondary-default border-b border-separator-border">
             <div className="grid grid-cols-2 md:grid-cols-4 gap-6">
               <div className="text-center">
-                <div className="text-2xl font-bold text-black font-space-grotesk">{stats.totalPlayers.toLocaleString()}</div>
-                <div className="text-sm text-black/70 font-inter">Total Players</div>
+                <div className="text-2xl font-bold text-text-primary">{stats.totalPlayers.toLocaleString()}</div>
+                <div className="text-sm text-text-secondary font-inter">Total Players</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-black font-space-grotesk">{stats.topScore.toLocaleString()}</div>
-                <div className="text-sm text-black/70 font-inter">Highest Score</div>
+                <div className="text-2xl font-bold text-text-primary">{stats.topScore.toLocaleString()}</div>
+                <div className="text-sm text-text-secondary font-inter">Highest Score</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-black font-space-grotesk">{Math.round(stats.averageScore)}%</div>
-                <div className="text-sm text-black/70 font-inter">Average Accuracy</div>
+                <div className="text-2xl font-bold text-text-primary">{Math.round(stats.averageScore)}%</div>
+                <div className="text-sm text-text-secondary font-inter">Average Accuracy</div>
               </div>
               <div className="text-center">
-                <div className="text-2xl font-bold text-black font-space-grotesk">{stats.gamesPlayedToday}</div>
-                <div className="text-sm text-black/70 font-inter">Games Today</div>
+                <div className="text-2xl font-bold text-text-primary">{stats.gamesPlayedToday}</div>
+                <div className="text-sm text-text-secondary font-inter">Games Today</div>
               </div>
             </div>
           </section>
         )}
 
         {/* Filters and Search */}
-        <section className="px-6 md:px-12 lg:px-20 py-6 border-b border-black">
+        <section className="px-6 md:px-12 lg:px-20 py-6 border-b border-separator-border">
           <div className="flex flex-col md:flex-row gap-4 items-center justify-between">
             {/* Time Filters */}
-            <div className="flex gap-0 border border-black">
+            <div className="flex gap-0 border border-separator-border">
               {[
                 { key: 'all-time', label: 'All Time' },
                 { key: 'monthly', label: 'This Month' },
@@ -183,11 +183,11 @@ export default function TarotLeaderboardPage() {
                 <button
                   key={filter.key}
                   onClick={() => setTimeFilter(filter.key as TimeFilter)}
-                  className={`px-4 py-2 font-space-grotesk font-medium text-sm transition-all duration-300 ${
+                  className={`px-4 py-2 font-medium text-sm transition-all duration-300 ${
                     timeFilter === filter.key
-                      ? 'bg-black text-white'
-                      : 'bg-white text-black hover:bg-black hover:text-white'
-                  } ${index < 3 ? 'border-r border-black' : ''}`}
+                      ? 'bg-black text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  } ${index < 3 ? 'border-r border-separator-border' : ''}`}
                 >
                   {filter.label}
                 </button>
@@ -195,7 +195,7 @@ export default function TarotLeaderboardPage() {
             </div>
 
             {/* Sort Options */}
-            <div className="flex gap-0 border border-black">
+            <div className="flex gap-0 border border-separator-border">
               {[
                 { key: 'score', label: 'Score' },
                 { key: 'accuracy', label: 'Accuracy' },
@@ -205,11 +205,11 @@ export default function TarotLeaderboardPage() {
                 <button
                   key={sort.key}
                   onClick={() => setSortBy(sort.key as SortBy)}
-                  className={`px-4 py-2 font-space-grotesk font-medium text-sm transition-all duration-300 ${
+                  className={`px-4 py-2 font-medium text-sm transition-all duration-300 ${
                     sortBy === sort.key
-                      ? 'bg-black text-white'
-                      : 'bg-white text-black hover:bg-black hover:text-white'
-                  } ${index < 3 ? 'border-r border-black' : ''}`}
+                      ? 'bg-black text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  } ${index < 3 ? 'border-r border-separator-border' : ''}`}
                 >
                   {sort.label}
                 </button>
@@ -223,9 +223,9 @@ export default function TarotLeaderboardPage() {
                 placeholder="Search players..."
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
-                className="pl-10 pr-4 py-2 border border-black font-inter focus:outline-none focus:ring-2 focus:ring-black"
+                className="pl-10 pr-4 py-2 border border-separator-border font-inter focus:outline-none focus:ring-2 focus:ring-black"
               />
-              <svg className="w-4 h-4 absolute left-3 top-3 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 absolute left-3 top-3 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
             </div>
@@ -236,13 +236,13 @@ export default function TarotLeaderboardPage() {
         <section className="px-6 md:px-12 lg:px-20 py-8">
           {loading ? (
             <div className="text-center py-12">
-              <div className="animate-spin w-8 h-8 border-2 border-black border-t-transparent rounded-full mx-auto mb-4"></div>
-              <p className="text-black/70 font-inter">Loading leaderboard...</p>
+              <div className="animate-spin w-8 h-8 border-2 border-separator-border border-t-transparent rounded-full mx-auto mb-4"></div>
+              <p className="text-text-secondary font-inter">Loading leaderboard...</p>
             </div>
           ) : (
             <>
               {/* Table Header */}
-              <div className="bg-gray-100 border-2 border-black p-4 font-space-grotesk font-bold text-sm grid grid-cols-7 gap-4">
+              <div className="bg-background-secondary-default border-2 border-separator-border p-4 font-bold text-sm grid grid-cols-7 gap-4">
                 <div>Rank</div>
                 <div className="col-span-2">Player</div>
                 <div className="text-center">Score</div>
@@ -252,7 +252,7 @@ export default function TarotLeaderboardPage() {
               </div>
 
               {/* Table Body */}
-              <div className="border-2 border-t-0 border-black">
+              <div className="border-2 border-t-0 border-separator-border">
                 {paginatedLeaderboard.map((entry, index) => {
                   const globalIndex = startIndex + index;
                   const isCurrentUser = user?.id === entry.id;
@@ -260,13 +260,13 @@ export default function TarotLeaderboardPage() {
                   return (
                     <div
                       key={entry.id}
-                      className={`p-4 border-b border-black grid grid-cols-7 gap-4 items-center hover:bg-gray-50 transition-colors ${
-                        isCurrentUser ? 'bg-blue-50 border-l-4 border-l-blue-500' : ''
+                      className={`p-4 border-b border-separator-border grid grid-cols-7 gap-4 items-center hover:bg-background-secondary-hover transition-colors ${
+                        isCurrentUser ? 'bg-accent-50 border-l-4 border-l-blue-500' : ''
                       }`}
                     >
                       {/* Rank */}
                       <div className="flex items-center gap-2">
-                        <div className={`w-8 h-8 flex items-center justify-center font-bold text-xs font-space-grotesk ${getRankStyle(globalIndex)}`}>
+                        <div className={`w-8 h-8 flex items-center justify-center font-bold text-xs ${getRankStyle(globalIndex)}`}>
                           {globalIndex < 3 ? getRankIcon(globalIndex) : globalIndex + 1}
                         </div>
                       </div>
@@ -275,13 +275,13 @@ export default function TarotLeaderboardPage() {
                       <div className="col-span-2 flex items-center gap-3">
                         <div className="flex-1 min-w-0">
                           <div className="flex items-center gap-2">
-                            <span className={`font-semibold text-sm truncate font-space-grotesk ${isCurrentUser ? 'text-blue-800' : 'text-black'}`}>
+                            <span className={`font-semibold text-sm truncate ${isCurrentUser ? 'text-accent-800' : 'text-text-primary'}`}>
                               {entry.username}
-                              {isCurrentUser && <span className="text-xs text-blue-600">(You)</span>}
+                              {isCurrentUser && <span className="text-xs text-accent-600">(You)</span>}
                             </span>
                             <LevelBadge level={calculateLevel(entry.score)} size="small" showLabel={false} />
                           </div>
-                          <div className="text-xs text-black/50 font-inter">
+                          <div className="text-xs text-text-tertiary font-inter">
                             Joined {formatShortDate(entry.joinedDate)}
                           </div>
                         </div>
@@ -289,29 +289,29 @@ export default function TarotLeaderboardPage() {
 
                       {/* Score */}
                       <div className="text-center">
-                        <div className="font-bold text-black text-sm font-space-grotesk">{entry.score.toLocaleString()}</div>
-                        <div className="text-xs text-black/50 font-inter">{entry.gamesPlayed} games</div>
+                        <div className="font-bold text-text-primary text-sm">{entry.score.toLocaleString()}</div>
+                        <div className="text-xs text-text-tertiary font-inter">{entry.gamesPlayed} games</div>
                       </div>
 
                       {/* Accuracy */}
                       <div className="text-center">
-                        <div className="font-bold text-black text-sm font-space-grotesk">{entry.accuracy}%</div>
-                        <div className="text-xs text-black/50 font-inter">avg {entry.averageScore}%</div>
+                        <div className="font-bold text-text-primary text-sm">{entry.accuracy}%</div>
+                        <div className="text-xs text-text-tertiary font-inter">avg {entry.averageScore}%</div>
                       </div>
 
                       {/* Cards */}
                       <div className="text-center">
-                        <div className="font-bold text-black text-sm font-space-grotesk">{entry.cardsCompleted}</div>
-                        <div className="text-xs text-black/50 font-inter">cards</div>
+                        <div className="font-bold text-text-primary text-sm">{entry.cardsCompleted}</div>
+                        <div className="text-xs text-text-tertiary font-inter">cards</div>
                       </div>
 
                       {/* Streak */}
                       <div className="text-center">
                         <div className="flex items-center justify-center gap-1">
-                          <span className="font-bold text-black text-sm font-space-grotesk">{entry.streak}</span>
+                          <span className="font-bold text-text-primary text-sm">{entry.streak}</span>
                           <span className="text-xs">{getStreakIcon(entry.streak)}</span>
                         </div>
-                        <div className="text-xs text-black/50 font-inter">
+                        <div className="text-xs text-text-tertiary font-inter">
                           Last: {formatShortDate(entry.lastPlayed)}
                         </div>
                       </div>
@@ -323,7 +323,7 @@ export default function TarotLeaderboardPage() {
               {/* Pagination */}
               {totalPages > 1 && (
                 <div className="flex items-center justify-between mt-8">
-                  <div className="text-sm text-black/70 font-inter">
+                  <div className="text-sm text-text-secondary font-inter">
                     Showing {startIndex + 1}-{Math.min(startIndex + itemsPerPage, filteredLeaderboard.length)} of {filteredLeaderboard.length} players
                   </div>
                   
@@ -331,7 +331,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 border border-black text-sm font-space-grotesk hover:bg-black hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       Previous
                     </button>
@@ -343,8 +343,8 @@ export default function TarotLeaderboardPage() {
                         <button
                           key={page}
                           onClick={() => setCurrentPage(page)}
-                          className={`w-8 h-8 border border-black text-sm font-space-grotesk transition-colors ${
-                            currentPage === page ? 'bg-black text-white' : 'hover:bg-black hover:text-white'
+                          className={`w-8 h-8 border border-separator-border text-sm transition-colors ${
+                            currentPage === page ? 'bg-black text-text-white' : 'hover:bg-black hover:text-text-white'
                           }`}
                         >
                           {page}
@@ -355,7 +355,7 @@ export default function TarotLeaderboardPage() {
                     <button
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 border border-black text-sm font-space-grotesk hover:bg-black hover:text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
+                      className="px-3 py-1 border border-separator-border text-sm hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                     >
                       Next
                     </button>

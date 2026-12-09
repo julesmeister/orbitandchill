@@ -57,7 +57,7 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
           required
         />
       </div>
-      <span className="text-2xl font-bold text-gray-400">:</span>
+      <span className="text-2xl font-bold text-text-tertiary">:</span>
       <div 
         className="synapsas-time-field relative" 
         style={{ 
@@ -99,7 +99,7 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
         {showMinutesPicker && (
           <div
             ref={minutesDropdownRef}
-            className="absolute bg-white border border-gray-300 max-h-48 overflow-y-auto"
+            className="absolute bg-background-primary-default border border-border-button-default max-h-48 overflow-y-auto"
             style={{ 
               top: '100%',
               left: '0',
@@ -121,8 +121,8 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
                   className={`
                     w-full h-10 text-sm font-medium border-b border-r border-gray-100 transition-all duration-200 ease-in-out
                     ${timeInput.minutes === minute 
-                      ? 'bg-gray-900 text-white font-semibold' 
-                      : 'text-gray-900 bg-transparent hover:bg-gray-50'
+                      ? 'bg-gray-900 text-text-white font-semibold' 
+                      : 'text-text-primary bg-transparent hover:bg-background-secondary-hover'
                     }
                   `}
                   style={{ borderRadius: '0' }}

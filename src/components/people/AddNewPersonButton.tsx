@@ -14,12 +14,12 @@ const AddNewPersonButton: React.FC<AddNewPersonButtonProps> = ({ onAddNew, onClo
   };
 
   return (
-    <div className="border-t border-gray-200 rounded-b-lg overflow-hidden">
+    <div className="border-t border-separator-border rounded-b-lg overflow-hidden">
       <button
         onClick={handleClick}
-        className="w-full flex items-center space-x-3 p-3 text-left bg-gray-50 hover:bg-gray-100 text-blue-600 hover:text-blue-700 transition-colors cursor-pointer"
+        className="w-full flex items-center space-x-3 p-3 text-left bg-background-secondary-default hover:bg-background-secondary-hover text-accent-600 hover:text-accent-700 transition-colors cursor-pointer"
       >
-        <div className="flex-shrink-0 w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center">
+        <div className="flex-shrink-0 w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center">
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
           </svg>

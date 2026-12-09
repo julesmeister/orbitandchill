@@ -25,7 +25,7 @@ const SIZE_CONFIG = {
 } as const;
 
 const LAYOUT_CONFIG = {
-  horizontal: 'flex items-stretch bg-white border border-black overflow-hidden',
+  horizontal: 'flex items-stretch bg-background-primary-default border border-separator-border overflow-hidden',
   vertical: 'flex flex-col gap-2',
   compact: 'flex items-center gap-2'
 } as const;
@@ -76,15 +76,15 @@ const VoteButton = React.memo(({
 }) => {
   const getButtonClasses = () => {
     const baseClasses = `relative flex items-center justify-center ${sizeConfig.elementPadding} transition-all duration-300 group active:scale-95`;
-    const stateClasses = isActive ? 'bg-black text-white' : 'text-black hover:bg-black hover:text-white';
+    const stateClasses = isActive ? 'bg-black text-text-white' : 'text-text-primary hover:bg-black hover:text-text-white';
     const disabledClasses = disabled ? 'cursor-not-allowed opacity-50' : '';
 
     if (layout === 'horizontal') {
-      const borderClass = isUpvote ? 'border-r border-black' : 'border-l border-black';
+      const borderClass = isUpvote ? 'border-r border-separator-border' : 'border-l border-separator-border';
       return `${baseClasses} ${stateClasses} ${borderClass} ${disabledClasses}`;
     }
 
-    return `${baseClasses} ${stateClasses} border border-black ${disabledClasses}`;
+    return `${baseClasses} ${stateClasses} border border-separator-border ${disabledClasses}`;
   };
 
   const icon = isUpvote
@@ -138,7 +138,7 @@ const VoteCount = React.memo(({
   sizeConfig: typeof SIZE_CONFIG[keyof typeof SIZE_CONFIG];
   layout: keyof typeof LAYOUT_CONFIG;
 }) => (
-  <div className={`flex items-center justify-center ${sizeConfig.elementPadding} ${sizeConfig.textSize} font-semibold text-white bg-black font-open-sans ${sizeConfig.minWidth}`}>
+  <div className={`flex items-center justify-center ${sizeConfig.elementPadding} ${sizeConfig.textSize} font-semibold text-text-white bg-black ${sizeConfig.minWidth}`}>
     {count}
     {layout === 'compact' && <span className="ml-1">votes</span>}
   </div>

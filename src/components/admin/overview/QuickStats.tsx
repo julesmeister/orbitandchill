@@ -42,8 +42,8 @@ export default function QuickStats({
   ].filter(Boolean) as { label: string; value: string; color: string; }[];
 
   return (
-    <div className="bg-white border border-black p-4 sm:p-6 lg:p-8">
-      <h3 className="font-space-grotesk text-base sm:text-lg font-bold text-black mb-4 sm:mb-6">
+    <div className="bg-background-primary-default border border-separator-border p-4 sm:p-6 lg:p-8">
+      <h3 className=" text-base sm:text-lg font-bold text-text-primary mb-4 sm:mb-6">
         Quick Stats
       </h3>
       
@@ -51,11 +51,11 @@ export default function QuickStats({
         {stats.map((stat, index) => (
           <div 
             key={index} 
-            className="flex items-center justify-between p-3 sm:p-4 border border-black" 
+            className="flex items-center justify-between p-3 sm:p-4 border border-separator-border" 
             style={{ backgroundColor: stat.color }}
           >
-            <span className="font-open-sans text-xs sm:text-sm font-medium text-black">{stat.label}</span>
-            <span className="font-open-sans text-xs sm:text-sm font-bold text-black">{stat.value}</span>
+            <span className=" text-xs sm:text-sm font-medium text-text-primary">{stat.label}</span>
+            <span className=" text-xs sm:text-sm font-bold text-text-primary">{stat.value}</span>
           </div>
         ))}
       </div>
@@ -65,18 +65,18 @@ export default function QuickStats({
           <div className={conversionRate ? "grid grid-cols-2 gap-3 text-center" : "text-center"}>
             {totalPageViews > 0 && (
               <div>
-                <div className="font-space-grotesk text-lg font-bold text-black">
+                <div className=" text-lg font-bold text-text-primary">
                   {totalPageViews.toLocaleString()}
                 </div>
-                <div className="font-open-sans text-xs text-black/60">Page Views</div>
+                <div className=" text-xs text-text-tertiary">Page Views</div>
               </div>
             )}
             {conversionRate && (
               <div>
-                <div className="font-space-grotesk text-lg font-bold text-black">
+                <div className=" text-lg font-bold text-text-primary">
                   {conversionRate}
                 </div>
-                <div className="font-open-sans text-xs text-black/60">Chart Conversion</div>
+                <div className=" text-xs text-text-tertiary">Chart Conversion</div>
               </div>
             )}
           </div>

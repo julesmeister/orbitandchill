@@ -65,14 +65,14 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
 
   if (isLoading) {
     return (
-      <div className="bg-white">
-        <div className="p-6 border-b border-gray-200">
-          <p className="font-open-sans text-sm text-black/60">Loading discussions and replies...</p>
+      <div className="bg-background-primary-default">
+        <div className="p-6 border-b border-separator-border">
+          <p className=" text-sm text-text-tertiary">Loading discussions and replies...</p>
         </div>
         <div className="p-6">
           <div className="animate-pulse space-y-3">
             {[1, 2, 3].map((i) => (
-              <div key={i} className="bg-gray-50 rounded p-4">
+              <div key={i} className="bg-background-secondary-default rounded p-4">
                 <div className="h-4 bg-gray-300 rounded w-3/4 mb-2"></div>
                 <div className="h-3 bg-gray-300 rounded w-1/2"></div>
               </div>
@@ -84,29 +84,29 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
   }
 
   return (
-    <div className="bg-white">
-      <div className="p-6 border-b border-black">
+    <div className="bg-background-primary-default">
+      <div className="p-6 border-b border-separator-border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-sm text-black/60">Your discussions and replies</p>
+            <p className=" text-sm text-text-tertiary">Your discussions and replies</p>
           </div>
-          <div className="flex space-x-0 border border-black">
+          <div className="flex space-x-0 border border-separator-border">
             <button
               onClick={() => setActiveTab('discussions')}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'discussions'
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
               Discussions ({discussions.length})
             </button>
             <button
               onClick={() => setActiveTab('replies')}
-              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 border-l border-black ${
+              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 border-l border-separator-border ${
                 activeTab === 'replies'
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-gray-100'
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
               Replies ({replies.length})
@@ -120,33 +120,33 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
           <div className="space-y-3">
             {discussions.length === 0 ? (
               <div className="text-center py-12" style={{ backgroundColor: '#f0e3ff' }}>
-                <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                 </div>
-                <h3 className="font-space-grotesk text-lg font-bold text-black mb-2">No Discussions Yet</h3>
-                <p className="font-open-sans text-sm text-black/60">Start a discussion to share your thoughts</p>
+                <h3 className=" text-lg font-bold text-text-primary mb-2">No Discussions Yet</h3>
+                <p className=" text-sm text-text-tertiary">Start a discussion to share your thoughts</p>
               </div>
             ) : (
               discussions.map((discussion) => (
                 <Link
                   key={discussion.id}
                   href={`/discussions/${discussion.slug || discussion.id}`}
-                  className="block border border-black p-4 hover:bg-gray-50 transition-colors group"
+                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group"
                 >
                   <div className="flex items-start justify-between mb-2">
-                    <h4 className="font-space-grotesk text-sm font-semibold text-black group-hover:underline">
+                    <h4 className=" text-sm font-semibold text-text-primary group-hover:underline">
                       {discussion.title}
                     </h4>
-                    <span className="px-2 py-1 bg-black text-white text-xs font-semibold">
+                    <span className="px-2 py-1 bg-black text-text-white text-xs font-semibold">
                       {discussion.category}
                     </span>
                   </div>
-                  <p className="font-open-sans text-xs text-black/60 mb-2 line-clamp-2">
+                  <p className=" text-xs text-text-tertiary mb-2 line-clamp-2">
                     {stripHtmlTags(discussion.excerpt)}
                   </p>
-                  <div className="flex items-center space-x-4 text-xs text-black/60">
+                  <div className="flex items-center space-x-4 text-xs text-text-tertiary">
                     <span>{formatDistanceToNow(new Date(typeof discussion.createdAt === 'number' ? discussion.createdAt * 1000 : discussion.createdAt))} ago</span>
                     <span>{discussion.replies} replies</span>
                     <span>{discussion.views} views</span>
@@ -160,31 +160,31 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
           <div className="space-y-3">
             {replies.length === 0 ? (
               <div className="text-center py-12" style={{ backgroundColor: '#e7fff6' }}>
-                <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center mx-auto mb-4">
-                  <svg className="w-6 h-6 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-4">
+                  <svg className="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
                   </svg>
                 </div>
-                <h3 className="font-space-grotesk text-lg font-bold text-black mb-2">No Replies Yet</h3>
-                <p className="font-open-sans text-sm text-black/60">Join discussions to share your insights</p>
+                <h3 className=" text-lg font-bold text-text-primary mb-2">No Replies Yet</h3>
+                <p className=" text-sm text-text-tertiary">Join discussions to share your insights</p>
               </div>
             ) : (
               replies.map((reply) => (
                 <Link
                   key={reply.id}
                   href={`/discussions/${reply.discussionSlug || reply.discussionId}`}
-                  className="block border border-black p-4 hover:bg-gray-50 transition-colors group"
+                  className="block border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors group"
                 >
                   <div className="mb-2">
-                    <span className="font-open-sans text-xs text-black/60">Replied to:</span>
-                    <h4 className="font-space-grotesk text-sm font-semibold text-black group-hover:underline">
+                    <span className=" text-xs text-text-tertiary">Replied to:</span>
+                    <h4 className=" text-sm font-semibold text-text-primary group-hover:underline">
                       {reply.discussionTitle}
                     </h4>
                   </div>
-                  <p className="font-open-sans text-xs text-black/60 mb-2 line-clamp-2">
+                  <p className=" text-xs text-text-tertiary mb-2 line-clamp-2">
                     {stripHtmlTags(reply.content)}
                   </p>
-                  <div className="flex items-center space-x-4 text-xs text-black/60">
+                  <div className="flex items-center space-x-4 text-xs text-text-tertiary">
                     <span>{formatDistanceToNow(new Date(typeof reply.createdAt === 'number' ? reply.createdAt * 1000 : reply.createdAt))} ago</span>
                     <span>{reply.upvotes} upvotes</span>
                   </div>

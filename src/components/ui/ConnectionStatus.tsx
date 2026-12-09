@@ -77,13 +77,13 @@ export const ConnectionStatus: React.FC<ConnectionStatusProps> = ({
       {/* Status text */}
       {showText && (
         <div className="flex flex-col">
-          <span className="text-sm font-medium text-gray-700">
+          <span className="text-sm font-medium text-text-secondary">
             {config.icon} {config.text}
           </span>
           
           {/* Heartbeat info */}
           {status === 'connected' && lastHeartbeat && (
-            <span className="text-xs text-gray-500">
+            <span className="text-xs text-text-tertiary">
               {timeSinceHeartbeat !== null && timeSinceHeartbeat < 60 
                 ? `${timeSinceHeartbeat}s ago`
                 : lastHeartbeat.toLocaleTimeString()
@@ -108,24 +108,24 @@ export const CompactConnectionStatus: React.FC<Omit<ConnectionStatusProps, 'show
  */
 export const DetailedConnectionStatus: React.FC<ConnectionStatusProps> = (props) => {
   return (
-    <div className="p-3 bg-gray-50 rounded-lg border">
+    <div className="p-3 bg-background-secondary-default rounded-lg border">
       <ConnectionStatus {...props} showText={true} />
       
       {props.status === 'connected' && props.lastHeartbeat && (
-        <div className="mt-2 text-xs text-gray-600">
+        <div className="mt-2 text-xs text-text-secondary">
           <div>Last heartbeat: {props.lastHeartbeat.toLocaleString()}</div>
-          <div className="text-green-600">✓ Real-time notifications active</div>
+          <div className="text-state-success-text">✓ Real-time notifications active</div>
         </div>
       )}
       
       {props.status === 'error' && (
-        <div className="mt-2 text-xs text-red-600">
+        <div className="mt-2 text-xs text-text-error-primary">
           ⚠️ Real-time notifications unavailable. Notifications will update on page refresh.
         </div>
       )}
       
       {props.status === 'disconnected' && (
-        <div className="mt-2 text-xs text-gray-600">
+        <div className="mt-2 text-xs text-text-secondary">
           📵 Real-time notifications disabled. Enable in settings for instant updates.
         </div>
       )}

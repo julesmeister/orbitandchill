@@ -157,43 +157,43 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
   return (
     <div className="flex flex-col h-full">
       {/* Compact Header */}
-      <div className="px-4 py-3 border-b border-black bg-gray-50">
-        <h3 className="font-space-grotesk text-sm font-bold text-black">User ID: {userId}</h3>
+      <div className="px-4 py-3 border-b border-separator-border bg-background-secondary-default">
+        <h3 className=" text-sm font-bold text-text-primary">User ID: {userId}</h3>
       </div>
 
       {/* Compact Summary Section */}
       {showSummary && summary && (
-        <div className="px-3 py-2 border-b border-black bg-yellow-50">
+        <div className="px-3 py-2 border-b border-separator-border bg-yellow-50">
           <div className="flex items-center justify-between mb-2">
-            <h4 className="font-space-grotesk text-xs font-bold text-black">Summary</h4>
+            <h4 className=" text-xs font-bold text-text-primary">Summary</h4>
             <button
               onClick={() => setShowSummary(!showSummary)}
-              className="font-open-sans text-xs text-black hover:underline"
+              className=" text-xs text-text-primary hover:underline"
             >
               Hide
             </button>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="bg-white p-2 text-center border border-black">
-              <div className="font-space-grotesk font-bold text-lg text-black">{summary.totalActivities}</div>
-              <div className="font-open-sans text-xs text-black/80">Total</div>
+            <div className="bg-background-primary-default p-2 text-center border border-separator-border">
+              <div className=" font-bold text-lg text-text-primary">{summary.totalActivities}</div>
+              <div className=" text-xs text-text-secondary">Total</div>
             </div>
-            <div className="p-2 text-center border border-black" style={{ backgroundColor: '#6bdbff' }}>
-              <div className="font-space-grotesk font-bold text-lg text-black">{summary.chartActivities}</div>
-              <div className="font-open-sans text-xs text-black/80">Charts</div>
+            <div className="p-2 text-center border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+              <div className=" font-bold text-lg text-text-primary">{summary.chartActivities}</div>
+              <div className=" text-xs text-text-secondary">Charts</div>
             </div>
           </div>
         </div>
       )}
 
       {/* Compact Filters */}
-      <div className="px-3 py-2 border-b border-black bg-white">
+      <div className="px-3 py-2 border-b border-separator-border bg-background-primary-default">
         <div className="flex items-center space-x-1">
-          <span className="font-open-sans text-xs font-medium text-black">Filter:</span>
+          <span className=" text-xs font-medium text-text-primary">Filter:</span>
           <select 
             value={filter} 
             onChange={(e) => setFilter(e.target.value)}
-            className="font-open-sans text-xs bg-white border border-black px-2 py-1"
+            className=" text-xs bg-background-primary-default border border-separator-border px-2 py-1"
           >
             <option value="all">All</option>
             <option value="charts">Charts</option>
@@ -201,7 +201,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
             <option value="events">Events</option>
             <option value="user">User</option>
           </select>
-          <span className="ml-auto font-open-sans text-xs text-black/60">
+          <span className="ml-auto text-xs text-text-tertiary">
             {filteredActivities.length} items
           </span>
         </div>
@@ -216,7 +216,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
               <div className="space-y-2">
                 {[...Array(3)].map((_, i) => (
                   <div key={i} className="flex items-center space-x-2 px-2">
-                    <div className="w-6 h-6 bg-gray-300 border border-black"></div>
+                    <div className="w-6 h-6 bg-gray-300 border border-separator-border"></div>
                     <div className="flex-1 space-y-1">
                       <div className="h-3 bg-gray-300 w-3/4"></div>
                       <div className="h-2 bg-gray-300 w-1/2"></div>
@@ -228,41 +228,41 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
           </div>
         ) : filteredActivities.length === 0 ? (
           <div className="p-4 text-center">
-            <div className="text-black">
-              <svg className="mx-auto h-8 w-8 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="text-text-primary">
+              <svg className="mx-auto h-8 w-8 text-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
-              <h4 className="mt-2 font-space-grotesk text-sm font-bold text-black">No activities</h4>
-              <p className="mt-1 font-open-sans text-xs text-black/70">No activities found for this filter.</p>
+              <h4 className="mt-2 text-sm font-bold text-text-primary">No activities</h4>
+              <p className="mt-1 text-xs text-text-secondary">No activities found for this filter.</p>
             </div>
           </div>
         ) : (
           <div className="divide-y divide-gray-200">
             {filteredActivities.slice(0, 20).map((activity, index) => (
-              <div key={activity.id} className={`px-3 py-2 hover:bg-gray-50 ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
+              <div key={activity.id} className={`px-3 py-2 hover:bg-background-secondary-hover ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
                 <div className="flex items-start space-x-2">
                   {/* Activity Icon */}
                   <div className="flex-shrink-0">
                     <div 
-                      className="w-6 h-6 flex items-center justify-center text-xs border border-black"
+                      className="w-6 h-6 flex items-center justify-center text-xs border border-separator-border"
                       style={{ backgroundColor: getActivityColor(getActivityType(activity)) }}
                     >
-                      <span className="text-black">{getActivityIcon(getActivityType(activity))}</span>
+                      <span className="text-text-primary">{getActivityIcon(getActivityType(activity))}</span>
                     </div>
                   </div>
 
                   {/* Activity Details */}
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center justify-between">
-                      <p className="font-open-sans text-xs font-medium text-black truncate">
+                      <p className=" text-xs font-medium text-text-primary truncate">
                         {activity.description}
                       </p>
-                      <p className="font-open-sans text-xs text-black/60 ml-2">
+                      <p className=" text-xs text-text-tertiary ml-2">
                         {getCreatedAt(activity) ? formatFullTimestamp(getCreatedAt(activity)) : 'No date'}
                       </p>
                     </div>
                     <div className="mt-1">
-                      <span className="inline-flex items-center px-2 py-0.5 border border-black text-xs font-open-sans font-medium bg-white text-black">
+                      <span className="inline-flex items-center px-2 py-0.5 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary">
                         {getActivityType(activity)?.replace(/_/g, ' ') || 'Unknown'}
                       </span>
                     </div>

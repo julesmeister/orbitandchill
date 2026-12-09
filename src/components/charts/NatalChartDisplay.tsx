@@ -22,8 +22,8 @@ const MatrixOfDestiny = lazy(() =>
     // Return a fallback component
     return {
       default: () => (
-        <div className="p-8 bg-white border border-red-500">
-          <p className="text-red-600">Failed to load Matrix of Destiny. Please refresh the page.</p>
+        <div className="p-8 bg-background-primary-default border border-red-500">
+          <p className="text-text-error-primary">Failed to load Matrix of Destiny. Please refresh the page.</p>
         </div>
       )
     };
@@ -32,14 +32,14 @@ const MatrixOfDestiny = lazy(() =>
 
 // Loading skeleton for Matrix of Destiny
 const MatrixLoadingSkeleton = () => (
-  <div className="p-8 bg-white">
+  <div className="p-8 bg-background-primary-default">
     <div className="animate-pulse">
-      <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
-      <div className="aspect-square bg-gray-200 rounded-lg mb-6 max-w-md mx-auto"></div>
+      <div className="h-8 bg-background-tertiary-default rounded w-1/3 mb-6"></div>
+      <div className="aspect-square bg-background-tertiary-default rounded-lg mb-6 max-w-md mx-auto"></div>
       <div className="space-y-3">
-        <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-        <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-        <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-1/2"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-2/3"></div>
       </div>
     </div>
   </div>
@@ -189,14 +189,14 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
     <div 
       id={`natal-chart-display-${Date.now()}`}
       data-chart-container
-      className="bg-white overflow-hidden"
+      className="bg-background-primary-default overflow-hidden"
     >
       {/* Header */}
       <div className="relative p-8 overflow-hidden" style={{ backgroundColor: '#ff91e9' }}>
         {/* Content */}
         <div className="relative z-10">
           <div className="flex items-center mb-4">
-            <div className="w-8 h-8 mr-3 rounded-full overflow-hidden border-2 border-black bg-white">
+            <div className="w-8 h-8 mr-3 rounded-full overflow-hidden border-2 border-separator-border bg-background-primary-default">
               <NextImage
                 src={personAvatar || user?.preferredAvatar || user?.profilePictureUrl || getAvatarByIdentifier(personName || user?.username || 'Anonymous')}
                 alt={`${personName || user?.username}'s avatar`}
@@ -205,18 +205,18 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                 className="w-full h-full object-cover"
               />
             </div>
-            <h3 className="font-space-grotesk text-2xl font-bold text-black">
+            <h3 className=" text-2xl font-bold text-text-primary">
               {chartName}
             </h3>
           </div>
 
           {birthData && (
-            <div className="bg-black text-white p-4 border border-black mb-4">
+            <div className="bg-black text-text-white p-4 border border-separator-border mb-4">
               <div className="flex items-center mb-2">
-                <svg className="w-4 h-4 mr-2 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 mr-2 text-text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
                 </svg>
-                <span className="font-open-sans text-sm font-medium">
+                <span className=" text-sm font-medium">
                   Born: {new Date(birthData.dateOfBirth).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
@@ -225,10 +225,10 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                 </span>
               </div>
               <div className="flex items-center">
-                <svg className="w-4 h-4 mr-2 text-white" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 mr-2 text-text-white" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
                 </svg>
-                <span className="font-open-sans text-sm">Location: {birthData.locationOfBirth}</span>
+                <span className=" text-sm">Location: {birthData.locationOfBirth}</span>
               </div>
             </div>
           )}
@@ -238,7 +238,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
       </div>
 
       {/* Content Display */}
-      <div className="border-t border-black">
+      <div className="border-t border-separator-border">
         <div className="p-6">
           {(() => {
             if (activeTab === 'chart') {
@@ -247,15 +247,15 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                   {/* Chart View Controls */}
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     {/* Chart System Selector */}
-                    <div className="flex border-2 border-black">
+                    <div className="flex border-2 border-separator-border">
                       {(['placidus', 'draconian', 'vedic'] as ChartSystem[]).map((system) => (
                         <button
                           key={system}
                           onClick={() => updateChartPreferences({ chartSystem: system })}
-                          className={`px-4 py-2 font-space-grotesk text-sm font-medium transition-colors border-r-2 border-black last:border-r-0 ${
+                          className={`px-4 py-2 text-sm font-medium transition-colors border-r-2 border-separator-border last:border-r-0 ${
                             (chartPreferences.chartSystem || 'placidus') === system
-                              ? 'bg-black text-white'
-                              : 'bg-white text-black hover:bg-gray-100'
+                              ? 'bg-black text-text-white'
+                              : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                           }`}
                         >
                           {system === 'placidus' ? 'Tropical' : system === 'draconian' ? 'Draconian' : 'Vedic'}
@@ -267,10 +267,10 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                       onClick={() => updateChartPreferences({
                         showCelestialPointAspects: !chartPreferences.showCelestialPointAspects
                       })}
-                      className={`flex items-center gap-2 px-4 py-2 border-2 border-black font-medium transition-colors ${
+                      className={`flex items-center gap-2 px-4 py-2 border-2 border-separator-border font-medium transition-colors ${
                         chartPreferences.showCelestialPointAspects
-                          ? 'bg-black text-white hover:bg-gray-800'
-                          : 'bg-white text-black hover:bg-gray-100'
+                          ? 'bg-black text-text-white hover:bg-gray-800'
+                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                     >
                       <svg
@@ -321,7 +321,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                           className="w-full h-full"
                         />
                       ) : (
-                        <div className="flex items-center justify-center h-96 text-gray-500">
+                        <div className="flex items-center justify-center h-96 text-text-tertiary">
                           <p>Chart data not available</p>
                         </div>
                       )}
@@ -334,13 +334,13 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                 // Interpretation View with Section Controls
                 <div>
                   <Suspense fallback={
-                    <div className="p-8 bg-white">
+                    <div className="p-8 bg-background-primary-default">
                       <div className="animate-pulse">
-                        <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
+                        <div className="h-8 bg-background-tertiary-default rounded w-1/3 mb-6"></div>
                         <div className="space-y-4">
-                          <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                          <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                          <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-1/2"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-2/3"></div>
                         </div>
                       </div>
                     </div>
@@ -371,7 +371,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                     </ComponentErrorBoundary>
                   ) : (
                     <div className="p-8 text-center">
-                      <p className="text-gray-600">Birth data is required for Matrix of Destiny calculation.</p>
+                      <p className="text-text-secondary">Birth data is required for Matrix of Destiny calculation.</p>
                     </div>
                   )}
                 </div>
@@ -391,12 +391,12 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
         </div>
 
         {/* Chart Info */}
-        <div className="px-6 py-4 border-t border-black" style={{ backgroundColor: '#f2e356' }}>
-          <div className="flex items-center text-sm text-black">
+        <div className="px-6 py-4 border-t border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+          <div className="flex items-center text-sm text-text-primary">
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
-            <span className="font-open-sans">Generated using astronomy-engine for professional-grade accuracy (±1 arcminute)</span>
+            <span className="">Generated using astronomy-engine for professional-grade accuracy (±1 arcminute)</span>
           </div>
         </div>
       </div>

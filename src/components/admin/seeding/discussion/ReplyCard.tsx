@@ -78,11 +78,11 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
   };
 
   return (
-    <div className="bg-white p-4 rounded border border-blue-200 relative group hover:border-blue-300 transition-colors duration-200">
+    <div className="bg-background-primary-default p-4 rounded border border-accent-200 relative group hover:border-blue-300 transition-colors duration-200">
       {/* Delete Button */}
       <button
         onClick={() => onDeleteReply(index, reply.id)}
-        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-red-50 hover:bg-red-100 text-red-600 hover:text-red-700 border border-red-200 hover:border-red-300 px-2 py-1 text-xs font-medium flex items-center gap-1 transition-all duration-200 hover:shadow-sm"
+        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-background-tertiary-error hover:bg-red-100 text-text-error-primary hover:text-red-700 border border-border-error-default hover:border-red-300 px-2 py-1 text-xs font-medium flex items-center gap-1 transition-all duration-200 hover:shadow-sm"
         title="Delete this reply"
       >
         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -97,19 +97,19 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
           <img 
             src={reply.avatar || reply.authorAvatar} 
             alt={`${reply.authorName}'s avatar`}
-            className="w-8 h-8 rounded-full object-cover border border-gray-200"
+            className="w-8 h-8 rounded-full object-cover border border-separator-border"
             onError={(e) => {
               e.currentTarget.style.display = 'none';
               e.currentTarget.nextElementSibling?.classList.remove('hidden');
             }}
           />
         ) : null}
-        <div className={`w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center text-blue-600 font-semibold text-sm ${(reply.avatar || reply.authorAvatar) ? 'hidden' : ''}`}>
+        <div className={`w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center text-accent-600 font-semibold text-sm ${(reply.avatar || reply.authorAvatar) ? 'hidden' : ''}`}>
           {reply.authorName ? reply.authorName.charAt(0) : 'A'}
         </div>
         
         <div className="flex-1">
-          <div className="font-semibold text-blue-800 mb-1 text-sm">{reply.authorName}</div>
+          <div className="font-semibold text-accent-800 mb-1 text-sm">{reply.authorName}</div>
           
           {isEditing ? (
             // Editing mode
@@ -117,7 +117,7 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
               <div
                 contentEditable
                 suppressContentEditableWarning={true}
-                className="text-gray-700 text-sm leading-relaxed outline-none focus:outline-none bg-transparent min-h-[1.25rem] whitespace-pre-wrap"
+                className="text-text-secondary text-sm leading-relaxed outline-none focus:outline-none bg-transparent min-h-[1.25rem] whitespace-pre-wrap"
                 style={{ 
                   lineHeight: '1.5',
                   fontFamily: 'inherit'
@@ -153,14 +153,14 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
                   }
                 }}
               />
-              <div className="text-xs text-gray-400 mt-1 opacity-75">
+              <div className="text-xs text-text-tertiary mt-1 opacity-75">
                 Ctrl+Enter to save, Esc to cancel, or click outside to auto-save
               </div>
             </div>
           ) : (
             // Display mode
             <div 
-              className="text-gray-700 text-sm leading-relaxed cursor-pointer hover:bg-gray-50 rounded px-1 py-0.5 transition-colors"
+              className="text-text-secondary text-sm leading-relaxed cursor-pointer hover:bg-background-secondary-hover rounded px-1 py-0.5 transition-colors"
               onClick={() => onStartEdit(index, replyIdx, reply.content)}
               title="Click to edit this reply"
             >
@@ -168,14 +168,14 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
             </div>
           )}
           
-          <div className="flex items-center gap-4 mt-2 text-xs text-gray-500">
+          <div className="flex items-center gap-4 mt-2 text-xs text-text-tertiary">
             <span>↑ {reply.upvotes || 0}</span>
             <span>↓ {reply.downvotes || 0}</span>
             {reply.addingValue && <span className="italic">• {reply.addingValue}</span>}
             {isExistingReply ? (
-              <span className="text-blue-600">• From Database • {formatTimestamp(reply.timestamp || reply.createdAt)}</span>
+              <span className="text-accent-600">• From Database • {formatTimestamp(reply.timestamp || reply.createdAt)}</span>
             ) : (
-              <span className="text-green-600">• AI Generated</span>
+              <span className="text-state-success-text">• AI Generated</span>
             )}
           </div>
           

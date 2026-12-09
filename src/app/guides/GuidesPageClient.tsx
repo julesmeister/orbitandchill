@@ -262,10 +262,10 @@ export default function GuidesPageClient() {
 
   const getLevelColor = (level: string) => {
     switch (level) {
-      case 'beginner': return 'text-black border border-black';
-      case 'intermediate': return 'text-black border border-black';
-      case 'advanced': return 'text-black border border-black';
-      default: return 'text-black border border-black';
+      case 'beginner': return 'text-text-primary border border-separator-border';
+      case 'intermediate': return 'text-text-primary border border-separator-border';
+      case 'advanced': return 'text-text-primary border border-separator-border';
+      default: return 'text-text-primary border border-separator-border';
     }
   };
 
@@ -289,35 +289,35 @@ export default function GuidesPageClient() {
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
         {/* Hero Section */}
         <section className="px-6 md:px-12 lg:px-20 py-8 md:py-10 lg:py-20">
             <div className="flex flex-col lg:flex-row items-center gap-8 lg:gap-16">
               {/* Left content */}
               <div className="flex-1 text-left">
                 <div className="mb-2 md:mb-3 lg:mb-4">
-                  <span className="inline-block px-4 py-2 bg-blue-50 text-blue-700 text-sm font-semibold rounded-full">
+                  <span className="inline-block px-4 py-2 bg-accent-50 text-accent-700 text-sm font-semibold rounded-full">
                     Learning Resources
                   </span>
                 </div>
-                <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-gray-900 mb-3 md:mb-4 lg:mb-6 leading-tight font-space-grotesk">
+                <h1 className="text-3xl md:text-4xl lg:text-6xl font-bold text-text-primary mb-3 md:mb-4 lg:mb-6 leading-tight">
                   Master Astrology with
                   <span className="block text-transparent bg-clip-text bg-gradient-to-r from-blue-600 to-purple-600 mt-1 lg:mt-2">
                     Expert Guides
                   </span>
                 </h1>
-                <p className="text-base md:text-lg lg:text-xl text-gray-600 leading-relaxed max-w-2xl">
+                <p className="text-base md:text-lg lg:text-xl text-text-secondary leading-relaxed max-w-2xl">
                   From natal chart basics to advanced techniques, explore our comprehensive collection of astrology guides designed for every level of expertise.
                 </p>
               </div>
 
               {/* Right content - Tarot Learning Card */}
               <div className="flex-shrink-0 w-full lg:w-96">
-                <div className="bg-gradient-to-br from-purple-600 to-indigo-800 rounded-2xl p-8 text-white relative overflow-hidden border border-black shadow-lg">
+                <div className="bg-gradient-to-br from-purple-600 to-indigo-800 rounded-2xl p-8 text-text-white relative overflow-hidden border border-separator-border shadow-lg">
                   {/* Background pattern */}
                   <div className="absolute inset-0 opacity-10">
-                    <div className="absolute top-0 right-0 w-32 h-32 bg-white rounded-full blur-2xl"></div>
-                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-white rounded-full blur-xl"></div>
+                    <div className="absolute top-0 right-0 w-32 h-32 bg-background-primary-default rounded-full blur-2xl"></div>
+                    <div className="absolute bottom-0 left-0 w-24 h-24 bg-background-primary-default rounded-full blur-xl"></div>
                   </div>
                   
                   <div className="relative z-10">
@@ -326,14 +326,14 @@ export default function GuidesPageClient() {
                         🔮
                       </div>
                       <div className="flex items-center gap-2">
-                        <span className="px-3 py-1 bg-yellow-400 text-black text-xs font-bold rounded-full">
+                        <span className="px-3 py-1 bg-yellow-400 text-text-primary text-xs font-bold rounded-full">
                           PREMIUM
                         </span>
                         <span className="text-purple-200 text-sm">New Feature</span>
                       </div>
                     </div>
                     
-                    <h3 className="text-2xl font-bold mb-3 font-space-grotesk">
+                    <h3 className="text-2xl font-bold mb-3">
                       Tarot Learning Game
                     </h3>
                     
@@ -358,7 +358,7 @@ export default function GuidesPageClient() {
                     
                     <Link
                       href="/guides/tarot-learning"
-                      className="inline-flex items-center gap-3 bg-white text-purple-700 px-6 py-3 rounded-xl font-semibold hover:bg-purple-50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 w-full justify-center"
+                      className="inline-flex items-center gap-3 bg-background-primary-default text-purple-700 px-6 py-3 rounded-xl font-semibold hover:bg-purple-50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300 w-full justify-center"
                     >
                       <span>Start Learning Tarot</span>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -375,7 +375,7 @@ export default function GuidesPageClient() {
         <section className="px-6 md:px-12 lg:px-20 py-8">
             <div className="flex flex-col lg:flex-row gap-4 items-end">
               <div className="relative flex-1">
-                <svg className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>
                 <input
@@ -383,7 +383,7 @@ export default function GuidesPageClient() {
                   placeholder="Search guides, topics, or concepts..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 text-black placeholder-black/50 focus:outline-none border-b-2 border-black bg-transparent font-open-sans text-lg"
+                  className="w-full pl-12 pr-4 py-4 text-text-primary placeholder-black/50 focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
                 />
               </div>
               
@@ -409,22 +409,22 @@ export default function GuidesPageClient() {
         {selectedCategory === 'All Guides' && selectedLevel === 'All Levels' && !searchQuery && (
           <section aria-labelledby="featured-guides-heading" className="px-6 md:px-12 lg:px-20 py-12">
               <div className="flex items-center justify-between mb-8">
-                <h2 id="featured-guides-heading" className="text-3xl font-bold text-gray-900 font-space-grotesk">Featured Guides</h2>
-                <div className="flex items-center gap-2 text-sm text-gray-500">
+                <h2 id="featured-guides-heading" className="text-3xl font-bold text-text-primary">Featured Guides</h2>
+                <div className="flex items-center gap-2 text-sm text-text-tertiary">
                   <svg className="w-5 h-5 text-yellow-500" fill="currentColor" viewBox="0 0 20 20">
                     <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                   </svg>
                   <span>Editor's Choice</span>
                 </div>
               </div>
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white rounded-2xl overflow-hidden border border-black">
+              <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-background-primary-default rounded-2xl overflow-hidden border border-separator-border">
                 {featuredGuides.slice(0, 4).map((guide, index) => (
                   <div
                     key={guide.id}
                     className={`group p-10 transition-all duration-300 relative
-                      ${index === 0 ? 'border-b lg:border-b lg:border-r border-black hover:brightness-110' : ''}
-                      ${index === 1 ? 'border-b lg:border-b lg:border-r-0 border-black hover:brightness-110' : ''}
-                      ${index === 2 ? 'border-b-0 lg:border-r border-black hover:brightness-110' : ''}
+                      ${index === 0 ? 'border-b lg:border-b lg:border-r border-separator-border hover:brightness-110' : ''}
+                      ${index === 1 ? 'border-b lg:border-b lg:border-r-0 border-separator-border hover:brightness-110' : ''}
+                      ${index === 2 ? 'border-b-0 lg:border-r border-separator-border hover:brightness-110' : ''}
                       ${index === 3 ? 'hover:brightness-110' : ''}
                     `}
                     style={{
@@ -449,7 +449,7 @@ export default function GuidesPageClient() {
                       >
                         {getLevelIcon(guide.level)} {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
                       </span>
-                      <div className={`flex items-center gap-2 text-sm ${index === 1 ? 'text-black/70' : 'text-black/70'}`}>
+                      <div className={`flex items-center gap-2 text-sm ${index === 1 ? 'text-text-secondary' : 'text-text-secondary'}`}>
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -457,24 +457,24 @@ export default function GuidesPageClient() {
                       </div>
                     </div>
 
-                    <h3 className={`text-2xl font-bold mb-4 transition-colors font-space-grotesk ${index === 1 ? 'text-black hover:text-gray-800' : 'text-black hover:text-gray-800'}`}>
+                    <h3 className={`text-2xl font-bold mb-4 transition-colors ${index === 1 ? 'text-text-primary hover:text-text-primary' : 'text-text-primary hover:text-text-primary'}`}>
                       <Link href={`/guides/${guide.id}`}>
                         {guide.title}
                       </Link>
                     </h3>
 
-                    <p className={`mb-6 leading-relaxed line-clamp-3 ${index === 1 ? 'text-black/80' : 'text-black/80'}`}>
+                    <p className={`mb-6 leading-relaxed line-clamp-3 ${index === 1 ? 'text-text-secondary' : 'text-text-secondary'}`}>
                       {guide.description}
                     </p>
 
                     <div className="flex flex-wrap gap-2 mb-8">
                       {guide.topics.slice(0, 4).map(topic => (
-                        <span key={topic} className={`px-3 py-1 text-xs font-medium rounded-lg ${index === 1 ? 'bg-black/10 text-black' : 'bg-black/10 text-black'}`}>
+                        <span key={topic} className={`px-3 py-1 text-xs font-medium rounded-lg ${index === 1 ? 'bg-black/10 text-text-primary' : 'bg-black/10 text-text-primary'}`}>
                           {topic}
                         </span>
                       ))}
                       {guide.topics.length > 4 && (
-                        <span className={`px-3 py-1 text-xs font-medium rounded-lg ${index === 1 ? 'bg-black/5 text-black/60' : 'bg-black/5 text-black/60'}`}>
+                        <span className={`px-3 py-1 text-xs font-medium rounded-lg ${index === 1 ? 'bg-black/5 text-text-tertiary' : 'bg-black/5 text-text-tertiary'}`}>
                           +{guide.topics.length - 4} more
                         </span>
                       )}
@@ -482,7 +482,7 @@ export default function GuidesPageClient() {
 
                     <Link
                       href={`/guides/${guide.id}`}
-                      className={`inline-flex items-center gap-2 font-semibold hover:gap-3 transition-all duration-300 ${index === 1 ? 'text-black hover:text-gray-800' : 'text-black hover:text-gray-800'}`}
+                      className={`inline-flex items-center gap-2 font-semibold hover:gap-3 transition-all duration-300 ${index === 1 ? 'text-text-primary hover:text-text-primary' : 'text-text-primary hover:text-text-primary'}`}
                     >
                       <span>Start Learning</span>
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -497,7 +497,7 @@ export default function GuidesPageClient() {
 
         {/* All Guides */}
         <section aria-labelledby="all-guides-heading" className="px-6 md:px-12 lg:px-20 py-12">
-            <h2 id="all-guides-heading" className="text-3xl font-bold text-gray-900 mb-8 font-space-grotesk">
+            <h2 id="all-guides-heading" className="text-3xl font-bold text-text-primary mb-8">
               {selectedCategory === 'All Guides' && selectedLevel === 'All Levels' && !searchQuery
                 ? 'All Guides'
                 : `${filteredGuides.length} Guide${filteredGuides.length !== 1 ? 's' : ''} Found`
@@ -505,21 +505,21 @@ export default function GuidesPageClient() {
             </h2>
 
             {filteredGuides.length === 0 ? (
-              <div className="bg-white rounded-2xl shadow-sm border border-gray-100 p-16 text-center">
-                <div className="w-20 h-20 bg-gray-100 rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <div className="bg-background-primary-default rounded-2xl shadow-sm border border-gray-100 p-16 text-center">
+                <div className="w-20 h-20 bg-background-secondary-default rounded-2xl flex items-center justify-center mx-auto mb-6">
+                  <svg className="w-10 h-10 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
                   </svg>
                 </div>
-                <h3 className="text-xl font-semibold text-gray-900 mb-2 font-space-grotesk">No guides found</h3>
-                <p className="text-gray-500 mb-6">Try adjusting your search or filter criteria.</p>
+                <h3 className="text-xl font-semibold text-text-primary mb-2">No guides found</h3>
+                <p className="text-text-tertiary mb-6">Try adjusting your search or filter criteria.</p>
                 <button
                   onClick={() => {
                     setSearchQuery('');
                     setSelectedCategory('All Guides');
                     setSelectedLevel('All Levels');
                   }}
-                  className="inline-flex items-center gap-2 px-6 py-3 bg-gray-100 text-gray-700 rounded-xl font-medium hover:bg-gray-200 transition-colors"
+                  className="inline-flex items-center gap-2 px-6 py-3 bg-background-secondary-default text-text-secondary rounded-xl font-medium hover:bg-background-tertiary-hover transition-colors"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
@@ -528,7 +528,7 @@ export default function GuidesPageClient() {
                 </button>
               </div>
             ) : (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 bg-white rounded-2xl overflow-hidden border border-black">
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 bg-background-primary-default rounded-2xl overflow-hidden border border-separator-border">
                 {filteredGuides.map((guide, index) => {
                   const totalItems = filteredGuides.length;
                   const itemsInLastRow = totalItems % 3 === 0 ? 3 : totalItems % 3;
@@ -540,11 +540,11 @@ export default function GuidesPageClient() {
                   return (
                     <div
                       key={guide.id}
-                      className={`group p-8 hover:bg-gray-50 transition-all duration-300 relative
+                      className={`group p-8 hover:bg-background-secondary-hover transition-all duration-300 relative
                         ${!isInLastRow ? 'border-b' : ''} 
                         ${!isLastColumn ? 'lg:border-r' : ''} 
                         ${!isLastInMdGrid ? 'md:border-r lg:border-r' : 'md:border-r-0 lg:border-r'}
-                        border-black
+                        border-separator-border
                       `}
                     >
                       {/* Hover accent */}
@@ -557,7 +557,7 @@ export default function GuidesPageClient() {
                         >
                           {getLevelIcon(guide.level)} {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
                         </span>
-                        <div className="flex items-center gap-2 text-gray-500 text-sm">
+                        <div className="flex items-center gap-2 text-text-tertiary text-sm">
                           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
                           </svg>
@@ -565,28 +565,28 @@ export default function GuidesPageClient() {
                         </div>
                       </div>
 
-                      <span className="inline-block px-3 py-1 bg-gray-50 text-gray-600 text-xs font-medium rounded-lg mb-3">
+                      <span className="inline-block px-3 py-1 bg-background-secondary-default text-text-secondary text-xs font-medium rounded-lg mb-3">
                         {guide.category}
                       </span>
 
-                      <h3 className="text-lg font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors line-clamp-2 font-space-grotesk">
+                      <h3 className="text-lg font-bold text-text-primary mb-3 group-hover:text-accent-600 transition-colors line-clamp-2">
                         <Link href={`/guides/${guide.id}`}>
                           {guide.title}
                         </Link>
                       </h3>
 
-                      <p className="text-gray-600 text-sm mb-4 line-clamp-3 leading-relaxed">
+                      <p className="text-text-secondary text-sm mb-4 line-clamp-3 leading-relaxed">
                         {guide.description}
                       </p>
 
                       <div className="flex flex-wrap gap-2 mb-5">
                         {guide.topics.slice(0, 3).map(topic => (
-                          <span key={topic} className="px-2 py-1 bg-black text-white text-xs font-medium border border-black">
+                          <span key={topic} className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border">
                             {topic}
                           </span>
                         ))}
                         {guide.topics.length > 3 && (
-                          <span className="px-2 py-1 bg-white text-black text-xs font-medium border border-black">
+                          <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
                             +{guide.topics.length - 3}
                           </span>
                         )}
@@ -594,7 +594,7 @@ export default function GuidesPageClient() {
 
                       <Link
                         href={`/guides/${guide.id}`}
-                        className="inline-flex items-center gap-2 text-black font-semibold text-sm hover:gap-3 hover:text-gray-700 transition-all duration-300"
+                        className="inline-flex items-center gap-2 text-text-primary font-semibold text-sm hover:gap-3 hover:text-text-primary transition-all duration-300"
                       >
                         <span>Read Guide</span>
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -610,20 +610,20 @@ export default function GuidesPageClient() {
 
         {/* Learning Path Suggestion */}
         <section aria-labelledby="learning-path-heading" className="px-6 md:px-12 lg:px-20 py-12">
-            <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-12 text-white relative overflow-hidden">
+            <div className="bg-gradient-to-br from-blue-600 to-purple-600 rounded-2xl p-12 text-text-white relative overflow-hidden">
               {/* Background Pattern */}
               <div className="absolute inset-0 opacity-10">
-                <div className="absolute top-0 left-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
-                <div className="absolute bottom-0 right-0 w-96 h-96 bg-white rounded-full blur-3xl"></div>
+                <div className="absolute top-0 left-0 w-96 h-96 bg-background-primary-default rounded-full blur-3xl"></div>
+                <div className="absolute bottom-0 right-0 w-96 h-96 bg-background-primary-default rounded-full blur-3xl"></div>
               </div>
 
               <div className="relative z-10 text-center max-w-3xl mx-auto">
                 <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-2xl flex items-center justify-center mx-auto mb-6">
-                  <svg className="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-10 h-10 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
                   </svg>
                 </div>
-                <h3 id="learning-path-heading" className="text-3xl font-bold mb-4 font-space-grotesk">Ready to Begin Your Journey?</h3>
+                <h3 id="learning-path-heading" className="text-3xl font-bold mb-4">Ready to Begin Your Journey?</h3>
                 <p className="text-xl text-blue-100 mb-8 leading-relaxed">
                   Start with our beginner-friendly guides and build your knowledge step by step.
                   We recommend starting with your natal chart basics and then exploring specific areas of interest.
@@ -631,7 +631,7 @@ export default function GuidesPageClient() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link
                     href="/guides/natal-chart"
-                    className="inline-flex items-center gap-3 bg-white text-blue-600 px-8 py-4 rounded-xl font-semibold hover:bg-blue-50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
+                    className="inline-flex items-center gap-3 bg-background-primary-default text-accent-600 px-8 py-4 rounded-xl font-semibold hover:bg-accent-50 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-300"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
@@ -640,7 +640,7 @@ export default function GuidesPageClient() {
                   </Link>
                   <Link
                     href="/"
-                    className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/20 hover:border-white/50 transition-all duration-300"
+                    className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm border-2 border-white/30 text-text-white px-8 py-4 rounded-xl font-semibold hover:bg-white/20 hover:border-white/50 transition-all duration-300"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />

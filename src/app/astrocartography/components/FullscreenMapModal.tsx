@@ -44,7 +44,7 @@ export default function FullscreenMapModal({
   const planets = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
 
   return (
-    <div className="fixed inset-0 z-50 bg-white">
+    <div className="fixed inset-0 z-50 bg-background-primary-default">
       <div className="relative w-full h-full">
         <WorldMap
           onCountryClick={onCountryClick}
@@ -62,7 +62,7 @@ export default function FullscreenMapModal({
         {/* Exit fullscreen button */}
         <button
           onClick={onToggleFullscreen}
-          className="absolute top-4 right-4 bg-white/90 hover:bg-white text-slate-700 p-3 rounded-full shadow-lg transition-all duration-200"
+          className="absolute top-4 right-4 bg-white/90 hover:bg-background-primary-hover text-text-secondary p-3 rounded-full shadow-lg transition-all duration-200"
         >
           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -76,8 +76,8 @@ export default function FullscreenMapModal({
               <button
                 onClick={onToggleParans}
                 className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showParans
-                  ? 'bg-purple-500 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-purple-500 text-text-white shadow-sm'
+                  : 'text-text-secondary hover:bg-slate-100'
                   }`}
               >
                 <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -90,8 +90,8 @@ export default function FullscreenMapModal({
               <button
                 onClick={onToggleReferencePoints}
                 className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showReferencePoints
-                  ? 'bg-emerald-500 text-white shadow-sm'
-                  : 'text-slate-600 hover:bg-slate-100'
+                  ? 'bg-emerald-500 text-text-white shadow-sm'
+                  : 'text-text-secondary hover:bg-slate-100'
                   }`}
               >
                 <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -111,8 +111,8 @@ export default function FullscreenMapModal({
                   key={planetName}
                   onClick={() => onTogglePlanet(planetName)}
                   className={`flex items-center gap-1 px-2 py-1 rounded-full text-xs font-medium transition-colors ${visiblePlanets.includes(planetName)
-                    ? 'bg-blue-100 text-blue-800'
-                    : 'bg-gray-100 text-gray-600 hover:bg-gray-200'
+                    ? 'bg-accent-100 text-accent-800'
+                    : 'bg-background-secondary-default text-text-secondary hover:bg-background-tertiary-hover'
                     }`}
                 >
                   <span
@@ -129,10 +129,10 @@ export default function FullscreenMapModal({
         {/* Loading overlay for fullscreen */}
         {isCalculating && (
           <div className="absolute inset-0 bg-white/90 flex items-center justify-center">
-            <div className="bg-white rounded-lg p-6 shadow-xl">
+            <div className="bg-background-primary-default rounded-lg p-6 shadow-xl">
               <div className="flex items-center space-x-3">
                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                <span className="text-slate-700">Calculating planetary lines...</span>
+                <span className="text-text-secondary">Calculating planetary lines...</span>
               </div>
             </div>
           </div>

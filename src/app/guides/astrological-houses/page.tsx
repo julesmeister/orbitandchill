@@ -95,20 +95,20 @@ export default function AstrologicalHousesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The House Wheel: A Natural Progression</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The House Wheel: A Natural Progression</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 1-4: Personal Foundation</h4>
-                  <p className="text-black text-sm">Your identity, values, communication, and roots form the foundation of who you are.</p>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 1-4: Personal Foundation</h4>
+                  <p className="text-text-primary text-sm">Your identity, values, communication, and roots form the foundation of who you are.</p>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 5-8: Social Expression</h4>
-                  <p className="text-black text-sm">Creative expression, relationships, and shared resources expand your world.</p>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 5-8: Social Expression</h4>
+                  <p className="text-text-primary text-sm">Creative expression, relationships, and shared resources expand your world.</p>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 9-12: Universal Connection</h4>
-                  <p className="text-black text-sm">Higher learning, purpose, and spiritual transcendence complete the journey.</p>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 9-12: Universal Connection</h4>
+                  <p className="text-text-primary text-sm">Higher learning, purpose, and spiritual transcendence complete the journey.</p>
                 </div>
               </div>
             </div>
@@ -133,7 +133,7 @@ export default function AstrologicalHousesGuidePage() {
       case 1: // Personal Houses (1-4)
         return (
           <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌅"
                 title="1st House"
@@ -146,7 +146,7 @@ export default function AstrologicalHousesGuidePage() {
                   "What energy do I project?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -165,7 +165,7 @@ export default function AstrologicalHousesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🗣️"
                 title="3rd House"
@@ -178,7 +178,7 @@ export default function AstrologicalHousesGuidePage() {
                   "What is my relationship with siblings?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -201,7 +201,7 @@ export default function AstrologicalHousesGuidePage() {
               title="The Personal Foundation"
               description="How the first four houses create your core identity and life foundation"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The first four houses form the foundation of your personality and life approach. They represent your core self (1st), what you value (2nd), how you communicate (3rd), and where you come from (4th).
                 </p>
@@ -216,7 +216,7 @@ export default function AstrologicalHousesGuidePage() {
       case 2: // Social Houses (5-8)
         return (
           <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎨"
                 title="5th House"
@@ -229,7 +229,7 @@ export default function AstrologicalHousesGuidePage() {
                   "How do I relate to children?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -248,7 +248,7 @@ export default function AstrologicalHousesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="💕"
                 title="7th House"
@@ -261,7 +261,7 @@ export default function AstrologicalHousesGuidePage() {
                   "How do I compromise?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -284,7 +284,7 @@ export default function AstrologicalHousesGuidePage() {
               title="The Social Expansion"
               description="How houses 5-8 expand your world through relationships and creative expression"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Houses 5-8 represent your expansion into the social world. After establishing your foundation (houses 1-4), you begin to express yourself creatively (5th), serve others (6th), form partnerships (7th), and transform through deep connections (8th).
                 </p>
@@ -299,7 +299,7 @@ export default function AstrologicalHousesGuidePage() {
       case 3: // Universal Houses (9-12)
         return (
           <div className="space-y-8">
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌍"
                 title="9th House"
@@ -312,7 +312,7 @@ export default function AstrologicalHousesGuidePage() {
                   "How do I expand my horizons?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -331,7 +331,7 @@ export default function AstrologicalHousesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🤝"
                 title="11th House"
@@ -344,7 +344,7 @@ export default function AstrologicalHousesGuidePage() {
                   "What causes do I support?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -367,7 +367,7 @@ export default function AstrologicalHousesGuidePage() {
               title="The Universal Connection"
               description="How houses 9-12 connect you to the greater cosmos and collective consciousness"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The final four houses represent your connection to the universal and transcendent. After personal development (1-4) and social expansion (5-8), you seek higher meaning (9th), public recognition (10th), community connection (11th), and spiritual transcendence (12th).
                 </p>
@@ -409,43 +409,43 @@ export default function AstrologicalHousesGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">House Emphasis Patterns</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">House Emphasis Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Angular Houses (1, 4, 7, 10)</h4>
-                  <p className="text-black text-sm mb-2">Action-oriented, cardinal energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Angular Houses (1, 4, 7, 10)</h4>
+                  <p className="text-text-primary text-sm mb-2">Action-oriented, cardinal energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Natural leaders and initiators</li>
                     <li>• Focus on major life areas</li>
                     <li>• Strong sense of purpose</li>
                     <li>• Prominent in their fields</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Succedent Houses (2, 5, 8, 11)</h4>
-                  <p className="text-black text-sm mb-2">Resource-building, fixed energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Succedent Houses (2, 5, 8, 11)</h4>
+                  <p className="text-text-primary text-sm mb-2">Resource-building, fixed energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Value stability and security</li>
                     <li>• Focus on building and maintaining</li>
                     <li>• Strong determination</li>
                     <li>• Practical approach to life</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Cadent Houses (3, 6, 9, 12)</h4>
-                  <p className="text-black text-sm mb-2">Learning-oriented, mutable energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Cadent Houses (3, 6, 9, 12)</h4>
+                  <p className="text-text-primary text-sm mb-2">Learning-oriented, mutable energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Natural teachers and communicators</li>
                     <li>• Focus on learning and adapting</li>
                     <li>• Flexible and versatile</li>
                     <li>• Bridge different worlds</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Stelliums (3+ planets in one house)</h4>
-                  <p className="text-black text-sm mb-2">Concentrated life focus</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Stelliums (3+ planets in one house)</h4>
+                  <p className="text-text-primary text-sm mb-2">Concentrated life focus</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Intense focus on that life area</li>
                     <li>• Major life theme</li>
                     <li>• Potential for mastery</li>

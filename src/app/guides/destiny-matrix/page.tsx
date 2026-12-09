@@ -95,21 +95,21 @@ export default function DestinyMatrixGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The 22 Archetypal Energies</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The 22 Archetypal Energies</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Based on Major Arcana</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Based on Major Arcana</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Each number 1-22 corresponds to a Major Arcana card</li>
                     <li>• Numbers represent archetypal life energies</li>
                     <li>• Your birth date activates specific energies</li>
                     <li>• Creates unique soul blueprint</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Sacred Geometry</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Sacred Geometry</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Matrix forms octagonal sacred pattern</li>
                     <li>• Eight points represent life areas</li>
                     <li>• Center holds soul essence</li>
@@ -137,7 +137,7 @@ export default function DestinyMatrixGuidePage() {
               title="Your Birth Date as Sacred Code"
               description="How your birth date reveals your soul's blueprint"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   In the Destiny Matrix system, your birth date is not random but a sacred code chosen by your soul. Each number in your date of birth - day, month, and year - carries specific archetypal energy that shapes your life path, personality, and spiritual journey.
                 </p>
@@ -175,7 +175,7 @@ export default function DestinyMatrixGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎯"
                 title="Center Point"
@@ -188,7 +188,7 @@ export default function DestinyMatrixGuidePage() {
                   "How can I stay centered in my truth?"
                 ]}
                 backgroundColor="#f2e356"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -207,12 +207,12 @@ export default function DestinyMatrixGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Calculating Your Numbers</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Calculating Your Numbers</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Basic Calculation</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Basic Calculation</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Day:</strong> If born on 23rd = 2+3 = 5</li>
                     <li>• <strong>Month:</strong> November (11) = 11</li>
                     <li>• <strong>Year:</strong> 1990 = 1+9+9+0 = 19</li>
@@ -220,9 +220,9 @@ export default function DestinyMatrixGuidePage() {
                     <li>• Numbers &gt;22 reduce again</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Matrix Placement</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Matrix Placement</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Day number → Point 1 (Purpose)</li>
                     <li>• Month number → Point 2 (Talents)</li>
                     <li>• Year number → Point 3 (Karma)</li>
@@ -237,7 +237,7 @@ export default function DestinyMatrixGuidePage() {
               title="Understanding Your Numbers"
               description="How to interpret the energies in your matrix"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Each number in your Destiny Matrix corresponds to a Major Arcana card and its archetypal energy. For example, if you have 5 in your Purpose position, you carry The Hierophant energy - teaching, tradition, and spiritual guidance are central to your life mission.
                 </p>
@@ -259,33 +259,33 @@ export default function DestinyMatrixGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Three Sacred Triangles</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Three Sacred Triangles</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Spirit Triangle</h4>
-                  <p className="text-black text-sm mb-2">Points 1, 2, 8</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Spirit Triangle</h4>
+                  <p className="text-text-primary text-sm mb-2">Points 1, 2, 8</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Your spiritual mission</li>
                     <li>• How talents serve purpose</li>
                     <li>• Impact on collective</li>
                     <li>• Higher calling activation</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Matter Triangle</h4>
-                  <p className="text-black text-sm mb-2">Points 4, 5, 6</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Matter Triangle</h4>
+                  <p className="text-text-primary text-sm mb-2">Points 4, 5, 6</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Material world mastery</li>
                     <li>• Shadow integration</li>
                     <li>• Resource management</li>
                     <li>• Earthly success patterns</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Soul Triangle</h4>
-                  <p className="text-black text-sm mb-2">Points 3, 7, Center</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Soul Triangle</h4>
+                  <p className="text-text-primary text-sm mb-2">Points 3, 7, Center</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Karmic healing work</li>
                     <li>• Relationship patterns</li>
                     <li>• Soul essence expression</li>
@@ -309,33 +309,33 @@ export default function DestinyMatrixGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Life Cycles in the Matrix</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Life Cycles in the Matrix</h3>
               <div className="space-y-4">
-                <p className="text-black text-sm mb-4">Your Destiny Matrix reveals three major life cycles:</p>
+                <p className="text-text-primary text-sm mb-4">Your Destiny Matrix reveals three major life cycles:</p>
                 <div className="grid md:grid-cols-3 gap-6">
-                  <div className="bg-white border border-black p-4">
-                    <h4 className="font-space-grotesk font-bold text-black mb-2">First Cycle (0-30)</h4>
-                    <p className="text-black text-sm">Formation Period</p>
-                    <ul className="text-black text-sm space-y-1 mt-2">
+                  <div className="bg-background-primary-default border border-separator-border p-4">
+                    <h4 className=" font-bold text-text-primary mb-2">First Cycle (0-30)</h4>
+                    <p className="text-text-primary text-sm">Formation Period</p>
+                    <ul className="text-text-primary text-sm space-y-1 mt-2">
                       <li>• Discovering talents</li>
                       <li>• Early karmic lessons</li>
                       <li>• Building foundation</li>
                     </ul>
                   </div>
-                  <div className="bg-white border border-black p-4">
-                    <h4 className="font-space-grotesk font-bold text-black mb-2">Second Cycle (30-60)</h4>
-                    <p className="text-black text-sm">Manifestation Period</p>
-                    <ul className="text-black text-sm space-y-1 mt-2">
+                  <div className="bg-background-primary-default border border-separator-border p-4">
+                    <h4 className=" font-bold text-text-primary mb-2">Second Cycle (30-60)</h4>
+                    <p className="text-text-primary text-sm">Manifestation Period</p>
+                    <ul className="text-text-primary text-sm space-y-1 mt-2">
                       <li>• Living your purpose</li>
                       <li>• Shadow integration</li>
                       <li>• Creating legacy</li>
                     </ul>
                   </div>
-                  <div className="bg-white border border-black p-4">
-                    <h4 className="font-space-grotesk font-bold text-black mb-2">Third Cycle (60+)</h4>
-                    <p className="text-black text-sm">Wisdom Period</p>
-                    <ul className="text-black text-sm space-y-1 mt-2">
+                  <div className="bg-background-primary-default border border-separator-border p-4">
+                    <h4 className=" font-bold text-text-primary mb-2">Third Cycle (60+)</h4>
+                    <p className="text-text-primary text-sm">Wisdom Period</p>
+                    <ul className="text-text-primary text-sm space-y-1 mt-2">
                       <li>• Sharing wisdom</li>
                       <li>• Spiritual mastery</li>
                       <li>• Soul completion</li>
@@ -349,7 +349,7 @@ export default function DestinyMatrixGuidePage() {
               title="Working with Sacred Geometry"
               description="How to use the geometric patterns for growth"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The geometric patterns in your Destiny Matrix are not just symbolic - they represent actual energy flows in your life. When you understand which triangle is activated during different periods, you can focus your efforts more effectively.
                 </p>
@@ -371,7 +371,7 @@ export default function DestinyMatrixGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🔄"
                 title="Karmic Debts"
@@ -384,7 +384,7 @@ export default function DestinyMatrixGuidePage() {
                   "Where do I feel stuck or blocked?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -403,12 +403,12 @@ export default function DestinyMatrixGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Common Karmic Patterns</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Common Karmic Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Karmic Numbers & Themes</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Karmic Numbers & Themes</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>13 (Death):</strong> Fear of change, transformation karma</li>
                     <li>• <strong>15 (Devil):</strong> Material attachment, power misuse</li>
                     <li>• <strong>16 (Tower):</strong> Sudden loss trauma, ego destruction</li>
@@ -416,9 +416,9 @@ export default function DestinyMatrixGuidePage() {
                     <li>• <strong>12 (Hanged Man):</strong> Sacrifice, martyrdom patterns</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Dharmic Numbers & Gifts</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Dharmic Numbers & Gifts</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>1 (Magician):</strong> Manifestation mastery</li>
                     <li>• <strong>3 (Empress):</strong> Creative abundance</li>
                     <li>• <strong>6 (Lovers):</strong> Heart wisdom</li>
@@ -447,7 +447,7 @@ export default function DestinyMatrixGuidePage() {
               title="Transforming Karma into Dharma"
               description="How to work with challenging patterns"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Every karmic challenge in your matrix is also a doorway to mastery. For example, if you have The Tower (16) in a prominent position, you may have experienced sudden upheavals. But this also gives you the power to help others navigate crisis with grace.
                 </p>
@@ -489,12 +489,12 @@ export default function DestinyMatrixGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Matrix Activation Practices</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Matrix Activation Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Daily Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Daily Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Morning meditation on your center number</li>
                     <li>• Journaling with archetype questions</li>
                     <li>• Tarot card study of your numbers</li>
@@ -502,9 +502,9 @@ export default function DestinyMatrixGuidePage() {
                     <li>• Mantra work with your archetypes</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Life Decisions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Life Decisions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Career choices aligned with purpose point</li>
                     <li>• Relationships matching your love number</li>
                     <li>• Shadow work during challenging transits</li>
@@ -515,32 +515,32 @@ export default function DestinyMatrixGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Your Personal Matrix Map</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Your Personal Matrix Map</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Calculate & Record Your Matrix</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Calculate & Record Your Matrix</h5>
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="space-y-2">
-                      <p className="text-black text-sm"><strong>Birth Date:</strong> _______________</p>
-                      <p className="text-black text-sm"><strong>Point 1 (Purpose):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 2 (Talents):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 3 (Karma):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 4 (Foundation):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Birth Date:</strong> _______________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 1 (Purpose):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 2 (Talents):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 3 (Karma):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 4 (Foundation):</strong> _____ = _____________</p>
                     </div>
                     <div className="space-y-2">
-                      <p className="text-black text-sm"><strong>Point 5 (Shadow):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 6 (Resources):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 7 (Love):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Point 8 (Mission):</strong> _____ = _____________</p>
-                      <p className="text-black text-sm"><strong>Center (Soul):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 5 (Shadow):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 6 (Resources):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 7 (Love):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Point 8 (Mission):</strong> _____ = _____________</p>
+                      <p className="text-text-primary text-sm"><strong>Center (Soul):</strong> _____ = _____________</p>
                     </div>
                   </div>
-                  <div className="border-t border-gray-200 pt-4">
-                    <p className="text-black text-sm"><strong>Current Life Focus:</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                  <div className="border-t border-separator-border pt-4">
+                    <p className="text-text-primary text-sm"><strong>Current Life Focus:</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       Which area of your matrix needs attention now?
                     </div>
                   </div>

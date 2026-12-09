@@ -83,7 +83,7 @@ export default function EventsCalendarFilters({
   });
 
   return (
-    <div className="border-b border-black bg-gray-50">
+    <div className="border-b border-separator-border bg-background-secondary-default">
       <div className="px-8 py-6">
         {/* Header Section */}
         <FilterHeader 

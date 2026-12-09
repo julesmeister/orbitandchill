@@ -66,10 +66,10 @@ const DateInput = React.memo(({ dateInput, onDateChange }: DateInputProps) => {
           onClick={() => setShowMonthDropdown(!showMonthDropdown)}
           className="synapsas-date-select"
         >
-          <span className={dateInput.month ? 'text-black' : 'text-gray-400'}>
+          <span className={dateInput.month ? 'text-text-primary' : 'text-text-tertiary'}>
             {getMonthLabel(dateInput.month)}
           </span>
-          <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </button>

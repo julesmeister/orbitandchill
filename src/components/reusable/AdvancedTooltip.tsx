@@ -272,17 +272,17 @@ export default function AdvancedTooltip({
             className={`absolute pointer-events-none z-50 ${className}`}
             style={getTooltipPosition()}
           >
-            <div className="relative bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-lg min-w-[140px] max-w-[250px]">
+            <div className="relative bg-white/95 backdrop-blur-sm border border-separator-border shadow-lg rounded-lg min-w-[140px] max-w-[250px]">
               <div className="px-3 py-2.5">
                 {title && (
                   <div className="flex items-center gap-2 mb-1">
-                    <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                    <div className="text-gray-500 text-xs font-medium uppercase tracking-wide">
+                    <div className="w-2 h-2 bg-accent-500 rounded-full"></div>
+                    <div className="text-text-tertiary text-xs font-medium uppercase tracking-wide">
                       {title}
                     </div>
                   </div>
                 )}
-                <div className="text-gray-900 font-semibold text-sm leading-tight">
+                <div className="text-text-primary font-semibold text-sm leading-tight">
                   {content}
                 </div>
               </div>

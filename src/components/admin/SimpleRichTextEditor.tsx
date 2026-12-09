@@ -61,7 +61,7 @@ export default function SimpleRichTextEditor({
 
 
   return (
-    <div className={`border border-black bg-white ${className} ${isFullscreen ? 'fixed inset-0 z-50 flex flex-col' : ''}`}>
+    <div className={`border border-separator-border bg-background-primary-default ${className} ${isFullscreen ? 'fixed inset-0 z-50 flex flex-col' : ''}`}>
       <EditorToolbar
         onExecCommand={execCommand}
         onFormatBlock={formatBlock}

@@ -30,7 +30,7 @@ export const renderHoraryContent = (currentSection: number) => {
             description="Understanding the cosmic significance of questioning"
             exampleText="Every genuine question arises at a cosmically significant moment. The planetary positions at that instant reflect not just the question itself, but also contain the information needed to answer it. This is why horary astrology can be remarkably accurate when applied correctly."
           >
-            <div className="text-black/80">
+            <div className="text-text-secondary">
               <p className="leading-relaxed">Every genuine question arises at a cosmically significant moment. The planetary positions at that instant reflect not just the question itself, but also contain the information needed to answer it. This is why horary astrology can be remarkably accurate when applied correctly.</p>
             </div>
           </IntegrationCard>
@@ -62,9 +62,9 @@ export const renderHoraryContent = (currentSection: number) => {
             backgroundColor="#f2e356"
           />
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
-            <div className="p-8 border-r border-black" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Perfect Questions for Horary</h3>
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
+            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Perfect Questions for Horary</h3>
               <div className="space-y-3">
                 {[
                   { icon: "💼", text: "Should I take this job offer?" },
@@ -78,14 +78,14 @@ export const renderHoraryContent = (currentSection: number) => {
                 ].map((item, index) => (
                   <div key={index} className="flex items-center space-x-3">
                     <span className="text-lg">{item.icon}</span>
-                    <span className="text-black text-sm italic">"{item.text}"</span>
+                    <span className="text-text-primary text-sm italic">"{item.text}"</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Questions That Don't Work</h3>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Questions That Don't Work</h3>
               <div className="space-y-3">
                 {[
                   "Vague questions without specific focus",
@@ -99,30 +99,30 @@ export const renderHoraryContent = (currentSection: number) => {
                 ].map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-black mt-2 flex-shrink-0"></div>
-                    <span className="text-black text-sm">{item}</span>
+                    <span className="text-text-primary text-sm">{item}</span>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Key Differences from Other Astrology</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-4">Key Differences from Other Astrology</h3>
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-2">Natal Astrology</h4>
-                <p className="text-black text-xs mb-2"><strong>Purpose:</strong> Describes character, potential, life patterns</p>
-                <p className="text-black text-xs"><strong>Chart:</strong> Birth moment</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-2">Natal Astrology</h4>
+                <p className="text-text-primary text-xs mb-2"><strong>Purpose:</strong> Describes character, potential, life patterns</p>
+                <p className="text-text-primary text-xs"><strong>Chart:</strong> Birth moment</p>
               </div>
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-2">Horary Astrology</h4>
-                <p className="text-black text-xs mb-2"><strong>Purpose:</strong> Answers specific questions with yes/no or concrete details</p>
-                <p className="text-black text-xs"><strong>Chart:</strong> Question moment</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-2">Horary Astrology</h4>
+                <p className="text-text-primary text-xs mb-2"><strong>Purpose:</strong> Answers specific questions with yes/no or concrete details</p>
+                <p className="text-text-primary text-xs"><strong>Chart:</strong> Question moment</p>
               </div>
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-2">Electional Astrology</h4>
-                <p className="text-black text-xs mb-2"><strong>Purpose:</strong> Chooses optimal timing for future events</p>
-                <p className="text-black text-xs"><strong>Chart:</strong> Future planned moment</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-2">Electional Astrology</h4>
+                <p className="text-text-primary text-xs mb-2"><strong>Purpose:</strong> Chooses optimal timing for future events</p>
+                <p className="text-text-primary text-xs"><strong>Chart:</strong> Future planned moment</p>
               </div>
             </div>
           </div>
@@ -139,7 +139,7 @@ export const renderHoraryContent = (currentSection: number) => {
             backgroundColor="#ff91e9"
           />
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
             <SectionCard
               icon="👑"
               title="Significators"
@@ -152,7 +152,7 @@ export const renderHoraryContent = (currentSection: number) => {
                 "Are there any co-significators involved?"
               ]}
               backgroundColor="#6bdbff"
-              className="border-r border-black"
+              className="border-r border-separator-border"
             />
             
             <SectionCard
@@ -171,8 +171,8 @@ export const renderHoraryContent = (currentSection: number) => {
             />
           </div>
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Traditional House Meanings in Horary</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Traditional House Meanings in Horary</h3>
             <div className="grid md:grid-cols-3 gap-4">
               {[
                 { houses: "1st House", meaning: "Querent (person asking)", examples: "Your appearance, health, general condition" },
@@ -188,10 +188,10 @@ export const renderHoraryContent = (currentSection: number) => {
                 { houses: "11th House", meaning: "Friends, hopes, groups", examples: "Friendships, wishes, organizations" },
                 { houses: "12th House", meaning: "Hidden things, enemies, loss", examples: "Secrets, large animals, self-undoing" }
               ].map((house, index) => (
-                <div key={index} className="bg-white border border-black p-3">
-                  <h4 className="font-space-grotesk font-bold text-black text-sm mb-1">{house.houses}</h4>
-                  <p className="text-black text-xs font-medium mb-2">{house.meaning}</p>
-                  <p className="text-black text-xs opacity-80">{house.examples}</p>
+                <div key={index} className="bg-background-primary-default border border-separator-border p-3">
+                  <h4 className=" font-bold text-text-primary text-sm mb-1">{house.houses}</h4>
+                  <p className="text-text-primary text-xs font-medium mb-2">{house.meaning}</p>
+                  <p className="text-text-primary text-xs opacity-80">{house.examples}</p>
                 </div>
               ))}
             </div>
@@ -252,22 +252,22 @@ export const renderHoraryContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Question Categories & Their Houses</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Question Categories & Their Houses</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Relationship Questions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Relationship Questions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Marriage/Partnership:</strong> 7th house</li>
                     <li>• <strong>Secret relationships:</strong> 12th house</li>
                     <li>• <strong>Casual romance:</strong> 5th house</li>
                     <li>• <strong>The other person:</strong> 7th house ruler</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Career Questions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Career Questions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Job/profession:</strong> 10th house</li>
                     <li>• <strong>Daily work:</strong> 6th house</li>
                     <li>• <strong>Business partnerships:</strong> 7th house</li>
@@ -276,18 +276,18 @@ export const renderHoraryContent = (currentSection: number) => {
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Money Questions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Money Questions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Your money:</strong> 2nd house</li>
                     <li>• <strong>Investments/speculations:</strong> 5th house</li>
                     <li>• <strong>Partner's money:</strong> 8th house</li>
                     <li>• <strong>Salary/wages:</strong> 6th house</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Lost Object Questions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Lost Object Questions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>The object:</strong> 2nd house (if it belongs to querent)</li>
                     <li>• <strong>Location clues:</strong> Sign and house of significator</li>
                     <li>• <strong>Recovery potential:</strong> Aspects to significators</li>
@@ -302,24 +302,24 @@ export const renderHoraryContent = (currentSection: number) => {
             title="Example: 'Will I Get This Job?'"
             description="Step-by-step analysis of a career question"
           >
-            <div className="bg-white border border-black p-6">
+            <div className="bg-background-primary-default border border-separator-border p-6">
               <div className="space-y-4">
                 <div>
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">1. Question Analysis</h4>
-                  <p className="text-black text-sm">Clear, specific question about a particular job opportunity. Querent genuinely cares about the outcome.</p>
+                  <h4 className=" font-bold text-text-primary mb-2">1. Question Analysis</h4>
+                  <p className="text-text-primary text-sm">Clear, specific question about a particular job opportunity. Querent genuinely cares about the outcome.</p>
                 </div>
                 <div>
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">2. Significators</h4>
-                  <p className="text-black text-sm"><strong>Querent:</strong> 1st house ruler (represents the person asking)<br/>
+                  <h4 className=" font-bold text-text-primary mb-2">2. Significators</h4>
+                  <p className="text-text-primary text-sm"><strong>Querent:</strong> 1st house ruler (represents the person asking)<br/>
                   <strong>Job:</strong> 10th house ruler (represents the career/position)</p>
                 </div>
                 <div>
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">3. Analysis</h4>
-                  <p className="text-black text-sm">Look for applying aspects between the 1st and 10th house rulers. A conjunction, sextile, or trine suggests success. A square or opposition might indicate challenges or rejection.</p>
+                  <h4 className=" font-bold text-text-primary mb-2">3. Analysis</h4>
+                  <p className="text-text-primary text-sm">Look for applying aspects between the 1st and 10th house rulers. A conjunction, sextile, or trine suggests success. A square or opposition might indicate challenges or rejection.</p>
                 </div>
                 <div>
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">4. Timing</h4>
-                  <p className="text-black text-sm">The degrees between significators often indicate timing - whether in days, weeks, or months depends on the signs and houses involved.</p>
+                  <h4 className=" font-bold text-text-primary mb-2">4. Timing</h4>
+                  <p className="text-text-primary text-sm">The degrees between significators often indicate timing - whether in days, weeks, or months depends on the signs and houses involved.</p>
                 </div>
               </div>
             </div>
@@ -337,9 +337,9 @@ export const renderHoraryContent = (currentSection: number) => {
             backgroundColor="#f2e356"
           />
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
-            <div className="p-6 border-r border-black" style={{ backgroundColor: '#51bd94' }}>
-              <h4 className="font-space-grotesk text-lg font-bold text-black mb-4">Positive Indicators</h4>
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <h4 className=" text-lg font-bold text-text-primary mb-4">Positive Indicators</h4>
               <div className="space-y-3">
                 {[
                   { indicator: "Perfect Aspect", description: "Significators will form conjunction, sextile, or trine" },
@@ -348,16 +348,16 @@ export const renderHoraryContent = (currentSection: number) => {
                   { indicator: "Collection of Light", description: "Heavier planet receives both significators" },
                   { indicator: "Strong Dignities", description: "Significators are well-placed and dignified" }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white border border-black p-3">
-                    <div className="font-bold text-black text-sm mb-1">{item.indicator}</div>
-                    <div className="text-black text-xs">{item.description}</div>
+                  <div key={index} className="bg-background-primary-default border border-separator-border p-3">
+                    <div className="font-bold text-text-primary text-sm mb-1">{item.indicator}</div>
+                    <div className="text-text-primary text-xs">{item.description}</div>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="p-6" style={{ backgroundColor: '#ff91e9' }}>
-              <h4 className="font-space-grotesk text-lg font-bold text-black mb-4">Negative Indicators</h4>
+              <h4 className=" text-lg font-bold text-text-primary mb-4">Negative Indicators</h4>
               <div className="space-y-3">
                 {[
                   { indicator: "No Perfection", description: "Significators won't aspect before changing signs" },
@@ -366,35 +366,35 @@ export const renderHoraryContent = (currentSection: number) => {
                   { indicator: "Combustion", description: "Significator too close to the Sun (within 8°)" },
                   { indicator: "Weak Dignities", description: "Significators in detriment or fall" }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white border border-black p-3">
-                    <div className="font-bold text-black text-sm mb-1">{item.indicator}</div>
-                    <div className="text-black text-xs">{item.description}</div>
+                  <div key={index} className="bg-background-primary-default border border-separator-border p-3">
+                    <div className="font-bold text-text-primary text-sm mb-1">{item.indicator}</div>
+                    <div className="text-text-primary text-xs">{item.description}</div>
                   </div>
                 ))}
               </div>
             </div>
           </div>
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Timing Guidelines</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Timing Guidelines</h3>
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3">Cardinal Signs</h4>
-                <p className="text-black text-sm mb-2"><strong>Aries, Cancer, Libra, Capricorn</strong></p>
-                <p className="text-black text-xs mb-2"><strong>Speed:</strong> Fast action</p>
-                <p className="text-black text-xs"><strong>Timing:</strong> Days to weeks</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3">Cardinal Signs</h4>
+                <p className="text-text-primary text-sm mb-2"><strong>Aries, Cancer, Libra, Capricorn</strong></p>
+                <p className="text-text-primary text-xs mb-2"><strong>Speed:</strong> Fast action</p>
+                <p className="text-text-primary text-xs"><strong>Timing:</strong> Days to weeks</p>
               </div>
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3">Fixed Signs</h4>
-                <p className="text-black text-sm mb-2"><strong>Taurus, Leo, Scorpio, Aquarius</strong></p>
-                <p className="text-black text-xs mb-2"><strong>Speed:</strong> Stable, enduring</p>
-                <p className="text-black text-xs"><strong>Timing:</strong> Months to years</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3">Fixed Signs</h4>
+                <p className="text-text-primary text-sm mb-2"><strong>Taurus, Leo, Scorpio, Aquarius</strong></p>
+                <p className="text-text-primary text-xs mb-2"><strong>Speed:</strong> Stable, enduring</p>
+                <p className="text-text-primary text-xs"><strong>Timing:</strong> Months to years</p>
               </div>
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3">Mutable Signs</h4>
-                <p className="text-black text-sm mb-2"><strong>Gemini, Virgo, Sagittarius, Pisces</strong></p>
-                <p className="text-black text-xs mb-2"><strong>Speed:</strong> Variable</p>
-                <p className="text-black text-xs"><strong>Timing:</strong> Weeks to months</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3">Mutable Signs</h4>
+                <p className="text-text-primary text-sm mb-2"><strong>Gemini, Virgo, Sagittarius, Pisces</strong></p>
+                <p className="text-text-primary text-xs mb-2"><strong>Speed:</strong> Variable</p>
+                <p className="text-text-primary text-xs"><strong>Timing:</strong> Weeks to months</p>
               </div>
             </div>
           </div>
@@ -436,30 +436,30 @@ export const renderHoraryContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Ethical Considerations</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-4">Ethical Considerations</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🤝</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                <div className="text-text-primary text-sm">
                   <strong>Respect privacy:</strong> Don't cast charts about others without their permission, especially for intimate or personal matters.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🎯</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                <div className="text-text-primary text-sm">
                   <strong>Honest interpretation:</strong> Report what the chart shows, not what the querent wants to hear.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">⚖️</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚖️</div>
+                <div className="text-text-primary text-sm">
                   <strong>Professional boundaries:</strong> Horary astrology is not a substitute for medical, legal, or financial advice.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🔮</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔮</div>
+                <div className="text-text-primary text-sm">
                   <strong>Sincere practice:</strong> Approach horary with genuine respect for its traditional wisdom and proven methods.
                 </div>
               </div>

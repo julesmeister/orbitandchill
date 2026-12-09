@@ -59,13 +59,13 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
   const pageNumbers = getPageNumbers();
 
   return (
-    <div className="mt-12 border-t border-gray-200 pt-8">
+    <div className="mt-12 border-t border-separator-border pt-8">
       <div className="flex flex-col sm:flex-row items-center justify-between gap-4">
         {/* Post count info */}
-        <div className="text-sm text-gray-600">
-          Showing <span className="font-medium text-gray-900">{startPost}</span> to{' '}
-          <span className="font-medium text-gray-900">{endPost}</span> of{' '}
-          <span className="font-medium text-gray-900">{totalPosts}</span> posts
+        <div className="text-sm text-text-secondary">
+          Showing <span className="font-medium text-text-primary">{startPost}</span> to{' '}
+          <span className="font-medium text-text-primary">{endPost}</span> of{' '}
+          <span className="font-medium text-text-primary">{totalPosts}</span> posts
         </div>
 
         {/* Pagination controls */}
@@ -76,8 +76,8 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
             disabled={currentPage === 1}
             className={`flex items-center px-3 py-2 text-sm font-medium border rounded-none transition-colors duration-200 ${
               currentPage === 1
-                ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-black'
+                ? 'bg-background-secondary-default text-text-tertiary border-separator-border cursor-not-allowed'
+                : 'bg-background-primary-default text-text-secondary border-border-button-default hover:bg-background-secondary-hover hover:border-border-button-hover'
             }`}
             aria-label="Previous page"
           >
@@ -90,14 +90,14 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
             {pageNumbers.map((page, index) => (
               <React.Fragment key={index}>
                 {page === '...' ? (
-                  <span className="px-3 py-2 text-gray-500">...</span>
+                  <span className="px-3 py-2 text-text-tertiary">...</span>
                 ) : (
                   <button
                     onClick={() => onPageChange(page as number)}
                     className={`px-3 py-2 text-sm font-medium border rounded-none transition-colors duration-200 ${
                       currentPage === page
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-black'
+                        ? 'bg-black text-text-white border-separator-border'
+                        : 'bg-background-primary-default text-text-secondary border-border-button-default hover:bg-background-secondary-hover hover:border-border-button-hover'
                     }`}
                     aria-label={`Go to page ${page}`}
                   >
@@ -109,7 +109,7 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
           </div>
 
           {/* Mobile page indicator */}
-          <div className="sm:hidden text-sm font-medium text-gray-700">
+          <div className="sm:hidden text-sm font-medium text-text-secondary">
             Page {currentPage} of {totalPages}
           </div>
 
@@ -119,8 +119,8 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
             disabled={currentPage === totalPages}
             className={`flex items-center px-3 py-2 text-sm font-medium border rounded-none transition-colors duration-200 ${
               currentPage === totalPages
-                ? 'bg-gray-100 text-gray-400 border-gray-200 cursor-not-allowed'
-                : 'bg-white text-gray-700 border-gray-300 hover:bg-gray-50 hover:border-black'
+                ? 'bg-background-secondary-default text-text-tertiary border-separator-border cursor-not-allowed'
+                : 'bg-background-primary-default text-text-secondary border-border-button-default hover:bg-background-secondary-hover hover:border-border-button-hover'
             }`}
             aria-label="Next page"
           >
@@ -139,7 +139,7 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
           id="page-select"
           value={currentPage}
           onChange={(e) => onPageChange(Number(e.target.value))}
-          className="px-3 py-2 text-sm border border-gray-300 rounded-none focus:outline-none focus:border-black"
+          className="px-3 py-2 text-sm border border-border-button-default rounded-none focus:outline-none focus:border-border-focus-ring"
         >
           {Array.from({ length: totalPages }, (_, i) => i + 1).map((page) => (
             <option key={page} value={page}>

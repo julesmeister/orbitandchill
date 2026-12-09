@@ -69,7 +69,7 @@ export default function DiscussionDetailPageClient({
 
   return (
     <div
-      className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white"
+      className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-background-primary-default"
       itemScope
       itemType="https://schema.org/WebPage"
     >
@@ -85,8 +85,8 @@ export default function DiscussionDetailPageClient({
       <section className="px-4 md:px-8 lg:px-12 py-0">
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-0">
           {/* Main Content */}
-          <div className="lg:col-span-3 border border-black bg-white">
-            <div className="divide-y divide-black">
+          <div className="lg:col-span-3 border border-separator-border bg-background-primary-default">
+            <div className="divide-y divide-separator-border">
               <DiscussionContent 
                 discussion={discussion} 
                 onFirstImageExtracted={setFirstImage}
@@ -110,7 +110,7 @@ export default function DiscussionDetailPageClient({
           </div>
 
           {/* Sidebar */}
-          <div className="lg:col-span-1 lg:border-t lg:border-r lg:border-b border-black">
+          <div className="lg:col-span-1 lg:border-t lg:border-r lg:border-b border-separator-border">
             <DiscussionSidebar
               discussion={discussion}
               relatedDiscussions={relatedDiscussions}

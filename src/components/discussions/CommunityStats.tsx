@@ -149,9 +149,9 @@ export default function CommunityStats({
   }, []);
 
   return (
-    <div className={`border-t border-black ${className}`}>
-      <div className="p-4 border-b border-black">
-        <h3 className="font-space-grotesk text-base font-bold text-black">Community Stats</h3>
+    <div className={`border-t border-separator-border ${className}`}>
+      <div className="p-4 border-b border-separator-border">
+        <h3 className=" text-base font-bold text-text-primary">Community Stats</h3>
       </div>
       
       <div className="grid grid-cols-2">
@@ -162,7 +162,7 @@ export default function CommunityStats({
           
           return (
             <div key={`${stat.label}-${index}`} className={`group relative ${shouldSpanTwoColumns ? 'col-span-2' : ''}`}>
-              <div className={`flex flex-col items-center justify-center px-3 py-4 border-b border-black transition-all duration-200 hover:pl-5 ${loading ? 'animate-pulse' : ''} ${
+              <div className={`flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5 ${loading ? 'animate-pulse' : ''} ${
                 shouldSpanTwoColumns ? 'border-r-0' : index % 2 === 1 ? 'border-r-0' : 'border-r'
               }`}>
               {/* Animated accent bar on hover */}
@@ -171,11 +171,11 @@ export default function CommunityStats({
                 style={{ backgroundColor: stat.color }}
               />
               
-              <span className={`text-xs px-2 py-1 border border-black text-black font-bold mb-2 ${loading ? 'bg-gray-200 text-transparent rounded' : ''}`}>
+              <span className={`text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 ${loading ? 'bg-background-tertiary-default text-transparent rounded' : ''}`}>
                 {stat.value}
               </span>
               
-              <span className={`font-medium text-xs text-black text-center ${loading ? 'bg-gray-200 text-transparent rounded' : ''}`}>
+              <span className={`font-medium text-xs text-text-primary text-center ${loading ? 'bg-background-tertiary-default text-transparent rounded' : ''}`}>
                 {stat.label}
               </span>
             </div>

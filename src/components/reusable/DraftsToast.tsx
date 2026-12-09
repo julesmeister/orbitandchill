@@ -100,24 +100,24 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
     <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
       {/* Toast Container */}
       <div 
-        className={`w-96 max-h-[500px] overflow-hidden bg-white border-2 border-black shadow-2xl pointer-events-auto transform transition-all duration-300 ease-out ${isVisible 
+        className={`w-96 max-h-[500px] overflow-hidden bg-background-primary-default border-2 border-separator-border shadow-2xl pointer-events-auto transform transition-all duration-300 ease-out ${isVisible 
           ? 'translate-y-0 opacity-100 scale-100' 
           : 'translate-y-4 opacity-0 scale-95'
         }`}
       >
         {/* Header */}
-        <div className="bg-white border-b border-black p-4 sticky top-0">
+        <div className="bg-background-primary-default border-b border-separator-border p-4 sticky top-0">
           <div className="flex items-center justify-between">
             <div>
-              <h3 className="text-lg font-bold text-black font-space-grotesk">My Drafts</h3>
-              <p className="text-xs text-black/70 font-open-sans">
+              <h3 className="text-lg font-bold text-text-primary">My Drafts</h3>
+              <p className="text-xs text-text-secondary">
                 {loading ? 'Loading...' : `${drafts.length} draft${drafts.length !== 1 ? 's' : ''}`}
               </p>
             </div>
             
             <button
               onClick={onHide}
-              className="group relative p-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden"
+              className="group relative p-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <svg className="relative w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -131,15 +131,15 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
         <div className="p-4 max-h-[350px] overflow-y-auto">
           {loading ? (
             <div className="flex items-center justify-center py-4">
-              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-black"></div>
-              <span className="ml-2 text-sm text-black font-open-sans">Loading...</span>
+              <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-separator-border"></div>
+              <span className="ml-2 text-sm text-text-primary">Loading...</span>
             </div>
           ) : error ? (
             <div className="text-center py-4">
-              <div className="text-red-600 mb-3 text-sm font-open-sans">{error}</div>
+              <div className="text-text-error-primary mb-3 text-sm">{error}</div>
               <button 
                 onClick={fetchDrafts}
-                className="px-3 py-2 bg-black text-white border border-black hover:bg-gray-800 transition-colors text-sm font-open-sans"
+                className="px-3 py-2 bg-black text-text-white border border-separator-border hover:bg-gray-800 transition-colors text-sm"
               >
                 Retry
               </button>
@@ -149,10 +149,10 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
               <svg className="w-8 h-8 mx-auto text-black/30 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12" />
               </svg>
-              <h4 className="font-space-grotesk text-sm font-bold text-black mb-2">
+              <h4 className=" text-sm font-bold text-text-primary mb-2">
                 No drafts yet
               </h4>
-              <p className="text-black/70 mb-3 text-xs font-open-sans">
+              <p className="text-text-secondary mb-3 text-xs">
                 Save a draft to see it here.
               </p>
               <button 
@@ -160,7 +160,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
                   router.push('/discussions/new');
                   onHide();
                 }}
-                className="inline-flex items-center gap-1 px-3 py-2 bg-black text-white font-medium border border-black transition-all duration-300 hover:bg-gray-800 text-xs font-open-sans"
+                className="inline-flex items-center gap-1 px-3 py-2 bg-black text-text-white font-medium border border-separator-border transition-all duration-300 hover:bg-gray-800 text-xs"
               >
                 Start Writing
               </button>
@@ -168,16 +168,16 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
           ) : (
             <div className="space-y-3">
               {drafts.map((draft) => (
-                <div key={draft.id} className="border border-black bg-white p-3">
+                <div key={draft.id} className="border border-separator-border bg-background-primary-default p-3">
                   <div className="mb-2">
-                    <h4 className="font-space-grotesk text-sm font-bold text-black mb-1 line-clamp-1">
+                    <h4 className=" text-sm font-bold text-text-primary mb-1 line-clamp-1">
                       {draft.title || 'Untitled Draft'}
                     </h4>
-                    <div className="text-xs text-black/60 mb-2 font-open-sans">
+                    <div className="text-xs text-text-tertiary mb-2">
                       {draft.category}
                     </div>
                     {draft.excerpt && (
-                      <p className="text-black/70 text-xs mb-2 line-clamp-2 font-open-sans">
+                      <p className="text-text-secondary text-xs mb-2 line-clamp-2">
                         {stripHtmlTags(draft.excerpt)}
                       </p>
                     )}
@@ -186,22 +186,22 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
                         {draft.tags.slice(0, 2).map((tag, index) => (
                           <span 
                             key={index}
-                            className="inline-flex items-center px-1 py-0.5 bg-black text-white text-xs border border-black font-open-sans"
+                            className="inline-flex items-center px-1 py-0.5 bg-black text-text-white text-xs border border-separator-border"
                           >
                             #{tag}
                           </span>
                         ))}
                         {draft.tags.length > 2 && (
-                          <span className="text-xs text-black/60 font-open-sans">+{draft.tags.length - 2}</span>
+                          <span className="text-xs text-text-tertiary">+{draft.tags.length - 2}</span>
                         )}
                       </div>
                     )}
                   </div>
                   
-                  <div className="flex items-center gap-0 border border-black overflow-hidden">
+                  <div className="flex items-center gap-0 border border-separator-border overflow-hidden">
                     <button
                       onClick={() => editDraft(draft.id)}
-                      className="group relative flex-1 px-2 py-1.5 bg-black text-white border-r border-black hover:bg-gray-800 transition-colors text-xs font-open-sans"
+                      className="group relative flex-1 px-2 py-1.5 bg-black text-text-white border-r border-separator-border hover:bg-gray-800 transition-colors text-xs"
                     >
                       <div className="relative flex items-center justify-center">
                         <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -212,7 +212,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
                     </button>
                     <button
                       onClick={() => deleteDraft(draft.id)}
-                      className="group relative flex-1 px-2 py-1.5 bg-white text-black hover:bg-black hover:text-white transition-colors text-xs font-open-sans"
+                      className="group relative flex-1 px-2 py-1.5 bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-colors text-xs"
                     >
                       <div className="relative flex items-center justify-center">
                         <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -687,7 +687,7 @@ export default function WorldMap({
         console.error("Error loading SVG:", error);
         if (containerRef.current) {
           containerRef.current.innerHTML =
-            '<div class="text-gray-500 text-center p-8">Failed to load world map</div>';
+            '<div class="text-text-tertiary text-center p-8">Failed to load world map</div>';
         }
       });
   }, [
@@ -744,7 +744,7 @@ export default function WorldMap({
         style={{ minHeight: "300px", maxHeight: "80vh", boxShadow: "none", filter: "none" }}
       >
         <div className="flex items-center justify-center h-96">
-          <div className="text-gray-500">Loading world map...</div>
+          <div className="text-text-tertiary">Loading world map...</div>
         </div>
       </div>
 
@@ -805,18 +805,18 @@ export default function WorldMap({
             }
           >
             {/* Callout Box - Enhanced Design with Detailed Info */}
-            <div className="relative bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-lg min-w-[280px] max-w-[320px]">
+            <div className="relative bg-white/95 backdrop-blur-sm border border-separator-border shadow-lg rounded-lg min-w-[280px] max-w-[320px]">
               {/* Content Section */}
               <div className="px-4 py-3">
                 {tooltip.type === "country" ? (
                   <>
                     <div className="flex items-center gap-2 mb-1">
-                      <div className="w-2 h-2 bg-blue-500 rounded-full"></div>
-                      <div className="text-gray-500 text-xs font-medium uppercase tracking-wide">
+                      <div className="w-2 h-2 bg-accent-500 rounded-full"></div>
+                      <div className="text-text-tertiary text-xs font-medium uppercase tracking-wide">
                         Location
                       </div>
                     </div>
-                    <div className="text-gray-900 font-semibold text-sm leading-tight">
+                    <div className="text-text-primary font-semibold text-sm leading-tight">
                       {tooltip.countryName}
                     </div>
                   </>
@@ -825,7 +825,7 @@ export default function WorldMap({
                     {/* Header with planet symbol and type */}
                     <div className="flex items-center gap-2 mb-2">
                       <div
-                        className="w-3 h-3 rounded-full flex items-center justify-center text-white text-xs font-bold"
+                        className="w-3 h-3 rounded-full flex items-center justify-center text-text-white text-xs font-bold"
                         style={{
                           backgroundColor:
                             tooltip.planetInfo?.color || "#6366f1",
@@ -833,7 +833,7 @@ export default function WorldMap({
                       >
                         {tooltip.planetInfo?.symbol || "●"}
                       </div>
-                      <div className="text-gray-500 text-xs font-medium uppercase tracking-wide">
+                      <div className="text-text-tertiary text-xs font-medium uppercase tracking-wide">
                         {tooltip.planetInfo?.influence === "strong"
                           ? "Strong Influence"
                           : tooltip.planetInfo?.influence === "moderate"
@@ -843,7 +843,7 @@ export default function WorldMap({
                     </div>
 
                     {/* Main title */}
-                    <div className="text-gray-900 font-bold text-sm leading-tight mb-2">
+                    <div className="text-text-primary font-bold text-sm leading-tight mb-2">
                       {tooltip.planetInfo?.title ||
                         (tooltip.planetInfo?.planet &&
                         tooltip.planetInfo?.lineType
@@ -857,7 +857,7 @@ export default function WorldMap({
                     </div>
 
                     {/* Description */}
-                    <div className="text-gray-700 text-xs leading-relaxed mb-2">
+                    <div className="text-text-secondary text-xs leading-relaxed mb-2">
                       {tooltip.planetInfo?.description ||
                         "Astrological influence line"}
                     </div>
@@ -866,7 +866,7 @@ export default function WorldMap({
                     {tooltip.planetInfo?.keywords &&
                       tooltip.planetInfo.keywords.length > 0 && (
                         <div className="mb-2">
-                          <div className="text-gray-500 text-xs font-medium mb-1">
+                          <div className="text-text-tertiary text-xs font-medium mb-1">
                             Key themes:
                           </div>
                           <div className="flex flex-wrap gap-1">
@@ -875,7 +875,7 @@ export default function WorldMap({
                               .map((keyword, index) => (
                                 <span
                                   key={index}
-                                  className="px-2 py-0.5 bg-gray-100 text-gray-700 text-xs rounded-full"
+                                  className="px-2 py-0.5 bg-background-secondary-default text-text-secondary text-xs rounded-full"
                                 >
                                   {keyword}
                                 </span>
@@ -885,7 +885,7 @@ export default function WorldMap({
                       )}
 
                     {/* Line type info */}
-                    <div className="text-gray-500 text-xs border-t border-gray-100 pt-2">
+                    <div className="text-text-tertiary text-xs border-t border-gray-100 pt-2">
                       <span className="font-medium">
                         {tooltip.planetInfo?.lineType} Line:
                       </span>{" "}

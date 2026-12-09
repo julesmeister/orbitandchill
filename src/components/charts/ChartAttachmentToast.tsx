@@ -293,25 +293,25 @@ export default function ChartAttachmentToast({
           }
         `}
       >
-        <div className="bg-white border-2 border-black shadow-lg">
+        <div className="bg-background-primary-default border-2 border-separator-border shadow-lg">
           {/* Header */}
-          <div className="p-4 border-b border-black bg-gray-50">
+          <div className="p-4 border-b border-separator-border bg-background-secondary-default">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
                 <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-                  <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-3 4h.01M12 12h.01M9 12h.01M6 20h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
                 </div>
                 <div>
-                  <h3 className="font-space-grotesk font-bold text-black text-lg">Add Chart</h3>
-                  <p className="text-xs text-black/70 font-open-sans">Attach your astrological chart</p>
+                  <h3 className=" font-bold text-text-primary text-lg">Add Chart</h3>
+                  <p className="text-xs text-text-secondary">Attach your astrological chart</p>
                 </div>
               </div>
               <button
                 onClick={handleClose}
                 disabled={isGenerating}
-                className="p-1 hover:bg-gray-200 border border-black transition-colors disabled:opacity-50"
+                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -324,7 +324,7 @@ export default function ChartAttachmentToast({
           <div className="p-4">
             {/* Chart Type Selection */}
             <div className="mb-4">
-              <h4 className="font-space-grotesk font-bold text-black mb-3 text-sm">Chart Type</h4>
+              <h4 className=" font-bold text-text-primary mb-3 text-sm">Chart Type</h4>
               <div className="space-y-2">
                 {[
                   { 
@@ -353,24 +353,24 @@ export default function ChartAttachmentToast({
                     key={option.type}
                     onClick={() => setSelectedChartType(option.type)}
                     disabled={!option.available}
-                    className={`w-full p-3 border border-black text-left transition-all duration-300 ${
+                    className={`w-full p-3 border border-separator-border text-left transition-all duration-300 ${
                       selectedChartType === option.type
-                        ? 'bg-black text-white'
+                        ? 'bg-black text-text-white'
                         : option.available 
-                          ? 'bg-white text-black hover:bg-gray-50'
-                          : 'bg-gray-100 text-gray-400 cursor-not-allowed'
+                          ? 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
+                          : 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
                     }`}
                   >
                     <div className="flex items-center">
                       <span className="text-lg mr-2">{option.icon}</span>
                       <div className="flex-1">
-                        <div className="font-space-grotesk font-bold text-sm">{option.title}</div>
-                        <div className="text-xs font-open-sans opacity-80">{option.description}</div>
+                        <div className=" font-bold text-sm">{option.title}</div>
+                        <div className="text-xs opacity-80">{option.description}</div>
                         {!option.available && option.type === 'natal' && (
-                          <div className="text-xs mt-1 font-open-sans opacity-60">Complete birth data required</div>
+                          <div className="text-xs mt-1 opacity-60">Complete birth data required</div>
                         )}
                         {!option.available && option.type === 'horary' && (
-                          <div className="text-xs mt-1 font-open-sans opacity-60">
+                          <div className="text-xs mt-1 opacity-60">
                             {questions.length === 0 && currentPageType !== 'horary' 
                               ? 'Create horary questions first' 
                               : 'Create a question first'
@@ -378,7 +378,7 @@ export default function ChartAttachmentToast({
                           </div>
                         )}
                         {!option.available && option.type === 'event' && (
-                          <div className="text-xs mt-1 font-open-sans opacity-60">
+                          <div className="text-xs mt-1 opacity-60">
                             {!user?.birthData 
                               ? 'Birth data required' 
                               : 'Create events or visit Event Chart page'
@@ -399,42 +399,42 @@ export default function ChartAttachmentToast({
 
             {/* Current Chart Preview */}
             {selectedChartType === 'natal' && cachedChart && user?.birthData && (
-              <div className="mb-4 p-3 border border-gray-300 bg-gray-50">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">🌟</span>
-                  <span className="font-space-grotesk font-bold text-black text-xs">
+                  <span className=" font-bold text-text-primary text-xs">
                     Current Natal Chart
                   </span>
                 </div>
-                <p className="text-xs text-black/70 font-open-sans">
+                <p className="text-xs text-text-secondary">
                   Ready to attach your saved natal chart
                 </p>
               </div>
             )}
 
             {selectedChartType === 'horary' && questions.length > 0 && currentPageType === 'horary' && (
-              <div className="mb-4 p-3 border border-gray-300 bg-gray-50">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">❓</span>
-                  <span className="font-space-grotesk font-bold text-black text-xs">
+                  <span className=" font-bold text-text-primary text-xs">
                     Current Horary Question
                   </span>
                 </div>
-                <p className="text-xs text-black/70 font-open-sans truncate">
+                <p className="text-xs text-text-secondary truncate">
                   "{questions[0].question}"
                 </p>
               </div>
             )}
 
             {selectedChartType === 'event' && currentPageType === 'event' && user?.birthData && (
-              <div className="mb-4 p-3 border border-gray-300 bg-gray-50">
+              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default">
                 <div className="flex items-center gap-2 mb-2">
                   <span className="text-sm">📅</span>
-                  <span className="font-space-grotesk font-bold text-black text-xs">
+                  <span className=" font-bold text-text-primary text-xs">
                     Current Event Chart
                   </span>
                 </div>
-                <p className="text-xs text-black/70 font-open-sans">
+                <p className="text-xs text-text-secondary">
                   Ready to attach chart for current event
                 </p>
               </div>
@@ -446,7 +446,7 @@ export default function ChartAttachmentToast({
                 type="button"
                 onClick={handleClose}
                 disabled={isGenerating}
-                className="flex-1 px-3 py-2 text-xs border border-black bg-white text-black hover:bg-gray-50 transition-colors font-space-grotesk font-bold disabled:opacity-50"
+                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50"
               >
                 Cancel
               </button>
@@ -462,7 +462,7 @@ export default function ChartAttachmentToast({
                   }
                 }}
                 disabled={isGenerating || (selectedChartType === 'natal' && !user?.birthData)}
-                className="flex-1 px-3 py-2 text-xs bg-black text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-space-grotesk font-bold"
+                className="flex-1 px-3 py-2 text-xs bg-black text-text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
               >
                 {isGenerating ? (
                   <div className="flex items-center justify-center">
@@ -479,8 +479,8 @@ export default function ChartAttachmentToast({
 
             {/* Selection Lists */}
             {showSelectionList && selectedChartType === 'horary' && (
-              <div className="mt-4 pt-4 border-t border-gray-300">
-                <h4 className="font-space-grotesk font-bold text-black mb-3 text-sm">Select Horary Question</h4>
+              <div className="mt-4 pt-4 border-t border-border-button-default">
+                <h4 className=" font-bold text-text-primary mb-3 text-sm">Select Horary Question</h4>
                 <div className="max-h-40 overflow-y-auto space-y-2">
                   {questions.map((question) => (
                     <button
@@ -490,14 +490,14 @@ export default function ChartAttachmentToast({
                         setShowSelectionList(false);
                         handleGenerateAndAttach('horary', question);
                       }}
-                      className="w-full p-3 text-left border border-gray-300 hover:border-black hover:bg-gray-50 transition-colors"
+                      className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
                     >
-                      <div className="font-space-grotesk font-bold text-sm text-black truncate">
+                      <div className=" font-bold text-sm text-text-primary truncate">
                         {question.question}
                       </div>
-                      <div className="text-xs text-black/60 font-open-sans mt-1">
+                      <div className="text-xs text-text-tertiary mt-1">
                         {new Date(question.date).toLocaleDateString()}
-                        {question.answer && <span className="ml-2 text-green-600">• {question.answer}</span>}
+                        {question.answer && <span className="ml-2 text-state-success-text">• {question.answer}</span>}
                       </div>
                     </button>
                   ))}
@@ -506,17 +506,17 @@ export default function ChartAttachmentToast({
             )}
 
             {showSelectionList && selectedChartType === 'event' && (
-              <div className="mt-4 pt-4 border-t border-gray-300">
-                <h4 className="font-space-grotesk font-bold text-black mb-3 text-sm">Select Event Type</h4>
+              <div className="mt-4 pt-4 border-t border-border-button-default">
+                <h4 className=" font-bold text-text-primary mb-3 text-sm">Select Event Type</h4>
                 <div className="space-y-2">
                   <button
                     onClick={() => {
                       setSelectedEventType('bookmarked');
                     }}
-                    className="w-full p-3 text-left border border-gray-300 hover:border-black hover:bg-gray-50 transition-colors"
+                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
                   >
-                    <div className="font-space-grotesk font-bold text-sm text-black">📋 Bookmarked Events</div>
-                    <div className="text-xs text-black/60 font-open-sans">
+                    <div className=" font-bold text-sm text-text-primary">📋 Bookmarked Events</div>
+                    <div className="text-xs text-text-tertiary">
                       {bookmarkedEvents.length > 0 ? `${bookmarkedEvents.length} saved events` : 'No bookmarked events'}
                     </div>
                   </button>
@@ -535,21 +535,21 @@ export default function ChartAttachmentToast({
                       };
                       handleGenerateAndAttach('event', eventData);
                     }}
-                    className="w-full p-3 text-left border border-gray-300 hover:border-black hover:bg-gray-50 transition-colors"
+                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
                   >
-                    <div className="font-space-grotesk font-bold text-sm text-black">⚡ Current Moment</div>
-                    <div className="text-xs text-black/60 font-open-sans">Generate chart for right now</div>
+                    <div className=" font-bold text-sm text-text-primary">⚡ Current Moment</div>
+                    <div className="text-xs text-text-tertiary">Generate chart for right now</div>
                   </button>
                 </div>
 
                 {/* Bookmarked Events List */}
                 {selectedEventType === 'bookmarked' && (
-                  <div className="mt-4 pt-4 border-t border-gray-300">
+                  <div className="mt-4 pt-4 border-t border-border-button-default">
                     <div className="flex items-center justify-between mb-3">
-                      <h5 className="font-space-grotesk font-bold text-black text-sm">Your Bookmarked Events</h5>
+                      <h5 className=" font-bold text-text-primary text-sm">Your Bookmarked Events</h5>
                       <button
                         onClick={() => setSelectedEventType(null)}
-                        className="text-xs text-black/60 hover:text-black"
+                        className="text-xs text-text-tertiary hover:text-text-primary"
                       >
                         ← Back
                       </button>
@@ -563,14 +563,14 @@ export default function ChartAttachmentToast({
                               setShowSelectionList(false);
                               handleGenerateAndAttach('event', event);
                             }}
-                            className="w-full p-3 text-left border border-gray-300 hover:border-black hover:bg-gray-50 transition-colors"
+                            className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors"
                           >
-                            <div className="font-space-grotesk font-bold text-sm text-black truncate">
+                            <div className=" font-bold text-sm text-text-primary truncate">
                               {event.title}
                             </div>
-                            <div className="text-xs text-black/60 font-open-sans mt-1">
+                            <div className="text-xs text-text-tertiary mt-1">
                               📅 {event.date} {event.time && `at ${event.time}`}
-                              <span className={`ml-2 px-1 rounded text-white ${
+                              <span className={`ml-2 px-1 rounded text-text-white ${
                                 event.type === 'benefic' ? 'bg-green-500' : 
                                 event.type === 'challenging' ? 'bg-red-500' : 'bg-gray-500'
                               }`}>
@@ -581,7 +581,7 @@ export default function ChartAttachmentToast({
                         ))}
                       </div>
                     ) : (
-                      <div className="text-center py-4 text-black/60 text-sm font-open-sans">
+                      <div className="text-center py-4 text-text-tertiary text-sm">
                         No bookmarked events found.
                         <br />
                         <span className="text-xs">Visit the Events page to bookmark some events first.</span>

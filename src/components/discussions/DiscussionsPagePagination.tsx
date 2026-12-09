@@ -36,26 +36,26 @@ export default function DiscussionsPagePagination({
   }
 
   return (
-    <div className="border-t border-black p-6">
+    <div className="border-t border-separator-border p-6">
       <div className="flex items-center justify-between mb-4">
-        <div className="text-sm text-black/70">
+        <div className="text-sm text-text-secondary">
           Showing{" "}
-          <span className="font-medium text-black">
+          <span className="font-medium text-text-primary">
             {indexOfFirstItem + 1}-
             {Math.min(indexOfLastItem, totalItems)}
           </span>{" "}
           of{" "}
-          <span className="font-medium text-black">
+          <span className="font-medium text-text-primary">
             {totalItems}
           </span>{" "}
           discussions
         </div>
 
-        <div className="text-sm text-black/70">
+        <div className="text-sm text-text-secondary">
           Page{" "}
-          <span className="font-medium text-black">{currentPage}</span>{" "}
+          <span className="font-medium text-text-primary">{currentPage}</span>{" "}
           of{" "}
-          <span className="font-medium text-black">{totalPages}</span>
+          <span className="font-medium text-text-primary">{totalPages}</span>
         </div>
       </div>
 
@@ -64,10 +64,10 @@ export default function DiscussionsPagePagination({
         <button
           onClick={() => onPageChange(currentPage - 1)}
           disabled={!hasPrevPage}
-          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-black transition-all duration-300 ${
+          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
             !hasPrevPage
-              ? "text-black/40 cursor-not-allowed bg-gray-100"
-              : "text-black hover:bg-black hover:text-white"
+              ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
+              : "text-text-primary hover:bg-black hover:text-text-white"
           }`}
         >
           <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -82,7 +82,7 @@ export default function DiscussionsPagePagination({
             if (pageNumber === "...") {
               return (
                 <div key={`ellipsis-${index}`} className="flex items-center justify-center w-10 h-10">
-                  <span className="text-black/40">...</span>
+                  <span className="text-text-tertiary">...</span>
                 </div>
               );
             }
@@ -92,10 +92,10 @@ export default function DiscussionsPagePagination({
               <button
                 key={pageNumber}
                 onClick={() => onPageChange(pageNumber as number)}
-                className={`w-10 h-10 text-sm font-medium border border-black transition-all duration-300 ${
+                className={`w-10 h-10 text-sm font-medium border border-separator-border transition-all duration-300 ${
                   isCurrentPage
-                    ? "bg-black text-white"
-                    : "text-black hover:bg-black hover:text-white"
+                    ? "bg-black text-text-white"
+                    : "text-text-primary hover:bg-black hover:text-text-white"
                 }`}
               >
                 {pageNumber}
@@ -108,10 +108,10 @@ export default function DiscussionsPagePagination({
         <button
           onClick={() => onPageChange(currentPage + 1)}
           disabled={!hasNextPage}
-          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-black transition-all duration-300 ${
+          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
             !hasNextPage
-              ? "text-black/40 cursor-not-allowed bg-gray-100"
-              : "text-black hover:bg-black hover:text-white"
+              ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
+              : "text-text-primary hover:bg-black hover:text-text-white"
           }`}
         >
           Next

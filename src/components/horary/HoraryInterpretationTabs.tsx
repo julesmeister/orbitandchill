@@ -21,7 +21,7 @@ const ScrollButton = ({ direction, onClick, visible }: { direction: 'left' | 'ri
   return (
     <button
       onClick={onClick}
-      className={`absolute ${direction}-0 top-0 z-10 h-10 w-8 bg-white ${direction === 'right' ? 'border-l border-black' : 'border-r border-black'} flex items-center justify-center hover:bg-black hover:text-white transition-all duration-200`}
+      className={`absolute ${direction}-0 top-0 z-10 h-10 w-8 bg-background-primary-default ${direction === 'right' ? 'border-l border-separator-border' : 'border-r border-separator-border'} flex items-center justify-center hover:bg-black hover:text-text-white transition-all duration-200`}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={direction === 'left' ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"} />
@@ -38,10 +38,10 @@ const TabButton = ({ tab, isActive, onClick }: {
 }) => (
   <button
     onClick={onClick}
-    className={`flex-shrink-0 flex items-center gap-2 px-4 md:px-6 py-3 h-10 font-space-grotesk font-bold text-sm transition-all duration-300 relative whitespace-nowrap border-r border-black ${
+    className={`flex-shrink-0 flex items-center gap-2 px-4 md:px-6 py-3 h-10 font-bold text-sm transition-all duration-300 relative whitespace-nowrap border-r border-separator-border ${
       isActive 
-        ? 'bg-white text-black hover:bg-gray-200' 
-        : 'bg-gray-100 text-black hover:bg-gray-200'
+        ? 'bg-background-primary-default text-text-primary hover:bg-background-tertiary-hover' 
+        : 'bg-background-secondary-default text-text-primary hover:bg-background-tertiary-hover'
     }`}
   >
     <span>{tab.icon}</span>
@@ -140,54 +140,54 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
       <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
-        <span className={`text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
+        <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
       </div>
       <div>
-        <h4 className="font-space-grotesk font-bold text-black text-xl">{title}</h4>
+        <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
         <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
       </div>
     </div>
   );
 
   const DataBox = ({ label, value, description }: { label: string; value: string | number | null; description: string }) => (
-    <div className="bg-white border border-black p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4">
       <div className="flex items-center justify-between mb-2">
-        <span className="text-black font-space-grotesk font-bold text-sm">{label}</span>
-        <span className="text-black font-open-sans font-bold text-sm">{value || 'N/A'}</span>
+        <span className="text-text-primary font-bold text-sm">{label}</span>
+        <span className="text-text-primary font-bold text-sm">{value || 'N/A'}</span>
       </div>
-      <div className="text-xs text-black font-open-sans">{description}</div>
+      <div className="text-xs text-text-primary">{description}</div>
     </div>
   );
 
   const MessageBox = ({ icon, title, message, color }: { icon: string; title: string; message: string; color: string }) => (
-    <div className="border border-black p-4" style={{ backgroundColor: color }}>
+    <div className="border border-separator-border p-4" style={{ backgroundColor: color }}>
       <div className="flex items-start space-x-4">
         <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
-          <span className="text-white text-lg">{icon}</span>
+          <span className="text-text-white text-lg">{icon}</span>
         </div>
         <div>
-          <div className="font-space-grotesk font-bold text-black text-lg mb-2">{title}</div>
-          <div className="text-black font-open-sans text-sm">{message}</div>
+          <div className=" font-bold text-text-primary text-lg mb-2">{title}</div>
+          <div className="text-text-primary text-sm">{message}</div>
         </div>
       </div>
     </div>
   );
 
   const AspectItem = ({ symbol, color, label, description, span }: { symbol: string; color: string; label: string; description: string; span?: string }) => (
-    <div className={`border border-black bg-white p-3 ${span || ''}`}>
+    <div className={`border border-separator-border bg-background-primary-default p-3 ${span || ''}`}>
       <div className="flex items-center space-x-2">
         <div className={`w-3 h-3 bg-${color}-500 flex items-center justify-center`}>
-          <span className="text-white text-xs">{symbol}</span>
+          <span className="text-text-white text-xs">{symbol}</span>
         </div>
-        <span className="text-black font-open-sans text-xs"><span className="font-bold">{label}:</span> {description}</span>
+        <span className="text-text-primary text-xs"><span className="font-bold">{label}:</span> {description}</span>
       </div>
     </div>
   );
 
   return (
-    <div className="bg-white">
+    <div className="bg-background-primary-default">
       {/* Tab Navigation */}
-      <div className="border-t border-black">
+      <div className="border-t border-separator-border">
         <div className="relative border-b">
           <ScrollButton direction="left" onClick={() => scrollTabs('left')} visible={canScrollLeft} />
           <TabsContainer
@@ -209,7 +209,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
             <div className="grid md:grid-cols-2 lg:grid-cols-3 border-1 gap-0">
               
               {/* Chart Radicality */}
-              <div className="border-r border-b border-black p-6" style={{ backgroundColor: isRadical ? '#4ade80' : '#ff91e9' }}>
+              <div className="border-r border-b border-separator-border p-6" style={{ backgroundColor: isRadical ? '#4ade80' : '#ff91e9' }}>
                 <SectionHeader icon={isRadical ? '✓' : '⚠'} title="Chart Radicality" />
                 <div className="space-y-4">
                   <DataBox 
@@ -236,23 +236,23 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
 
               {/* Lunar Conditions */}
               {analysisData.moon && (
-                <div className="border-r border-b border-black p-6" style={{ backgroundColor: '#6bdbff' }}>
+                <div className="border-r border-b border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
                   <SectionHeader icon="☽" title="Lunar Conditions" />
                   <div className="space-y-4">
                     <DataBox label="Phase" value={analysisData.moon.phase} description="Current lunar energy" />
                     <DataBox label="Sign" value={analysisData.moon.sign} description="Moon's zodiacal position" />
                     <DataBox label="House" value={analysisData.moon.house} description="Life area of focus" />
                     {(analysisData.moon.viaCombusta || analysisData.moon.voidOfCourse) && (
-                      <div className="bg-black text-white p-4">
+                      <div className="bg-black text-text-white p-4">
                         {analysisData.moon.viaCombusta && (
                           <div className="mb-2">
-                            <div className="font-space-grotesk font-bold text-sm mb-1">⚠ Via Combusta</div>
+                            <div className=" font-bold text-sm mb-1">⚠ Via Combusta</div>
                             <div className="text-xs">15° Libra - 15° Scorpio: Volatile outcomes</div>
                           </div>
                         )}
                         {analysisData.moon.voidOfCourse && (
                           <div>
-                            <div className="font-space-grotesk font-bold text-sm mb-1">☽ Void of Course</div>
+                            <div className=" font-bold text-sm mb-1">☽ Void of Course</div>
                             <div className="text-xs">"Nothing will come of the matter"</div>
                           </div>
                         )}
@@ -263,7 +263,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
               )}
 
               {/* Timing Factors */}
-              <div className="border-b border-black p-6" style={{ backgroundColor: '#f2e356' }}>
+              <div className="border-b border-separator-border p-6" style={{ backgroundColor: '#f2e356' }}>
                 <SectionHeader icon="⏰" title="Timing Factors" />
                 <div className="space-y-4">
                   {analysisData.planetaryHour && (
@@ -274,15 +274,15 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                     value={new Date(question.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', second: '2-digit' })}
                     description="Moment of question"
                   />
-                  <div className="bg-black text-white p-4">
-                    <div className="font-space-grotesk font-bold text-sm mb-2">✨ Cosmic Influence</div>
+                  <div className="bg-black text-text-white p-4">
+                    <div className=" font-bold text-sm mb-2">✨ Cosmic Influence</div>
                     <div className="text-xs">The planetary hour ruler influences the question's energy and timing of manifestation.</div>
                   </div>
                 </div>
               </div>
 
               {/* Planetary Aspects */}
-              <div className="border-black p-6 lg:col-span-3" style={{ backgroundColor: '#ff91e9' }}>
+              <div className="border-separator-border p-6 lg:col-span-3" style={{ backgroundColor: '#ff91e9' }}>
                 <SectionHeader icon="⚹" title="Planetary Aspects" />
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <DataBox label="Total Aspects" value={analysisData.aspects.length.toString()} description="Active planetary connections" />
@@ -291,11 +291,11 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                 </div>
                 {analysisData.aspects.length > 0 && (
                   <div className="mt-6">
-                    <div className="font-space-grotesk font-bold text-black mb-4">Major Aspects</div>
+                    <div className=" font-bold text-text-primary mb-4">Major Aspects</div>
                     <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3">
                       {analysisData.aspects.slice(0, 6).map((aspect: any, i: number) => (
-                        <div key={i} className="bg-black text-white p-3">
-                          <div className="font-space-grotesk font-bold text-sm mb-1 capitalize">{aspect.planet1} {aspect.aspect} {aspect.planet2}</div>
+                        <div key={i} className="bg-black text-text-white p-3">
+                          <div className=" font-bold text-sm mb-1 capitalize">{aspect.planet1} {aspect.aspect} {aspect.planet2}</div>
                           <div className="text-xs">{aspect.applying ? '→ Applying (forming)' : '← Separating (waning)'}</div>
                         </div>
                       ))}
@@ -305,18 +305,18 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
               </div>
 
               {/* Astrological Interpretation */}
-              <div className="border-t bg-white p-6 md:col-span-2 lg:col-span-3">
+              <div className="border-t bg-background-primary-default p-6 md:col-span-2 lg:col-span-3">
                 <SectionHeader icon="📖" title="Astrological Interpretation" size="sm" />
 
                 {question?.interpretation && (
-                  <div className="mb-6 p-6 border border-black" style={{ backgroundColor: '#6bdbff' }}>
+                  <div className="mb-6 p-6 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
-                        <span className="text-white text-lg">🔮</span>
+                        <span className="text-text-white text-lg">🔮</span>
                       </div>
                       <div className="flex-1">
-                        <div className="font-space-grotesk font-bold text-black text-lg mb-3">Oracle's Interpretation</div>
-                        <p className="text-black leading-relaxed text-base font-open-sans">{question.interpretation}</p>
+                        <div className=" font-bold text-text-primary text-lg mb-3">Oracle's Interpretation</div>
+                        <p className="text-text-primary leading-relaxed text-base">{question.interpretation}</p>
                       </div>
                     </div>
                   </div>
@@ -368,12 +368,12 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                     />
                   )}
 
-                  <div className="border-t border-black pt-6 mt-6">
+                  <div className="border-t border-separator-border pt-6 mt-6">
                     <div className="flex items-center mb-4">
                       <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-                        <span className="text-white text-sm">⚹</span>
+                        <span className="text-text-white text-sm">⚹</span>
                       </div>
-                      <div className="font-space-grotesk font-bold text-black text-sm">Aspect Significance</div>
+                      <div className=" font-bold text-text-primary text-sm">Aspect Significance</div>
                     </div>
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                       <AspectItem symbol="→" color="green" label="Applying" description="Events developing" />

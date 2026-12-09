@@ -27,16 +27,16 @@ export function EventsTableDesktop({
   return (
     <div className="relative z-10 hidden md:block">
       <table className="min-w-full">
-        <thead className="bg-white border-b border-black">
+        <thead className="bg-background-primary-default border-b border-separator-border">
           <tr>
-            <th className="px-6 py-4 text-left font-space-grotesk font-bold text-black uppercase tracking-wide border-black border-r w-2/5">Event</th>
-            <th className="px-6 py-4 text-left font-space-grotesk font-bold text-black uppercase tracking-wide border-black border-r">Date & Time</th>
-            <th className="px-6 py-4 text-left font-space-grotesk font-bold text-black uppercase tracking-wide border-black border-r">Type</th>
-            <th className="px-6 py-4 text-left font-space-grotesk font-bold text-black uppercase tracking-wide border-black border-r">Score</th>
-            <th className="px-6 py-4 text-right font-space-grotesk font-bold text-black uppercase tracking-wide">Actions</th>
+            <th className="px-6 py-4 text-left font-bold text-text-primary uppercase tracking-wide border-separator-border border-r w-2/5">Event</th>
+            <th className="px-6 py-4 text-left font-bold text-text-primary uppercase tracking-wide border-separator-border border-r">Date & Time</th>
+            <th className="px-6 py-4 text-left font-bold text-text-primary uppercase tracking-wide border-separator-border border-r">Type</th>
+            <th className="px-6 py-4 text-left font-bold text-text-primary uppercase tracking-wide border-separator-border border-r">Score</th>
+            <th className="px-6 py-4 text-right font-bold text-text-primary uppercase tracking-wide">Actions</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-black">
+        <tbody className="divide-y divide-separator-border">
           {paginatedEvents.map((event) => {
             const styling = getEventStyling(event);
             const typeDisplay = getEventTypeDisplay(event.type);
@@ -44,14 +44,14 @@ export function EventsTableDesktop({
             return (
               <tr
                 key={event.id}
-                className="hover:bg-gray-50 transition-all duration-200 cursor-pointer relative"
+                className="hover:bg-background-secondary-hover transition-all duration-200 cursor-pointer relative"
                 onClick={() => handleEventClick(event)}
               >
-                <td className="px-6 py-6 border-black border-r">
+                <td className="px-6 py-6 border-separator-border border-r">
                   <div className="max-w-md">
                     <div className="flex items-start space-x-3">
                       <div
-                        className="w-10 h-10 flex items-center justify-center flex-shrink-0 border border-black"
+                        className="w-10 h-10 flex items-center justify-center flex-shrink-0 border border-separator-border"
                         style={{ backgroundColor: styling.bgColor }}
                       >
                         <span className="text-base">
@@ -59,11 +59,11 @@ export function EventsTableDesktop({
                         </span>
                       </div>
                       <div>
-                        <div className="font-space-grotesk text-sm font-semibold text-black mb-1 flex items-center gap-2">
+                        <div className=" text-sm font-semibold text-text-primary mb-1 flex items-center gap-2">
                           {event.title}
                           {event.isGenerated && event.userId !== currentUserId && (
                             <span
-                              className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800 border border-blue-200"
+                              className="inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-accent-100 text-accent-800 border border-accent-200"
                               title="Shared optimal timing from community"
                             >
                               🌐 Shared
@@ -71,7 +71,7 @@ export function EventsTableDesktop({
                           )}
                         </div>
                         {event.description && (
-                          <div className="font-open-sans text-xs text-black/60 leading-relaxed line-clamp-2">
+                          <div className=" text-xs text-text-tertiary leading-relaxed line-clamp-2">
                             {event.description}
                           </div>
                         )}
@@ -80,38 +80,38 @@ export function EventsTableDesktop({
                   </div>
                 </td>
 
-                <td className="px-6 py-6 border-black border-r">
+                <td className="px-6 py-6 border-separator-border border-r">
                   <div className="text-xs">
-                    <div className="font-space-grotesk font-semibold text-black">
+                    <div className=" font-semibold text-text-primary">
                       {formatEventDate(event.date)}
                     </div>
                     {event.time && (
-                      <div className="mt-1 font-open-sans font-medium text-black/60">
+                      <div className="mt-1 font-medium text-text-tertiary">
                         {formatEventTime(event.time)}
                       </div>
                     )}
                   </div>
                 </td>
 
-                <td className="px-6 py-6 border-black border-r">
+                <td className="px-6 py-6 border-separator-border border-r">
                   <div
-                    className={`inline-flex items-center px-3 py-1.5 text-xs font-open-sans font-medium border border-black ${styling.text} whitespace-nowrap`}
+                    className={`inline-flex items-center px-3 py-1.5 text-xs font-medium border border-separator-border ${styling.text} whitespace-nowrap`}
                     style={{ backgroundColor: styling.bgColor }}
                   >
                     {typeDisplay.icon} {typeDisplay.text}
                   </div>
                 </td>
 
-                <td className="px-6 py-6 border-black border-r">
+                <td className="px-6 py-6 border-separator-border border-r">
                   <div className="flex items-center space-x-2 relative">
                     <div className="relative z-[100]">
                       <ScoreTooltip event={event} position="left" onToggleBookmark={toggleBookmark}>
-                        <div className={`w-8 h-8 flex items-center justify-center text-xs font-bold text-white cursor-help border border-black ${getScoreBackgroundClass(event)}`}>
+                        <div className={`w-8 h-8 flex items-center justify-center text-xs font-bold text-text-white cursor-help border border-separator-border ${getScoreBackgroundClass(event)}`}>
                           {event.score}
                         </div>
                       </ScoreTooltip>
                     </div>
-                    <div className="text-xs text-black/60 font-open-sans font-medium">/10</div>
+                    <div className="text-xs text-text-tertiary font-medium">/10</div>
                   </div>
                 </td>
 
@@ -124,15 +124,15 @@ export function EventsTableDesktop({
                           e.stopPropagation();
                           toggleBookmark(event.id);
                         }}
-                        className={`inline-flex items-center justify-center w-8 h-8 transition-all duration-200 border border-black ${
+                        className={`inline-flex items-center justify-center w-8 h-8 transition-all duration-200 border border-separator-border ${
                           event.isBookmarked
-                            ? 'bg-yellow-500 text-white hover:bg-yellow-600'
-                            : 'bg-white text-black hover:bg-gray-50'
+                            ? 'bg-yellow-500 text-text-white hover:bg-yellow-600'
+                            : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         }`}
                         data-bookmarked={event.isBookmarked}
                         title={event.isBookmarked ? 'Remove bookmark' : 'Bookmark this event'}
                       >
-                        <div className={`w-3 h-3 ${event.isBookmarked ? 'bg-white' : 'bg-yellow-500'} border border-black`}></div>
+                        <div className={`w-3 h-3 ${event.isBookmarked ? 'bg-background-primary-default' : 'bg-yellow-500'} border border-separator-border`}></div>
                       </button>
                     )}
 
@@ -143,7 +143,7 @@ export function EventsTableDesktop({
                           e.stopPropagation();
                           handleRenameEvent(event.id, event.title);
                         }}
-                        className="inline-flex items-center justify-center w-8 h-8 bg-white text-black hover:bg-blue-500 hover:text-white transition-all duration-200 border border-black"
+                        className="inline-flex items-center justify-center w-8 h-8 bg-background-primary-default text-text-primary hover:bg-accent-500 hover:text-text-white transition-all duration-200 border border-separator-border"
                         title="Rename event"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -157,7 +157,7 @@ export function EventsTableDesktop({
                         e.stopPropagation();
                         deleteEvent(event.id);
                       }}
-                      className="inline-flex items-center justify-center w-8 h-8 bg-white text-black hover:bg-red-500 hover:text-white transition-all duration-200 border border-black"
+                      className="inline-flex items-center justify-center w-8 h-8 bg-background-primary-default text-text-primary hover:bg-red-500 hover:text-text-white transition-all duration-200 border border-separator-border"
                       title="Delete event"
                     >
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

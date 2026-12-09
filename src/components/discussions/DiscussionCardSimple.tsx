@@ -19,7 +19,7 @@ export default function DiscussionCardSimple({
   className = "" 
 }: DiscussionCardSimpleProps) {
   return (
-    <div className={`relative p-6 hover:bg-gray-50 transition-all duration-300 group ${className}`}>
+    <div className={`relative p-6 hover:bg-background-secondary-hover transition-all duration-300 group ${className}`}>
       {/* Category color indicator */}
       <div 
         className="absolute left-0 top-6 w-1 h-8"
@@ -32,28 +32,28 @@ export default function DiscussionCardSimple({
           <div className="flex-1">
             <div className="flex items-center gap-2 mb-2">
               {discussion.isPinned && (
-                <svg className="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M16 12V4a1 1 0 00-1-1H9a1 1 0 00-1 1v8H5.5a1 1 0 00-.8 1.6l6.5 8.67 6.5-8.67A1 1 0 0016.5 12H16z"/>
                 </svg>
               )}
               {discussion.isLocked && (
-                <svg className="w-4 h-4 text-black" fill="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 text-text-primary" fill="currentColor" viewBox="0 0 24 24">
                   <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zM9 6c0-1.66 1.34-3 3-3s3 1.34 3 3v2H9V6z"/>
                 </svg>
               )}
               <Link href={`/discussions/${discussion.id}`}>
-                <h3 className="font-space-grotesk text-lg font-bold text-black hover:text-gray-700 transition-colors">
+                <h3 className=" text-lg font-bold text-text-primary hover:text-text-primary transition-colors">
                   {discussion.title}
                 </h3>
               </Link>
             </div>
 
             {/* Meta Info */}
-            <div className="flex items-center gap-3 text-sm text-black/70 mb-3">
+            <div className="flex items-center gap-3 text-sm text-text-secondary mb-3">
               <span className="font-medium">{discussion.author}</span>
               <span>•</span>
               <span 
-                className="px-2 py-1 text-xs font-medium text-black border border-black"
+                className="px-2 py-1 text-xs font-medium text-text-primary border border-separator-border"
                 style={{ backgroundColor: getCategoryColor(discussion.category) }}
               >
                 {discussion.category}
@@ -63,7 +63,7 @@ export default function DiscussionCardSimple({
             </div>
 
             {/* Excerpt */}
-            <p className="text-black/80 mb-4 leading-relaxed">
+            <p className="text-text-secondary mb-4 leading-relaxed">
               {discussion.excerpt}
             </p>
 
@@ -72,20 +72,20 @@ export default function DiscussionCardSimple({
               {discussion.tags.slice(0, 3).map((tag, tagIndex) => (
                 <span
                   key={tagIndex}
-                  className="px-2 py-1 bg-black text-white text-xs font-medium border border-black"
+                  className="px-2 py-1 bg-black text-text-white text-xs font-medium border border-separator-border"
                 >
                   #{tag}
                 </span>
               ))}
               {discussion.tags.length > 3 && (
-                <span className="px-2 py-1 bg-white text-black text-xs font-medium border border-black">
+                <span className="px-2 py-1 bg-background-primary-default text-text-primary text-xs font-medium border border-separator-border">
                   +{discussion.tags.length - 3}
                 </span>
               )}
             </div>
 
             {/* Stats */}
-            <div className="flex items-center gap-6 text-sm text-black/60">
+            <div className="flex items-center gap-6 text-sm text-text-tertiary">
               <div className="flex items-center gap-1">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -110,12 +110,12 @@ export default function DiscussionCardSimple({
 
           {/* Quick Actions */}
           <div className="flex flex-col gap-2 ml-4">
-            <button className="p-2 text-black hover:bg-black hover:text-white transition-all duration-300 border border-black">
+            <button className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
               </svg>
             </button>
-            <button className="p-2 text-black hover:bg-black hover:text-white transition-all duration-300 border border-black">
+            <button className="p-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 border border-separator-border">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>

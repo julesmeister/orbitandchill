@@ -19,7 +19,7 @@ const ArticleSkeleton: React.FC<ArticleSkeletonProps> = React.memo(({
       {Array.from({ length: count }).map((_, index) => (
         <div 
           key={`skeleton-${index}`} 
-          className={`border border-black bg-white animate-pulse ${className}`}
+          className={`border border-separator-border bg-background-primary-default animate-pulse ${className}`}
         >
           <div className="p-4 xl:p-5 2xl:p-8">
             <div className="flex items-start gap-4">
@@ -31,11 +31,11 @@ const ArticleSkeleton: React.FC<ArticleSkeletonProps> = React.memo(({
                   <div className="h-4 bg-gray-300 rounded w-1/2"></div>
                   {/* Excerpt skeleton */}
                   <div className="space-y-1">
-                    <div className="h-3 bg-gray-200 rounded w-full"></div>
-                    <div className="h-3 bg-gray-200 rounded w-2/3"></div>
+                    <div className="h-3 bg-background-tertiary-default rounded w-full"></div>
+                    <div className="h-3 bg-background-tertiary-default rounded w-2/3"></div>
                   </div>
                   {/* Author skeleton */}
-                  <div className="h-3 bg-gray-200 rounded w-1/3"></div>
+                  <div className="h-3 bg-background-tertiary-default rounded w-1/3"></div>
                 </div>
               </div>
               {/* Image skeleton */}

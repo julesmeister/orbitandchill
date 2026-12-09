@@ -45,7 +45,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
   }, []);
 
   return (
-    <div className="p-4 border-b border-black relative z-40"
+    <div className="p-4 border-b border-separator-border relative z-40"
       style={{ 
         zIndex: 1000,
         isolation: 'isolate',
@@ -53,7 +53,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
       }}
     >
       <label className="synapsas-label mb-3 block">
-        Time of Birth {required && <span className="text-red-500">*</span>}
+        Time of Birth {required && <span className="text-text-error-primary">*</span>}
       </label>
       <div className="flex items-center space-x-3">
         <input
@@ -66,7 +66,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
           className="synapsas-time-input w-16 text-center"
           required={required}
         />
-        <span className="text-xl font-bold text-gray-400">:</span>
+        <span className="text-xl font-bold text-text-tertiary">:</span>
         <div 
           className="relative" 
           style={{ 
@@ -108,7 +108,7 @@ export const TimeInput: React.FC<TimeInputProps> = ({
           {showMinutesPicker && (
             <div
               ref={minutesDropdownRef}
-              className="absolute bg-white border max-h-48 overflow-y-auto"
+              className="absolute bg-background-primary-default border max-h-48 overflow-y-auto"
               style={{ 
                 top: '100%',
                 left: '0',
@@ -130,8 +130,8 @@ export const TimeInput: React.FC<TimeInputProps> = ({
                     className={`
                       w-full h-10 text-sm font-medium border-b border-r border-gray-100 transition-all duration-200 ease-in-out
                       ${timeInput.minutes === minute 
-                        ? 'bg-gray-900 text-white font-semibold' 
-                        : 'text-gray-900 bg-transparent hover:bg-gray-50'
+                        ? 'bg-gray-900 text-text-white font-semibold' 
+                        : 'text-text-primary bg-transparent hover:bg-background-secondary-hover'
                       }
                     `}
                     style={{ borderRadius: '0' }}
@@ -143,14 +143,14 @@ export const TimeInput: React.FC<TimeInputProps> = ({
             </div>
           )}
         </div>
-        <div className="flex bg-white">
+        <div className="flex bg-background-primary-default">
           <button
             type="button"
             onClick={() => onTimeChange('period', 'AM')}
-            className={`group relative px-3 py-3 text-sm font-semibold border border-black transition-all duration-300 overflow-hidden ${
+            className={`group relative px-3 py-3 text-sm font-semibold border border-separator-border transition-all duration-300 overflow-hidden ${
               timeInput.period === 'AM' 
-                ? 'bg-black text-white' 
-                : 'bg-white text-black hover:bg-black hover:text-white'
+                ? 'bg-black text-text-white' 
+                : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
             }`}
             style={{ height: '56px' }}
           >
@@ -163,10 +163,10 @@ export const TimeInput: React.FC<TimeInputProps> = ({
           <button
             type="button"
             onClick={() => onTimeChange('period', 'PM')}
-            className={`group relative px-3 py-3 text-sm font-semibold border-t border-r border-b border-black transition-all duration-300 overflow-hidden ${
+            className={`group relative px-3 py-3 text-sm font-semibold border-t border-r border-b border-separator-border transition-all duration-300 overflow-hidden ${
               timeInput.period === 'PM' 
-                ? 'bg-black text-white' 
-                : 'bg-white text-black hover:bg-black hover:text-white'
+                ? 'bg-black text-text-white' 
+                : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
             }`}
             style={{ height: '56px' }}
           >

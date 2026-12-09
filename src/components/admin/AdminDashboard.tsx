@@ -203,7 +203,7 @@ export default function AdminDashboard() {
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
         <AdminHeader
           adminName={adminUser?.username || 'Admin'}
           onRefresh={handleRefresh}

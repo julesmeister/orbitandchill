@@ -98,7 +98,7 @@ const NatalChartForm = ({
   return (
     <div className="max-w-lg">
       <div className="mb-8">
-        <h2 className="text-3xl font-bold text-black mb-3 font-space-grotesk">
+        <h2 className="text-3xl font-bold text-text-primary mb-3">
           {mode === 'person'
             ? editingPerson
               ? `Edit ${editingPerson.name || 'Person'}`
@@ -106,13 +106,13 @@ const NatalChartForm = ({
             : 'Create Your Natal Chart'
           }
         </h2>
-        <p className="text-gray-700 text-base leading-relaxed">
+        <p className="text-text-secondary text-base leading-relaxed">
           {mode === 'person'
             ? 'Enter birth details for this person'
             : 'Enter your birth details to discover your cosmic blueprint'
           }
           {mode === 'user' && hasStoredData && (
-            <span className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 bg-green-50 text-green-700 text-sm font-medium rounded-lg border border-green-200">
+            <span className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 bg-green-50 text-state-success-text text-sm font-medium rounded-lg border border-green-200">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
               </svg>
@@ -127,7 +127,7 @@ const NatalChartForm = ({
         <div className="synapsas-input-group">
           <label className="synapsas-label">
             {mode === 'person' ? 'Name' : 'Name (Optional)'}
-            {mode === 'person' && <span className="text-red-500 ml-1">*</span>}
+            {mode === 'person' && <span className="text-text-error-primary ml-1">*</span>}
           </label>
           <input
             type="text"
@@ -154,7 +154,7 @@ const NatalChartForm = ({
         {/* Date and Time of Birth */}
         <div className="synapsas-input-group">
           <label className="synapsas-label mb-4">
-            Date & Time of Birth <span className="text-red-500">*</span>
+            Date & Time of Birth <span className="text-text-error-primary">*</span>
           </label>
 
           {/* Date Section */}
@@ -174,7 +174,7 @@ const NatalChartForm = ({
           </div>
 
           <div className="synapsas-helper-text">
-            <svg className="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>
             <span>Enter your exact birth date and time for accurate astrological calculations</span>

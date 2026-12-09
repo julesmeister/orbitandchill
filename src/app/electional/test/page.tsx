@@ -105,29 +105,29 @@ export default function EventsTestPage() {
   const stats = unifiedStore.getEventStats();
 
   return (
-    <div className="min-h-screen bg-white p-8">
+    <div className="min-h-screen bg-background-primary-default p-8">
       <div className="max-w-4xl mx-auto">
         <h1 className="text-3xl font-bold mb-8">Unified Events Store Test</h1>
         
         {/* Store Statistics */}
-        <div className="bg-gray-50 border border-black p-6 mb-6">
+        <div className="bg-background-secondary-default border border-separator-border p-6 mb-6">
           <h2 className="text-xl font-semibold mb-4">Store Statistics</h2>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
             <div className="text-center">
               <div className="text-2xl font-bold">{stats.total}</div>
-              <div className="text-sm text-gray-600">Total Events</div>
+              <div className="text-sm text-text-secondary">Total Events</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">{stats.bookmarked}</div>
-              <div className="text-sm text-gray-600">Bookmarked</div>
+              <div className="text-sm text-text-secondary">Bookmarked</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">{stats.sources.generated}</div>
-              <div className="text-sm text-gray-600">Generated</div>
+              <div className="text-sm text-text-secondary">Generated</div>
             </div>
             <div className="text-center">
               <div className="text-2xl font-bold">{stats.averageScore}</div>
-              <div className="text-sm text-gray-600">Avg Score</div>
+              <div className="text-sm text-text-secondary">Avg Score</div>
             </div>
           </div>
         </div>
@@ -136,23 +136,23 @@ export default function EventsTestPage() {
         <div className="flex gap-4 mb-6">
           <button
             onClick={runTests}
-            className="px-6 py-3 bg-black text-white font-semibold hover:bg-gray-800 transition-colors"
+            className="px-6 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
           >
             Run Tests
           </button>
           <button
             onClick={clearTests}
-            className="px-6 py-3 border border-black text-black font-semibold hover:bg-gray-50 transition-colors"
+            className="px-6 py-3 border border-separator-border text-text-primary font-semibold hover:bg-background-secondary-hover transition-colors"
           >
             Clear Results
           </button>
         </div>
 
         {/* Test Results */}
-        <div className="bg-gray-50 border border-black p-6">
+        <div className="bg-background-secondary-default border border-separator-border p-6">
           <h2 className="text-xl font-semibold mb-4">Test Results</h2>
           {testResults.length === 0 ? (
-            <p className="text-gray-500">No tests run yet. Click "Run Tests" to start.</p>
+            <p className="text-text-tertiary">No tests run yet. Click "Run Tests" to start.</p>
           ) : (
             <div className="space-y-2">
               {testResults.map((result, index) => (
@@ -160,10 +160,10 @@ export default function EventsTestPage() {
                   key={index}
                   className={`p-3 rounded ${
                     result.includes('✅') 
-                      ? 'bg-green-100 text-green-800' 
+                      ? 'bg-green-100 text-state-success-text' 
                       : result.includes('❌')
-                      ? 'bg-red-100 text-red-800'
-                      : 'bg-blue-100 text-blue-800'
+                      ? 'bg-red-100 text-text-error-primary'
+                      : 'bg-accent-100 text-accent-800'
                   }`}
                 >
                   {result}
@@ -174,18 +174,18 @@ export default function EventsTestPage() {
         </div>
 
         {/* Current Events Preview */}
-        <div className="mt-8 bg-gray-50 border border-black p-6">
+        <div className="mt-8 bg-background-secondary-default border border-separator-border p-6">
           <h2 className="text-xl font-semibold mb-4">Current Events ({unifiedStore.getAllEvents().length})</h2>
           <div className="space-y-2 max-h-64 overflow-y-auto">
             {unifiedStore.getAllEvents().slice(0, 10).map(event => (
-              <div key={event.id} className="p-3 bg-white border border-gray-200 rounded">
+              <div key={event.id} className="p-3 bg-background-primary-default border border-separator-border rounded">
                 <div className="flex justify-between items-start">
                   <div>
                     <div className="font-semibold">{event.title}</div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-text-secondary">
                       {event.date} {event.time} | Score: {event.score}
                     </div>
-                    <div className="text-xs text-gray-500">
+                    <div className="text-xs text-text-tertiary">
                       Source: {event.metadata.source} | 
                       Bookmarked: {event.metadata.isBookmarked ? '✅' : '❌'} |
                       Persisted: {event.metadata.isPersisted ? '✅' : '❌'}
@@ -196,7 +196,7 @@ export default function EventsTestPage() {
                     className={`px-2 py-1 text-xs font-semibold rounded ${
                       event.metadata.isBookmarked
                         ? 'bg-yellow-200 text-yellow-800'
-                        : 'bg-gray-200 text-gray-800'
+                        : 'bg-background-tertiary-default text-text-primary'
                     }`}
                   >
                     {event.metadata.isBookmarked ? 'Bookmarked' : 'Bookmark'}
@@ -205,7 +205,7 @@ export default function EventsTestPage() {
               </div>
             ))}
             {unifiedStore.getAllEvents().length > 10 && (
-              <div className="text-sm text-gray-500 text-center">
+              <div className="text-sm text-text-tertiary text-center">
                 ... and {unifiedStore.getAllEvents().length - 10} more events
               </div>
             )}

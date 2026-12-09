@@ -20,7 +20,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
   const [timePeriod, setTimePeriod] = useState<'daily' | 'monthly' | 'yearly'>('daily');
   if (isLoading) {
     return (
-      <div className="h-64 flex items-center justify-center bg-white border border-black">
+      <div className="h-64 flex items-center justify-center bg-background-primary-default border border-separator-border">
         <LoadingSpinner
           variant="dots"
           size="sm"
@@ -160,21 +160,21 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
   return (
     // Full width container that spans entire available space
     <div className="w-full">
-      <div className="bg-white border border-black p-8">
+      <div className="bg-background-primary-default border border-separator-border p-8">
         {/* Header with time period controls */}
         <div className="flex items-center justify-between mb-8">
-          <h3 className="font-space-grotesk text-xl font-bold text-black">Activity Timeline</h3>
+          <h3 className=" text-xl font-bold text-text-primary">Activity Timeline</h3>
           
           {/* Time period selector */}
-          <div className="flex items-center space-x-1 border border-black">
+          <div className="flex items-center space-x-1 border border-separator-border">
             {(['daily', 'monthly', 'yearly'] as const).map((period) => (
               <button
                 key={period}
                 onClick={() => setTimePeriod(period)}
-                className={`px-4 py-2 font-open-sans text-sm font-medium transition-colors ${
+                className={`px-4 py-2 text-sm font-medium transition-colors ${
                   timePeriod === period
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-gray-100'
+                    ? 'bg-black text-text-white'
+                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                 }`}
               >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
@@ -187,7 +187,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
         <div className="space-y-8">
           {filteredActivities.length === 0 ? (
             <div className="text-center py-12">
-              <p className="font-open-sans text-black/60">No activity in this time period</p>
+              <p className=" text-text-tertiary">No activity in this time period</p>
             </div>
           ) : (
             filteredActivities.map((activity, index) => (
@@ -195,7 +195,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
                 {/* Timeline connector with more space */}
                 <div className="flex flex-col items-center">
                   <div
-                    className="w-12 h-12 border-2 border-black flex items-center justify-center text-white"
+                    className="w-12 h-12 border-2 border-separator-border flex items-center justify-center text-text-white"
                     style={{ backgroundColor: getTypeColor(activity.type) }}
                   >
                     {getTypeIcon(activity.type)}
@@ -207,24 +207,24 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
 
                 {/* Activity content with more breathing room */}
                 <div className="flex-1 min-w-0">
-                  <div className="p-6 border border-black bg-white">
+                  <div className="p-6 border border-separator-border bg-background-primary-default">
                     <div className="flex items-start justify-between mb-3">
                       <div className="flex-1">
-                        <h4 className="font-space-grotesk text-lg font-bold text-black mb-2">
+                        <h4 className=" text-lg font-bold text-text-primary mb-2">
                           {activity.title}
                         </h4>
-                        <p className="font-open-sans text-base text-black/80 leading-relaxed">
+                        <p className=" text-base text-text-secondary leading-relaxed">
                           {activity.message}
                         </p>
                       </div>
                       
                       <div className="flex items-center space-x-3 ml-4">
                         {activity.priority === 'high' && (
-                          <span className="px-3 py-1 text-xs font-bold text-white bg-red-500">
+                          <span className="px-3 py-1 text-xs font-bold text-text-white bg-red-500">
                             HIGH PRIORITY
                           </span>
                         )}
-                        <span className="font-open-sans text-sm text-black/60 whitespace-nowrap">
+                        <span className=" text-sm text-text-tertiary whitespace-nowrap">
                           {getTimeAgo(activity.timestamp)}
                         </span>
                       </div>
@@ -233,10 +233,10 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
                     {/* Activity type indicator */}
                     <div className="flex items-center space-x-2">
                       <div 
-                        className="w-3 h-3 border border-black"
+                        className="w-3 h-3 border border-separator-border"
                         style={{ backgroundColor: getTypeColor(activity.type) }}
                       ></div>
-                      <span className="font-open-sans text-sm text-black/60 capitalize">
+                      <span className=" text-sm text-text-tertiary capitalize">
                         {activity.type.replace('_', ' ')}
                       </span>
                     </div>
@@ -250,10 +250,10 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
         {/* Footer with stats */}
         <div className="mt-8 pt-6 border-t border-black/20">
           <div className="flex items-center justify-between">
-            <div className="font-open-sans text-sm text-black/60">
+            <div className=" text-sm text-text-tertiary">
               Showing {filteredActivities.length} activities in the last {timePeriod === 'daily' ? '24 hours' : timePeriod === 'monthly' ? '30 days' : 'year'}
             </div>
-            <button className="font-open-sans text-sm text-black hover:underline font-medium">
+            <button className=" text-sm text-text-primary hover:underline font-medium">
               View all activity →
             </button>
           </div>

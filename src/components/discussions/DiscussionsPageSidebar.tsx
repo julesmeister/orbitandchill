@@ -21,11 +21,11 @@ export default function DiscussionsPageSidebar({
   const categoryCounts = calculateCategoryCounts(discussions, categories);
 
   return (
-    <div className="lg:col-span-1 border border-black bg-white">
-      <div className="p-6 border-b border-black">
-        <h3 className="font-space-grotesk text-lg font-bold text-black">Categories</h3>
+    <div className="lg:col-span-1 border border-separator-border bg-background-primary-default">
+      <div className="p-6 border-b border-separator-border">
+        <h3 className=" text-lg font-bold text-text-primary">Categories</h3>
       </div>
-      <div className="divide-y divide-black">
+      <div className="divide-y divide-separator-border">
         {categories.map((category) => {
           const categoryCount = categoryCounts[category] || 0;
           
@@ -35,8 +35,8 @@ export default function DiscussionsPageSidebar({
               onClick={() => onCategoryChange(category)}
               className={`w-full text-left px-6 py-4 transition-all duration-200 flex items-center justify-between group relative ${
                 selectedCategory === category
-                  ? 'bg-black text-white'
-                  : 'text-black hover:pl-8'
+                  ? 'bg-black text-text-white'
+                  : 'text-text-primary hover:pl-8'
               }`}
             >
               {/* Animated accent bar on hover */}
@@ -50,8 +50,8 @@ export default function DiscussionsPageSidebar({
               <span className="font-medium">{category}</span>
               <span className={`text-xs px-2 py-1 border ${
                 selectedCategory === category 
-                  ? 'border-white text-white' 
-                  : 'border-black text-black'
+                  ? 'border-white text-text-white' 
+                  : 'border-separator-border text-text-primary'
               }`}>
                 {categoryCount}
               </span>

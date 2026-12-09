@@ -10,16 +10,16 @@ interface PreviewHeaderProps {
 
 const PreviewHeader: React.FC<PreviewHeaderProps> = ({ hasReplies, onClearAllReplies }) => {
   return (
-    <div className="p-4 border-b border-black bg-pink-200">
+    <div className="p-4 border-b border-separator-border bg-pink-200">
       <div className="flex justify-between items-center mb-3">
-        <h2 className="font-space-grotesk font-semibold text-black">
+        <h2 className=" font-semibold text-text-primary">
           AI-Processed Content Preview
         </h2>
         <div className="flex items-center gap-4">
           {onClearAllReplies && hasReplies && (
             <button
               onClick={onClearAllReplies}
-              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-white text-sm font-medium border border-black transition-colors"
+              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-text-white text-sm font-medium border border-separator-border transition-colors"
               title="Clear all accumulated replies"
             >
               Clear Replies
@@ -27,7 +27,7 @@ const PreviewHeader: React.FC<PreviewHeaderProps> = ({ hasReplies, onClearAllRep
           )}
           <div className="flex items-center gap-2 text-sm">
             <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
-            <span className="text-black font-medium">PREVIEW MODE</span>
+            <span className="text-text-primary font-medium">PREVIEW MODE</span>
           </div>
         </div>
       </div>

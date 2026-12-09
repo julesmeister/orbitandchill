@@ -148,7 +148,7 @@ const HoraryTimeForm = ({
   }, [formData, isFormValid, onSubmit]);
 
   return (
-    <div className="w-full bg-white border border-black">
+    <div className="w-full bg-background-primary-default border border-separator-border">
       <HoraryTimeHeader />
 
       <form onSubmit={handleSubmit} className="space-y-0">

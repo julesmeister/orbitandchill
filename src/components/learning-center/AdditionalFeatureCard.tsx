@@ -20,16 +20,16 @@ export default function AdditionalFeatureCard({
   className = ''
 }: AdditionalFeatureCardProps) {
   return (
-    <div className={`group p-8 hover:bg-gray-50 transition-all duration-300 relative ${className}`}>
+    <div className={`group p-8 hover:bg-background-secondary-hover transition-all duration-300 relative ${className}`}>
       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300" style={{ backgroundColor: '#19181a' }}></div>
       <div className="w-12 h-12 bg-black flex items-center justify-center mb-4">
         {icon}
       </div>
-      <h4 className="font-space-grotesk font-semibold text-black mb-2">{title}</h4>
-      <p className="font-open-sans text-sm text-black/80 mb-4">
+      <h4 className=" font-semibold text-text-primary mb-2">{title}</h4>
+      <p className=" text-sm text-text-secondary mb-4">
         {description}
       </p>
-      <Link href={ctaLink} className="font-open-sans text-black font-semibold hover:text-gray-700 text-sm transition-colors">
+      <Link href={ctaLink} className=" text-text-primary font-semibold hover:text-text-primary text-sm transition-colors">
         {ctaText} →
       </Link>
     </div>

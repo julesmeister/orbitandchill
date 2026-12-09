@@ -10,7 +10,7 @@ interface PanelProps {
 
 export default function Panel({ children, className = "" }: PanelProps) {
   return (
-    <div className={`bg-white border border-black p-6 ${className}`}>
+    <div className={`bg-background-primary-default border border-separator-border p-6 ${className}`}>
       {children}
     </div>
   );

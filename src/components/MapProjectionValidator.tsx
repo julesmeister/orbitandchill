@@ -48,26 +48,26 @@ export default function MapProjectionValidator({
   }
   
   return (
-    <div className={`bg-white border border-gray-200 rounded-lg p-4 ${className}`}>
-      <h3 className="text-lg font-semibold mb-4 text-gray-800">
+    <div className={`bg-background-primary-default border border-separator-border rounded-lg p-4 ${className}`}>
+      <h3 className="text-lg font-semibold mb-4 text-text-primary">
         Map Projection Correction Validation
       </h3>
       
       {/* Overall Statistics */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-        <div className="bg-blue-50 p-3 rounded-lg">
-          <div className="text-sm text-blue-600 font-medium">Average Error</div>
-          <div className="text-xl font-bold text-blue-800">
+        <div className="bg-accent-50 p-3 rounded-lg">
+          <div className="text-sm text-accent-600 font-medium">Average Error</div>
+          <div className="text-xl font-bold text-accent-800">
             {accuracyStats.averageError.toFixed(1)}px
           </div>
         </div>
         
         <div className="bg-green-50 p-3 rounded-lg">
-          <div className="text-sm text-green-600 font-medium">Accuracy</div>
-          <div className="text-xl font-bold text-green-800">
+          <div className="text-sm text-state-success-text font-medium">Accuracy</div>
+          <div className="text-xl font-bold text-state-success-text">
             {accuracyStats.accuracyPercentage.toFixed(1)}%
           </div>
-          <div className="text-xs text-green-600">within 10px</div>
+          <div className="text-xs text-state-success-text">within 10px</div>
         </div>
         
         <div className="bg-yellow-50 p-3 rounded-lg">
@@ -88,7 +88,7 @@ export default function MapProjectionValidator({
       
       {/* Zone Performance */}
       <div className="mb-6">
-        <h4 className="text-md font-semibold mb-3 text-gray-700">Zone Performance</h4>
+        <h4 className="text-md font-semibold mb-3 text-text-secondary">Zone Performance</h4>
         <div className="grid gap-3">
           {GEOGRAPHIC_ZONES.map(zone => {
             const zoneResults = validationResults.filter(result => result.zone === zone.id);
@@ -98,16 +98,16 @@ export default function MapProjectionValidator({
             const zoneAccuracy = (zoneResults.filter(result => result.error.distance <= 10).length / zoneResults.length) * 100;
             
             return (
-              <div key={zone.id} className="flex items-center justify-between bg-gray-50 p-3 rounded-lg">
+              <div key={zone.id} className="flex items-center justify-between bg-background-secondary-default p-3 rounded-lg">
                 <div>
-                  <div className="font-medium text-gray-800">{zone.name}</div>
-                  <div className="text-sm text-gray-600">
+                  <div className="font-medium text-text-primary">{zone.name}</div>
+                  <div className="text-sm text-text-secondary">
                     {zoneResults.length} reference point{zoneResults.length !== 1 ? 's' : ''}
                   </div>
                 </div>
                 <div className="text-right">
-                  <div className="font-bold text-gray-800">{zoneAvgError.toFixed(1)}px</div>
-                  <div className="text-sm text-gray-600">{zoneAccuracy.toFixed(0)}% accurate</div>
+                  <div className="font-bold text-text-primary">{zoneAvgError.toFixed(1)}px</div>
+                  <div className="text-sm text-text-secondary">{zoneAccuracy.toFixed(0)}% accurate</div>
                 </div>
               </div>
             );
@@ -117,17 +117,17 @@ export default function MapProjectionValidator({
       
       {/* Detailed Results Table */}
       <div>
-        <h4 className="text-md font-semibold mb-3 text-gray-700">Detailed Validation Results</h4>
+        <h4 className="text-md font-semibold mb-3 text-text-secondary">Detailed Validation Results</h4>
         <div className="overflow-x-auto">
           <table className="w-full text-sm">
             <thead>
-              <tr className="border-b border-gray-200">
-                <th className="text-left p-2 font-medium text-gray-700">Reference Point</th>
-                <th className="text-left p-2 font-medium text-gray-700">Zone</th>
-                <th className="text-right p-2 font-medium text-gray-700">Error (px)</th>
-                <th className="text-right p-2 font-medium text-gray-700">X Error</th>
-                <th className="text-right p-2 font-medium text-gray-700">Y Error</th>
-                <th className="text-center p-2 font-medium text-gray-700">Status</th>
+              <tr className="border-b border-separator-border">
+                <th className="text-left p-2 font-medium text-text-secondary">Reference Point</th>
+                <th className="text-left p-2 font-medium text-text-secondary">Zone</th>
+                <th className="text-right p-2 font-medium text-text-secondary">Error (px)</th>
+                <th className="text-right p-2 font-medium text-text-secondary">X Error</th>
+                <th className="text-right p-2 font-medium text-text-secondary">Y Error</th>
+                <th className="text-center p-2 font-medium text-text-secondary">Status</th>
               </tr>
             </thead>
             <tbody>
@@ -136,23 +136,23 @@ export default function MapProjectionValidator({
                 const isPrecise = result.error.distance <= 5;
                 
                 return (
-                  <tr key={index} className="border-b border-gray-100 hover:bg-gray-50">
-                    <td className="p-2 font-medium text-gray-800">{result.referencePoint}</td>
-                    <td className="p-2 text-gray-600 capitalize">{result.zone.replace('_', ' ')}</td>
+                  <tr key={index} className="border-b border-gray-100 hover:bg-background-secondary-hover">
+                    <td className="p-2 font-medium text-text-primary">{result.referencePoint}</td>
+                    <td className="p-2 text-text-secondary capitalize">{result.zone.replace('_', ' ')}</td>
                     <td className="p-2 text-right font-mono">
-                      <span className={`${isPrecise ? 'text-green-600' : isAccurate ? 'text-yellow-600' : 'text-red-600'}`}>
+                      <span className={`${isPrecise ? 'text-state-success-text' : isAccurate ? 'text-yellow-600' : 'text-text-error-primary'}`}>
                         {result.error.distance.toFixed(1)}
                       </span>
                     </td>
-                    <td className="p-2 text-right font-mono text-gray-600">
+                    <td className="p-2 text-right font-mono text-text-secondary">
                       {result.error.x > 0 ? '+' : ''}{result.error.x.toFixed(1)}
                     </td>
-                    <td className="p-2 text-right font-mono text-gray-600">
+                    <td className="p-2 text-right font-mono text-text-secondary">
                       {result.error.y > 0 ? '+' : ''}{result.error.y.toFixed(1)}
                     </td>
                     <td className="p-2 text-center">
                       {isPrecise ? (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-green-100 text-state-success-text">
                           Precise
                         </span>
                       ) : isAccurate ? (
@@ -160,7 +160,7 @@ export default function MapProjectionValidator({
                           Accurate
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-red-800">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-text-error-primary">
                           Needs Fix
                         </span>
                       )}
@@ -174,12 +174,12 @@ export default function MapProjectionValidator({
       </div>
       
       {/* Improvement Suggestions */}
-      <div className="mt-6 p-4 bg-blue-50 rounded-lg">
-        <h4 className="text-md font-semibold mb-2 text-blue-800">System Status</h4>
-        <div className="text-sm text-blue-700">
+      <div className="mt-6 p-4 bg-accent-50 rounded-lg">
+        <h4 className="text-md font-semibold mb-2 text-accent-800">System Status</h4>
+        <div className="text-sm text-accent-700">
           {accuracyStats.accuracyPercentage >= 90 ? (
             <div className="flex items-center">
-              <span className="text-green-600 mr-2">✓</span>
+              <span className="text-state-success-text mr-2">✓</span>
               Excellent accuracy achieved! The coordinate correction system is performing well.
             </div>
           ) : accuracyStats.accuracyPercentage >= 70 ? (
@@ -189,7 +189,7 @@ export default function MapProjectionValidator({
             </div>
           ) : (
             <div className="flex items-center">
-              <span className="text-red-600 mr-2">⚠</span>
+              <span className="text-text-error-primary mr-2">⚠</span>
               Accuracy needs improvement. Review zone boundaries and correction factors.
             </div>
           )}

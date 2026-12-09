@@ -22,21 +22,21 @@ export const FormActions: React.FC<FormActionsProps> = ({
       <button
         type="button"
         onClick={onCancel}
-        className="group relative p-4 text-center font-space-grotesk font-semibold text-black border-r border-black hover:bg-black transition-all duration-300 overflow-hidden"
+        className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-black transition-all duration-300 overflow-hidden"
       >
         {/* Animated background gradient */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
         
-        <span className="relative group-hover:text-white transition-colors duration-300">Cancel</span>
+        <span className="relative group-hover:text-text-white transition-colors duration-300">Cancel</span>
       </button>
       <button
         type="submit"
         disabled={!isFormValid || isSaving}
         onClick={onSubmit}
-        className={`group relative p-4 text-center font-space-grotesk font-semibold transition-all duration-300 overflow-hidden ${
+        className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
           !isFormValid || isSaving
-            ? 'bg-gray-300 text-gray-500 cursor-not-allowed'
-            : 'bg-black text-white hover:bg-gray-800'
+            ? 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+            : 'bg-black text-text-white hover:bg-gray-800'
         }`}
       >
         {/* Animated background gradient for enabled state */}

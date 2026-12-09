@@ -21,7 +21,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
   });
 
   return (
-    <article className="bg-white border border-black rounded-none overflow-hidden hover:shadow-lg transition-shadow duration-300">
+    <article className="bg-background-primary-default border border-separator-border rounded-none overflow-hidden hover:shadow-lg transition-shadow duration-300">
       {/* Image Section */}
       <Link 
         href={`/discussions/${post.slug}`} 
@@ -49,7 +49,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
       <div className="p-6">
         {/* Category */}
         <div className="mb-3">
-          <span className="text-xs uppercase tracking-wider text-gray-600 font-medium">
+          <span className="text-xs uppercase tracking-wider text-text-secondary font-medium">
             {post.category}
           </span>
         </div>
@@ -58,19 +58,19 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
         <h3 className="mb-3">
           <Link 
             href={`/discussions/${post.slug}`}
-            className="text-xl font-semibold text-gray-900 hover:text-blue-600 transition-colors duration-200 line-clamp-2"
+            className="text-xl font-semibold text-text-primary hover:text-accent-600 transition-colors duration-200 line-clamp-2"
           >
             {post.title}
           </Link>
         </h3>
 
         {/* Excerpt */}
-        <p className="text-gray-600 mb-4 line-clamp-3">
+        <p className="text-text-secondary mb-4 line-clamp-3">
           {post.excerpt}
         </p>
 
         {/* Meta Information */}
-        <div className="flex items-center justify-between text-sm text-gray-500 mb-4">
+        <div className="flex items-center justify-between text-sm text-text-tertiary mb-4">
           <div className="flex items-center space-x-4">
             <span className="flex items-center">
               <Calendar className="w-4 h-4 mr-1" />
@@ -100,7 +100,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
                 e.currentTarget.src = '/images/default-avatar.svg';
               }}
             />
-            <span className="text-sm font-medium text-gray-700">
+            <span className="text-sm font-medium text-text-secondary">
               {post.author}
             </span>
           </div>
@@ -108,7 +108,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
           {/* Read More Link */}
           <Link
             href={`/discussions/${post.slug}`}
-            className="text-sm font-medium text-blue-600 hover:text-blue-700 transition-colors duration-200"
+            className="text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors duration-200"
           >
             Read More →
           </Link>
@@ -120,7 +120,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
             {post.tags.slice(0, 3).map((tag) => (
               <span
                 key={tag}
-                className="inline-flex items-center px-2 py-1 text-xs font-medium text-gray-600 bg-gray-100 border border-gray-300 rounded-sm hover:bg-gray-200 transition-colors duration-200"
+                className="inline-flex items-center px-2 py-1 text-xs font-medium text-text-secondary bg-background-secondary-default border border-border-button-default rounded-sm hover:bg-background-tertiary-hover transition-colors duration-200"
               >
                 <Tag className="w-3 h-3 mr-1" />
                 {tag}

@@ -36,7 +36,7 @@ export default function EventsActionBar({
       <div className="flex items-center gap-4">
         <button
           onClick={openCreateForm}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white border border-black font-medium hover:bg-gray-800 transition-colors"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-text-white border border-separator-border font-medium hover:bg-gray-800 transition-colors"
         >
           <Plus className="w-4 h-4" />
           Create Event
@@ -45,7 +45,7 @@ export default function EventsActionBar({
         {selectedEvents.length > 0 && (
           <button
             onClick={() => handleBulkDelete(selectedEvents)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white border border-red-600 font-medium hover:bg-red-700 transition-colors"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-text-white border border-red-600 font-medium hover:bg-red-700 transition-colors"
           >
             <Trash2 className="w-4 h-4" />
             Delete ({selectedEvents.length})
@@ -55,20 +55,20 @@ export default function EventsActionBar({
       
       <div className="flex items-center gap-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
+          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-tertiary w-4 h-4" />
           <input
             type="text"
             placeholder="Search events..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 pr-4 py-2 border border-gray-300 focus:outline-none focus:border-black w-64"
+            className="pl-10 pr-4 py-2 border border-border-button-default focus:outline-none focus:border-border-focus-ring w-64"
           />
         </div>
         
         <select
           value={selectedType}
           onChange={(e) => setSelectedType(e.target.value as FilterType)}
-          className="px-3 py-2 border border-gray-300 focus:outline-none focus:border-black"
+          className="px-3 py-2 border border-border-button-default focus:outline-none focus:border-border-focus-ring"
         >
           <option value="all">All Types</option>
           <option value="benefic">Benefic</option>
@@ -79,7 +79,7 @@ export default function EventsActionBar({
         <select
           value={selectedSource}
           onChange={(e) => setSelectedSource(e.target.value as FilterSource)}
-          className="px-3 py-2 border border-gray-300 focus:outline-none focus:border-black"
+          className="px-3 py-2 border border-border-button-default focus:outline-none focus:border-border-focus-ring"
         >
           <option value="all">All Sources</option>
           <option value="generated">Generated</option>

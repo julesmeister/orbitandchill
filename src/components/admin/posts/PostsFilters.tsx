@@ -30,16 +30,16 @@ export default function PostsFilters({ threads, currentFilter, onFilterChange }:
   ];
 
   return (
-    <div className="bg-white border border-black p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4">
       <div className="flex flex-wrap gap-2">
         {filterOptions.map(({ key, label, count }) => (
           <button
             key={key}
             onClick={() => onFilterChange(key)}
-            className={`px-4 py-2 text-sm font-medium transition-colors duration-200 border font-open-sans ${
+            className={`px-4 py-2 text-sm font-medium transition-colors duration-200 border ${
               currentFilter === key
-                ? 'bg-[#f2e356] text-black border-black'
-                : 'bg-white text-gray-700 hover:bg-gray-50 border-black'
+                ? 'bg-[#f2e356] text-text-primary border-separator-border'
+                : 'bg-background-primary-default text-text-secondary hover:bg-background-secondary-hover border-separator-border'
             }`}
           >
             {label} ({count})

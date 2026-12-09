@@ -55,11 +55,11 @@ export default function PersonaSelector({
 
   if (loading) {
     return (
-      <div className="bg-white border border-black p-4">
-        <h3 className="font-space-grotesk font-semibold text-black mb-2">
+      <div className="bg-background-primary-default border border-separator-border p-4">
+        <h3 className=" font-semibold text-text-primary mb-2">
           Active Reply Personas
         </h3>
-        <p className="text-gray-600 font-open-sans">Loading personas...</p>
+        <p className="text-text-secondary">Loading personas...</p>
       </div>
     );
   }
@@ -68,22 +68,22 @@ export default function PersonaSelector({
   const someSelected = activePersonas.length > 0;
 
   return (
-    <div className={`bg-white border border-black ${className}`}>
+    <div className={`bg-background-primary-default border border-separator-border ${className}`}>
       <div className="p-4">
         <div className="flex items-center justify-between mb-4">
-          <h3 className="font-space-grotesk font-semibold text-black">
+          <h3 className=" font-semibold text-text-primary">
             Active Reply Personas ({activePersonas.length}/{availablePersonas.length})
           </h3>
           <div className="flex items-center gap-3">
             <button
               onClick={handleSelectAll}
-              className="text-sm text-blue-600 hover:text-blue-800 font-semibold"
+              className="text-sm text-accent-600 hover:text-accent-800 font-semibold"
             >
               {allSelected ? 'Deselect All' : 'Select All'}
             </button>
             <button
               onClick={() => setExpanded(!expanded)}
-              className="text-sm text-gray-600 hover:text-gray-800 font-semibold"
+              className="text-sm text-text-secondary hover:text-text-primary font-semibold"
             >
               {expanded ? 'Collapse' : 'Expand'}
             </button>
@@ -91,8 +91,8 @@ export default function PersonaSelector({
         </div>
 
         {/* Status indicator */}
-        <div className="mb-4 p-3 bg-gray-50 border border-gray-200 rounded">
-          <p className="text-sm text-gray-700 font-open-sans">
+        <div className="mb-4 p-3 bg-background-secondary-default border border-separator-border rounded">
+          <p className="text-sm text-text-secondary">
             <strong>Active personas can generate replies.</strong> Only selected personas will be available for AI reply generation.
           </p>
         </div>
@@ -108,7 +108,7 @@ export default function PersonaSelector({
                 className={`p-3 border rounded cursor-pointer transition-all ${
                   isActive
                     ? 'border-green-500 bg-green-50'
-                    : 'border-gray-300 bg-gray-50 hover:bg-gray-100'
+                    : 'border-border-button-default bg-background-secondary-default hover:bg-background-secondary-hover'
                 }`}
                 onClick={() => onTogglePersona(persona.id)}
               >
@@ -117,23 +117,23 @@ export default function PersonaSelector({
                     className={`w-4 h-4 rounded border-2 flex items-center justify-center ${
                       isActive
                         ? 'border-green-500 bg-green-500'
-                        : 'border-gray-300'
+                        : 'border-border-button-default'
                     }`}
                   >
                     {isActive && (
-                      <svg className="w-3 h-3 text-white" fill="currentColor" viewBox="0 0 20 20">
+                      <svg className="w-3 h-3 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                       </svg>
                     )}
                   </div>
                   <div className="flex-1">
-                    <div className="font-semibold text-sm text-gray-900">
+                    <div className="font-semibold text-sm text-text-primary">
                       {persona.username}
                     </div>
-                    <div className="text-xs text-gray-600">
+                    <div className="text-xs text-text-secondary">
                       {persona.description}
                     </div>
-                    <div className="text-xs text-blue-600 font-medium">
+                    <div className="text-xs text-accent-600 font-medium">
                       {persona.writingStyle.replace(/_/g, ' ')}
                     </div>
                   </div>
@@ -148,7 +148,7 @@ export default function PersonaSelector({
           <div className="mt-3 text-center">
             <button
               onClick={() => setExpanded(true)}
-              className="text-sm text-blue-600 hover:text-blue-800 font-semibold"
+              className="text-sm text-accent-600 hover:text-accent-800 font-semibold"
             >
               Show {availablePersonas.length - 6} more personas...
             </button>

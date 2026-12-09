@@ -31,10 +31,10 @@ export default function DestinyMatrixTemplate({
 
   return (
     <div className="text-center">
-      <h3 className="font-space-grotesk text-2xl font-bold text-black mb-8">
+      <h3 className=" text-2xl font-bold text-text-primary mb-8">
         Destiny Matrix Template
       </h3>
-      <div className="bg-gray-50 border border-black p-8 rounded-2xl">
+      <div className="bg-background-secondary-default border border-separator-border p-8 rounded-2xl">
         <EmptyMatrixSVGChart 
           matrixData={createMockMatrixData(matrixValues)}
           ageDestinyMap={createMockAgeDestinyMap()}
@@ -56,7 +56,7 @@ export default function DestinyMatrixTemplate({
         
         {/* Matrix Value Controls */}
         <div className="mt-12">
-          <h4 className="font-space-grotesk text-xl font-bold text-black mb-8 text-center">
+          <h4 className=" text-xl font-bold text-text-primary mb-8 text-center">
             Customize Matrix Values
           </h4>
           
@@ -115,7 +115,7 @@ export default function DestinyMatrixTemplate({
           <div className="text-center">
             <button
               onClick={onReset}
-              className="px-8 py-4 bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:bg-white hover:text-black hover:-translate-y-0.5"
+              className="px-8 py-4 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-background-primary-hover hover:text-text-primary hover:-translate-y-0.5"
               style={{ borderRadius: '0' }}
             >
               Reset to Default Values

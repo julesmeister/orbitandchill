@@ -20,8 +20,8 @@ export default function TimingMethodsFilter({
       position="bottom"
       delay={300}
     >
-      <div className="flex gap-1 items-center bg-gray-100 p-2 border border-black rounded">
-        <span className="text-xs font-medium text-gray-700 px-2">Timing Methods:</span>
+      <div className="flex gap-1 items-center bg-background-secondary-default p-2 border border-separator-border rounded">
+        <span className="text-xs font-medium text-text-secondary px-2">Timing Methods:</span>
         
         {TIMING_METHODS.map((method) => {
           const isActive = getTimingMethodState(method.key);
@@ -32,8 +32,8 @@ export default function TimingMethodsFilter({
               onClick={() => handleTimingMethodClick(method.key)}
               className={`px-3 py-1 text-xs font-medium transition-all duration-200 rounded ${
                 isActive
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-gray-100 border border-gray-300'
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover border border-border-button-default'
               }`}
             >
               {method.label}

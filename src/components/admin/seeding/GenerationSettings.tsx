@@ -27,53 +27,53 @@ const GenerationSettings: React.FC<GenerationSettingsProps> = ({
   onContentVariationChange,
 }) => {
   return (
-    <div className="bg-white border border-black mb-8">
-      <div className="p-4 border-b border-black bg-green-200">
-        <h2 className="font-space-grotesk font-semibold text-black">
+    <div className="bg-background-primary-default border border-separator-border mb-8">
+      <div className="p-4 border-b border-separator-border bg-green-200">
+        <h2 className=" font-semibold text-text-primary">
           Generation Settings
         </h2>
       </div>
       <div className="p-4">
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
           <div>
-            <label className="block text-sm font-space-grotesk font-semibold mb-2">Discussions</label>
+            <label className="block text-sm font-semibold mb-2">Discussions</label>
             <input
               type="number"
               value={discussionsToGenerate}
               onChange={(e) => onDiscussionsChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-black font-open-sans"
+              className="w-full p-2 border border-separator-border"
             />
           </div>
           <div>
-            <label className="block text-sm font-space-grotesk font-semibold mb-2">Min Replies</label>
+            <label className="block text-sm font-semibold mb-2">Min Replies</label>
             <input
               type="number"
               value={repliesPerDiscussion.min}
               onChange={(e) => onMinRepliesChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-black font-open-sans"
+              className="w-full p-2 border border-separator-border"
             />
           </div>
           <div>
-            <label className="block text-sm font-space-grotesk font-semibold mb-2">Max Replies</label>
+            <label className="block text-sm font-semibold mb-2">Max Replies</label>
             <input
               type="number"
               value={repliesPerDiscussion.max}
               onChange={(e) => onMaxRepliesChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-black font-open-sans"
+              className="w-full p-2 border border-separator-border"
             />
           </div>
           <div>
-            <label className="block text-sm font-space-grotesk font-semibold mb-2">Max Nesting</label>
+            <label className="block text-sm font-semibold mb-2">Max Nesting</label>
             <input
               type="number"
               value={maxNestingDepth}
               onChange={(e) => onMaxNestingChange(parseInt(e.target.value))}
-              className="w-full p-2 border border-black font-open-sans"
+              className="w-full p-2 border border-separator-border"
             />
           </div>
         </div>
         <div className="mt-4">
-          <label className="block text-sm font-space-grotesk font-semibold mb-2">
+          <label className="block text-sm font-semibold mb-2">
             Content Variation: {contentVariation}%
           </label>
           <input

@@ -55,7 +55,7 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
         onClick={scrollToTop}
         disabled={isAtTop}
         className={`
-          w-12 h-12 border-2 border-black bg-white hover:bg-black hover:text-white
+          w-12 h-12 border-2 border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
           transition-all duration-200 group
           ${isAtTop ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
         `}
@@ -76,7 +76,7 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
         onClick={scrollToBottom}
         disabled={isAtBottom}
         className={`
-          w-12 h-12 border-2 border-black bg-white hover:bg-black hover:text-white
+          w-12 h-12 border-2 border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
           transition-all duration-200 group
           ${isAtBottom ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
         `}
@@ -93,7 +93,7 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
       </button>
 
       {/* Current Position Indicator */}
-      <div className="w-12 h-1 bg-white border border-black mt-2">
+      <div className="w-12 h-1 bg-background-primary-default border border-separator-border mt-2">
         <div 
           className="h-full bg-black transition-all duration-300"
           style={{ 

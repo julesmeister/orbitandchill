@@ -83,23 +83,23 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
   return (
     <div className="fixed inset-0 z-50 pointer-events-none">
       {/* Bottom Sheet Container */}
-      <div className={`fixed bottom-0 right-0 w-full max-w-md bg-white border-2 border-black shadow-lg pointer-events-auto transform transition-transform duration-300 ease-out max-h-[90vh] overflow-y-auto ${
+      <div className={`fixed bottom-0 right-0 w-full max-w-md bg-background-primary-default border-2 border-separator-border shadow-lg pointer-events-auto transform transition-transform duration-300 ease-out max-h-[90vh] overflow-y-auto ${
         isVisible ? 'translate-y-0' : 'translate-y-full'
       }`}>
         {/* Header */}
-        <div className="p-4 border-b border-black bg-gray-50">
+        <div className="p-4 border-b border-separator-border bg-background-secondary-default">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-space-grotesk font-bold text-black text-xl">
+              <h2 className=" font-bold text-text-primary text-xl">
                 {levelConfig.name} Level
               </h2>
-              <p className="text-sm text-black/70 font-inter">
+              <p className="text-sm text-text-secondary font-inter">
                 Your tarot mastery progression
               </p>
             </div>
             <button
               onClick={handleClose}
-              className="p-2 hover:bg-gray-200 border border-black transition-colors"
+              className="p-2 hover:bg-background-tertiary-hover border border-separator-border transition-colors"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -112,18 +112,18 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
         <div className="p-6">
           {/* Current Level Stats */}
           <div className="mb-6">
-            <div className="grid grid-cols-2 gap-0 border border-black">
-              <div className="p-4 border-r border-black bg-white">
-                <div className="text-sm font-inter text-black/60 mb-1">Total Points</div>
-                <div className="font-space-grotesk font-bold text-black text-2xl">
+            <div className="grid grid-cols-2 gap-0 border border-separator-border">
+              <div className="p-4 border-r border-separator-border bg-background-primary-default">
+                <div className="text-sm font-inter text-text-tertiary mb-1">Total Points</div>
+                <div className=" font-bold text-text-primary text-2xl">
                   {totalPoints.toLocaleString()}
                 </div>
               </div>
-              <div className="p-4 bg-white">
-                <div className="text-sm font-inter text-black/60 mb-1">
+              <div className="p-4 bg-background-primary-default">
+                <div className="text-sm font-inter text-text-tertiary mb-1">
                   {isMaxLevel ? 'Max Level' : 'Points to Next'}
                 </div>
-                <div className="font-space-grotesk font-bold text-black text-2xl">
+                <div className=" font-bold text-text-primary text-2xl">
                   {isMaxLevel ? '🏆' : pointsToNext.toLocaleString()}
                 </div>
               </div>
@@ -133,12 +133,12 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
             {!isMaxLevel && (
               <div className="mt-4">
                 <div className="flex justify-between items-center mb-2">
-                  <span className="text-sm font-inter text-black/60">Progress to Next Level</span>
-                  <span className="text-sm font-space-grotesk font-bold text-black">
+                  <span className="text-sm font-inter text-text-tertiary">Progress to Next Level</span>
+                  <span className="text-sm font-bold text-text-primary">
                     {progressPercentage}%
                   </span>
                 </div>
-                <div className="w-full bg-gray-200 h-3 border border-black">
+                <div className="w-full bg-background-tertiary-default h-3 border border-separator-border">
                   <div 
                     className="bg-black h-full transition-all duration-500"
                     style={{ width: `${progressPercentage}%` }}
@@ -150,7 +150,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
 
           {/* Level Progression */}
           <div className="mb-6">
-            <h3 className="font-space-grotesk font-bold text-black mb-4 text-lg">
+            <h3 className=" font-bold text-text-primary mb-4 text-lg">
               Level Progression
             </h3>
             <div className="space-y-3">
@@ -162,12 +162,12 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
                 return (
                   <div 
                     key={threshold.level}
-                    className={`flex items-center gap-4 p-3 border border-black transition-all duration-300 ${
+                    className={`flex items-center gap-4 p-3 border border-separator-border transition-all duration-300 ${
                       isCurrentLevel 
-                        ? 'bg-black text-white' 
+                        ? 'bg-black text-text-white' 
                         : isCompleted 
-                          ? 'bg-green-100 text-black' 
-                          : 'bg-gray-100 text-black/50'
+                          ? 'bg-green-100 text-text-primary' 
+                          : 'bg-background-secondary-default text-text-tertiary'
                     }`}
                   >
                     {/* Level Icon */}
@@ -185,7 +185,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
                     
                     {/* Level Details */}
                     <div className="flex-1">
-                      <div className="font-space-grotesk font-bold text-base">
+                      <div className=" font-bold text-base">
                         {threshold.name}
                       </div>
                       <div className="text-sm font-inter opacity-80">
@@ -213,21 +213,21 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
           </div>
 
           {/* Current Level Description */}
-          <div className="p-4 bg-gray-50 border border-black">
-            <h4 className="font-space-grotesk font-bold text-black mb-2">
+          <div className="p-4 bg-background-secondary-default border border-separator-border">
+            <h4 className=" font-bold text-text-primary mb-2">
               About {levelConfig.name}
             </h4>
-            <p className="text-sm font-inter text-black/80 leading-relaxed">
+            <p className="text-sm font-inter text-text-secondary leading-relaxed">
               {levelConfig.description}
             </p>
           </div>
         </div>
 
         {/* Footer */}
-        <div className="p-4 border-t border-black bg-gray-50">
+        <div className="p-4 border-t border-separator-border bg-background-secondary-default">
           <button
             onClick={handleClose}
-            className="w-full px-4 py-2 bg-black text-white hover:bg-gray-800 transition-colors font-space-grotesk font-bold"
+            className="w-full px-4 py-2 bg-black text-text-white hover:bg-gray-800 transition-colors font-bold"
           >
             Close
           </button>

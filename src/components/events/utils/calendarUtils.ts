@@ -14,34 +14,34 @@ export interface CalendarDay {
 export const getEventStyling = (event: AstrologicalEvent) => {
   if (event.title.includes('⚠️')) {
     return {
-      bg: 'text-black',
-      text: 'text-black',
-      hover: 'hover:bg-gray-50',
-      icon: 'text-black',
+      bg: 'text-text-primary',
+      text: 'text-text-primary',
+      hover: 'hover:bg-background-secondary-hover',
+      icon: 'text-text-primary',
       bgColor: '#ff91e9' // Synapsas purple for warnings
     };
   } else if (event.score >= 8) {
     return {
-      bg: 'text-black',
-      text: 'text-black',
-      hover: 'hover:bg-gray-50',
-      icon: 'text-black',
+      bg: 'text-text-primary',
+      text: 'text-text-primary',
+      hover: 'hover:bg-background-secondary-hover',
+      icon: 'text-text-primary',
       bgColor: '#d1fae5' // Much lighter green for high scores
     };
   } else if (event.score >= 6) {
     return {
-      bg: 'text-black',
-      text: 'text-black',
-      hover: 'hover:bg-gray-50',
-      icon: 'text-black',
+      bg: 'text-text-primary',
+      text: 'text-text-primary',
+      hover: 'hover:bg-background-secondary-hover',
+      icon: 'text-text-primary',
       bgColor: '#6bdbff' // Synapsas blue for good scores
     };
   } else {
     return {
-      bg: 'text-black',
-      text: 'text-black',
-      hover: 'hover:bg-gray-50',
-      icon: 'text-black',
+      bg: 'text-text-primary',
+      text: 'text-text-primary',
+      hover: 'hover:bg-background-secondary-hover',
+      icon: 'text-text-primary',
       bgColor: '#f2e356' // Synapsas yellow for lower scores
     };
   }
@@ -51,26 +51,26 @@ export const getAspectStyling = (aspect: any) => {
   switch (aspect.type) {
     case 'harmonious':
       return {
-        bg: 'text-black',
-        text: 'text-black',
-        hover: 'hover:bg-gray-50',
-        icon: 'text-black',
+        bg: 'text-text-primary',
+        text: 'text-text-primary',
+        hover: 'hover:bg-background-secondary-hover',
+        icon: 'text-text-primary',
         bgColor: '#d1fae5' // Much lighter green for harmonious aspects
       };
     case 'challenging':
       return {
-        bg: 'text-black',
-        text: 'text-black',
-        hover: 'hover:bg-gray-50',
-        icon: 'text-black',
+        bg: 'text-text-primary',
+        text: 'text-text-primary',
+        hover: 'hover:bg-background-secondary-hover',
+        icon: 'text-text-primary',
         bgColor: '#ff91e9' // Synapsas purple for challenging aspects
       };
     default:
       return {
-        bg: 'text-black',
-        text: 'text-black',
-        hover: 'hover:bg-gray-50',
-        icon: 'text-black',
+        bg: 'text-text-primary',
+        text: 'text-text-primary',
+        hover: 'hover:bg-background-secondary-hover',
+        icon: 'text-text-primary',
         bgColor: '#6bdbff' // Synapsas blue for neutral aspects
       };
   }

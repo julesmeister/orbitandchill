@@ -54,9 +54,9 @@ const HoraryDateInput = React.memo(({
   }, [showMonthDropdown]);
 
   return (
-    <div className="p-4 border-b border-black">
+    <div className="p-4 border-b border-separator-border">
       <label className="synapsas-label mb-3 block">
-        Date <span className="text-red-500">*</span>
+        Date <span className="text-text-error-primary">*</span>
       </label>
       <div className="grid grid-cols-5 gap-3">
         <div 
@@ -68,17 +68,17 @@ const HoraryDateInput = React.memo(({
             transform: 'translateZ(0)'
           }}
         >
-          <label className="block text-xs font-medium text-black/70 mb-1">Month</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Month</label>
           <div className="synapsas-date-field">
             <button
               type="button"
               onClick={() => setShowMonthDropdown(!showMonthDropdown)}
               className="synapsas-date-select"
             >
-              <span className={dateInput.month ? 'text-black' : 'text-gray-400'}>
+              <span className={dateInput.month ? 'text-text-primary' : 'text-text-tertiary'}>
                 {getMonthLabel(dateInput.month)}
               </span>
-              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -108,7 +108,7 @@ const HoraryDateInput = React.memo(({
           </div>
         </div>
         <div>
-          <label className="block text-xs font-medium text-black/70 mb-1">Day</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Day</label>
           <div className="synapsas-date-field">
             <input
               type="number"
@@ -123,7 +123,7 @@ const HoraryDateInput = React.memo(({
           </div>
         </div>
         <div className="col-span-2">
-          <label className="block text-xs font-medium text-black/70 mb-1">Year</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Year</label>
           <div className="synapsas-date-field">
             <input
               type="number"

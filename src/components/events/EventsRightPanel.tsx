@@ -152,18 +152,18 @@ export default function EventsRightPanel({
 
       {/* Empty State for Generated Events */}
       {events.filter(e => e.isGenerated).length === 0 && viewMode === 'list' && (
-        <div className="bg-white border border-black p-12 text-center">
+        <div className="bg-background-primary-default border border-separator-border p-12 text-center">
           <div className="max-w-md mx-auto">
             <div className="text-6xl mb-4">✨</div>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-2">
+            <h3 className=" text-xl font-bold text-text-primary mb-2">
               No Generated Events Yet
             </h3>
-            <p className="text-gray-600 mb-6">
+            <p className="text-text-secondary mb-6">
               Click "Generate Optimal Times" in the left panel to create astrological recommendations based on your priorities.
             </p>
             <button
               onClick={() => setShowTimingOptions(true)}
-              className="px-6 py-3 bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5"
+              className="px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5"
             >
               Generate Recommendations
             </button>

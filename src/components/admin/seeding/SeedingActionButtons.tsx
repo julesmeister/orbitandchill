@@ -46,13 +46,13 @@ export default function SeedingActionButtons({
   className = ""
 }: SeedingActionButtonsProps) {
   
-  const baseButtonClass = "px-6 py-3 text-white font-space-grotesk font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors";
+  const baseButtonClass = "px-6 py-3 text-text-white font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors";
   
   const buttons: ActionButton[] = [
     {
       onClick: onProcessContent,
       disabled: seedingInProgress || !pastedContent.trim() || !seedUsersInitialized,
-      className: `${baseButtonClass} bg-blue-600 hover:bg-blue-700`,
+      className: `${baseButtonClass} bg-accent-600 hover:bg-accent-700`,
       children: seedingInProgress && seedingProgress < 60 ? 'Processing Content...' : 'Process Pasted Content'
     },
     {

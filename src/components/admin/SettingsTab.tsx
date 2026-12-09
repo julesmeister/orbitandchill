@@ -53,7 +53,7 @@ export default function SettingsTab({ isLoading: externalLoading = false }: Sett
 
   if (isLoading) {
     return (
-      <div className="bg-white">
+      <div className="bg-background-primary-default">
         <section className="px-6 py-8">
           <div className="max-w-none mx-auto">
             <LoadingSpinner
@@ -69,7 +69,7 @@ export default function SettingsTab({ isLoading: externalLoading = false }: Sett
   }
 
   return (
-    <div className="bg-white">
+    <div className="bg-background-primary-default">
       <SettingsHeader
         hasUnsavedChanges={hasUnsavedChanges}
         editedSettingsCount={editedSettingsCount}
@@ -131,13 +131,13 @@ export default function SettingsTab({ isLoading: externalLoading = false }: Sett
       {Object.keys(finalSettingsByCategory).length === 0 && (
         <section className="px-6 py-4">
           <div className="max-w-none mx-auto">
-            <div className="text-center py-6 border border-black bg-white">
-              <svg className="mx-auto h-8 w-8 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <div className="text-center py-6 border border-separator-border bg-background-primary-default">
+              <svg className="mx-auto h-8 w-8 text-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               </svg>
-              <h3 className="mt-3 font-space-grotesk text-base font-bold text-black">No settings found</h3>
-              <p className="mt-1 font-open-sans text-xs text-black/70">
+              <h3 className="mt-3 text-base font-bold text-text-primary">No settings found</h3>
+              <p className="mt-1 text-xs text-text-secondary">
                 {searchQuery ? 'Try adjusting your search criteria.' : 'No settings available in this category.'}
               </p>
             </div>

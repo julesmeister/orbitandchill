@@ -118,7 +118,7 @@ export default function EventsCalendar({
   };
 
   return (
-    <div className="border border-black bg-white mb-8 relative overflow-visible">
+    <div className="border border-separator-border bg-background-primary-default mb-8 relative overflow-visible">
       {/* Calendar Header */}
       <CalendarHeader 
         currentDate={currentDate}

@@ -54,10 +54,10 @@ export default function PlanetaryHours() {
           <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
           <div className="w-3 h-3 bg-black animate-bounce"></div>
         </div>
-        <h2 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+        <h2 className=" text-2xl font-bold text-text-primary mb-2">
           Calculating Planetary Hours
         </h2>
-        <p className="font-open-sans text-black/70">
+        <p className=" text-text-secondary">
           Computing accurate sunrise/sunset times for your location...
         </p>
       </div>
@@ -67,11 +67,11 @@ export default function PlanetaryHours() {
   if (error) {
     return (
       <div className="text-center py-20">
-        <div className="text-red-500 text-xl mb-4">⚠️</div>
-        <h2 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+        <div className="text-text-error-primary text-xl mb-4">⚠️</div>
+        <h2 className=" text-2xl font-bold text-text-primary mb-2">
           Calculation Error
         </h2>
-        <p className="font-open-sans text-black/70">
+        <p className=" text-text-secondary">
           {error}
         </p>
       </div>
@@ -87,26 +87,26 @@ export default function PlanetaryHours() {
   return (
     <div className="space-y-8">
       {/* Location and Day Information */}
-      <div className="border border-black bg-white p-6">
-        <h3 className="font-space-grotesk text-2xl font-bold text-black mb-4">
+      <div className="border border-separator-border bg-background-primary-default p-6">
+        <h3 className=" text-2xl font-bold text-text-primary mb-4">
           Planetary Hours for {format(currentTime, 'EEEE, MMMM d, yyyy')}
         </h3>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div>
-            <h4 className="font-space-grotesk font-bold text-black mb-2">Location</h4>
-            <p className="font-open-sans text-black/80 text-sm">
+            <h4 className=" font-bold text-text-primary mb-2">Location</h4>
+            <p className=" text-text-secondary text-sm">
               📍 {location.name || `${location.lat.toFixed(4)}°, ${location.lon.toFixed(4)}°`}
             </p>
           </div>
           <div>
-            <h4 className="font-space-grotesk font-bold text-black mb-2">Day Ruler</h4>
-            <p className="font-open-sans text-black/80 text-sm">
+            <h4 className=" font-bold text-text-primary mb-2">Day Ruler</h4>
+            <p className=" text-text-secondary text-sm">
               {dayRuler} rules {format(currentTime, 'EEEE')}
             </p>
           </div>
           <div>
-            <h4 className="font-space-grotesk font-bold text-black mb-2">Sun Times</h4>
-            <p className="font-open-sans text-black/80 text-sm">
+            <h4 className=" font-bold text-text-primary mb-2">Sun Times</h4>
+            <p className=" text-text-secondary text-sm">
               🌅 {format(sunrise, 'HH:mm')} - 🌇 {format(sunset, 'HH:mm')}
             </p>
           </div>
@@ -115,28 +115,28 @@ export default function PlanetaryHours() {
 
       {/* Current Planetary Hour */}
       {currentHour && (
-        <div className="border border-black bg-white p-6">
-          <h3 className="font-space-grotesk text-2xl font-bold text-black mb-6">
+        <div className="border border-separator-border bg-background-primary-default p-6">
+          <h3 className=" text-2xl font-bold text-text-primary mb-6">
             Current Planetary Hour
           </h3>
           <div className="flex items-center gap-6">
             <div 
-              className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-white"
+              className="w-20 h-20 rounded-full flex items-center justify-center text-3xl font-bold text-text-white"
               style={{ backgroundColor: currentHour.color }}
             >
               {currentHour.symbol}
             </div>
             <div className="flex-1">
-              <h4 className="font-space-grotesk text-xl font-bold text-black mb-2">
+              <h4 className=" text-xl font-bold text-text-primary mb-2">
                 Hour of {currentHour.planet}
               </h4>
-              <p className="font-open-sans text-black/80 mb-2">
+              <p className=" text-text-secondary mb-2">
                 {currentHour.timeRange} • {currentHour.isDayHour ? 'Day' : 'Night'} Hour
               </p>
-              <p className="font-open-sans text-black/70 text-sm mb-2">
+              <p className=" text-text-secondary text-sm mb-2">
                 {currentHour.influence}
               </p>
-              <p className="font-open-sans text-black/60 text-xs">
+              <p className=" text-text-tertiary text-xs">
                 Time remaining: {getTimeUntilNextHour(currentHour)}
               </p>
             </div>
@@ -146,22 +146,22 @@ export default function PlanetaryHours() {
 
       {/* Next Planetary Hour */}
       {nextHour && (
-        <div className="border border-black bg-gray-50 p-6">
-          <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">
+        <div className="border border-separator-border bg-background-secondary-default p-6">
+          <h3 className=" text-xl font-bold text-text-primary mb-4">
             Next: Hour of {nextHour.planet}
           </h3>
           <div className="flex items-center gap-4">
             <div 
-              className="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold text-white"
+              className="w-12 h-12 rounded-full flex items-center justify-center text-xl font-bold text-text-white"
               style={{ backgroundColor: nextHour.color }}
             >
               {nextHour.symbol}
             </div>
             <div>
-              <p className="font-open-sans text-black/80">
+              <p className=" text-text-secondary">
                 {nextHour.timeRange} • {nextHour.isDayHour ? 'Day' : 'Night'} Hour
               </p>
-              <p className="font-open-sans text-black/70 text-sm">
+              <p className=" text-text-secondary text-sm">
                 {nextHour.influence}
               </p>
             </div>
@@ -170,14 +170,14 @@ export default function PlanetaryHours() {
       )}
 
       {/* Today's Full Schedule */}
-      <div className="border border-black bg-white p-6">
-        <h3 className="font-space-grotesk text-2xl font-bold text-black mb-6">
+      <div className="border border-separator-border bg-background-primary-default p-6">
+        <h3 className=" text-2xl font-bold text-text-primary mb-6">
           Complete 24-Hour Schedule
         </h3>
         
         {/* Day Hours */}
         <div className="mb-8">
-          <h4 className="font-space-grotesk font-bold text-black mb-4">
+          <h4 className=" font-bold text-text-primary mb-4">
             Day Hours (Sunrise to Sunset)
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -186,8 +186,8 @@ export default function PlanetaryHours() {
                 key={hour.hour}
                 className={`border p-4 transition-all duration-300 group cursor-pointer ${
                   hour.isCurrent 
-                    ? 'border-black bg-yellow-50 shadow-lg' 
-                    : 'border-gray-200 hover:border-black'
+                    ? 'border-separator-border bg-yellow-50 shadow-lg' 
+                    : 'border-separator-border hover:border-border-button-hover'
                 }`}
                 style={hour.isCurrent ? {} : {
                   '--hover-bg': hour.color,
@@ -210,8 +210,8 @@ export default function PlanetaryHours() {
                   <div 
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                       hour.isCurrent 
-                        ? 'text-white' 
-                        : 'text-white group-hover:text-black group-hover:bg-white'
+                        ? 'text-text-white' 
+                        : 'text-text-white group-hover:text-text-primary group-hover:bg-background-primary-default'
                     }`}
                     style={{ backgroundColor: hour.color }}
                   >
@@ -219,25 +219,25 @@ export default function PlanetaryHours() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h4 className={`font-space-grotesk font-bold text-sm transition-colors duration-300 ${
+                      <h4 className={` font-bold text-sm transition-colors duration-300 ${
                         hour.isCurrent 
-                          ? 'text-black' 
-                          : 'text-black group-hover:text-white'
+                          ? 'text-text-primary' 
+                          : 'text-text-primary group-hover:text-text-white'
                       }`}>
                         {hour.planet}
                       </h4>
-                      <span className={`font-open-sans text-xs transition-colors duration-300 ${
+                      <span className={` text-xs transition-colors duration-300 ${
                         hour.isCurrent 
-                          ? 'text-black/60' 
-                          : 'text-black/60 group-hover:text-white/80'
+                          ? 'text-text-tertiary' 
+                          : 'text-text-tertiary group-hover:text-white/80'
                       }`}>
                         Hour {hour.hour}
                       </span>
                     </div>
-                    <p className={`font-open-sans text-xs transition-colors duration-300 ${
+                    <p className={` text-xs transition-colors duration-300 ${
                       hour.isCurrent 
-                        ? 'text-black/80' 
-                        : 'text-black/80 group-hover:text-white/90'
+                        ? 'text-text-secondary' 
+                        : 'text-text-secondary group-hover:text-white/90'
                     }`}>
                       {hour.timeRange}
                     </p>
@@ -250,7 +250,7 @@ export default function PlanetaryHours() {
 
         {/* Night Hours */}
         <div>
-          <h4 className="font-space-grotesk font-bold text-black mb-4">
+          <h4 className=" font-bold text-text-primary mb-4">
             Night Hours (Sunset to Sunrise)
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -259,8 +259,8 @@ export default function PlanetaryHours() {
                 key={hour.hour}
                 className={`border p-4 transition-all duration-300 group cursor-pointer ${
                   hour.isCurrent 
-                    ? 'border-black bg-yellow-50 shadow-lg' 
-                    : 'border-gray-200 hover:border-black'
+                    ? 'border-separator-border bg-yellow-50 shadow-lg' 
+                    : 'border-separator-border hover:border-border-button-hover'
                 }`}
                 style={hour.isCurrent ? {} : {
                   '--hover-bg': hour.color,
@@ -283,8 +283,8 @@ export default function PlanetaryHours() {
                   <div 
                     className={`w-8 h-8 rounded-full flex items-center justify-center text-sm font-bold transition-all duration-300 ${
                       hour.isCurrent 
-                        ? 'text-white' 
-                        : 'text-white group-hover:text-black group-hover:bg-white'
+                        ? 'text-text-white' 
+                        : 'text-text-white group-hover:text-text-primary group-hover:bg-background-primary-default'
                     }`}
                     style={{ backgroundColor: hour.color }}
                   >
@@ -292,25 +292,25 @@ export default function PlanetaryHours() {
                   </div>
                   <div className="flex-1">
                     <div className="flex items-center justify-between">
-                      <h4 className={`font-space-grotesk font-bold text-sm transition-colors duration-300 ${
+                      <h4 className={` font-bold text-sm transition-colors duration-300 ${
                         hour.isCurrent 
-                          ? 'text-black' 
-                          : 'text-black group-hover:text-white'
+                          ? 'text-text-primary' 
+                          : 'text-text-primary group-hover:text-text-white'
                       }`}>
                         {hour.planet}
                       </h4>
-                      <span className={`font-open-sans text-xs transition-colors duration-300 ${
+                      <span className={` text-xs transition-colors duration-300 ${
                         hour.isCurrent 
-                          ? 'text-black/60' 
-                          : 'text-black/60 group-hover:text-white/80'
+                          ? 'text-text-tertiary' 
+                          : 'text-text-tertiary group-hover:text-white/80'
                       }`}>
                         Hour {hour.hour}
                       </span>
                     </div>
-                    <p className={`font-open-sans text-xs transition-colors duration-300 ${
+                    <p className={` text-xs transition-colors duration-300 ${
                       hour.isCurrent 
-                        ? 'text-black/80' 
-                        : 'text-black/80 group-hover:text-white/90'
+                        ? 'text-text-secondary' 
+                        : 'text-text-secondary group-hover:text-white/90'
                     }`}>
                       {hour.timeRange}
                     </p>
@@ -323,11 +323,11 @@ export default function PlanetaryHours() {
       </div>
 
       {/* Information Box */}
-      <div className="border border-black bg-gradient-to-br from-purple-50 to-blue-50 p-6">
-        <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">
+      <div className="border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-6">
+        <h3 className=" text-xl font-bold text-text-primary mb-4">
           About Planetary Hours
         </h3>
-        <div className="space-y-3 font-open-sans text-black/80 text-sm">
+        <div className="space-y-3 text-text-secondary text-sm">
           <p>
             Planetary hours are an ancient timing system where each hour of the day and night is ruled by one of the seven classical planets.
           </p>

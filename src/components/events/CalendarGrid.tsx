@@ -105,16 +105,16 @@ export default function CalendarGrid({
   return (
     <div className="p-8">
       {/* Calendar Header */}
-      <div className="grid grid-cols-7 gap-0 mb-6 border border-black">
+      <div className="grid grid-cols-7 gap-0 mb-6 border border-separator-border">
         {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, index) => (
-          <div key={day} className={`text-center py-4 bg-white border-black font-space-grotesk font-bold text-black ${index < 6 ? 'border-r' : ''}`}>
+          <div key={day} className={`text-center py-4 bg-background-primary-default border-separator-border font-bold text-text-primary ${index < 6 ? 'border-r' : ''}`}>
             {day}
           </div>
         ))}
       </div>
       
       {/* Calendar Grid */}
-      <div className="grid grid-cols-7 gap-0 border border-black">
+      <div className="grid grid-cols-7 gap-0 border border-separator-border">
         {calendarDays.map((day, index) => (
           <CalendarDay
             key={index}

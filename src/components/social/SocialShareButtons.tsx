@@ -60,14 +60,14 @@ export default function SocialShareButtons({
   return (
     <div className={`${containerClass} ${className}`}>
       {variant === 'floating' && (
-        <div className="mb-2 text-sm font-semibold text-gray-700 bg-white px-3 py-1 rounded-lg shadow">
+        <div className="mb-2 text-sm font-semibold text-text-secondary bg-background-primary-default px-3 py-1 rounded-lg shadow">
           Share
         </div>
       )}
       
       <button
         onClick={() => openShare('twitter')}
-        className={`${buttonClass} bg-black text-white hover:bg-gray-800`}
+        className={`${buttonClass} bg-black text-text-white hover:bg-gray-800`}
         aria-label="Share on Twitter"
         title="Share on Twitter"
       >
@@ -76,7 +76,7 @@ export default function SocialShareButtons({
 
       <button
         onClick={() => openShare('facebook')}
-        className={`${buttonClass} bg-blue-600 text-white hover:bg-blue-700`}
+        className={`${buttonClass} bg-accent-600 text-text-white hover:bg-accent-700`}
         aria-label="Share on Facebook"
         title="Share on Facebook"
       >
@@ -85,7 +85,7 @@ export default function SocialShareButtons({
 
       <button
         onClick={() => openShare('linkedin')}
-        className={`${buttonClass} bg-blue-700 text-white hover:bg-blue-800`}
+        className={`${buttonClass} bg-blue-700 text-text-white hover:bg-blue-800`}
         aria-label="Share on LinkedIn"
         title="Share on LinkedIn"
       >
@@ -94,7 +94,7 @@ export default function SocialShareButtons({
 
       <button
         onClick={() => openShare('whatsapp')}
-        className={`${buttonClass} bg-green-600 text-white hover:bg-green-700`}
+        className={`${buttonClass} bg-green-600 text-text-white hover:bg-green-700`}
         aria-label="Share on WhatsApp"
         title="Share on WhatsApp"
       >
@@ -103,7 +103,7 @@ export default function SocialShareButtons({
 
       <button
         onClick={copyToClipboard}
-        className={`${buttonClass} ${copied ? 'bg-green-500' : 'bg-gray-600'} text-white hover:bg-gray-700`}
+        className={`${buttonClass} ${copied ? 'bg-green-500' : 'bg-gray-600'} text-text-white hover:bg-gray-700`}
         aria-label="Copy link"
         title={copied ? "Copied!" : "Copy link"}
       >

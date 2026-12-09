@@ -104,8 +104,8 @@ export default function SynapsasDropdown({
           onClick={handleToggle}
           className={variant === 'thin' ? 'synapsas-input-select' : 'synapsas-sort-select'}
         >
-          <span className="text-black">{displayLabel}</span>
-          <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <span className="text-text-primary">{displayLabel}</span>
+          <svg className="w-4 h-4 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
           </svg>
         </button>
@@ -152,7 +152,7 @@ export default function SynapsasDropdown({
                     e.stopPropagation();
                     onDeleteCustomModel(option.customModelId!, option.value);
                   }}
-                  className="absolute right-2 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center text-white bg-red-600 hover:text-red-600 hover:bg-white transition-all duration-200"
+                  className="absolute right-2 top-1/2 transform -translate-y-1/2 w-6 h-6 flex items-center justify-center text-text-white bg-red-600 hover:text-text-error-primary hover:bg-background-primary-hover transition-all duration-200"
                   style={{
                     fontSize: '14px',
                     fontWeight: 'bold'

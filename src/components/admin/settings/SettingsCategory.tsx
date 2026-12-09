@@ -31,7 +31,7 @@ export default function SettingsCategory({
 }: SettingsCategoryProps) {
 
   return (
-    <div className="bg-white border border-black">
+    <div className="bg-background-primary-default border border-separator-border">
       <div
         className="px-4 py-3 cursor-pointer hover:opacity-90 transition-opacity"
         style={{ backgroundColor: getCategoryColor(category) }}
@@ -40,19 +40,19 @@ export default function SettingsCategory({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-8 h-8 bg-black flex items-center justify-center">
-              <span className="text-white text-sm">{categoryInfo.icon}</span>
+              <span className="text-text-white text-sm">{categoryInfo.icon}</span>
             </div>
             <div>
-              <h3 className="font-space-grotesk text-base font-bold text-black">{categoryInfo.name}</h3>
-              <p className="font-open-sans text-xs text-black/80">{categoryInfo.description}</p>
+              <h3 className=" text-base font-bold text-text-primary">{categoryInfo.name}</h3>
+              <p className=" text-xs text-text-secondary">{categoryInfo.description}</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
-            <span className="font-open-sans text-xs font-medium text-black px-2 py-1 bg-white border border-black">
+            <span className=" text-xs font-medium text-text-primary px-2 py-1 bg-background-primary-default border border-separator-border">
               {settings.length}
             </span>
             <svg
-              className={`w-4 h-4 text-black transform transition-transform ${isExpanded ? 'rotate-180' : ''}`}
+              className={`w-4 h-4 text-text-primary transform transition-transform ${isExpanded ? 'rotate-180' : ''}`}
               fill="none"
               viewBox="0 0 24 24"
               stroke="currentColor"
@@ -64,7 +64,7 @@ export default function SettingsCategory({
       </div>
 
       {isExpanded && (
-        <div className="bg-white border-t border-black">
+        <div className="bg-background-primary-default border-t border-separator-border">
           <div className="p-4">
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {settings.map((setting) => (

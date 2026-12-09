@@ -17,7 +17,7 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
 }) => {
   return (
     <div className="flex items-center gap-2">
-      <span className="text-xs text-gray-600 font-semibold mr-2">Reply Mood:</span>
+      <span className="text-xs text-text-secondary font-semibold mr-2">Reply Mood:</span>
       <div className="flex gap-1">
         {MOOD_OPTIONS.map((mood) => (
           <button
@@ -25,8 +25,8 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
             onClick={() => onMoodSelect(discussionIndex, mood.name)}
             className={`px-3 py-1.5 text-sm rounded-full border transition-all duration-200 flex items-center gap-1.5 ${
               selectedMood === mood.name || (!selectedMood && mood.name === 'supportive')
-                ? 'bg-blue-100 border-blue-300 text-blue-800'
-                : 'bg-white border-gray-300 text-gray-600 hover:bg-gray-50'
+                ? 'bg-accent-100 border-blue-300 text-accent-800'
+                : 'bg-background-primary-default border-border-button-default text-text-secondary hover:bg-background-secondary-hover'
             }`}
             title={mood.description}
           >

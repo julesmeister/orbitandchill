@@ -39,7 +39,7 @@ export default function MetricsCard({
   };
 
   return (
-    <div className="bg-white border border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+    <div className="bg-background-primary-default border border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
       <div className="p-6">
         {isLoading ? (
           <LoadingSpinner
@@ -50,22 +50,22 @@ export default function MetricsCard({
         ) : (
           <>
             <div className="flex items-center">
-              <div className="w-12 h-12 bg-black flex items-center justify-center text-white">
+              <div className="w-12 h-12 bg-black flex items-center justify-center text-text-white">
                 {icon}
               </div>
               <div className="ml-4 flex-1">
-                <dt className="font-open-sans text-sm font-medium text-black/80 truncate mb-1">
+                <dt className=" text-sm font-medium text-text-secondary truncate mb-1">
                   {title}
                 </dt>
-                <dd className="font-space-grotesk text-2xl font-bold text-black leading-none">
+                <dd className=" text-2xl font-bold text-text-primary leading-none">
                   {formatValue(value)}
                 </dd>
               </div>
             </div>
             {trend && (
               <div className="flex items-center justify-center mt-4 pt-4 border-t border-black/10">
-                <div className={`flex items-center font-open-sans text-xs font-medium ${
-                  trend.isPositive ? 'text-black' : 'text-black/60'
+                <div className={`flex items-center text-xs font-medium ${
+                  trend.isPositive ? 'text-text-primary' : 'text-text-tertiary'
                 }`}>
                   {trend.isPositive ? (
                     <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
@@ -78,7 +78,7 @@ export default function MetricsCard({
                   )}
                   {Math.abs(trend.value)}%
                 </div>
-                <span className="font-open-sans text-xs text-black/50 ml-1">vs last month</span>
+                <span className=" text-xs text-text-tertiary ml-1">vs last month</span>
               </div>
             )}
           </>
@@ -86,7 +86,7 @@ export default function MetricsCard({
       </div>
       
       {/* Colored bottom border */}
-      <div className="h-2 border-t border-black" style={{ backgroundColor }}></div>
+      <div className="h-2 border-t border-separator-border" style={{ backgroundColor }}></div>
     </div>
   );
 }

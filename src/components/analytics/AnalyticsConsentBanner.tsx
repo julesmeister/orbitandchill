@@ -43,22 +43,22 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-0 left-0 right-0 z-50 bg-white border-t-2 border-black">
+    <div className="fixed bottom-0 left-0 right-0 z-50 bg-background-primary-default border-t-2 border-separator-border">
       <div className="w-full">
-        <div className="flex gap-0 border-b border-black">
+        <div className="flex gap-0 border-b border-separator-border">
           
           {/* Main Content Section - Blue */}
-          <div className="flex-1 p-4 border-r border-black" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="flex-1 p-4 border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-6 h-6 bg-black flex items-center justify-center flex-shrink-0">
-                  <span className="text-white text-sm">🍪</span>
+                  <span className="text-text-white text-sm">🍪</span>
                 </div>
                 <div>
-                  <h3 className="font-space-grotesk text-lg font-bold text-black">
+                  <h3 className=" text-lg font-bold text-text-primary">
                     Analytics & Privacy
                   </h3>
-                  <p className="font-open-sans text-sm text-black leading-tight">
+                  <p className=" text-sm text-text-primary leading-tight">
                     We use analytics to improve your experience and understand how our astrology tools are used. 
                     <span className="font-semibold"> No personal data is shared with third parties.</span>
                   </p>
@@ -66,10 +66,10 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
               </div>
 
               {/* Button Group - Connected */}
-              <div className="flex gap-0 border border-black ml-4">
+              <div className="flex gap-0 border border-separator-border ml-4">
                 <button
                   onClick={handleAccept}
-                  className="group relative px-4 py-2 bg-black text-white font-space-grotesk font-semibold text-sm border-r border-black hover:bg-gray-800 transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-black text-text-white font-semibold text-sm border-r border-separator-border hover:bg-gray-800 transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Accept</span>
@@ -77,7 +77,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 
                 <button
                   onClick={handleDecline}
-                  className="group relative px-4 py-2 bg-white text-black font-space-grotesk font-semibold text-sm border-r border-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-l from-transparent via-red-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
                   <span className="relative">Decline</span>
@@ -85,7 +85,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 
                 <button
                   onClick={handleDismiss}
-                  className="group relative px-4 py-2 bg-white text-black font-space-grotesk font-semibold text-sm hover:bg-black hover:text-white transition-all duration-300 overflow-hidden"
+                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Later</span>
@@ -95,32 +95,32 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           </div>
 
           {/* Expandable Data Info Section - Yellow */}
-          <div className="w-64 border-r border-black" style={{ backgroundColor: '#f2e356' }}>
+          <div className="w-64 border-r border-separator-border" style={{ backgroundColor: '#f2e356' }}>
             <details className="group">
-              <summary className="group relative cursor-pointer font-space-grotesk text-sm font-bold text-black hover:bg-black hover:text-white transition-all duration-300 list-none overflow-hidden h-16 flex items-center">
+              <summary className="group relative cursor-pointer text-sm font-bold text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 list-none overflow-hidden h-16 flex items-center">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                 <div className="relative px-4 flex items-center justify-between w-full">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-black group-hover:bg-white flex items-center justify-center transition-colors duration-300">
-                      <span className="text-white group-hover:text-black text-xs transition-colors duration-300">?</span>
+                    <div className="w-4 h-4 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
+                      <span className="text-text-white group-hover:text-text-primary text-xs transition-colors duration-300">?</span>
                     </div>
                     <span>What data?</span>
                   </div>
-                  <div className="w-5 h-5 bg-black group-hover:bg-white flex items-center justify-center transition-colors duration-300">
-                    <span className="text-white group-hover:text-black text-xs group-open:rotate-180 transition-all duration-300">▼</span>
+                  <div className="w-5 h-5 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
+                    <span className="text-text-white group-hover:text-text-primary text-xs group-open:rotate-180 transition-all duration-300">▼</span>
                   </div>
                 </div>
               </summary>
-              <div className="border-t border-black bg-white">
+              <div className="border-t border-separator-border bg-background-primary-default">
                 {/* We Collect Section - Green */}
-                <div className="p-3 border-b border-black" style={{ backgroundColor: '#51bd94' }}>
+                <div className="p-3 border-b border-separator-border" style={{ backgroundColor: '#51bd94' }}>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-4 h-4 bg-black flex items-center justify-center">
-                      <span className="text-white text-xs">✓</span>
+                      <span className="text-text-white text-xs">✓</span>
                     </div>
-                    <p className="font-space-grotesk text-xs font-bold text-black">We collect:</p>
+                    <p className=" text-xs font-bold text-text-primary">We collect:</p>
                   </div>
-                  <ul className="font-open-sans text-xs text-black space-y-1">
+                  <ul className=" text-xs text-text-primary space-y-1">
                     <li>• Page views</li>
                     <li>• Chart usage</li>
                     <li>• Discussions</li>
@@ -133,11 +133,11 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 <div className="p-3" style={{ backgroundColor: '#ff91e9' }}>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-4 h-4 bg-black flex items-center justify-center">
-                      <span className="text-white text-xs">✗</span>
+                      <span className="text-text-white text-xs">✗</span>
                     </div>
-                    <p className="font-space-grotesk text-xs font-bold text-black">We do NOT collect:</p>
+                    <p className=" text-xs font-bold text-text-primary">We do NOT collect:</p>
                   </div>
-                  <ul className="font-open-sans text-xs text-black space-y-1">
+                  <ul className=" text-xs text-text-primary space-y-1">
                     <li>• Birth information</li>
                     <li>• Messages/content</li>
                     <li>• Email addresses</li>
@@ -151,7 +151,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           {/* Dismiss Button */}
           <button
             onClick={handleDismiss}
-            className="w-12 p-4 bg-black text-white hover:bg-gray-800 transition-colors flex items-center justify-center"
+            className="w-12 p-4 bg-black text-text-white hover:bg-gray-800 transition-colors flex items-center justify-center"
             aria-label="Dismiss"
           >
             <span className="text-lg leading-none">×</span>

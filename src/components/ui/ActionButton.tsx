@@ -29,9 +29,9 @@ export default function ActionButton({
   const baseClasses = "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variantClasses = {
-    primary: "bg-black text-white border-black hover:shadow-lg",
-    secondary: "bg-transparent text-black border-gray-300 hover:bg-black hover:text-white hover:border-black",
-    outline: "bg-white text-black border-black hover:bg-gray-50"
+    primary: "bg-black text-text-white border-separator-border hover:shadow-lg",
+    secondary: "bg-transparent text-text-primary border-border-button-default hover:bg-black hover:text-text-white hover:border-border-button-hover",
+    outline: "bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover"
   };
 
   return (

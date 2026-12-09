@@ -19,14 +19,14 @@ export default function ValueCard({
 }: ValueCardProps) {
   return (
     <div 
-      className={`text-center p-8 ${borderRight ? 'border-r border-black' : ''}`} 
+      className={`text-center p-8 ${borderRight ? 'border-r border-separator-border' : ''}`} 
       style={{ backgroundColor }}
     >
       <IconBox size="large" className="mx-auto mb-6">
         {icon}
       </IconBox>
-      <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">{title}</h3>
-      <p className="font-open-sans text-black/80">{description}</p>
+      <h3 className=" text-xl font-bold text-text-primary mb-4">{title}</h3>
+      <p className=" text-text-secondary">{description}</p>
     </div>
   );
 }

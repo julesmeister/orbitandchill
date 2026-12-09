@@ -95,12 +95,12 @@ export default function RetrogradePlanetsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Retrograde Myth vs Reality</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Retrograde Myth vs Reality</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Common Misconceptions</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Common Misconceptions</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Planets actually move backward</li>
                     <li>• Everything will go wrong</li>
                     <li>• Technology will definitely break</li>
@@ -108,9 +108,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• You can't start anything new</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">The Reality</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">The Reality</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Optical illusion from Earth's perspective</li>
                     <li>• Opportunity for review and revision</li>
                     <li>• Time to slow down and be more careful</li>
@@ -136,7 +136,7 @@ export default function RetrogradePlanetsGuidePage() {
               title="The Purpose of Retrograde Periods"
               description="Why the universe provides these natural pause buttons"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Retrograde periods serve as natural rhythm breaks in our fast-paced world. They encourage us to slow down, look inward, and refine our approach to different areas of life. Rather than pushing forward, we're invited to perfect what we've already started.
                 </p>
@@ -171,7 +171,7 @@ export default function RetrogradePlanetsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🧠"
                 title="Mercury Retrograde Natal"
@@ -184,7 +184,7 @@ export default function RetrogradePlanetsGuidePage() {
                   "What communication methods work best for me?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -203,12 +203,12 @@ export default function RetrogradePlanetsGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Gifts of Natal Retrograde Planets</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Gifts of Natal Retrograde Planets</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Unique Strengths</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Unique Strengths</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Process information more thoroughly</li>
                     <li>• Develop original ideas and approaches</li>
                     <li>• Less influenced by external trends</li>
@@ -216,9 +216,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• Strong internal compass and values</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Potential Challenges</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Potential Challenges</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• May feel misunderstood by others</li>
                     <li>• Can be overly self-critical</li>
                     <li>• Tendency to overthink decisions</li>
@@ -233,7 +233,7 @@ export default function RetrogradePlanetsGuidePage() {
               title="Embracing Your Retrograde Gifts"
               description="How to work with natal retrograde planets as strengths rather than limitations"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   If you have natal retrograde planets, you're not broken or disadvantaged - you're uniquely gifted. These planets represent areas where you naturally march to the beat of your own drum and develop wisdom that comes from deep internal processing.
                 </p>
@@ -255,7 +255,7 @@ export default function RetrogradePlanetsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="📱"
                 title="Mercury Retrograde"
@@ -268,7 +268,7 @@ export default function RetrogradePlanetsGuidePage() {
                   "How can I slow down and be more careful?"
                 ]}
                 backgroundColor="#f2e356"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -287,7 +287,7 @@ export default function RetrogradePlanetsGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="⚔️"
                 title="Mars Retrograde"
@@ -300,7 +300,7 @@ export default function RetrogradePlanetsGuidePage() {
                   "What anger needs processing?"
                 ]}
                 backgroundColor="#51bd94"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -319,12 +319,12 @@ export default function RetrogradePlanetsGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Retrograde Do's and Don'ts</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Retrograde Do's and Don'ts</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Excellent Times For</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Excellent Times For</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Reviewing and revising projects</li>
                     <li>• Reconnecting with old friends</li>
                     <li>• Completing unfinished business</li>
@@ -333,9 +333,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• Editing and proofreading</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Approach with Caution</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Approach with Caution</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Signing important contracts</li>
                     <li>• Launching major projects</li>
                     <li>• Making hasty decisions</li>
@@ -359,33 +359,33 @@ export default function RetrogradePlanetsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Complete Retrograde Cycle</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Complete Retrograde Cycle</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Pre-Shadow Phase</h4>
-                  <p className="text-black text-sm mb-2">Planet slows down, themes emerge</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Pre-Shadow Phase</h4>
+                  <p className="text-text-primary text-sm mb-2">Planet slows down, themes emerge</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Initial slowdown and preparation</li>
                     <li>• First hints of retrograde themes</li>
                     <li>• Issues begin to surface</li>
                     <li>• Energy starts to shift inward</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Retrograde Phase</h4>
-                  <p className="text-black text-sm mb-2">Full retrograde, deep work</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Retrograde Phase</h4>
+                  <p className="text-text-primary text-sm mb-2">Full retrograde, deep work</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Maximum inward energy</li>
                     <li>• Review and revision time</li>
                     <li>• Past issues resurface</li>
                     <li>• Internal processing intensifies</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Post-Shadow Phase</h4>
-                  <p className="text-black text-sm mb-2">Integration and forward movement</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Post-Shadow Phase</h4>
+                  <p className="text-text-primary text-sm mb-2">Integration and forward movement</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Gradual return to normal speed</li>
                     <li>• Integration of lessons learned</li>
                     <li>• Implementation of changes</li>
@@ -422,10 +422,10 @@ export default function RetrogradePlanetsGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Mercury Retrograde Shadow Dates</h3>
-              <p className="text-black text-sm mb-4">Understanding the complete Mercury retrograde cycle with shadow periods</p>
-              <div className="bg-white border border-black p-4">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Mercury Retrograde Shadow Dates</h3>
+              <p className="text-text-primary text-sm mb-4">Understanding the complete Mercury retrograde cycle with shadow periods</p>
+              <div className="bg-background-primary-default border border-separator-border p-4">
                 <div className="space-y-2">
                   <div className="flex justify-between text-sm">
                     <span className="font-semibold">Pre-Shadow:</span>
@@ -447,7 +447,7 @@ export default function RetrogradePlanetsGuidePage() {
               title="Working with Shadow Periods"
               description="How to use the complete retrograde cycle for maximum benefit"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Shadow periods are just as important as the retrograde phase itself. The pre-shadow gives you time to prepare and notice emerging themes, while the post-shadow helps you integrate and implement what you've learned.
                 </p>
@@ -489,12 +489,12 @@ export default function RetrogradePlanetsGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Retrograde Survival Kit</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Retrograde Survival Kit</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Mercury Retrograde Kit</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Mercury Retrograde Kit</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Back up all important files</li>
                     <li>• Double-check travel arrangements</li>
                     <li>• Confirm appointments and meetings</li>
@@ -502,9 +502,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• Have backup communication methods</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Venus Retrograde Kit</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Venus Retrograde Kit</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Review your relationship patterns</li>
                     <li>• Reassess your values and priorities</li>
                     <li>• Avoid major beauty changes</li>
@@ -512,9 +512,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• Practice self-love and acceptance</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Mars Retrograde Kit</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Mars Retrograde Kit</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Reassess your goals and direction</li>
                     <li>• Practice anger management techniques</li>
                     <li>• Focus on internal motivation</li>
@@ -522,9 +522,9 @@ export default function RetrogradePlanetsGuidePage() {
                     <li>• Channel energy into creative projects</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">General Retrograde Kit</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">General Retrograde Kit</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Keep a retrograde journal</li>
                     <li>• Practice mindfulness and meditation</li>
                     <li>• Be extra patient with yourself</li>
@@ -535,30 +535,30 @@ export default function RetrogradePlanetsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Retrograde Opportunities</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Retrograde Opportunities</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">✍️</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">✍️</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Creative Projects:</strong> Perfect time for editing, revising, and refining your creative work to new levels of excellence.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🔍</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔍</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Self-Reflection:</strong> Use the inward energy to gain insights about yourself and your life patterns.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🤝</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Relationship Healing:</strong> Address old wounds, have important conversations, and strengthen existing bonds.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🧘</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🧘</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Spiritual Practice:</strong> Deepen your meditation, contemplation, and connection to inner wisdom.
                   </div>
                 </div>

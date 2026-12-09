@@ -673,9 +673,9 @@ export default function EventsPage() {
 
     return (
         <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-            <main className="bg-white">
+            <main className="bg-background-primary-default">
                 {/* Compact Header Section */}
-                <section className="px-6 md:px-12 lg:px-20 py-4 border-b border-gray-200">
+                <section className="px-6 md:px-12 lg:px-20 py-4 border-b border-separator-border">
                     <div className="max-w-6xl mx-auto">
 
                         {/* Header Layout */}
@@ -683,10 +683,10 @@ export default function EventsPage() {
 
                             {/* Title */}
                             <div>
-                                <h1 className="font-space-grotesk text-xl md:text-2xl font-bold text-black">
+                                <h1 className=" text-xl md:text-2xl font-bold text-text-primary">
                                     Electional Astrology
                                 </h1>
-                                <p className="font-open-sans text-xs text-black/50 max-w-xl mt-1">
+                                <p className=" text-xs text-text-tertiary max-w-xl mt-1">
                                     Plan your wedding, launch your business, schedule important meetings, or make major decisions when the stars are most favorable for success.
                                 </p>
                             </div>
@@ -708,9 +708,9 @@ export default function EventsPage() {
                                             }
                                         }}
                                         disabled={isTimingGenerating}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-gray-300 transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed ${showTimingOptions
-                                            ? 'bg-transparent text-black hover:bg-black hover:text-white hover:border-black'
-                                            : 'bg-black text-white border-black hover:shadow-lg'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed ${showTimingOptions
+                                            ? 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
+                                            : 'bg-black text-text-white border-separator-border hover:shadow-lg'
                                             }`}
                                     >
                                         <span className="text-sm">✨</span>
@@ -729,9 +729,9 @@ export default function EventsPage() {
                                                 }, 100);
                                             }
                                         }}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-gray-300 transition-all duration-300 hover:-translate-y-0.5 ${showAddForm
-                                            ? 'bg-black text-white border-black hover:shadow-lg'
-                                            : 'bg-transparent text-black hover:bg-black hover:text-white hover:border-black'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 ${showAddForm
+                                            ? 'bg-black text-text-white border-separator-border hover:shadow-lg'
+                                            : 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
                                             }`}
                                     >
                                         <span className="text-sm">📅</span>
@@ -750,9 +750,9 @@ export default function EventsPage() {
                                                 }, 100);
                                             }
                                         }}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-gray-300 transition-all duration-300 hover:-translate-y-0.5 ${showCalendar
-                                            ? 'bg-black text-white border-black hover:shadow-lg'
-                                            : 'bg-transparent text-black hover:bg-black hover:text-white hover:border-black'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 ${showCalendar
+                                            ? 'bg-black text-text-white border-separator-border hover:shadow-lg'
+                                            : 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
                                             }`}
                                     >
                                         {isLoading ? (
@@ -775,17 +775,17 @@ export default function EventsPage() {
 
                                 {/* Location Display - Under Buttons */}
                                 <div className="flex items-center gap-2 justify-end">
-                                    <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-gray-50 border border-gray-200 text-xs">
+                                    <div className="inline-flex items-center gap-1.5 px-2 py-1 bg-background-secondary-default border border-separator-border text-xs">
                                         <span className="text-sm">
                                             {locationDisplay.source === 'current' ? '📍' :
                                                 locationDisplay.source === 'birth' ? '🏠' : '🏙️'}
                                         </span>
-                                        <span className="font-medium text-black">
+                                        <span className="font-medium text-text-primary">
                                             {locationDisplay.shortName}
                                         </span>
                                         <button
                                             onClick={showLocationToast}
-                                            className="p-0.5 text-black/40 hover:text-black hover:bg-gray-200 transition-all duration-200"
+                                            className="p-0.5 text-text-tertiary hover:text-text-primary hover:bg-background-tertiary-hover transition-all duration-200"
                                             title="Change location"
                                         >
                                             ⚙️
@@ -811,11 +811,11 @@ export default function EventsPage() {
 
                         {/* Error Display - Subtle */}
                         {error && (
-                            <div className="mt-2 p-2 bg-red-50 border border-red-300">
-                                <p className="text-red-800 font-open-sans text-xs">{error}</p>
+                            <div className="mt-2 p-2 bg-background-tertiary-error border border-red-300">
+                                <p className="text-text-error-primary text-xs">{error}</p>
                                 <button
                                     onClick={() => setError(null)}
-                                    className="mt-1 text-red-600 hover:text-red-800 text-xs underline"
+                                    className="mt-1 text-text-error-primary hover:text-text-error-primary text-xs underline"
                                 >
                                     Dismiss
                                 </button>
@@ -840,14 +840,14 @@ export default function EventsPage() {
                         data-timing-options
                     >
                         <div>
-                            <div className="p-8 bg-white border border-black">
+                            <div className="p-8 bg-background-primary-default border border-separator-border">
                                 <div className="flex items-center justify-between mb-6">
-                                    <h3 className="font-space-grotesk text-2xl font-bold text-black">
+                                    <h3 className=" text-2xl font-bold text-text-primary">
                                         Select Your Priorities
                                     </h3>
                                     <button
                                         onClick={() => setShowTimingOptions(false)}
-                                        className="text-black hover:text-gray-600 transition-colors"
+                                        className="text-text-primary hover:text-text-secondary transition-colors"
                                     >
                                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -858,7 +858,7 @@ export default function EventsPage() {
 
                                 {/* Compact Priority Selection */}
                                 <div className="space-y-4">
-                                    <p className="text-sm text-black/70 font-open-sans">
+                                    <p className="text-sm text-text-secondary">
                                         Select your priorities for timing analysis (multiple selections allowed):
                                     </p>
 
@@ -867,9 +867,9 @@ export default function EventsPage() {
                                             <button
                                                 key={priority.id}
                                                 onClick={() => togglePriority(priority.id)}
-                                                className={`inline-flex items-center gap-2 px-4 py-2 border border-black transition-all duration-200 font-open-sans text-sm font-medium hover:shadow-sm ${selectedPriorities.includes(priority.id)
-                                                    ? 'bg-black text-white'
-                                                    : 'bg-white text-black hover:bg-gray-50'
+                                                className={`inline-flex items-center gap-2 px-4 py-2 border border-separator-border transition-all duration-200 text-sm font-medium hover:shadow-sm ${selectedPriorities.includes(priority.id)
+                                                    ? 'bg-black text-text-white'
+                                                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                                                     }`}
                                             >
                                                 <span className="text-lg">{priority.icon}</span>
@@ -884,16 +884,16 @@ export default function EventsPage() {
                                     </div>
 
                                     {selectedPriorities.length > 0 && (
-                                        <div className="bg-gray-50 p-3 border border-gray-200">
-                                            <p className="text-xs font-medium text-gray-600 mb-2">Selected priorities:</p>
-                                            <div className="text-sm text-gray-800 space-y-1">
+                                        <div className="bg-background-secondary-default p-3 border border-separator-border">
+                                            <p className="text-xs font-medium text-text-secondary mb-2">Selected priorities:</p>
+                                            <div className="text-sm text-text-primary space-y-1">
                                                 {selectedPriorities.map(id => {
                                                     const priority = timingPriorities.find(p => p.id === id);
                                                     return priority ? (
                                                         <div key={id} className="flex items-center gap-2">
                                                             <span>{priority.icon}</span>
                                                             <span className="font-medium">{priority.label}:</span>
-                                                            <span className="text-gray-600">{priority.description}</span>
+                                                            <span className="text-text-secondary">{priority.description}</span>
                                                         </div>
                                                     ) : null;
                                                 })}
@@ -906,14 +906,14 @@ export default function EventsPage() {
                                     <button
                                         onClick={handleGenerateOptimalTiming}
                                         disabled={selectedPriorities.length === 0 || isTimingGenerating}
-                                        className="flex-1 px-6 py-3 bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex-1 px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isTimingGenerating ? (
                                             <>
                                                 <div className="flex items-center gap-1 mr-2">
-                                                    <div className="w-2 h-2 bg-white animate-bounce [animation-delay:-0.3s]"></div>
-                                                    <div className="w-2 h-2 bg-white animate-bounce [animation-delay:-0.15s]"></div>
-                                                    <div className="w-2 h-2 bg-white animate-bounce"></div>
+                                                    <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+                                                    <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+                                                    <div className="w-2 h-2 bg-background-primary-default animate-bounce"></div>
                                                 </div>
                                                 Generating...
                                             </>
@@ -924,7 +924,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={() => setShowTimingOptions(false)}
                                         disabled={isTimingGenerating}
-                                        className="px-6 py-3 bg-transparent text-black font-semibold border-2 border-black transition-all duration-300 hover:bg-black hover:text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Cancel
                                     </button>
@@ -942,14 +942,14 @@ export default function EventsPage() {
                         data-add-form
                     >
                         <div>
-                            <div className="p-8 bg-white border border-black">
+                            <div className="p-8 bg-background-primary-default border border-separator-border">
                                 <div className="flex items-center justify-between mb-6">
-                                    <h3 className="font-space-grotesk text-2xl font-bold text-black">
+                                    <h3 className=" text-2xl font-bold text-text-primary">
                                         Add Manual Event
                                     </h3>
                                     <button
                                         onClick={() => setShowAddForm(false)}
-                                        className="text-black hover:text-gray-600 transition-colors"
+                                        className="text-text-primary hover:text-text-secondary transition-colors"
                                     >
                                         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -960,27 +960,27 @@ export default function EventsPage() {
                                 <form onSubmit={handleAddEvent} className="space-y-6">
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div>
-                                            <label className="block font-space-grotesk font-semibold text-black mb-2">
+                                            <label className="block font-semibold text-text-primary mb-2">
                                                 Event Title
                                             </label>
                                             <input
                                                 type="text"
                                                 value={newEvent.title}
                                                 onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-                                                className="w-full px-4 py-3 border border-black focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                                                 placeholder="Enter event title..."
                                                 required
                                             />
                                         </div>
                                         <div>
-                                            <label className="block font-space-grotesk font-semibold text-black mb-2">
+                                            <label className="block font-semibold text-text-primary mb-2">
                                                 Date
                                             </label>
                                             <input
                                                 type="date"
                                                 value={newEvent.date}
                                                 onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-                                                className="w-full px-4 py-3 border border-black focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                                                 required
                                             />
                                         </div>
@@ -988,25 +988,25 @@ export default function EventsPage() {
 
                                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                                         <div>
-                                            <label className="block font-space-grotesk font-semibold text-black mb-2">
+                                            <label className="block font-semibold text-text-primary mb-2">
                                                 Time (Optional)
                                             </label>
                                             <input
                                                 type="time"
                                                 value={newEvent.time}
                                                 onChange={(e) => setNewEvent({ ...newEvent, time: e.target.value })}
-                                                className="w-full px-4 py-3 border border-black focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                                             />
                                         </div>
                                         <div>
-                                            <label className="block font-space-grotesk font-semibold text-black mb-2">
+                                            <label className="block font-semibold text-text-primary mb-2">
                                                 Description (Optional)
                                             </label>
                                             <input
                                                 type="text"
                                                 value={newEvent.description}
                                                 onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-                                                className="w-full px-4 py-3 border border-black focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans"
+                                                className="w-full px-4 py-3 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
                                                 placeholder="Brief description..."
                                             />
                                         </div>
@@ -1016,7 +1016,7 @@ export default function EventsPage() {
                                         <button
                                             type="submit"
                                             disabled={isAnalyzingEvent}
-                                            className="flex-1 px-6 py-3 bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="flex-1 px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             {isAnalyzingEvent ? (
                                                 <>
@@ -1030,7 +1030,7 @@ export default function EventsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowAddForm(false)}
-                                            className="px-6 py-3 bg-transparent text-black font-semibold border-2 border-black transition-all duration-300 hover:bg-black hover:text-white"
+                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white"
                                         >
                                             Cancel
                                         </button>

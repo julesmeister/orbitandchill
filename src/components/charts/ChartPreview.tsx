@@ -17,9 +17,9 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
   birthData
 }) => {
   return (
-    <div className="bg-white rounded-xl shadow-lg border border-gray-200 overflow-hidden">
+    <div className="bg-background-primary-default rounded-xl shadow-lg border border-separator-border overflow-hidden">
       {/* Header */}
-      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-white p-4">
+      <div className="bg-gradient-to-r from-blue-600 to-purple-600 text-text-white p-4">
         <h3 className="text-lg font-bold">{userName} Natal Chart</h3>
         {birthData && (
           <p className="text-blue-100 text-sm">
@@ -38,7 +38,7 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
           {/* SVG Chart (scaled down) */}
           <div className="flex justify-center">
             <div 
-              className="w-64 h-64 border border-gray-200 rounded-lg bg-gray-50"
+              className="w-64 h-64 border border-separator-border rounded-lg bg-background-secondary-default"
               style={{ fontSize: '8px' }} // Scale down text
             >
               <div 
@@ -54,7 +54,7 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
           <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-lg">
             <Link
               href="/chart"
-              className="bg-white text-gray-900 px-4 py-2 rounded-lg shadow-lg font-medium hover:bg-gray-50 transition-colors"
+              className="bg-background-primary-default text-text-primary px-4 py-2 rounded-lg shadow-lg font-medium hover:bg-background-secondary-hover transition-colors"
             >
               View Full Chart
             </Link>
@@ -65,7 +65,7 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
         <div className="mt-4 text-center">
           <Link
             href="/chart"
-            className="inline-flex items-center px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-colors text-sm font-medium"
+            className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white rounded-lg hover:bg-accent-700 transition-colors text-sm font-medium"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -78,7 +78,7 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
         {/* Birth Location */}
         {birthData?.locationOfBirth && (
           <div className="mt-3 text-center">
-            <p className="text-xs text-gray-500">
+            <p className="text-xs text-text-tertiary">
               Born in {birthData.locationOfBirth}
             </p>
           </div>

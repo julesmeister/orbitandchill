@@ -17,10 +17,10 @@ export default function QuickStartStep({
   return (
     <div className={`text-center p-6 ${className}`}>
       <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
-        <span className="text-2xl font-bold font-space-grotesk text-white">{stepNumber}</span>
+        <span className="text-2xl font-bold text-text-white">{stepNumber}</span>
       </div>
-      <h4 className="font-space-grotesk font-semibold text-black mb-2">{title}</h4>
-      <p className="font-open-sans text-sm text-black/80">
+      <h4 className=" font-semibold text-text-primary mb-2">{title}</h4>
+      <p className=" text-sm text-text-secondary">
         {description}
       </p>
     </div>

@@ -48,7 +48,7 @@ export default function UserRow({
   const isAnonymous = user.authProvider === 'anonymous';
 
   return (
-    <div key={user.id} className={`px-8 py-4 border-b border-black hover:bg-black/5 transition-colors ${index % 2 === 0 ? 'bg-white' : 'bg-gray-50'}`}>
+    <div key={user.id} className={`px-8 py-4 border-b border-separator-border hover:bg-black/5 transition-colors ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           {/* Checkbox - Only show for API data */}
@@ -57,12 +57,12 @@ export default function UserRow({
               type="checkbox"
               checked={isSelected}
               onChange={() => onToggleSelection(user.id)}
-              className="w-4 h-4 border border-black rounded focus:ring-2 focus:ring-black"
+              className="w-4 h-4 border border-separator-border rounded focus:ring-2 focus:ring-black"
             />
           )}
 
           {/* Avatar */}
-          <div className="w-12 h-12 flex items-center justify-center text-white font-open-sans font-medium text-sm bg-black">
+          <div className="w-12 h-12 flex items-center justify-center text-text-white font-medium text-sm bg-black">
             {isAnonymous ? (
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -75,31 +75,31 @@ export default function UserRow({
           {/* User Info */}
           <div className="flex-1">
             <div className="flex items-center space-x-2">
-              <h4 className="font-open-sans text-sm font-medium text-black">
+              <h4 className=" text-sm font-medium text-text-primary">
                 {isAnonymous ? 'Anonymous User' : user.username}
               </h4>
               {isAnonymous && (
-                <span className="inline-flex items-center px-2 py-0.5 font-open-sans text-xs font-medium bg-black text-white border border-black">
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-black text-text-white border border-separator-border">
                   Anonymous
                 </span>
               )}
-              <span className="inline-flex items-center px-2 py-0.5 font-open-sans text-xs font-medium text-black border border-black" style={{ backgroundColor: activity.color }}>
+              <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-text-primary border border-separator-border" style={{ backgroundColor: activity.color }}>
                 {activity.level}
               </span>
               {user.hasNatalChart && (
-                <span className="inline-flex items-center px-2 py-0.5 font-open-sans text-xs font-medium bg-green-100 text-green-800 border border-green-300">
+                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-green-100 text-state-success-text border border-green-300">
                   Has Chart
                 </span>
               )}
             </div>
-            <div className="mt-1 font-open-sans text-sm text-black/60">
+            <div className="mt-1 text-sm text-text-tertiary">
               <span>Joined {formatDate(user.createdAt)}</span>
               <span className="mx-2">•</span>
               <span>Last active {formatDate(user.lastActivity)}</span>
               {user.email && (
                 <>
                   <span className="mx-2">•</span>
-                  <span className="text-black">{user.email}</span>
+                  <span className="text-text-primary">{user.email}</span>
                 </>
               )}
             </div>
@@ -107,21 +107,21 @@ export default function UserRow({
         </div>
 
         {/* Stats */}
-        <div className="flex items-center space-x-6 font-open-sans text-sm">
+        <div className="flex items-center space-x-6 text-sm">
           <div className="text-center">
-            <div className="font-medium text-black">{user.chartCount}</div>
-            <div className="text-black/60">Charts</div>
+            <div className="font-medium text-text-primary">{user.chartCount}</div>
+            <div className="text-text-tertiary">Charts</div>
           </div>
           <div className="text-center">
-            <div className="font-medium text-black">{user.discussionCount}</div>
-            <div className="text-black/60">Posts</div>
+            <div className="font-medium text-text-primary">{user.discussionCount}</div>
+            <div className="text-text-tertiary">Posts</div>
           </div>
           
           {/* Actions */}
           <div className="flex items-center space-x-2">
             <button 
               onClick={() => onViewActivity(user.id)}
-              className="p-2 text-black hover:bg-blue-600 hover:text-white transition-colors border border-black"
+              className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border"
               title="View Activity Timeline"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -130,7 +130,7 @@ export default function UserRow({
             </button>
             <button 
               onClick={() => onEditUser(user)}
-              className="p-2 text-black hover:bg-green-600 hover:text-white transition-colors border border-black"
+              className="p-2 text-text-primary hover:bg-green-600 hover:text-text-white transition-colors border border-separator-border"
               title="Edit User"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
@@ -141,7 +141,7 @@ export default function UserRow({
             {useApiData && (
               <button 
                 onClick={() => onDeleteUser(user)}
-                className="p-2 text-black hover:bg-red-600 hover:text-white transition-colors border border-black"
+                className="p-2 text-text-primary hover:bg-red-600 hover:text-text-white transition-colors border border-separator-border"
                 title="Delete User Account"
               >
                 <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">

@@ -33,27 +33,27 @@ export default function UserDeletionModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-white border-4 border-black p-6 max-w-md w-full mx-4">
-        <h3 className="font-space-grotesk text-lg font-bold text-black mb-4">
+      <div className="bg-background-primary-default border-4 border-separator-border p-6 max-w-md w-full mx-4">
+        <h3 className=" text-lg font-bold text-text-primary mb-4">
           Delete User Account
         </h3>
         <div className="mb-6">
-          <p className="font-open-sans text-sm text-black mb-2">
+          <p className=" text-sm text-text-primary mb-2">
             Are you sure you want to delete the account for <strong>{user.username}</strong>?
           </p>
-          <p className="font-open-sans text-xs text-black/70 mb-4">
+          <p className=" text-xs text-text-secondary mb-4">
             This action cannot be undone. Choose deletion type:
           </p>
           <div className="space-y-3">
             <div className="p-3 bg-yellow-50 border border-yellow-300">
-              <h4 className="font-open-sans text-sm font-medium text-black">Soft Delete (Recommended)</h4>
-              <p className="font-open-sans text-xs text-black/70 mt-1">
+              <h4 className=" text-sm font-medium text-text-primary">Soft Delete (Recommended)</h4>
+              <p className=" text-xs text-text-secondary mt-1">
                 Marks account as deleted and removes sensitive data. Preserves content for recovery.
               </p>
             </div>
-            <div className="p-3 bg-red-50 border border-red-300">
-              <h4 className="font-open-sans text-sm font-medium text-black">Hard Delete (Permanent)</h4>
-              <p className="font-open-sans text-xs text-black/70 mt-1">
+            <div className="p-3 bg-background-tertiary-error border border-red-300">
+              <h4 className=" text-sm font-medium text-text-primary">Hard Delete (Permanent)</h4>
+              <p className=" text-xs text-text-secondary mt-1">
                 Permanently removes all user data. Anonymizes forum posts. Cannot be undone.
               </p>
             </div>
@@ -63,21 +63,21 @@ export default function UserDeletionModal({
           <button
             onClick={() => onDelete(user.id, 'soft')}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 font-open-sans text-sm font-medium text-black bg-yellow-100 border border-black hover:bg-yellow-200 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-yellow-100 border border-separator-border hover:bg-yellow-200 disabled:opacity-50 transition-colors"
           >
             {isLoading ? 'Processing...' : 'Soft Delete'}
           </button>
           <button
             onClick={() => onDelete(user.id, 'hard')}
             disabled={isLoading}
-            className="flex-1 px-4 py-2 font-open-sans text-sm font-medium text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
+            className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
           >
             {isLoading ? 'Processing...' : 'Hard Delete'}
           </button>
           <button
             onClick={onClose}
             disabled={isLoading}
-            className="px-4 py-2 font-open-sans text-sm font-medium text-black bg-white border border-black hover:bg-gray-100 disabled:opacity-50 transition-colors"
+            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors"
           >
             Cancel
           </button>

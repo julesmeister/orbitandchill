@@ -111,7 +111,7 @@ export default function EventsLeftPanel({
           />
 
           <div className="space-y-4">
-            <p className="text-sm text-black/70 font-open-sans">
+            <p className="text-sm text-text-secondary">
               Select your priorities for timing analysis:
             </p>
 
@@ -228,24 +228,24 @@ export default function EventsLeftPanel({
           <Panel>
             {/* Desktop Header (always visible) */}
             <div className="hidden sm:block">
-              <h1 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+              <h1 className=" text-2xl font-bold text-text-primary mb-2">
                 Electional Astrology
               </h1>
             </div>
             
             {/* Mobile Collapsible Header */}
             <div className={`sm:hidden -m-6 ${isElectionalExpanded ? 'mb-0' : ''}`}>
-              <div className={`flex items-center justify-between px-4 py-3 ${isElectionalExpanded ? 'border-b border-gray-200' : ''}`}>
-                <h1 className="font-space-grotesk text-lg font-bold text-black">
+              <div className={`flex items-center justify-between px-4 py-3 ${isElectionalExpanded ? 'border-b border-separator-border' : ''}`}>
+                <h1 className=" text-lg font-bold text-text-primary">
                   Electional Astrology
                 </h1>
                 <button
                   onClick={() => setIsElectionalExpanded(!isElectionalExpanded)}
                   onMouseEnter={playHoverSound}
-                  className="p-1 border border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200"
+                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200"
                 >
                   <svg 
-                    className={`w-4 h-4 text-black transition-transform duration-200 ${
+                    className={`w-4 h-4 text-text-primary transition-transform duration-200 ${
                       isElectionalExpanded ? 'rotate-180' : ''
                     }`}
                     fill="none" 
@@ -262,23 +262,23 @@ export default function EventsLeftPanel({
             <div className={`sm:block ${isElectionalExpanded ? 'block pt-4' : 'hidden'}`}>
             {/* Month Selector */}
             <div className="mb-4">
-              <div className="bg-white border border-black p-1 flex items-center">
+              <div className="bg-background-primary-default border border-separator-border p-1 flex items-center">
                 <button
                   onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() - 1))}
                   onMouseEnter={playHoverSound}
-                  className="inline-flex items-center justify-center px-3 py-2 text-black hover:bg-black hover:text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-200"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                   </svg>
                 </button>
-                <span className="text-sm font-semibold font-space-grotesk text-black px-4 py-2 flex-1 text-center">
+                <span className="text-sm font-semibold text-text-primary px-4 py-2 flex-1 text-center">
                   {currentDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' })}
                 </span>
                 <button
                   onClick={() => setCurrentDate(new Date(currentDate.getFullYear(), currentDate.getMonth() + 1))}
                   onMouseEnter={playHoverSound}
-                  className="inline-flex items-center justify-center px-3 py-2 text-black hover:bg-black hover:text-white transition-all duration-200"
+                  className="inline-flex items-center justify-center px-3 py-2 text-text-primary hover:bg-black hover:text-text-white transition-all duration-200"
                 >
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
@@ -287,7 +287,7 @@ export default function EventsLeftPanel({
               </div>
             </div>
             
-            <p className="font-open-sans text-sm text-black/70 mb-4">
+            <p className=" text-sm text-text-secondary mb-4">
               Plan your wedding, launch your business, schedule important meetings, or make major decisions when the stars are most favorable for success.
             </p>
             {/* Next Bookmarked Event Countdown */}
@@ -303,20 +303,20 @@ export default function EventsLeftPanel({
                     {locationDisplay.source === 'current' ? '📍' :
                       locationDisplay.source === 'birth' ? '🏠' : '🏙️'}
                   </span>
-                  <span className="font-space-grotesk font-medium text-black text-sm">
+                  <span className=" font-medium text-text-primary text-sm">
                     {locationDisplay.shortName}
                   </span>
                 </div>
                 <button
                   onClick={showLocationToast}
                   onMouseEnter={playHoverSound}
-                  className="p-1 text-black hover:text-gray-600 transition-all duration-200"
+                  className="p-1 text-text-primary hover:text-text-secondary transition-all duration-200"
                   title="Change location"
                 >
                   ⚙️
                 </button>
               </div>
-              <p className="text-xs text-black/60 font-open-sans leading-relaxed">
+              <p className="text-xs text-text-tertiary leading-relaxed">
                 Your location is required for precise astrological calculations. We use it to determine planetary house positions, local sunrise/sunset times, and celestial angles specific to your geographic coordinates. This ensures optimal timing recommendations are accurate for your exact location on Earth.
               </p>
             </div>
@@ -332,17 +332,17 @@ export default function EventsLeftPanel({
             
             {/* Mobile Collapsible Header */}
             <div className={`sm:hidden -m-6 ${isActionsViewsExpanded ? 'mb-0' : ''}`}>
-              <div className={`flex items-center justify-between px-4 py-3 ${isActionsViewsExpanded ? 'border-b border-gray-200' : ''}`}>
-                <h3 className="font-space-grotesk text-base font-semibold text-black">
+              <div className={`flex items-center justify-between px-4 py-3 ${isActionsViewsExpanded ? 'border-b border-separator-border' : ''}`}>
+                <h3 className=" text-base font-semibold text-text-primary">
                   Actions & Views
                 </h3>
                 <button
                   onClick={() => setIsActionsViewsExpanded(!isActionsViewsExpanded)}
                   onMouseEnter={playHoverSound}
-                  className="p-1 border border-gray-300 hover:border-black hover:bg-gray-50 transition-all duration-200"
+                  className="p-1 border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-all duration-200"
                 >
                   <svg 
-                    className={`w-4 h-4 text-black transition-transform duration-200 ${
+                    className={`w-4 h-4 text-text-primary transition-transform duration-200 ${
                       isActionsViewsExpanded ? 'rotate-180' : ''
                     }`}
                     fill="none" 
@@ -359,13 +359,13 @@ export default function EventsLeftPanel({
             <div className={`sm:block ${isActionsViewsExpanded ? 'block pt-4' : 'hidden'} space-y-4`}>
               {/* Quick Actions */}
               <div>
-                <p className="text-xs font-semibold text-black/60 uppercase tracking-wider mb-2">Quick Actions</p>
+                <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wider mb-2">Quick Actions</p>
                 <div className="grid grid-cols-2 gap-2">
                   <button
                     onClick={() => setShowTimingOptions(true)}
                     onMouseEnter={playHoverSound}
                     disabled={isTimingGenerating}
-                    className="relative group bg-white text-black border border-gray-300 hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
+                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed"
                   >
                     <VertexCorners show={!isTimingGenerating} />
                     <span className="relative z-10 flex items-center justify-center gap-1">
@@ -377,7 +377,7 @@ export default function EventsLeftPanel({
                   <button
                     onClick={() => setShowAddForm(true)}
                     onMouseEnter={playHoverSound}
-                    className="relative group bg-white text-black border border-gray-300 hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200"
+                    className="relative group bg-background-primary-default text-text-primary border border-border-button-default hover:border-transparent px-3 py-2 text-sm font-medium transition-all duration-200"
                   >
                     <VertexCorners />
                     <span className="relative z-10 flex items-center justify-center gap-1">
@@ -390,7 +390,7 @@ export default function EventsLeftPanel({
 
               {/* Calendar Views */}
               <div>
-                <p className="text-xs font-semibold text-black/60 uppercase tracking-wider mb-2">Calendar Views</p>
+                <p className="text-xs font-semibold text-text-tertiary uppercase tracking-wider mb-2">Calendar Views</p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                   <button
                     onClick={() => {
@@ -400,8 +400,8 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 ${
                       selectedTab === 'bookmarked' && viewMode === 'calendar'
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-black border-gray-300 hover:border-transparent'
+                        ? 'bg-black text-text-white border-separator-border'
+                        : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >
                     <VertexCorners show={!(selectedTab === 'bookmarked' && viewMode === 'calendar')} />
@@ -420,8 +420,8 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 ${
                       selectedTab === 'manual' && viewMode === 'calendar'
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-black border-gray-300 hover:border-transparent'
+                        ? 'bg-black text-text-white border-separator-border'
+                        : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >
                     <VertexCorners show={!(selectedTab === 'manual' && viewMode === 'calendar')} />
@@ -444,8 +444,8 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 col-span-1 sm:col-span-2 ${
                       viewMode === 'calendar'
-                        ? 'bg-black text-white border-black'
-                        : 'bg-white text-black border-gray-300 hover:border-transparent'
+                        ? 'bg-black text-text-white border-separator-border'
+                        : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >
                     <VertexCorners show={viewMode !== 'calendar'} />
@@ -463,12 +463,12 @@ export default function EventsLeftPanel({
 
       {/* Error Display */}
       {error && (
-        <div className="bg-red-50 border border-red-200 p-4">
-          <p className="text-red-800 font-open-sans text-sm">{error}</p>
+        <div className="bg-background-tertiary-error border border-border-error-default p-4">
+          <p className="text-text-error-primary text-sm">{error}</p>
           <button
             onClick={() => setError(null)}
             onMouseEnter={playHoverSound}
-            className="mt-2 text-red-600 hover:text-red-800 text-sm underline"
+            className="mt-2 text-text-error-primary hover:text-text-error-primary text-sm underline"
           >
             Dismiss
           </button>

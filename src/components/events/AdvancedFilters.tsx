@@ -126,8 +126,8 @@ export default function AdvancedFilters({
             delay={300}
             className="w-80"
           >
-            <div className={`${filterWidth} flex gap-1 items-center justify-between ${filter.bgColor} p-2 border border-black rounded`}>
-              <span className="text-xs font-medium text-gray-700 px-1">{filter.label}:</span>
+            <div className={`${filterWidth} flex gap-1 items-center justify-between ${filter.bgColor} p-2 border border-separator-border rounded`}>
+              <span className="text-xs font-medium text-text-secondary px-1">{filter.label}:</span>
               <div className="flex gap-1">
                 {filter.options.map((option) => {
                   const count = getFilterOptionCount(filter.key, option.value);
@@ -140,20 +140,20 @@ export default function AdvancedFilters({
                       }}
                       className={`px-2 py-1 text-xs font-medium transition-all duration-200 rounded ${
                         currentValue === option.value
-                          ? 'bg-black text-white'
+                          ? 'bg-black text-text-white'
                           : filter.bgColor === 'bg-amber-50'
-                            ? 'bg-white text-black hover:bg-amber-100 border border-gray-300'
+                            ? 'bg-background-primary-default text-text-primary hover:bg-amber-100 border border-border-button-default'
                             : filter.bgColor === 'bg-yellow-50'
-                              ? 'bg-white text-black hover:bg-yellow-100 border border-gray-300'
+                              ? 'bg-background-primary-default text-text-primary hover:bg-yellow-100 border border-border-button-default'
                               : filter.bgColor === 'bg-purple-50'
-                                ? 'bg-white text-black hover:bg-purple-100 border border-gray-300'
+                                ? 'bg-background-primary-default text-text-primary hover:bg-purple-100 border border-border-button-default'
                                 : filter.bgColor === 'bg-slate-50'
-                                  ? 'bg-white text-black hover:bg-slate-100 border border-gray-300'
+                                  ? 'bg-background-primary-default text-text-primary hover:bg-slate-100 border border-border-button-default'
                                   : filter.bgColor === 'bg-green-50'
-                                    ? 'bg-white text-black hover:bg-green-100 border border-gray-300'
-                                    : filter.bgColor === 'bg-blue-50'
-                                      ? 'bg-white text-black hover:bg-blue-100 border border-gray-300'
-                                      : 'bg-white text-black hover:bg-gray-100 border border-gray-300'
+                                    ? 'bg-background-primary-default text-text-primary hover:bg-green-100 border border-border-button-default'
+                                    : filter.bgColor === 'bg-accent-50'
+                                      ? 'bg-background-primary-default text-text-primary hover:bg-accent-100 border border-border-button-default'
+                                      : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover border border-border-button-default'
                       }`}
                     >
                       {option.label}{count !== null ? ` (${count})` : ''}

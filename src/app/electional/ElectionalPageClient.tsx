@@ -277,8 +277,8 @@ export default function ElectionalPageClient() {
   const handleEventClick = navigateToEventChart;
 
   return (
-    <div className="w-screen min-h-screen bg-white">
-      <main className="bg-white">
+    <div className="w-screen min-h-screen bg-background-primary-default">
+      <main className="bg-background-primary-default">
         {/* Events Limit Banner for Free Users - Hide when forms are active */}
         {!showTimingOptions && !showAddForm && (
           <section className="px-6 md:px-12 lg:px-20 py-4">

@@ -17,19 +17,19 @@ export default function PremiumFilters({
   onToggleAll
 }: PremiumFiltersProps) {
   return (
-    <div className="bg-white border border-black">
+    <div className="bg-background-primary-default border border-separator-border">
       <div className="p-4">
         {/* Section Tabs */}
-        <div className="flex gap-0 border border-black mb-4 overflow-x-auto">
+        <div className="flex gap-0 border border-separator-border mb-4 overflow-x-auto">
           {sectionTabs.map((section, index) => (
             <button
               key={section}
               onClick={() => setActiveSection(section)}
-              className={`relative group px-3 py-2 font-space-grotesk font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
+              className={`relative group px-3 py-2 font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 activeSection === section
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-black hover:text-white'
-              } ${index < sectionTabs.length - 1 ? 'border-r border-black' : ''}`}
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              } ${index < sectionTabs.length - 1 ? 'border-r border-separator-border' : ''}`}
             >
               {/* Slide animation for inactive tabs */}
               {activeSection !== section && (
@@ -46,7 +46,7 @@ export default function PremiumFilters({
           <div className="flex flex-wrap items-center gap-6">
             {/* Category Filter */}
             <div className="flex items-center gap-2">
-              <span className="font-open-sans text-xs text-black font-medium">Category:</span>
+              <span className=" text-xs text-text-primary font-medium">Category:</span>
               <AdminDropdown
                 options={categoryOptions}
                 value={filterCategory}
@@ -57,7 +57,7 @@ export default function PremiumFilters({
             
             {/* Status Filter */}
             <div className="flex items-center gap-2">
-              <span className="font-open-sans text-xs text-black font-medium">Status:</span>
+              <span className=" text-xs text-text-primary font-medium">Status:</span>
               <AdminDropdown
                 options={statusOptions}
                 value={filterStatus}
@@ -71,16 +71,16 @@ export default function PremiumFilters({
           <div className="flex items-center gap-4">
             {/* Enable/Disable All */}
             <div className="flex items-center gap-1">
-              <span className="font-open-sans text-xs text-black font-medium">Enable:</span>
+              <span className=" text-xs text-text-primary font-medium">Enable:</span>
               <button
                 onClick={() => onToggleAll('isEnabled', true)}
-                className="px-3 py-2 bg-green-500 text-white text-xs font-medium border border-black hover:bg-green-600 transition-colors"
+                className="px-3 py-2 bg-green-500 text-text-white text-xs font-medium border border-separator-border hover:bg-green-600 transition-colors"
               >
                 All
               </button>
               <button
                 onClick={() => onToggleAll('isEnabled', false)}
-                className="px-3 py-2 bg-red-500 text-white text-xs font-medium border border-black hover:bg-red-600 transition-colors"
+                className="px-3 py-2 bg-red-500 text-text-white text-xs font-medium border border-separator-border hover:bg-red-600 transition-colors"
               >
                 None
               </button>
@@ -88,16 +88,16 @@ export default function PremiumFilters({
             
             {/* Premium All/None */}
             <div className="flex items-center gap-1">
-              <span className="font-open-sans text-xs text-black font-medium">Premium:</span>
+              <span className=" text-xs text-text-primary font-medium">Premium:</span>
               <button
                 onClick={() => onToggleAll('isPremium', true)}
-                className="px-3 py-2 bg-purple-500 text-white text-xs font-medium border border-black hover:bg-purple-600 transition-colors"
+                className="px-3 py-2 bg-purple-500 text-text-white text-xs font-medium border border-separator-border hover:bg-purple-600 transition-colors"
               >
                 All
               </button>
               <button
                 onClick={() => onToggleAll('isPremium', false)}
-                className="px-3 py-2 bg-blue-500 text-white text-xs font-medium border border-black hover:bg-blue-600 transition-colors"
+                className="px-3 py-2 bg-accent-500 text-text-white text-xs font-medium border border-separator-border hover:bg-accent-600 transition-colors"
               >
                 None
               </button>

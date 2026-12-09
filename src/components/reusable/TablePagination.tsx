@@ -29,11 +29,11 @@ export default function TablePagination({
   label = 'entries'
 }: TablePaginationProps) {
   return (
-    <div className="px-4 md:px-6 py-4 border-t border-black" style={{ backgroundColor }}>
+    <div className="px-4 md:px-6 py-4 border-t border-separator-border" style={{ backgroundColor }}>
       {/* Desktop Layout */}
       <div className="hidden md:flex items-center justify-between">
         <div className="flex items-center space-x-4">
-          <p className="text-sm text-black font-open-sans">
+          <p className="text-sm text-text-primary">
             Showing <span className="font-medium">{startIndex + 1}</span> to{' '}
             <span className="font-medium">{Math.min(endIndex, totalItems)}</span> of{' '}
             <span className="font-medium">{totalItems}</span> {label}
@@ -41,11 +41,11 @@ export default function TablePagination({
           
           {showItemsPerPageSelector && onItemsPerPageChange && (
             <div className="flex items-center space-x-2">
-              <span className="text-sm text-black font-open-sans">Show:</span>
+              <span className="text-sm text-text-primary">Show:</span>
               <select
                 value={itemsPerPage}
                 onChange={(e) => onItemsPerPageChange(parseInt(e.target.value))}
-                className="px-2 py-1 text-sm font-medium text-black bg-white border border-black focus:outline-none hover:bg-[#6bdbff] transition-colors font-open-sans"
+                className="px-2 py-1 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border focus:outline-none hover:bg-[#6bdbff] transition-colors"
               >
                 {itemsPerPageOptions.map((option) => (
                   <option key={option} value={option}>
@@ -62,7 +62,7 @@ export default function TablePagination({
           <button
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="px-3 py-1 text-sm font-medium text-black bg-white border border-black hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-open-sans"
+            className="px-3 py-1 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             ← Previous
           </button>
@@ -84,10 +84,10 @@ export default function TablePagination({
                 <button
                   key={pageNum}
                   onClick={() => onPageChange(pageNum)}
-                  className={`px-3 py-1 text-sm font-medium transition-colors font-open-sans ${
+                  className={`px-3 py-1 text-sm font-medium transition-colors ${
                     currentPage === pageNum
-                      ? 'bg-black text-white'
-                      : 'text-black bg-white border border-black hover:bg-[#6bdbff]'
+                      ? 'bg-black text-text-white'
+                      : 'text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff]'
                   }`}
                 >
                   {pageNum}
@@ -99,7 +99,7 @@ export default function TablePagination({
           <button
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="px-3 py-1 text-sm font-medium text-black bg-white border border-black hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-open-sans"
+            className="px-3 py-1 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Next →
           </button>
@@ -110,7 +110,7 @@ export default function TablePagination({
       <div className="md:hidden space-y-3">
         {/* Mobile Info */}
         <div className="text-center">
-          <p className="text-xs text-black font-open-sans">
+          <p className="text-xs text-text-primary">
             <span className="font-medium">{startIndex + 1}-{Math.min(endIndex, totalItems)}</span> of{' '}
             <span className="font-medium">{totalItems}</span> {label}
           </p>
@@ -121,7 +121,7 @@ export default function TablePagination({
           <button
             onClick={() => onPageChange(Math.max(1, currentPage - 1))}
             disabled={currentPage === 1}
-            className="px-3 py-2 text-xs font-medium text-black bg-white border border-black hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-open-sans"
+            className="px-3 py-2 text-xs font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             ← Prev
           </button>
@@ -144,10 +144,10 @@ export default function TablePagination({
                 <button
                   key={pageNum}
                   onClick={() => onPageChange(pageNum)}
-                  className={`px-2 py-1 text-xs font-medium transition-colors font-open-sans ${
+                  className={`px-2 py-1 text-xs font-medium transition-colors ${
                     currentPage === pageNum
-                      ? 'bg-black text-white'
-                      : 'text-black bg-white border border-black hover:bg-[#6bdbff]'
+                      ? 'bg-black text-text-white'
+                      : 'text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff]'
                   }`}
                 >
                   {pageNum}
@@ -155,14 +155,14 @@ export default function TablePagination({
               );
             })}
             {totalPages > 3 && currentPage < totalPages - 1 && (
-              <span className="px-1 text-xs text-black">...</span>
+              <span className="px-1 text-xs text-text-primary">...</span>
             )}
           </div>
           
           <button
             onClick={() => onPageChange(Math.min(totalPages, currentPage + 1))}
             disabled={currentPage === totalPages}
-            className="px-3 py-2 text-xs font-medium text-black bg-white border border-black hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors font-open-sans"
+            className="px-3 py-2 text-xs font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-[#6bdbff] disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
           >
             Next →
           </button>
@@ -171,11 +171,11 @@ export default function TablePagination({
         {/* Mobile Items Per Page */}
         {showItemsPerPageSelector && onItemsPerPageChange && (
           <div className="flex items-center justify-center space-x-2 pt-2 border-t border-black/20">
-            <span className="text-xs text-black font-open-sans">Show:</span>
+            <span className="text-xs text-text-primary">Show:</span>
             <select
               value={itemsPerPage}
               onChange={(e) => onItemsPerPageChange(parseInt(e.target.value))}
-              className="px-2 py-1 text-xs font-medium text-black bg-white border border-black focus:outline-none hover:bg-[#6bdbff] transition-colors font-open-sans"
+              className="px-2 py-1 text-xs font-medium text-text-primary bg-background-primary-default border border-separator-border focus:outline-none hover:bg-[#6bdbff] transition-colors"
             >
               {itemsPerPageOptions.map((option) => (
                 <option key={option} value={option}>
@@ -183,7 +183,7 @@ export default function TablePagination({
                 </option>
               ))}
             </select>
-            <span className="text-xs text-black font-open-sans">per page</span>
+            <span className="text-xs text-text-primary">per page</span>
           </div>
         )}
       </div>

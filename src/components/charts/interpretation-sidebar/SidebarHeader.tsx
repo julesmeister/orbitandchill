@@ -22,7 +22,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   return (
     <div className="p-4">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="font-space-grotesk text-lg font-bold text-black">
+        <h3 className=" text-lg font-bold text-text-primary">
           Interpretation Sections
         </h3>
         <div className="flex items-center gap-2">
@@ -33,7 +33,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
           {isReorderMode && (
             <button
               onClick={onReset}
-              className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium border border-gray-300 bg-white text-black hover:bg-black hover:text-white transition-colors"
+              className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium border border-border-button-default bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-colors"
             >
               <ResetIcon />
               Reset
@@ -41,7 +41,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
           )}
           <button
             onClick={onToggleSidebar}
-            className="w-8 h-8 flex items-center justify-center bg-black text-white hover:bg-gray-800 transition-colors border border-black"
+            className="w-8 h-8 flex items-center justify-center bg-black text-text-white hover:bg-gray-800 transition-colors border border-separator-border"
             title={isCollapsed ? "Expand sections" : "Collapse sections"}
           >
             <ChevronIcon direction={isCollapsed ? 'left' : 'down'} />
@@ -50,7 +50,7 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
       </div>
 
       {isReorderMode && (
-        <p className="text-xs text-gray-600 mt-2">
+        <p className="text-xs text-text-secondary mt-2">
           Drag sections to reorder them according to your preference
         </p>
       )}

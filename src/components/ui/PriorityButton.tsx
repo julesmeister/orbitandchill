@@ -20,10 +20,10 @@ export default function PriorityButton({
   return (
     <button
       onClick={() => onToggle(priority.id)}
-      className={`w-full flex items-center gap-3 p-3 border transition-all duration-200 font-open-sans text-sm hover:shadow-sm ${
+      className={`w-full flex items-center gap-3 p-3 border transition-all duration-200 text-sm hover:shadow-sm ${
         isSelected
-          ? 'bg-black text-white border-black'
-          : 'bg-white text-black border-black hover:bg-gray-50'
+          ? 'bg-black text-text-white border-separator-border'
+          : 'bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover'
       } ${className}`}
     >
       <span className="text-lg">{priority.icon}</span>

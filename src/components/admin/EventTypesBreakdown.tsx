@@ -24,54 +24,54 @@ interface EventTypesBreakdownProps {
 export default function EventTypesBreakdown({ analytics }: EventTypesBreakdownProps) {
   return (
     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-white border border-black p-8">
-        <h3 className="font-space-grotesk text-lg font-bold text-black mb-6">Event Types</h3>
+      <div className="bg-background-primary-default border border-separator-border p-8">
+        <h3 className=" text-lg font-bold text-text-primary mb-6">Event Types</h3>
         {analytics ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#51bd94' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Benefic Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.eventsByType.benefic}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <span className=" text-sm font-medium text-text-primary">Benefic Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.benefic}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#ff6b6b' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Challenging Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.eventsByType.challenging}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#ff6b6b' }}>
+              <span className=" text-sm font-medium text-text-primary">Challenging Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.challenging}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#6bdbff' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Neutral Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.eventsByType.neutral}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+              <span className=" text-sm font-medium text-text-primary">Neutral Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.neutral}</span>
             </div>
           </div>
         ) : (
-          <div className="p-4 border border-black bg-gray-50">
-            <p className="font-open-sans text-sm text-black/60">Loading...</p>
+          <div className="p-4 border border-separator-border bg-background-secondary-default">
+            <p className=" text-sm text-text-tertiary">Loading...</p>
           </div>
         )}
       </div>
 
-      <div className="bg-white border border-black p-8">
-        <h3 className="font-space-grotesk text-lg font-bold text-black mb-6">Generation & Engagement</h3>
+      <div className="bg-background-primary-default border border-separator-border p-8">
+        <h3 className=" text-lg font-bold text-text-primary mb-6">Generation & Engagement</h3>
         {analytics ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#f2e356' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Generated Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.generationStats.generated}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+              <span className=" text-sm font-medium text-text-primary">Generated Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.generated}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#ff91e9' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Manual Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.generationStats.manual}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#ff91e9' }}>
+              <span className=" text-sm font-medium text-text-primary">Manual Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.manual}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#6bdbff' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Bookmarked Events</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.engagementStats.bookmarked}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+              <span className=" text-sm font-medium text-text-primary">Bookmarked Events</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.engagementStats.bookmarked}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-black" style={{ backgroundColor: '#51bd94' }}>
-              <span className="font-open-sans text-sm font-medium text-black">Events per User</span>
-              <span className="font-open-sans text-sm font-bold text-black">{analytics.usageStats.eventsPerUser}</span>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <span className=" text-sm font-medium text-text-primary">Events per User</span>
+              <span className=" text-sm font-bold text-text-primary">{analytics.usageStats.eventsPerUser}</span>
             </div>
           </div>
         ) : (
-          <div className="p-4 border border-black bg-gray-50">
-            <p className="font-open-sans text-sm text-black/60">Loading...</p>
+          <div className="p-4 border border-separator-border bg-background-secondary-default">
+            <p className=" text-sm text-text-tertiary">Loading...</p>
           </div>
         )}
       </div>

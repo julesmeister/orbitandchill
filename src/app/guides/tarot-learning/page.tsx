@@ -96,26 +96,26 @@ export default function TarotLearningPage() {
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
         {/* Header */}
-        <section className="px-6 md:px-12 lg:px-20 py-8 border-b border-black">
+        <section className="px-6 md:px-12 lg:px-20 py-8 border-b border-separator-border">
           <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
             <div className="flex-1">
-              <Link href="/guides" className="inline-flex items-center gap-2 text-black hover:text-black/70 font-semibold mb-4">
+              <Link href="/guides" className="inline-flex items-center gap-2 text-text-primary hover:text-text-secondary font-semibold mb-4">
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>
                 Back to Guides
               </Link>
-              <h1 className="text-3xl md:text-4xl font-bold text-black font-space-grotesk mb-2">
+              <h1 className="text-3xl md:text-4xl font-bold text-text-primary mb-2">
                 Tarot Learning 🔮
               </h1>
-              <p className="text-black/70 font-inter">
+              <p className="text-text-secondary font-inter">
                 Master the meanings of all 78 tarot cards through interactive practice and card matching
               </p>
               {!userHasPremium && (
-                <div className="mt-4 bg-blue-50 border border-blue-200 p-3 inline-block">
-                  <p className="text-blue-800 text-sm font-inter">
+                <div className="mt-4 bg-accent-50 border border-accent-200 p-3 inline-block">
+                  <p className="text-accent-800 text-sm font-inter">
                     <strong>Free Daily Limit:</strong> {remainingPlays} interpretation{remainingPlays !== 1 ? 's' : ''} remaining today
                   </p>
                 </div>
@@ -149,7 +149,7 @@ export default function TarotLearningPage() {
                 
                 {!userHasPremium && (
                   <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200">
-                    <h3 className="font-bold text-yellow-800 mb-2 font-space-grotesk">Upgrade to Premium</h3>
+                    <h3 className="font-bold text-yellow-800 mb-2">Upgrade to Premium</h3>
                     <ul className="text-sm text-yellow-700 space-y-1 font-inter">
                       <li>• Unlimited daily interpretations</li>
                       <li>• Advanced progress tracking</li>
@@ -164,8 +164,8 @@ export default function TarotLearningPage() {
             {user && (
               <div className="mt-16">
                 <div className="flex items-center justify-between mb-8">
-                  <h2 className="text-2xl font-bold font-space-grotesk">Card Mastery Progress</h2>
-                  <div className="text-sm text-gray-500">
+                  <h2 className="text-2xl font-bold">Card Mastery Progress</h2>
+                  <div className="text-sm text-text-tertiary">
                     Track your progress with all 78 tarot cards
                   </div>
                 </div>

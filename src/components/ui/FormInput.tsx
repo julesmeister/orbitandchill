@@ -24,14 +24,14 @@ export default function FormInput({
 }: FormInputProps) {
   return (
     <div className={className}>
-      <label className="block font-space-grotesk font-semibold text-black mb-2 text-sm">
+      <label className="block font-semibold text-text-primary mb-2 text-sm">
         {label}
       </label>
       <input
         type={type}
         value={value}
         onChange={onChange}
-        className="w-full px-3 py-2 border border-black focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans text-sm"
+        className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-sm"
         placeholder={placeholder}
         required={required}
       />

@@ -42,7 +42,7 @@ export default function FilterToast({
     <div className="fixed bottom-6 right-6 z-[100]">
       <div 
         className={`
-          px-6 py-4 bg-white border-2 border-black shadow-lg max-w-sm
+          px-6 py-4 bg-background-primary-default border-2 border-separator-border shadow-lg max-w-sm
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-y-0 opacity-100 scale-100' 
@@ -55,7 +55,7 @@ export default function FilterToast({
           {/* Filter icon */}
           <div className="flex-shrink-0">
             <svg 
-              className="w-5 h-5 text-black" 
+              className="w-5 h-5 text-text-primary" 
               fill="none" 
               stroke="currentColor" 
               viewBox="0 0 24 24"
@@ -71,14 +71,14 @@ export default function FilterToast({
           
           {/* Message */}
           <div className="flex-1 min-w-0">
-            <p className="text-sm font-medium text-black font-open-sans">
+            <p className="text-sm font-medium text-text-primary">
               {message}
             </p>
           </div>
         </div>
 
         {/* Progress bar */}
-        <div className="mt-3 h-0.5 bg-gray-200">
+        <div className="mt-3 h-0.5 bg-background-tertiary-default">
           <div 
             className={`h-full bg-black transition-all ease-linear ${
               isVisible ? 'w-full' : 'w-0'

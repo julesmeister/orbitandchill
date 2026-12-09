@@ -34,7 +34,7 @@ function ChartContent() {
 
   return (
     <>
-      <main className="bg-white">
+      <main className="bg-background-primary-default">
         {/* Chart Section - Full width breakout */}
         <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <div className="px-6 py-8">

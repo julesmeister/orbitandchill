@@ -50,7 +50,7 @@ const SectionButton: React.FC<SectionButtonProps> = ({
   return (
     <button
       onClick={onClick}
-      className={`group relative p-4 xl:p-3 2xl:p-8 transition-all duration-300 hover:bg-gray-50 ${borderClasses} ${className}`}
+      className={`group relative p-4 xl:p-3 2xl:p-8 transition-all duration-300 hover:bg-background-secondary-hover ${borderClasses} ${className}`}
       style={{ backgroundColor }}
     >
       <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
@@ -58,7 +58,7 @@ const SectionButton: React.FC<SectionButtonProps> = ({
         <div className="w-8 h-8 xl:w-10 xl:h-10 2xl:w-12 2xl:h-12 bg-black flex items-center justify-center mb-2 mx-auto">
           {icon}
         </div>
-        <h3 className="font-space-grotesk text-sm lg:text-base xl:text-base 2xl:text-lg font-bold text-black mb-1">
+        <h3 className=" text-sm lg:text-base xl:text-base 2xl:text-lg font-bold text-text-primary mb-1">
           {title}
         </h3>
         <p className="text-caption-1-regular text-text-secondary lg:text-sm xl:text-sm 2xl:text-base leading-relaxed">

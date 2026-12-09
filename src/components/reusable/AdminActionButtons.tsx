@@ -23,11 +23,11 @@ export interface AdminActionButtonsProps {
 }
 
 const variantClasses = {
-  primary: 'bg-black text-white border-black hover:bg-gray-800',
-  secondary: 'bg-white text-black border-black hover:bg-gray-50',
-  danger: 'bg-red-600 text-white border-red-600 hover:bg-red-700',
-  success: 'bg-green-600 text-white border-green-600 hover:bg-green-700',
-  warning: 'bg-yellow-600 text-white border-yellow-600 hover:bg-yellow-700'
+  primary: 'bg-black text-text-white border-separator-border hover:bg-gray-800',
+  secondary: 'bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover',
+  danger: 'bg-red-600 text-text-white border-red-600 hover:bg-red-700',
+  success: 'bg-green-600 text-text-white border-green-600 hover:bg-green-700',
+  warning: 'bg-yellow-600 text-text-white border-yellow-600 hover:bg-yellow-700'
 };
 
 const sizeClasses = {
@@ -75,7 +75,7 @@ export default function AdminActionButtons({
           onClick={button.onClick}
           disabled={button.disabled || button.loading}
           className={`
-            font-space-grotesk font-semibold border-2 transition-all duration-300
+            font-semibold border-2 transition-all duration-300
             ${variantClasses[button.variant || 'primary']}
             ${sizeClasses[button.size || 'md']}
             ${button.disabled || button.loading ? 'opacity-50 cursor-not-allowed' : 'hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25'}

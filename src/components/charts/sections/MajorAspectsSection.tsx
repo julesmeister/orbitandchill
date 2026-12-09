@@ -124,7 +124,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
   }, [majorAspects]);
 
   const typeOptions: { value: AspectType; label: string; color: string; count: number }[] = [
-    { value: 'all', label: 'All Types', color: 'bg-slate-100 text-slate-700', count: aspectCounts.all },
+    { value: 'all', label: 'All Types', color: 'bg-slate-100 text-text-secondary', count: aspectCounts.all },
     { value: 'harmonious', label: 'Harmonious', color: getAspectTypeStyle('harmonious').badge, count: aspectCounts.harmonious },
     { value: 'challenging', label: 'Challenging', color: getAspectTypeStyle('challenging').badge, count: aspectCounts.challenging },
     { value: 'neutral', label: 'Neutral', color: getAspectTypeStyle('neutral').badge, count: aspectCounts.neutral },
@@ -135,19 +135,19 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
   }
 
   return (
-    <div id={id} className="bg-white sm:border sm:border-black">
+    <div id={id} className="bg-background-primary-default sm:border sm:border-separator-border">
       {/* Mobile-first header */}
-      <div className="p-2 sm:p-6 sm:border-black">
+      <div className="p-2 sm:p-6 sm:border-separator-border">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
             <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center">
-              <svg className="w-3 h-3 sm:w-4 sm:h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-3 h-3 sm:w-4 sm:h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
             </div>
             <div className="flex-1 min-w-0">
-              <h5 className="font-space-grotesk text-base sm:text-lg font-bold text-black">Major Aspects</h5>
-              <p className="font-open-sans text-xs sm:text-sm text-black/60">
+              <h5 className=" text-base sm:text-lg font-bold text-text-primary">Major Aspects</h5>
+              <p className=" text-xs sm:text-sm text-text-tertiary">
                 Showing {filteredAspects.length} of {majorAspects.length} aspects
               </p>
             </div>
@@ -158,9 +158,9 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
             {aspectFilteringEnabled ? (
               <button
                 onClick={toggleAspectFilters}
-                className={`flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-black ${showFilters || hasActiveFilters
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-gray-50'
+                className={`flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${showFilters || hasActiveFilters
+                    ? 'bg-black text-text-white'
+                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                   }`}
               >
                 <FontAwesomeIcon
@@ -172,18 +172,18 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 {hasActiveFilters && (
                   <div className="flex items-center gap-1">
                     <span className="text-xs">•</span>
-                    <span className="text-xs font-semibold bg-white text-black px-1 sm:px-1.5 py-0.5 border border-black">
+                    <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1 sm:px-1.5 py-0.5 border border-separator-border">
                       {[selectedCategory !== 'all' ? 1 : 0, selectedType !== 'all' ? 1 : 0].filter(Boolean).length}
                     </span>
                   </div>
                 )}
               </button>
             ) : (
-              <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-black bg-gray-100 text-gray-500">
+              <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-separator-border bg-background-secondary-default text-text-tertiary">
                 <FontAwesomeIcon icon={faLock} className="text-xs sm:text-sm" />
                 <span className="hidden sm:inline">Premium Filtering</span>
                 <span className="sm:hidden">Premium</span>
-                <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-black font-bold border border-black">
+                <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-text-primary font-bold border border-separator-border">
                   💎
                 </span>
               </div>
@@ -192,7 +192,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
             {aspectFilteringEnabled && hasActiveFilters && (
               <button
                 onClick={clearAspectFilters}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-black bg-white hover:bg-gray-50 transition-colors duration-200 border border-black"
+                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border"
               >
                 <FontAwesomeIcon icon={faTimes} className="text-xs" />
                 <span className="hidden sm:inline">Clear</span>
@@ -205,22 +205,22 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
       {/* Collapsible Filter System - Only show if feature is available */}
       {shouldShowFeature('aspect-filtering', userIsPremium) && showFilters && (
         <div className="animate-in slide-in-from-top-2 duration-200">
-          <div className="bg-white sm:border-t sm:border-black p-2 sm:p-4">
+          <div className="bg-background-primary-default sm:border-t sm:border-separator-border p-2 sm:p-4">
             <div className="space-y-3 sm:space-y-4">
               {/* Life Areas */}
               <div>
                 <div className="flex items-center gap-2 mb-2 sm:mb-3">
                   <div className="w-1.5 h-1.5 bg-black"></div>
-                  <span className="font-space-grotesk text-xs sm:text-sm font-medium text-black">Life Areas</span>
+                  <span className=" text-xs sm:text-sm font-medium text-text-primary">Life Areas</span>
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                   {categoryOptions.map((option) => (
                     <button
                       key={option.value}
                       onClick={() => setAspectCategory(option.value)}
-                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-black ${selectedCategory === option.value
-                          ? 'bg-black text-white'
-                          : 'bg-white text-black hover:bg-gray-50'
+                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${selectedCategory === option.value
+                          ? 'bg-black text-text-white'
+                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         }`}
                     >
                       <div className="flex items-center gap-1 sm:gap-2 justify-center sm:justify-start">
@@ -239,25 +239,25 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               <div>
                 <div className="flex items-center gap-2 mb-2 sm:mb-3">
                   <div className="w-1.5 h-1.5 bg-black"></div>
-                  <span className="font-space-grotesk text-xs sm:text-sm font-medium text-black">Energy Types</span>
+                  <span className=" text-xs sm:text-sm font-medium text-text-primary">Energy Types</span>
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                   {typeOptions.map((option) => (
                     <button
                       key={option.value}
                       onClick={() => setAspectType(option.value)}
-                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1 sm:gap-2 justify-center sm:justify-start border border-black ${selectedType === option.value
-                          ? 'bg-black text-white'
-                          : 'bg-white text-black hover:bg-gray-50'
+                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1 sm:gap-2 justify-center sm:justify-start border border-separator-border ${selectedType === option.value
+                          ? 'bg-black text-text-white'
+                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         }`}
                     >
                       {selectedType === option.value && (
-                        <div className="w-1.5 h-1.5 bg-white"></div>
+                        <div className="w-1.5 h-1.5 bg-background-primary-default"></div>
                       )}
                       <span className="truncate">{option.label}</span>
                       <span className={`ml-1 px-1.5 py-0.5 text-xs font-semibold border border-current ${selectedType === option.value
-                          ? 'bg-white text-black'
-                          : 'bg-gray-100 text-gray-700'
+                          ? 'bg-background-primary-default text-text-primary'
+                          : 'bg-background-secondary-default text-text-secondary'
                         }`}>
                         {option.count}
                       </span>
@@ -271,8 +271,8 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
       )}
       {/* Aspects List */}
       {filteredAspects.length > 0 ? (
-        <div className="space-y-0 sm:border-t sm:border-black">
-          <div className="sm:divide-y sm:divide-black">
+        <div className="space-y-0 sm:border-t sm:border-separator-border">
+          <div className="sm:divide-y sm:divide-separator-border">
             {filteredAspects.map((aspect, index) => {
               const aspectInfo = getFullAspectInfo(aspect);
               const typeStyle = getAspectTypeStyle(aspectInfo.type);
@@ -292,9 +292,9 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
                     <div className="flex items-center gap-2">
                       <div className="w-5 h-5 sm:w-6 sm:h-6 bg-black flex items-center justify-center flex-shrink-0">
-                        <FontAwesomeIcon icon={getIconComponent()} className="text-white text-xs sm:text-sm" />
+                        <FontAwesomeIcon icon={getIconComponent()} className="text-text-white text-xs sm:text-sm" />
                       </div>
-                      <span className="font-space-grotesk font-medium capitalize text-black text-sm sm:text-base">
+                      <span className=" font-medium capitalize text-text-primary text-sm sm:text-base">
                         {aspect.planet1} {aspect.aspect} {aspect.planet2}
                       </span>
                     </div>
@@ -303,12 +303,12 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                         <span className={`w-1.5 h-1.5 ${typeStyle.dot}`} />
                         {aspectInfo.type}
                       </span>
-                      <span className="font-open-sans text-xs sm:text-sm text-black/60">
+                      <span className=" text-xs sm:text-sm text-text-tertiary">
                         {aspect.orb.toFixed(1)}° orb
                       </span>
                     </div>
                   </div>
-                  <p className="font-open-sans text-sm text-black leading-relaxed">
+                  <p className=" text-sm text-text-primary leading-relaxed">
                     {aspectInfo.interpretation}
                   </p>
                 </div>
@@ -317,12 +317,12 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
           </div>
         </div>
       ) : (
-        <div className="text-center py-4 sm:py-8 sm:border-t sm:border-black px-2 sm:px-3">
+        <div className="text-center py-4 sm:py-8 sm:border-t sm:border-separator-border px-2 sm:px-3">
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black flex items-center justify-center mx-auto mb-3">
-            <FontAwesomeIcon icon={faFilter} className="text-white text-sm sm:text-base" />
+            <FontAwesomeIcon icon={faFilter} className="text-text-white text-sm sm:text-base" />
           </div>
-          <p className="font-space-grotesk text-black font-medium mb-1 text-sm sm:text-base">No aspects match your filters</p>
-          <p className="font-open-sans text-xs sm:text-sm text-black/60">Try adjusting your filter criteria or clear all filters</p>
+          <p className=" text-text-primary font-medium mb-1 text-sm sm:text-base">No aspects match your filters</p>
+          <p className=" text-xs sm:text-sm text-text-tertiary">Try adjusting your filter criteria or clear all filters</p>
         </div>
       )}
     </div>

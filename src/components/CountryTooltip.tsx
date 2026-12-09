@@ -164,21 +164,21 @@ export default function CountryTooltip({ countryId, position, onClose }: Country
         }}
       >
         {/* Balloon */}
-        <div className="relative bg-gradient-to-br from-purple-500 to-pink-500 text-white p-4 rounded-2xl shadow-2xl max-w-xs border-4 border-white">
+        <div className="relative bg-gradient-to-br from-purple-500 to-pink-500 text-text-white p-4 rounded-2xl shadow-2xl max-w-xs border-4 border-white">
           {/* Balloon highlight */}
           <div className="absolute top-2 left-3 w-4 h-4 bg-white/30 rounded-full"></div>
           
           {/* Close button */}
           <button
             onClick={onClose}
-            className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-white rounded-full text-xs font-bold hover:bg-red-600 transition-colors shadow-lg"
+            className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-text-white rounded-full text-xs font-bold hover:bg-red-600 transition-colors shadow-lg"
           >
             ×
           </button>
 
           {/* Content */}
           <div className="text-center">
-            <h3 className="font-bold text-lg mb-2 font-open-sans">
+            <h3 className="font-bold text-lg mb-2">
               {countryName}
             </h3>
             <p className="text-sm leading-relaxed">

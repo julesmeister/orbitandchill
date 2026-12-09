@@ -22,7 +22,7 @@ const TemperatureControl: React.FC<TemperatureControlProps> = ({
 }) => {
   return (
     <div>
-      <label className="block text-sm font-space-grotesk font-semibold mb-2">
+      <label className="block text-sm font-semibold mb-2">
         {label}: {temperature}
       </label>
       <input
@@ -34,7 +34,7 @@ const TemperatureControl: React.FC<TemperatureControlProps> = ({
         onChange={(e) => onTemperatureChange(parseFloat(e.target.value))}
         className="w-full"
       />
-      <div className="flex justify-between text-xs text-gray-600">
+      <div className="flex justify-between text-xs text-text-secondary">
         <span>Conservative</span>
         <span>Creative</span>
       </div>

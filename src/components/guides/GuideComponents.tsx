@@ -11,17 +11,17 @@ interface HeroCardProps {
 
 export function HeroCard({ icon, title, description, backgroundColor = '#6bdbff' }: HeroCardProps) {
   return (
-    <div className="border border-black p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
-          <span className="text-white text-3xl">{icon}</span>
+          <span className="text-text-white text-3xl">{icon}</span>
         </div>
         <div>
-          <h3 className="font-space-grotesk text-2xl font-bold text-black mb-2">{title}</h3>
+          <h3 className=" text-2xl font-bold text-text-primary mb-2">{title}</h3>
           <div className="w-24 h-0.5 bg-black"></div>
         </div>
       </div>
-      <p className="text-black leading-relaxed text-lg">{description}</p>
+      <p className="text-text-primary leading-relaxed text-lg">{description}</p>
     </div>
   );
 }
@@ -41,13 +41,13 @@ interface InfoGridProps {
 
 export function InfoGrid({ title, items, backgroundColor = '#f2e356' }: InfoGridProps) {
   return (
-    <div className="border border-black p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-          <span className="text-white text-xl">✨</span>
+          <span className="text-text-white text-xl">✨</span>
         </div>
         <div>
-          <h3 className="font-space-grotesk text-xl font-bold text-black mb-1">{title}</h3>
+          <h3 className=" text-xl font-bold text-text-primary mb-1">{title}</h3>
           <div className="w-20 h-px bg-black"></div>
         </div>
       </div>
@@ -57,8 +57,8 @@ export function InfoGrid({ title, items, backgroundColor = '#f2e356' }: InfoGrid
             <div className="flex items-start space-x-3">
               <div className="w-2 h-2 bg-black mt-2 flex-shrink-0"></div>
               <div>
-                <div className="font-medium text-black">{item.title}</div>
-                <div className="text-black text-sm opacity-80">{item.description}</div>
+                <div className="font-medium text-text-primary">{item.title}</div>
+                <div className="text-text-primary text-sm opacity-80">{item.description}</div>
               </div>
             </div>
           </div>
@@ -81,18 +81,18 @@ interface SectionCardProps {
 
 export function SectionCard({ icon, title, subtitle, description, keyQuestions, backgroundColor, className = "" }: SectionCardProps) {
   // Check if custom text color is provided in className
-  const hasCustomTextColor = className.includes('text-white') || className.includes('text-black');
-  const textColor = hasCustomTextColor ? '' : 'text-black';
-  const textOpacity = hasCustomTextColor && className.includes('text-white') ? 'opacity-80' : 'opacity-80';
+  const hasCustomTextColor = className.includes('text-text-white') || className.includes('text-text-primary');
+  const textColor = hasCustomTextColor ? '' : 'text-text-primary';
+  const textOpacity = hasCustomTextColor && className.includes('text-text-white') ? 'opacity-80' : 'opacity-80';
   
   return (
     <div className={`p-6 ${className}`} style={{ backgroundColor }}>
       <div className="flex items-center mb-4">
         <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-          <span className="text-white text-2xl">{icon}</span>
+          <span className="text-text-white text-2xl">{icon}</span>
         </div>
         <div>
-          <h4 className={`font-space-grotesk font-bold ${textColor} text-lg`}>{title}</h4>
+          <h4 className={` font-bold ${textColor} text-lg`}>{title}</h4>
           <span className={`${textColor} text-xs font-medium`}>{subtitle}</span>
         </div>
       </div>
@@ -121,14 +121,14 @@ interface IntegrationCardProps {
 
 export function IntegrationCard({ title, description, children, exampleText }: IntegrationCardProps) {
   return (
-    <div className="border border-black p-8 bg-white">
+    <div className="border border-separator-border p-8 bg-background-primary-default">
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-          <span className="text-white text-xl">🔄</span>
+          <span className="text-text-white text-xl">🔄</span>
         </div>
         <div>
-          <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">{title}</h3>
-          <p className="text-black text-sm opacity-80">{description}</p>
+          <h3 className=" text-2xl font-bold text-text-primary mb-1">{title}</h3>
+          <p className="text-text-primary text-sm opacity-80">{description}</p>
           <div className="w-24 h-0.5 bg-black mt-3"></div>
         </div>
       </div>
@@ -136,14 +136,14 @@ export function IntegrationCard({ title, description, children, exampleText }: I
       {children}
       
       {exampleText && (
-        <div className="border border-black p-6" style={{ backgroundColor: '#6bdbff' }}>
+        <div className="border border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
           <div className="flex items-center mb-4">
             <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-              <span className="text-white text-sm">📝</span>
+              <span className="text-text-white text-sm">📝</span>
             </div>
-            <div className="font-space-grotesk font-bold text-black">Example Integration:</div>
+            <div className=" font-bold text-text-primary">Example Integration:</div>
           </div>
-          <div className="text-black text-sm leading-relaxed italic border-l-4 border-black pl-4">
+          <div className="text-text-primary text-sm leading-relaxed italic border-l-4 border-separator-border pl-4">
             {exampleText}
           </div>
         </div>
@@ -168,29 +168,29 @@ interface AssessmentExerciseProps {
 
 export function AssessmentExercise({ title, description, items, backgroundColor = '#f2e356' }: AssessmentExerciseProps) {
   return (
-    <div className="border border-black p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-          <span className="text-white text-xl">🔍</span>
+          <span className="text-text-white text-xl">🔍</span>
         </div>
         <div>
-          <h4 className="font-space-grotesk text-2xl font-bold text-black mb-1">{title}</h4>
-          <p className="text-black text-sm opacity-80">{description}</p>
+          <h4 className=" text-2xl font-bold text-text-primary mb-1">{title}</h4>
+          <p className="text-text-primary text-sm opacity-80">{description}</p>
           <div className="w-20 h-px bg-black mt-2"></div>
         </div>
       </div>
-      <div className="grid md:grid-cols-2 gap-0 border border-black">
+      <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
         {items.map((item, index) => (
           <div 
             key={item.number}
-            className={`p-6 bg-white ${index < items.length - 1 ? 'border-r border-black' : ''}`}
+            className={`p-6 bg-background-primary-default ${index < items.length - 1 ? 'border-r border-separator-border' : ''}`}
           >
             <div className="flex items-start space-x-3">
               <div className="w-6 h-6 bg-black flex items-center justify-center mt-1">
-                <span className="text-white text-xs">{item.number}</span>
+                <span className="text-text-white text-xs">{item.number}</span>
               </div>
-              <div className="text-black text-sm leading-relaxed">
-                <div className="font-space-grotesk font-bold mb-1">{item.title}</div>
+              <div className="text-text-primary text-sm leading-relaxed">
+                <div className=" font-bold mb-1">{item.title}</div>
                 {item.description}
               </div>
             </div>
@@ -217,18 +217,18 @@ interface VisualChartProps {
 
 export function VisualChart({ title, description, points, centerContent }: VisualChartProps) {
   return (
-    <div className="mt-6 p-6 border border-black" style={{ backgroundColor: '#6bdbff' }}>
+    <div className="mt-6 p-6 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
       <div className="text-center">
-        <div className="text-black font-medium text-sm mb-6">{title}</div>
+        <div className="text-text-primary font-medium text-sm mb-6">{title}</div>
         <div className="py-8 px-10">
           <div className="relative w-32 h-32 mx-auto">
             {/* Main circle */}
-            <div className="w-full h-full bg-white border-2 border-black"></div>
+            <div className="w-full h-full bg-background-primary-default border-2 border-separator-border"></div>
             
             {/* Chart points */}
             {points.map((point, index) => (
               <div key={index}>
-                <div className={`absolute text-xs font-bold text-black ${point.position}`}>
+                <div className={`absolute text-xs font-bold text-text-primary ${point.position}`}>
                   {point.label}
                 </div>
                 <div className={`absolute w-2 h-2 bg-black ${point.position.replace('-6', '1').replace('-bottom-6', 'bottom-1').replace('-top-6', 'top-1').replace('-left-6', 'left-1').replace('-right-6', 'right-1')}`}></div>
@@ -247,7 +247,7 @@ export function VisualChart({ title, description, points, centerContent }: Visua
             <div className="absolute left-1/2 top-0 w-px h-full bg-black opacity-30"></div>
           </div>
         </div>
-        <div className="text-black text-xs mt-2 italic opacity-80">{description}</div>
+        <div className="text-text-primary text-xs mt-2 italic opacity-80">{description}</div>
       </div>
     </div>
   );
@@ -270,29 +270,29 @@ interface SymbolGridProps {
 export function SymbolGrid({ title, subtitle, items, backgroundColor = '#ff91e9' }: SymbolGridProps) {
   return (
     <div className="p-6" style={{ backgroundColor }}>
-      <h4 className="font-space-grotesk text-lg font-bold text-black mb-4 flex items-center">
+      <h4 className=" text-lg font-bold text-text-primary mb-4 flex items-center">
         <span className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-          <span className="text-white text-sm">⭐</span>
+          <span className="text-text-white text-sm">⭐</span>
         </span>
         {title}
       </h4>
       
       <div className="mb-6">
-        <div className="text-black font-semibold text-sm mb-3 flex items-center">
+        <div className="text-text-primary font-semibold text-sm mb-3 flex items-center">
           <div className="w-2 h-2 bg-black mr-2"></div>
           {subtitle}
         </div>
         <div className="grid grid-cols-1 gap-2">
           {items.map((item, index) => (
-            <div key={index} className="border border-black p-3 bg-white">
+            <div key={index} className="border border-separator-border p-3 bg-background-primary-default">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-8 h-8 bg-black flex items-center justify-center">
-                    <span className="text-white font-bold text-lg">{item.symbol}</span>
+                    <span className="text-text-white font-bold text-lg">{item.symbol}</span>
                   </div>
                   <div>
-                    <span className="text-black text-sm font-bold">{item.name}</span>
-                    <div className="text-black text-xs opacity-80">{item.description}</div>
+                    <span className="text-text-primary text-sm font-bold">{item.name}</span>
+                    <div className="text-text-primary text-xs opacity-80">{item.description}</div>
                   </div>
                 </div>
               </div>
@@ -320,27 +320,27 @@ interface NextStepsProps {
 
 export function NextSteps({ title, description, steps, backgroundColor = '#51bd94' }: NextStepsProps) {
   return (
-    <div className="border border-black p-8" style={{ backgroundColor }}>
+    <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
         <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-          <span className="text-white text-xl">🚀</span>
+          <span className="text-text-white text-xl">🚀</span>
         </div>
         <div>
-          <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">{title}</h3>
-          <p className="text-black text-sm opacity-80">{description}</p>
+          <h3 className=" text-2xl font-bold text-text-primary mb-1">{title}</h3>
+          <p className="text-text-primary text-sm opacity-80">{description}</p>
           <div className="w-24 h-0.5 bg-black mt-3"></div>
         </div>
       </div>
       
       <div className="space-y-4">
         {steps.map((step) => (
-          <div key={step.number} className="flex items-start space-x-4 p-4 bg-white border border-black">
+          <div key={step.number} className="flex items-start space-x-4 p-4 bg-background-primary-default border border-separator-border">
             <div className="w-8 h-8 bg-black flex items-center justify-center flex-shrink-0">
-              <span className="text-white text-sm font-bold">{step.number}</span>
+              <span className="text-text-white text-sm font-bold">{step.number}</span>
             </div>
             <div>
-              <div className="font-space-grotesk font-bold text-black mb-1">{step.title}</div>
-              <div className="text-black text-sm leading-relaxed">{step.description}</div>
+              <div className=" font-bold text-text-primary mb-1">{step.title}</div>
+              <div className="text-text-primary text-sm leading-relaxed">{step.description}</div>
             </div>
           </div>
         ))}

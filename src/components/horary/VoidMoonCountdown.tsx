@@ -59,14 +59,14 @@ const VoidMoonCountdown: React.FC<VoidMoonCountdownProps> = ({
 
   if (timeUnits.length === 0) {
     return (
-      <span className={`text-xs text-black/60 ${className}`}>
+      <span className={`text-xs text-text-tertiary ${className}`}>
         Void moon period ending now
       </span>
     );
   }
 
   return (
-    <span className={`text-xs text-black/60 ${className}`}>
+    <span className={`text-xs text-text-tertiary ${className}`}>
       Void moon ends in {timeUnits.join(' ')}
     </span>
   );

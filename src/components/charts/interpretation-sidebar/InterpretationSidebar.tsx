@@ -85,7 +85,7 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
   // Collapsed view
   if (sidebarCollapsed) {
     return (
-      <div className={`w-full bg-white ${className}`}>
+      <div className={`w-full bg-background-primary-default ${className}`}>
         <SidebarHeader
           isReorderMode={isReorderMode}
           onReorderToggle={() => setIsReorderMode(!isReorderMode)}
@@ -99,7 +99,7 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
 
   // Expanded view
   return (
-    <div className={`w-full bg-white ${className}`}>
+    <div className={`w-full bg-background-primary-default ${className}`}>
       <SidebarHeader
         isReorderMode={isReorderMode}
         onReorderToggle={() => setIsReorderMode(!isReorderMode)}

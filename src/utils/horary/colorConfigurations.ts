@@ -24,37 +24,37 @@ export const OUTCOME_COLORS = {
 // Usage: getAspectTypeStyle('harmonious').badge for badges, .background for containers
 export const ASPECT_TYPE_COLORS = {
   harmonious: {
-    badge: 'bg-green-100 text-green-700 border-black',
+    badge: 'bg-green-100 text-state-success-text border-separator-border',
     dot: 'bg-green-400',
     background: '#dcfce7', // green-100 - perfect for favorable outcomes
     text: '#15803d'        // green-700 - excellent contrast
   },
   challenging: {
-    badge: 'bg-red-100 text-red-700 border-black', 
+    badge: 'bg-red-100 text-red-700 border-separator-border', 
     dot: 'bg-red-400',
     background: '#fee2e2', // red-100 - perfect for challenging outcomes
     text: '#dc2626'        // red-700 - excellent contrast
   },
   neutral: {
-    badge: 'bg-blue-100 text-blue-700 border-black',
+    badge: 'bg-accent-100 text-accent-700 border-separator-border',
     dot: 'bg-blue-400', 
     background: '#dbeafe', // blue-100 - perfect for neutral outcomes
     text: '#2563eb'        // blue-700 - excellent contrast
   },
   high: {
-    badge: 'bg-emerald-100 text-emerald-700 border-black',
+    badge: 'bg-emerald-100 text-emerald-700 border-separator-border',
     dot: 'bg-emerald-400',
     background: '#d1fae5', // emerald-100 - perfect for high relevance
     text: '#047857'        // emerald-700 - excellent contrast
   },
   medium: {
-    badge: 'bg-amber-100 text-amber-700 border-black',
+    badge: 'bg-amber-100 text-amber-700 border-separator-border',
     dot: 'bg-amber-400',
     background: '#fef3c7', // amber-100 - perfect for medium relevance
     text: '#b45309'        // amber-700 - excellent contrast
   },
   low: {
-    badge: 'bg-gray-100 text-gray-700 border-black',
+    badge: 'bg-background-secondary-default text-text-secondary border-separator-border',
     dot: 'bg-gray-400',
     background: '#f3f4f6', // gray-100 - perfect for low relevance
     text: '#374151'        // gray-700 - excellent contrast

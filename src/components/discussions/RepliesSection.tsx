@@ -77,9 +77,9 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
   // Loading state
   if (loading) {
     return (
-      <section className="bg-white p-4">
+      <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className="font-space-grotesk text-xl font-bold text-black">
+          <h2 className=" text-xl font-bold text-text-primary">
             Replies
           </h2>
         </header>
@@ -88,10 +88,10 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         <div className="space-y-4">
           {/* Loading skeleton for replies */}
           {[1, 2, 3].map((i) => (
-            <div key={i} className="bg-white border border-black p-4 animate-pulse">
+            <div key={i} className="bg-background-primary-default border border-separator-border p-4 animate-pulse">
               <div className="flex space-x-4">
                 {/* Avatar skeleton */}
-                <div className="w-12 h-12 border border-black bg-gray-200 flex items-center justify-center">
+                <div className="w-12 h-12 border border-separator-border bg-background-tertiary-default flex items-center justify-center">
                   <div className="w-6 h-6 bg-gray-300"></div>
                 </div>
                 
@@ -99,24 +99,24 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                   {/* Header skeleton */}
                   <div className="flex items-center space-x-3">
                     <div className="h-4 bg-gray-300 w-24"></div>
-                    <div className="h-3 bg-gray-200 w-16"></div>
+                    <div className="h-3 bg-background-tertiary-default w-16"></div>
                   </div>
                   
                   {/* Content skeleton */}
                   <div className="space-y-2">
-                    <div className="h-4 bg-gray-200 w-full"></div>
-                    <div className="h-4 bg-gray-200 w-3/4"></div>
-                    <div className="h-4 bg-gray-200 w-1/2"></div>
+                    <div className="h-4 bg-background-tertiary-default w-full"></div>
+                    <div className="h-4 bg-background-tertiary-default w-3/4"></div>
+                    <div className="h-4 bg-background-tertiary-default w-1/2"></div>
                   </div>
                   
                   {/* Actions skeleton */}
                   <div className="flex items-center space-x-4 mt-4">
                     <div className="flex items-center space-x-2">
-                      <div className="w-8 h-8 border border-black bg-gray-200"></div>
+                      <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
                       <div className="h-3 bg-gray-300 w-8"></div>
-                      <div className="w-8 h-8 border border-black bg-gray-200"></div>
+                      <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
                     </div>
-                    <div className="h-8 bg-gray-200 w-20 border border-black"></div>
+                    <div className="h-8 bg-background-tertiary-default w-20 border border-separator-border"></div>
                   </div>
                 </div>
               </div>
@@ -127,7 +127,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         {/* Modern loading indicator with dots animation */}
         <div className="flex items-center justify-center py-8">
           <div className="flex items-center space-x-2">
-            <span className="font-open-sans text-black/60 text-sm">Loading replies</span>
+            <span className=" text-text-tertiary text-sm">Loading replies</span>
             <div className="flex space-x-1">
               <div className="w-1.5 h-1.5 bg-black/60 rounded-full animate-bounce" style={{ animationDelay: '0ms' }}></div>
               <div className="w-1.5 h-1.5 bg-black/60 rounded-full animate-bounce" style={{ animationDelay: '150ms' }}></div>
@@ -142,17 +142,17 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
   // Error state
   if (error) {
     return (
-      <section className="bg-white p-4">
+      <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className="font-space-grotesk text-xl font-bold text-black">
+          <h2 className=" text-xl font-bold text-text-primary">
             Replies
           </h2>
         </header>
         <div className="text-center py-12">
-          <p className="text-black/60 font-open-sans">{error}</p>
+          <p className="text-text-tertiary">{error}</p>
           <button 
             onClick={() => window.location.reload()}
-            className="mt-4 px-4 py-2 border border-black text-black hover:bg-black hover:text-white transition-colors font-open-sans"
+            className="mt-4 px-4 py-2 border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-colors"
           >
             Try Again
           </button>
@@ -164,9 +164,9 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
   // Empty state
   if (totalReplies === 0) {
     return (
-      <section className="bg-white p-4">
+      <section className="bg-background-primary-default p-4">
         <header className="mb-4">
-          <h2 className="font-space-grotesk text-xl font-bold text-black">
+          <h2 className=" text-xl font-bold text-text-primary">
             0 Replies
           </h2>
         </header>
@@ -175,12 +175,12 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         <div className="text-center py-16 px-8">
           {/* Animated icon container */}
           <div className="relative mb-8">
-            <div className="w-24 h-24 mx-auto border-2 border-black bg-white flex items-center justify-center relative overflow-hidden group">
+            <div className="w-24 h-24 mx-auto border-2 border-separator-border bg-background-primary-default flex items-center justify-center relative overflow-hidden group">
               {/* Background animation */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-black/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000"></div>
               
               {/* Chat bubble icon */}
-              <svg className="w-12 h-12 text-black relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-12 h-12 text-text-primary relative z-10" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
               
@@ -193,30 +193,30 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
           
           {/* Main message */}
           <div className="max-w-md mx-auto mb-8">
-            <h3 className="font-space-grotesk text-2xl font-bold text-black mb-4">
+            <h3 className=" text-2xl font-bold text-text-primary mb-4">
               Start the Conversation
             </h3>
-            <p className="text-black/70 font-open-sans text-lg leading-relaxed mb-2">
+            <p className="text-text-secondary text-lg leading-relaxed mb-2">
               No replies yet. Be the first to share your thoughts and join the discussion!
             </p>
-            <p className="text-black/50 font-open-sans text-sm">
+            <p className="text-text-tertiary text-sm">
               Your insights could spark an amazing conversation about astrology.
             </p>
           </div>
           
           {/* Call to action hints */}
-          <div className="flex items-center justify-center space-x-8 text-sm text-black/40">
+          <div className="flex items-center justify-center space-x-8 text-sm text-text-tertiary">
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-black/40 rounded-full"></div>
-              <span className="font-open-sans">Share your experience</span>
+              <span className="">Share your experience</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-black/40 rounded-full"></div>
-              <span className="font-open-sans">Ask questions</span>
+              <span className="">Ask questions</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-2 h-2 bg-black/40 rounded-full"></div>
-              <span className="font-open-sans">Connect with others</span>
+              <span className="">Connect with others</span>
             </div>
           </div>
           
@@ -232,14 +232,14 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
   }
 
   return (
-    <section className="bg-white p-4">
+    <section className="bg-background-primary-default p-4">
       <header className="mb-4 flex items-center justify-between">
-        <h2 className="font-space-grotesk text-xl font-bold text-black">
+        <h2 className=" text-xl font-bold text-text-primary">
           {totalReplies} {totalReplies === 1 ? 'Reply' : 'Replies'}
         </h2>
         <button 
           onClick={() => refreshReplies()}
-          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-black border border-black hover:bg-black hover:text-white transition-all duration-300 font-open-sans"
+          className="inline-flex items-center gap-2 px-3 py-2 text-sm text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
           title="Refresh replies"
         >
           <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -253,9 +253,9 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
         {replies.map((reply) => (
           <div key={reply.id} className="space-y-4">
             {/* Main Reply */}
-            <article className="bg-white border border-black p-4" itemScope itemType="https://schema.org/Comment">
+            <article className="bg-background-primary-default border border-separator-border p-4" itemScope itemType="https://schema.org/Comment">
               <div className="flex space-x-4">
-                <div className="w-12 h-12 border border-black flex items-center justify-center flex-shrink-0 bg-gray-100 overflow-hidden">
+                <div className="w-12 h-12 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
                   {(() => {
                     // eslint-disable-next-line react-hooks/rules-of-hooks
                     const { avatarSrc, initials } = useUserAvatar({
@@ -279,14 +279,14 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                             target.style.display = 'none';
                             const parent = target.parentElement;
                             if (parent) {
-                              parent.innerHTML = `<span class="text-black font-bold text-lg font-space-grotesk">${initials}</span>`;
+                              parent.innerHTML = `<span class="text-text-primary font-bold text-lg">${initials}</span>`;
                             }
                           }}
                         />
                       );
                     } else {
                       return (
-                        <span className="text-black font-bold text-lg font-space-grotesk">
+                        <span className="text-text-primary font-bold text-lg">
                           {initials}
                         </span>
                       );
@@ -295,13 +295,13 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                 </div>
                 <div className="flex-1">
                   <header className="flex items-center space-x-3 mb-3">
-                    <span className="font-space-grotesk font-bold text-black" itemProp="author">{reply.author}</span>
-                    <time className="text-black/60 text-sm font-open-sans" itemProp="dateCreated">
+                    <span className=" font-bold text-text-primary" itemProp="author">{reply.author}</span>
+                    <time className="text-text-tertiary text-sm" itemProp="dateCreated">
                       {reply.timestamp}
                     </time>
                   </header>
                   <div itemProp="text">
-                    <p className="text-black mb-4 leading-relaxed font-open-sans">{reply.content}</p>
+                    <p className="text-text-primary mb-4 leading-relaxed">{reply.content}</p>
                   </div>
                   <div className="flex items-center justify-between mt-4">
                     <div className="flex items-center space-x-4">
@@ -317,7 +317,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                       
                       <button
                         onClick={() => onReplyToComment(reply.id, reply.author)}
-                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/15 font-open-sans"
+                        className="inline-flex items-center gap-2 px-6 py-2 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/15"
                       >
                         <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
@@ -340,9 +340,9 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                       isLastChild={childIndex === (reply.children?.length ?? 0) - 1}
                       hasMoreSiblings={childIndex < (reply.children?.length ?? 0) - 1}
                     />
-                    <article className="bg-white border border-black p-3 ml-4">
+                    <article className="bg-background-primary-default border border-separator-border p-3 ml-4">
                       <div className="flex space-x-3">
-                        <div className="w-10 h-10 border border-black flex items-center justify-center flex-shrink-0 bg-gray-100 overflow-hidden">
+                        <div className="w-10 h-10 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
                           {(() => {
                             // eslint-disable-next-line react-hooks/rules-of-hooks
                             const { avatarSrc, initials } = useUserAvatar({
@@ -366,14 +366,14 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                                     target.style.display = 'none';
                                     const parent = target.parentElement;
                                     if (parent) {
-                                      parent.innerHTML = `<span class="text-black font-bold text-sm font-space-grotesk">${initials}</span>`;
+                                      parent.innerHTML = `<span class="text-text-primary font-bold text-sm">${initials}</span>`;
                                     }
                                   }}
                                 />
                               );
                             } else {
                               return (
-                                <span className="text-black font-bold text-sm font-space-grotesk">
+                                <span className="text-text-primary font-bold text-sm">
                                   {initials}
                                 </span>
                               );
@@ -382,15 +382,15 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                         </div>
                         <div className="flex-1">
                           <header className="flex items-center space-x-2 mb-2">
-                            <span className="font-space-grotesk font-bold text-black">{childReply.author}</span>
-                            <span className="text-black/40 text-sm font-open-sans">replying to</span>
-                            <span className="text-black font-medium text-sm font-open-sans">{childReply.replyToAuthor}</span>
-                            <time className="text-black/60 text-sm font-open-sans">
+                            <span className=" font-bold text-text-primary">{childReply.author}</span>
+                            <span className="text-text-tertiary text-sm">replying to</span>
+                            <span className="text-text-primary font-medium text-sm">{childReply.replyToAuthor}</span>
+                            <time className="text-text-tertiary text-sm">
                               {childReply.timestamp}
                             </time>
                           </header>
                           <div>
-                            <p className="text-black mb-3 leading-relaxed font-open-sans">{childReply.content}</p>
+                            <p className="text-text-primary mb-3 leading-relaxed">{childReply.content}</p>
                           </div>
                           <div className="flex items-center space-x-3 mt-3">
                             <VoteButtons
@@ -405,7 +405,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                             
                             <button
                               onClick={() => onReplyToComment(childReply.id, childReply.author)}
-                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-black font-medium text-xs border border-black transition-all duration-300 hover:bg-black hover:text-white hover:-translate-y-0.5 font-open-sans"
+                              className="inline-flex items-center gap-1 px-4 py-1 bg-transparent text-text-primary font-medium text-xs border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5"
                             >
                               <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />

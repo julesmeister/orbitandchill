@@ -21,7 +21,7 @@ export default function MobileCategoryFilter({
 }: MobileCategoryFilterProps) {
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] lg:hidden">
-      <div className="px-4 py-3 bg-white border-t border-b border-gray-200">
+      <div className="px-4 py-3 bg-background-primary-default border-t border-b border-separator-border">
         <div 
           className="flex overflow-x-auto gap-2 pb-1 [&::-webkit-scrollbar]:hidden" 
           style={{
@@ -43,10 +43,10 @@ export default function MobileCategoryFilter({
               <button
                 key={category}
                 onClick={() => onCategoryChange(category)}
-                className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 text-sm font-medium border-2 border-black transition-all duration-200 ${
+                className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 text-sm font-medium border-2 border-separator-border transition-all duration-200 ${
                   isSelected
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-gray-50'
+                    ? 'bg-black text-text-white'
+                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                 }`}
               >
                 <span className="whitespace-nowrap">
@@ -54,8 +54,8 @@ export default function MobileCategoryFilter({
                 </span>
                 <span className={`text-xs px-1.5 py-0.5 rounded-full min-w-[20px] text-center ${
                   isSelected 
-                    ? 'bg-white text-black' 
-                    : 'bg-black text-white'
+                    ? 'bg-background-primary-default text-text-primary' 
+                    : 'bg-black text-text-white'
                 }`}>
                   {categoryCount}
                 </span>

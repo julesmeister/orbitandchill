@@ -17,10 +17,10 @@ export default function DiscussionsHero({
       {/* Mobile Hero */}
       <section className="md:hidden px-[5%] py-8">
         <div className="text-center">
-          <h1 className="font-space-grotesk text-3xl font-bold text-black mb-4">
+          <h1 className=" text-3xl font-bold text-text-primary mb-4">
             {title}
           </h1>
-          <p className="font-open-sans text-lg text-black/80 leading-relaxed">
+          <p className=" text-lg text-text-secondary leading-relaxed">
             {description}
           </p>
         </div>
@@ -29,10 +29,10 @@ export default function DiscussionsHero({
       {/* Desktop Hero */}
       <section className="hidden md:block px-[5%] py-16">
         <div className="max-w-7xl mx-auto text-center">
-          <h1 className="font-space-grotesk text-5xl lg:text-6xl font-bold text-black mb-6">
+          <h1 className=" text-5xl lg:text-6xl font-bold text-text-primary mb-6">
             {title}
           </h1>
-          <p className="font-open-sans text-xl text-black/80 leading-relaxed max-w-3xl mx-auto">
+          <p className=" text-xl text-text-secondary leading-relaxed max-w-3xl mx-auto">
             {description}
           </p>
         </div>

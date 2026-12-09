@@ -190,13 +190,13 @@ function NewDiscussionContent() {
   };
 
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white">
+    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-background-primary-default">
       {/* Header Section */}
       <section className="px-6 md:px-12 lg:px-20 py-8">
         <div className="flex items-start justify-between">
           <button
             onClick={() => router.back()}
-            className="inline-flex items-center px-6 py-3 text-sm text-black border border-black hover:bg-black hover:text-white transition-all duration-300 font-open-sans"
+            className="inline-flex items-center px-6 py-3 text-sm text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
           >
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
@@ -205,10 +205,10 @@ function NewDiscussionContent() {
           </button>
           
           <div className="text-right">
-            <h1 className="font-space-grotesk text-4xl md:text-5xl font-bold text-black mb-3">
+            <h1 className=" text-4xl md:text-5xl font-bold text-text-primary mb-3">
               {isEditMode ? 'Edit Discussion' : 'Start New Discussion'}
             </h1>
-            <p className="font-open-sans text-lg text-black/80 leading-relaxed max-w-lg">
+            <p className=" text-lg text-text-secondary leading-relaxed max-w-lg">
               {isEditMode 
                 ? 'Update your discussion with new insights or corrections'
                 : 'Share your astrological insights and questions with the community'
@@ -222,7 +222,7 @@ function NewDiscussionContent() {
       <section className="px-6 md:px-12 lg:px-20 py-8">
         <div className="grid lg:grid-cols-3 gap-0">
           {/* Main Form - Left Columns */}
-          <div className="lg:col-span-2 border border-black bg-white">
+          <div className="lg:col-span-2 border border-separator-border bg-background-primary-default">
             <div className="p-8">
               {loadingData ? (
                 <div className="flex flex-col items-center justify-center min-h-[400px] text-center">
@@ -231,10 +231,10 @@ function NewDiscussionContent() {
                     <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
                     <div className="w-3 h-3 bg-black animate-bounce"></div>
                   </div>
-                  <h2 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+                  <h2 className=" text-2xl font-bold text-text-primary mb-2">
                     Loading discussion...
                   </h2>
-                  <p className="text-black/70">
+                  <p className="text-text-secondary">
                     Fetching discussion data for editing.
                   </p>
                 </div>
@@ -260,45 +260,45 @@ function NewDiscussionContent() {
           </div>
 
           {/* Sidebar - Right Column */}
-          <div className="lg:border-t lg:border-r lg:border-b border-black">
+          <div className="lg:border-t lg:border-r lg:border-b border-separator-border">
             {/* Community Guidelines */}
-            <div className="border-b border-black" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border-b border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
               <div className="p-8">
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-space-grotesk text-xl font-bold text-black">Community Guidelines</h3>
+                    <h3 className=" text-xl font-bold text-text-primary">Community Guidelines</h3>
                     <div className="w-16 h-0.5 bg-black mt-1"></div>
                   </div>
                 </div>
                 <div className="space-y-4">
                   <div className="flex items-center">
                     <div className="w-6 h-6 bg-black flex items-center justify-center mr-3 flex-shrink-0">
-                      <div className="w-2 h-2 bg-white"></div>
+                      <div className="w-2 h-2 bg-background-primary-default"></div>
                     </div>
-                    <p className="text-sm text-black font-open-sans leading-6">Be respectful and constructive in your discussions</p>
+                    <p className="text-sm text-text-primary leading-6">Be respectful and constructive in your discussions</p>
                   </div>
                   <div className="flex items-center">
                     <div className="w-6 h-6 bg-black flex items-center justify-center mr-3 flex-shrink-0">
-                      <div className="w-2 h-2 bg-white"></div>
+                      <div className="w-2 h-2 bg-background-primary-default"></div>
                     </div>
-                    <p className="text-sm text-black font-open-sans leading-6">Stay on topic and provide context for your questions</p>
+                    <p className="text-sm text-text-primary leading-6">Stay on topic and provide context for your questions</p>
                   </div>
                   <div className="flex items-center">
                     <div className="w-6 h-6 bg-black flex items-center justify-center mr-3 flex-shrink-0">
-                      <div className="w-2 h-2 bg-white"></div>
+                      <div className="w-2 h-2 bg-background-primary-default"></div>
                     </div>
-                    <p className="text-sm text-black font-open-sans leading-6">Share birth data responsibly (consider using initials)</p>
+                    <p className="text-sm text-text-primary leading-6">Share birth data responsibly (consider using initials)</p>
                   </div>
                   <div className="flex items-center">
                     <div className="w-6 h-6 bg-black flex items-center justify-center mr-3 flex-shrink-0">
-                      <div className="w-2 h-2 bg-white"></div>
+                      <div className="w-2 h-2 bg-background-primary-default"></div>
                     </div>
-                    <p className="text-sm text-black font-open-sans leading-6">Search existing discussions before posting</p>
+                    <p className="text-sm text-text-primary leading-6">Search existing discussions before posting</p>
                   </div>
                 </div>
               </div>
@@ -309,12 +309,12 @@ function NewDiscussionContent() {
               <div className="p-8">
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
-                    <svg className="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-6 h-6 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
                     </svg>
                   </div>
                   <div>
-                    <h3 className="font-space-grotesk text-xl font-bold text-black">Categories</h3>
+                    <h3 className=" text-xl font-bold text-text-primary">Categories</h3>
                     <div className="w-16 h-0.5 bg-black mt-1"></div>
                   </div>
                 </div>
@@ -331,7 +331,7 @@ function NewDiscussionContent() {
                   ) : categories.length === 0 ? (
                     // Empty state
                     <div className="text-center py-8">
-                      <p className="text-sm text-black/60 font-open-sans">No categories available</p>
+                      <p className="text-sm text-text-tertiary">No categories available</p>
                     </div>
                   ) : (
                     // Categories list - filter to show only active, non-'All Categories' categories
@@ -359,7 +359,7 @@ function NewDiscussionContent() {
                           <button 
                             key={category.id}
                             onClick={() => router.push(`/discussions?category=${encodeURIComponent(category.name)}`)}
-                            className="group relative p-4 bg-white border border-black hover:bg-gray-50 transition-all duration-300 cursor-pointer w-full"
+                            className="group relative p-4 bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-all duration-300 cursor-pointer w-full"
                           >
                             {/* Color indicator bar */}
                             <div 
@@ -369,13 +369,13 @@ function NewDiscussionContent() {
                             
                             <div className="flex items-center justify-between ml-2">
                               <div className="text-left">
-                                <p className="text-sm font-space-grotesk font-bold text-black">{category.name}</p>
-                                <p className="text-xs text-black/60 font-open-sans">
+                                <p className="text-sm font-bold text-text-primary">{category.name}</p>
+                                <p className="text-xs text-text-tertiary">
                                   {countText}
                                 </p>
                               </div>
                               <div className="w-6 h-6 bg-black flex items-center justify-center">
-                                <div className="w-2 h-2 bg-white"></div>
+                                <div className="w-2 h-2 bg-background-primary-default"></div>
                               </div>
                             </div>
                           </button>
@@ -409,7 +409,7 @@ export default function NewDiscussionPageClient() {
         <div className="max-w-4xl mx-auto">
           <div className="text-center py-8">
             <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-indigo-600 mx-auto"></div>
-            <p className="mt-4 text-gray-600">Loading...</p>
+            <p className="mt-4 text-text-secondary">Loading...</p>
           </div>
         </div>
       </div>

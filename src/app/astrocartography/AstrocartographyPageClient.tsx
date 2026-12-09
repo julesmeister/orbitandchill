@@ -203,7 +203,7 @@ export default function AstrocartographyPageClient() {
       {/* Fullscreen Map Modal */}
       {isFullscreen && (
         <Suspense fallback={<div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <div className="text-white">Loading fullscreen map...</div>
+          <div className="text-text-white">Loading fullscreen map...</div>
         </div>}>
           <FullscreenMapModal
             isFullscreen={isFullscreen}
@@ -249,7 +249,7 @@ export default function AstrocartographyPageClient() {
                 warnings={timeZoneInfo.warnings}
                 confidence={timeZoneInfo.confidence}
                 timeZone={timeZoneInfo.timeZone}
-                className="bg-white/60 backdrop-blur-sm border border-slate-200"
+                className="bg-white/60 backdrop-blur-sm border border-separator-border"
               />
             </div>
           )}
@@ -273,8 +273,8 @@ export default function AstrocartographyPageClient() {
         {/* Error Display */}
         {astroError && (
           <div className="px-6 md:px-12 lg:px-20 mb-6">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-600 text-sm">{astroError}</p>
+            <div className="bg-background-tertiary-error border border-border-error-default rounded-lg p-4">
+              <p className="text-text-error-primary text-sm">{astroError}</p>
             </div>
           </div>
         )}
@@ -289,7 +289,7 @@ export default function AstrocartographyPageClient() {
 
         {/* Map Section */}
         <div className="px-6 md:px-12 lg:px-20 mb-8">
-          <div className="bg-white/60 backdrop-blur-sm border border-slate-200 overflow-hidden">
+          <div className="bg-white/60 backdrop-blur-sm border border-separator-border overflow-hidden">
             <AstrocartographyMap
               onCountryClick={handleCountryClick}
               onMapClick={handleMapClick}

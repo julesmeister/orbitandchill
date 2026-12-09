@@ -95,21 +95,21 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Historical Connections</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Historical Connections</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Golden Dawn System</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Golden Dawn System</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Established in late 1800s</li>
                     <li>• Systematically linked tarot to astrology</li>
                     <li>• Created correspondences still used today</li>
                     <li>• Influenced Rider-Waite-Smith deck</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Modern Integration</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Modern Integration</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Most tarot decks include astrological symbols</li>
                     <li>• Readers combine both in practice</li>
                     <li>• Birth charts inform tarot spreads</li>
@@ -134,7 +134,7 @@ export default function TarotAstrologyGuidePage() {
               title="A Unified Language of Symbols"
               description="How tarot and astrology speak the same symbolic language"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Both tarot and astrology use archetypal symbols to describe human experience. The Fool's journey through the Major Arcana mirrors the soul's journey through the zodiac. The four suits correspond perfectly to the four elements that group the twelve signs.
                 </p>
@@ -194,21 +194,21 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Reading Astrological Influences</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Astrological Influences</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Sign Energy in Readings</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Sign Energy in Readings</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Cardinal signs (Emperor, Chariot, Justice, Devil): Initiation</li>
                     <li>• Fixed signs (Hierophant, Strength, Death, Star): Persistence</li>
                     <li>• Mutable signs (Lovers, Hermit, Temperance, Moon): Adaptation</li>
                     <li>• Look for elemental patterns in spreads</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Timing with Planets</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Timing with Planets</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Mercury cards: Days to weeks</li>
                     <li>• Venus/Mars cards: Weeks to months</li>
                     <li>• Jupiter cards: Months to a year</li>
@@ -222,7 +222,7 @@ export default function TarotAstrologyGuidePage() {
               title="Major Arcana in Your Birth Chart"
               description="How to identify your personal Major Arcana cards"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Your birth chart reveals your personal Major Arcana cards. Your Sun sign's card represents your core identity and life purpose. Your Moon sign's card (if the Moon rules it) or The High Priestess shows your emotional nature. Your Rising sign's card indicates how you appear to others and approach new experiences.
                 </p>
@@ -244,7 +244,7 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🔥"
                 title="Fire Signs & Wands"
@@ -257,7 +257,7 @@ export default function TarotAstrologyGuidePage() {
                   "How can I lead with enthusiasm?"
                 ]}
                 backgroundColor="#ff6b6b"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -276,7 +276,7 @@ export default function TarotAstrologyGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="💨"
                 title="Air Signs & Swords"
@@ -289,7 +289,7 @@ export default function TarotAstrologyGuidePage() {
                   "What truth must be acknowledged?"
                 ]}
                 backgroundColor="#e0e0e0"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -308,23 +308,23 @@ export default function TarotAstrologyGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Decan Correspondences</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Decan Correspondences</h3>
               <div className="space-y-4">
-                <p className="text-black text-sm mb-4">Each numbered Minor Arcana card (2-10) corresponds to a 10-degree segment (decan) of the zodiac:</p>
+                <p className="text-text-primary text-sm mb-4">Each numbered Minor Arcana card (2-10) corresponds to a 10-degree segment (decan) of the zodiac:</p>
                 <div className="grid md:grid-cols-2 gap-6">
-                  <div className="bg-white border border-black p-4">
-                    <h4 className="font-space-grotesk font-bold text-black mb-2">Example: Wands Decans</h4>
-                    <ul className="text-black text-sm space-y-1">
+                  <div className="bg-background-primary-default border border-separator-border p-4">
+                    <h4 className=" font-bold text-text-primary mb-2">Example: Wands Decans</h4>
+                    <ul className="text-text-primary text-sm space-y-1">
                       <li>• 2 of Wands: Mars in Aries (0-10° Aries)</li>
                       <li>• 3 of Wands: Sun in Aries (10-20° Aries)</li>
                       <li>• 4 of Wands: Venus in Aries (20-30° Aries)</li>
                       <li>• 5 of Wands: Saturn in Leo (0-10° Leo)</li>
                     </ul>
                   </div>
-                  <div className="bg-white border border-black p-4">
-                    <h4 className="font-space-grotesk font-bold text-black mb-2">Using Decans in Reading</h4>
-                    <ul className="text-black text-sm space-y-1">
+                  <div className="bg-background-primary-default border border-separator-border p-4">
+                    <h4 className=" font-bold text-text-primary mb-2">Using Decans in Reading</h4>
+                    <ul className="text-text-primary text-sm space-y-1">
                       <li>• Pinpoint timing of events</li>
                       <li>• Understand planetary influences</li>
                       <li>• Connect to natal chart placements</li>
@@ -339,7 +339,7 @@ export default function TarotAstrologyGuidePage() {
               title="Elemental Dignities"
               description="How elements interact in tarot spreads"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   When reading multiple cards, notice how their elements interact. Fire and Air support each other (passion needs ideas), as do Water and Earth (emotions need grounding). Fire and Water conflict (passion vs emotion), as do Air and Earth (ideas vs practicality).
                 </p>
@@ -381,21 +381,21 @@ export default function TarotAstrologyGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Reading Court Cards Astrologically</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Court Cards Astrologically</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Identifying People</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Identifying People</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Check querent's birth chart for matches</li>
                     <li>• Court cards often represent Sun/Rising signs</li>
                     <li>• Multiple cards can show different facets</li>
                     <li>• Pages represent new elemental energy</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Personality Aspects</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Personality Aspects</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Kings: Mature masculine/yang expression</li>
                     <li>• Queens: Mature feminine/yin expression</li>
                     <li>• Knights: Active pursuit of element</li>
@@ -405,33 +405,33 @@ export default function TarotAstrologyGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Court Card Modalities</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Court Card Modalities</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Cardinal Courts</h4>
-                  <p className="text-black text-sm mb-2">Initiating energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Cardinal Courts</h4>
+                  <p className="text-text-primary text-sm mb-2">Initiating energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Queen of Wands (Aries)</li>
                     <li>• King of Cups (Cancer)</li>
                     <li>• Queen of Swords (Libra)</li>
                     <li>• Queen of Pentacles (Capricorn)</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Fixed Courts</h4>
-                  <p className="text-black text-sm mb-2">Stabilizing energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Fixed Courts</h4>
+                  <p className="text-text-primary text-sm mb-2">Stabilizing energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• King of Pentacles (Taurus)</li>
                     <li>• King of Wands (Leo)</li>
                     <li>• Knight of Cups (Scorpio)</li>
                     <li>• King of Swords (Aquarius)</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Mutable Courts</h4>
-                  <p className="text-black text-sm mb-2">Adapting energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Mutable Courts</h4>
+                  <p className="text-text-primary text-sm mb-2">Adapting energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Knight of Swords (Gemini)</li>
                     <li>• Knight of Pentacles (Virgo)</li>
                     <li>• Knight of Wands (Sagittarius)</li>
@@ -445,7 +445,7 @@ export default function TarotAstrologyGuidePage() {
               title="Court Cards in Relationships"
               description="Using astrological knowledge to understand dynamics"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   When court cards appear in relationship readings, their astrological associations reveal compatibility and challenges. Fire courts with Air courts create dynamic partnerships, while Water courts with Earth courts build stable emotional foundations.
                 </p>
@@ -487,21 +487,21 @@ export default function TarotAstrologyGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Astrological Tarot Spreads</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Astrological Tarot Spreads</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">12-House Spread</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">12-House Spread</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Draw one card for each astrological house</li>
                     <li>• Reveals life area themes and challenges</li>
                     <li>• Can be done for solar return readings</li>
                     <li>• Combines natal house meanings with tarot</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Elemental Cross Spread</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Elemental Cross Spread</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Position 1: Fire (Spirit/Inspiration)</li>
                     <li>• Position 2: Water (Emotions/Intuition)</li>
                     <li>• Position 3: Air (Thoughts/Communication)</li>
@@ -512,37 +512,37 @@ export default function TarotAstrologyGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Sample Integrated Reading</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Sample Integrated Reading</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Question: Career Direction</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Question: Career Direction</h5>
                   </div>
                   <div className="space-y-3">
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs">1</div>
-                      <div className="text-black text-sm">
+                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">1</div>
+                      <div className="text-text-primary text-sm">
                         <strong>Current Situation: Three of Pentacles</strong><br/>
                         Mars in Capricorn - Building skills, ambitious teamwork, laying foundations
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs">2</div>
-                      <div className="text-black text-sm">
+                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">2</div>
+                      <div className="text-text-primary text-sm">
                         <strong>Challenge: The Hermit</strong><br/>
                         Virgo - Need for analysis, perfectionism blocking progress, solo work vs collaboration
                       </div>
                     </div>
                     <div className="flex items-start space-x-3">
-                      <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs">3</div>
-                      <div className="text-black text-sm">
+                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs">3</div>
+                      <div className="text-text-primary text-sm">
                         <strong>Advice: Knight of Wands</strong><br/>
                         Sagittarius - Take bold action, expand horizons, pursue passion over security
                       </div>
                     </div>
-                    <div className="border-t border-gray-200 pt-3 mt-3">
-                      <p className="text-black text-sm"><strong>Elemental Summary:</strong> Earth (current) + Earth (challenge) + Fire (advice) = Need to break out of overly practical approach with inspired action</p>
+                    <div className="border-t border-separator-border pt-3 mt-3">
+                      <p className="text-text-primary text-sm"><strong>Elemental Summary:</strong> Earth (current) + Earth (challenge) + Fire (advice) = Need to break out of overly practical approach with inspired action</p>
                     </div>
                   </div>
                 </div>

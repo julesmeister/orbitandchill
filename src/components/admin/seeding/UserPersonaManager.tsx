@@ -22,15 +22,15 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
   onEditUser,
 }) => {
   return (
-    <div className="bg-white border border-black mb-8">
-      <div className="p-4 border-b border-black bg-yellow-200">
+    <div className="bg-background-primary-default border border-separator-border mb-8">
+      <div className="p-4 border-b border-separator-border bg-yellow-200">
         <div className="flex items-center justify-between">
-          <h2 className="font-space-grotesk font-semibold text-black">
+          <h2 className=" font-semibold text-text-primary">
             User Personas ({selectedUsers.length}/{SEED_PERSONA_TEMPLATES.length})
           </h2>
           <button
             onClick={onToggleExpanded}
-            className="flex items-center gap-2 px-3 py-1 bg-yellow-600 text-white rounded text-sm font-semibold hover:bg-yellow-700 transition-colors"
+            className="flex items-center gap-2 px-3 py-1 bg-yellow-600 text-text-white rounded text-sm font-semibold hover:bg-yellow-700 transition-colors"
           >
             {personasExpanded ? (
               <>
@@ -50,7 +50,7 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
           </button>
         </div>
         {!personasExpanded && (
-          <div className="mt-2 text-sm text-gray-700">
+          <div className="mt-2 text-sm text-text-secondary">
             <div className="flex items-center gap-4">
               <span>Selected: {selectedUsers.length} users</span>
               <span>•</span>
@@ -63,7 +63,7 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
         <div className="p-4">
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {SEED_PERSONA_TEMPLATES.map(user => (
-              <div key={user.id} className="border border-gray-300 p-3">
+              <div key={user.id} className="border border-border-button-default p-3">
                 <label className="flex items-start space-x-3 cursor-pointer">
                   <input
                     type="checkbox"
@@ -73,24 +73,24 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
                   />
                   <div className="flex-1">
                     <div className="flex items-center space-x-2 mb-1">
-                      <span className="font-space-grotesk font-semibold">{user.username}</span>
-                      <span className={`px-2 py-1 text-xs font-open-sans font-semibold ${
+                      <span className=" font-semibold">{user.username}</span>
+                      <span className={`px-2 py-1 text-xs font-semibold ${
                         user.subscriptionTier === 'premium' 
                           ? 'bg-yellow-100 text-yellow-800' 
-                          : 'bg-gray-100 text-gray-800'
+                          : 'bg-background-secondary-default text-text-primary'
                       }`}>
                         {user.subscriptionTier}
                       </span>
                     </div>
-                    <p className="text-xs text-gray-600 font-open-sans mb-2">{user.description}</p>
-                    <div className="text-xs text-gray-500 font-open-sans space-y-1">
+                    <p className="text-xs text-text-secondary mb-2">{user.description}</p>
+                    <div className="text-xs text-text-tertiary space-y-1">
                       <div>Style: {user.writingStyle}</div>
                       <div>Reply Rate: {(user.replyProbability * 100).toFixed(0)}%</div>
                       <div>Expertise: {user.expertiseAreas.join(', ')}</div>
                     </div>
                     <button
                       onClick={() => onEditUser(user.id)}
-                      className="mt-2 text-xs text-blue-600 hover:text-blue-800 font-open-sans"
+                      className="mt-2 text-xs text-accent-600 hover:text-accent-800"
                     >
                       Edit Persona
                     </button>

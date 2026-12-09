@@ -42,9 +42,9 @@ const SubmitButton = React.memo(({
       {(isGenerating || isChartGenerating) ? (
         <>
           <div className="flex items-center space-x-1">
-            <div className="w-1 h-1 bg-white animate-bounce [animation-delay:-0.3s]"></div>
-            <div className="w-1 h-1 bg-white animate-bounce [animation-delay:-0.15s]"></div>
-            <div className="w-1 h-1 bg-white animate-bounce"></div>
+            <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+            <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+            <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
           </div>
           Generating your chart...
         </>

@@ -20,16 +20,16 @@ export default function EventItem({ event, handleEventClick, toggleBookmark }: E
     <button
       key={event.id}
       onClick={() => handleEventClick(event)}
-      className={`w-full mt-2 text-xs px-2 py-1.5 font-medium transition-all duration-200 cursor-pointer relative group border border-black ${styling.text} ${styling.hover}`}
+      className={`w-full mt-2 text-xs px-2 py-1.5 font-medium transition-all duration-200 cursor-pointer relative group border border-separator-border ${styling.text} ${styling.hover}`}
       style={{ backgroundColor: styling.bgColor }}
     >
       {/* Score indicator with simplified tooltip */}
       <div className="absolute top-1 right-2 z-10">
         <ScoreTooltip event={event} position="top" simplified={true} onToggleBookmark={toggleBookmark}>
-          <div className={`w-4 h-4 flex items-center justify-center text-[8px] font-bold text-white cursor-help border border-black ${
+          <div className={`w-4 h-4 flex items-center justify-center text-[8px] font-bold text-text-white cursor-help border border-separator-border ${
             event.title.includes('⚠️') ? 'bg-red-500' :
             event.score >= 8 ? 'bg-emerald-500' :
-            event.score >= 6 ? 'bg-blue-500' :
+            event.score >= 6 ? 'bg-accent-500' :
             'bg-slate-500'
           }`}>
             {event.score}
@@ -39,18 +39,18 @@ export default function EventItem({ event, handleEventClick, toggleBookmark }: E
 
       {/* Bookmark indicator */}
       {event.isBookmarked && (
-        <div className="w-2 h-2 bg-yellow-500 border border-black absolute left-1.5 top-1.5"></div>
+        <div className="w-2 h-2 bg-yellow-500 border border-separator-border absolute left-1.5 top-1.5"></div>
       )}
 
       {/* Combo indicator */}
       {isCombo && !event.isBookmarked && (
-        <div className="w-2 h-2 bg-indigo-500 border border-black absolute left-1.5 top-1.5"></div>
+        <div className="w-2 h-2 bg-indigo-500 border border-separator-border absolute left-1.5 top-1.5"></div>
       )}
 
       <div className={`text-left ${event.isBookmarked || isCombo ? 'pl-4 pr-5' : 'pr-5'}`}>
-        <div className="font-space-grotesk font-semibold truncate leading-tight text-[10px]">{event.title}</div>
+        <div className=" font-semibold truncate leading-tight text-[10px]">{event.title}</div>
         {(event.timeWindow || event.time) && (
-          <div className="text-[8px] mt-0.5 font-open-sans opacity-75">
+          <div className="text-[8px] mt-0.5 opacity-75">
             {event.timeWindow ? (
               // Display time window range
               `${new Date(`2000-01-01T${event.timeWindow.startTime}`).toLocaleTimeString('en-US', { 

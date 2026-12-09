@@ -42,15 +42,15 @@ export default function TarotLeaderboard({
       {/* Leaderboard */}
       <div>
         <div className="flex items-center justify-between mb-4">
-          <h3 className="text-lg font-bold font-space-grotesk text-black">Leaderboard</h3>
+          <h3 className="text-lg font-bold text-text-primary">Leaderboard</h3>
           <div className="flex items-center gap-2">
-            <div className="text-xs text-black/50 font-inter">
+            <div className="text-xs text-text-tertiary font-inter">
               {isLoading ? 'Loading...' : `${leaderboard.length} players`}
             </div>
             {userHasPremium && leaderboard.length > 5 && (
               <Link 
                 href="/guides/tarot-learning/leaderboard"
-                className="text-xs text-blue-600 hover:text-blue-800 font-semibold font-inter underline"
+                className="text-xs text-accent-600 hover:text-accent-800 font-semibold font-inter underline"
               >
                 View More
               </Link>
@@ -58,44 +58,44 @@ export default function TarotLeaderboard({
           </div>
         </div>
 
-        <div className="bg-white border border-black overflow-hidden">
+        <div className="bg-background-primary-default border border-separator-border overflow-hidden">
           {isLoading ? (
-            <div className="p-6 text-center text-gray-500">
+            <div className="p-6 text-center text-text-tertiary">
               <div className="w-12 h-12 flex items-center justify-center mx-auto mb-2">
                 <div className="animate-spin text-xl">⏳</div>
               </div>
-              <p className="text-sm text-black/70 font-inter">Loading leaderboard...</p>
+              <p className="text-sm text-text-secondary font-inter">Loading leaderboard...</p>
             </div>
           ) : (!isLoading && leaderboard.length > 0) ? (
-            <div className="divide-y divide-black">
+            <div className="divide-y divide-separator-border">
               {leaderboard.slice(0, 5).map((entry, index) => (
-                <div key={entry.id} className="group p-3 flex items-center gap-3 hover:bg-gray-50 transition-colors duration-200 cursor-pointer">
-                  <div className={`w-6 h-6 flex items-center justify-center font-bold text-xs font-space-grotesk transition-transform duration-200 group-hover:scale-110 ${
-                    index === 0 ? 'bg-[#f2e356] text-black border-2 border-black' :
-                    index === 1 ? 'bg-[#6bdbff] text-black border-2 border-black' :
-                    index === 2 ? 'bg-[#4ade80] text-black border-2 border-black' :
-                    'bg-white text-black border-2 border-black'
+                <div key={entry.id} className="group p-3 flex items-center gap-3 hover:bg-background-secondary-hover transition-colors duration-200 cursor-pointer">
+                  <div className={`w-6 h-6 flex items-center justify-center font-bold text-xs transition-transform duration-200 group-hover:scale-110 ${
+                    index === 0 ? 'bg-[#f2e356] text-text-primary border-2 border-separator-border' :
+                    index === 1 ? 'bg-[#6bdbff] text-text-primary border-2 border-separator-border' :
+                    index === 2 ? 'bg-[#4ade80] text-text-primary border-2 border-separator-border' :
+                    'bg-background-primary-default text-text-primary border-2 border-separator-border'
                   }`}>
                     {index + 1}
                   </div>
                   <div className="flex-1 min-w-0">
-                    <div className="font-semibold text-sm truncate text-black font-space-grotesk group-hover:text-blue-600 transition-colors duration-200">{entry.username}</div>
-                    <div className="text-xs text-black/50 font-inter group-hover:text-black/70 transition-colors duration-200">
+                    <div className="font-semibold text-sm truncate text-text-primary group-hover:text-accent-600 transition-colors duration-200">{entry.username}</div>
+                    <div className="text-xs text-text-tertiary font-inter group-hover:text-text-secondary transition-colors duration-200">
                       {entry.cardsCompleted} cards • {entry.accuracy}%
                     </div>
                   </div>
                   <div className="text-right">
-                    <div className="font-bold text-black text-sm font-space-grotesk group-hover:text-blue-600 transition-colors duration-200">{entry.score.toLocaleString()}</div>
+                    <div className="font-bold text-text-primary text-sm group-hover:text-accent-600 transition-colors duration-200">{entry.score.toLocaleString()}</div>
                   </div>
                 </div>
               ))}
             </div>
           ) : (
-            <div className="p-6 text-center text-gray-500">
-              <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center mx-auto mb-2">
+            <div className="p-6 text-center text-text-tertiary">
+              <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-2">
                 🏆
               </div>
-              <p className="text-sm text-black/70 font-inter">Be the first to join!</p>
+              <p className="text-sm text-text-secondary font-inter">Be the first to join!</p>
             </div>
           )}
         </div>

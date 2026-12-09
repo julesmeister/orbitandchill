@@ -75,7 +75,7 @@ export const ColoredBox: React.FC<ColoredBoxProps> = ({
 
 export const Badge: React.FC<BadgeProps> = ({ label, backgroundColor, textColor = 'white', className = '' }) => (
   <span 
-    className={`text-xs px-2 py-1 border border-black ${className}`}
+    className={`text-xs px-2 py-1 border border-separator-border ${className}`}
     style={{ backgroundColor, color: textColor }}
   >
     {label}
@@ -107,7 +107,7 @@ export const InfoBox: React.FC<InfoBoxProps> = ({ title, content, backgroundColo
 
 export const DignityBadge: React.FC<DignityBadgeProps> = ({ type, backgroundColor, textColor = 'white', score }) => (
   <div className="flex items-center">
-    <span className="w-3 h-3 border border-black mr-2" style={{ backgroundColor }}></span>
+    <span className="w-3 h-3 border border-separator-border mr-2" style={{ backgroundColor }}></span>
     <span style={{ color: textColor }}>{type} {score && `(${score})`}</span>
   </div>
 );
@@ -115,10 +115,10 @@ export const DignityBadge: React.FC<DignityBadgeProps> = ({ type, backgroundColo
 export const SectionHeader: React.FC<SectionHeaderProps> = ({ icon, title, size = 'lg' }) => (
   <div className="flex items-center mb-6">
     <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
-      <span className={`text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
+      <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
     </div>
     <div>
-      <h4 className="font-space-grotesk font-bold text-black text-xl">{title}</h4>
+      <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
       <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
     </div>
   </div>

@@ -19,9 +19,9 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
   });
 
   return (
-    <article className="bg-white border-2 border-black rounded-none overflow-hidden hover:shadow-xl transition-shadow duration-300 relative">
+    <article className="bg-background-primary-default border-2 border-separator-border rounded-none overflow-hidden hover:shadow-xl transition-shadow duration-300 relative">
       {/* Featured Badge */}
-      <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-black px-3 py-1 flex items-center">
+      <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-separator-border px-3 py-1 flex items-center">
         <Star className="w-4 h-4 mr-1 fill-black" />
         <span className="text-sm font-bold uppercase">Featured</span>
       </div>
@@ -51,7 +51,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
         <div className="p-8">
           {/* Category */}
           <div className="mb-4">
-            <span className="text-sm uppercase tracking-wider text-gray-600 font-medium">
+            <span className="text-sm uppercase tracking-wider text-text-secondary font-medium">
               {post.category}
             </span>
           </div>
@@ -60,19 +60,19 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
           <h2 className="mb-4">
             <Link 
               href={`/discussions/${post.slug}`}
-              className="text-2xl md:text-3xl font-bold text-gray-900 hover:text-blue-600 transition-colors duration-200 line-clamp-2"
+              className="text-2xl md:text-3xl font-bold text-text-primary hover:text-accent-600 transition-colors duration-200 line-clamp-2"
             >
               {post.title}
             </Link>
           </h2>
 
           {/* Excerpt */}
-          <p className="text-gray-600 mb-6 line-clamp-4 text-lg">
+          <p className="text-text-secondary mb-6 line-clamp-4 text-lg">
             {post.excerpt}
           </p>
 
           {/* Meta Information */}
-          <div className="flex flex-wrap items-center gap-4 text-sm text-gray-500 mb-6">
+          <div className="flex flex-wrap items-center gap-4 text-sm text-text-tertiary mb-6">
             <span className="flex items-center">
               <Calendar className="w-4 h-4 mr-1" />
               {formattedDate}
@@ -101,10 +101,10 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
                 }}
               />
               <div>
-                <span className="text-sm font-medium text-gray-700 block">
+                <span className="text-sm font-medium text-text-secondary block">
                   {post.author}
                 </span>
-                <span className="text-xs text-gray-500">
+                <span className="text-xs text-text-tertiary">
                   Author
                 </span>
               </div>
@@ -113,7 +113,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
             {/* Read More Button */}
             <Link
               href={`/discussions/${post.slug}`}
-              className="px-6 py-2 bg-black text-white font-medium hover:bg-gray-800 transition-colors duration-200 border border-black"
+              className="px-6 py-2 bg-black text-text-white font-medium hover:bg-gray-800 transition-colors duration-200 border border-separator-border"
             >
               Read Full Article
             </Link>
@@ -121,11 +121,11 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
 
           {/* Tags */}
           {post.tags.length > 0 && (
-            <div className="flex flex-wrap gap-2 border-t border-gray-200 pt-4">
+            <div className="flex flex-wrap gap-2 border-t border-separator-border pt-4">
               {post.tags.map((tag) => (
                 <span
                   key={tag}
-                  className="inline-flex items-center px-3 py-1 text-xs font-medium text-gray-700 bg-gray-100 border border-gray-300 rounded-sm hover:bg-gray-200 transition-colors duration-200"
+                  className="inline-flex items-center px-3 py-1 text-xs font-medium text-text-secondary bg-background-secondary-default border border-border-button-default rounded-sm hover:bg-background-tertiary-hover transition-colors duration-200"
                 >
                   <Tag className="w-3 h-3 mr-1" />
                   {tag}

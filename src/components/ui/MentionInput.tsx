@@ -158,13 +158,13 @@ export const MentionInput: React.FC<MentionInputProps> = ({
         disabled={disabled}
         autoFocus={autoFocus}
         maxLength={maxLength}
-        className={`w-full px-3 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none ${className}`}
+        className={`w-full px-3 py-2 border border-border-button-default rounded-lg focus:ring-2 focus:ring-border-focus-ring focus:border-transparent resize-none ${className}`}
         style={{ minHeight: '80px' }}
       />
       
       {/* Character counter */}
       {maxLength && (
-        <div className="absolute bottom-2 right-2 text-xs text-gray-400">
+        <div className="absolute bottom-2 right-2 text-xs text-text-tertiary">
           {value.length}/{maxLength}
         </div>
       )}
@@ -173,15 +173,15 @@ export const MentionInput: React.FC<MentionInputProps> = ({
       {showSuggestions && mentionSuggestions.length > 0 && (
         <div
           ref={suggestionsRef}
-          className="absolute z-10 w-full mt-1 bg-white border border-gray-200 rounded-lg shadow-lg max-h-60 overflow-y-auto"
+          className="absolute z-10 w-full mt-1 bg-background-primary-default border border-separator-border rounded-lg shadow-lg max-h-60 overflow-y-auto"
         >
           {mentionSuggestions.map((suggestion, index) => (
             <div
               key={suggestion.id}
               className={`px-3 py-2 cursor-pointer flex items-center gap-2 ${
                 index === selectedSuggestionIndex 
-                  ? 'bg-blue-50 text-blue-700' 
-                  : 'hover:bg-gray-50'
+                  ? 'bg-accent-50 text-accent-700' 
+                  : 'hover:bg-background-secondary-hover'
               }`}
               onClick={() => insertMention(suggestion)}
             >
@@ -195,7 +195,7 @@ export const MentionInput: React.FC<MentionInputProps> = ({
               <div className="flex-1">
                 <div className="font-medium">@{suggestion.username}</div>
                 {suggestion.displayName !== suggestion.username && (
-                  <div className="text-sm text-gray-500">{suggestion.displayName}</div>
+                  <div className="text-sm text-text-tertiary">{suggestion.displayName}</div>
                 )}
               </div>
             </div>

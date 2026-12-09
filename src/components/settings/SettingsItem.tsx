@@ -17,13 +17,13 @@ export default function SettingsItem({
   className = ''
 }: SettingsItemProps) {
   return (
-    <div className={`border border-black p-4 ${className}`}>
+    <div className={`border border-separator-border p-4 ${className}`}>
       <div className="flex items-center justify-between">
         <div>
-          <div className="font-space-grotesk text-sm font-semibold text-black mb-1">
+          <div className=" text-sm font-semibold text-text-primary mb-1">
             {title}
           </div>
-          <p className="font-open-sans text-xs text-black/60">
+          <p className=" text-xs text-text-tertiary">
             {description}
           </p>
         </div>

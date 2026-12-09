@@ -24,7 +24,7 @@ const ProviderSelector: React.FC<ProviderSelectorProps> = ({
 
   return (
     <div>
-      <label className="block text-sm font-space-grotesk font-semibold mb-2">AI Provider</label>
+      <label className="block text-sm font-semibold mb-2">AI Provider</label>
       <SynapsasDropdown
         options={AI_PROVIDERS.map(provider => ({
           value: provider.id,

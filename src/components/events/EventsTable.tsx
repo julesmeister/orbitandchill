@@ -54,7 +54,7 @@ export default function EventsTable({
   const rename = useEventsRename(renameEvent);
 
   return (
-    <div className="border border-black bg-white mb-8 relative z-0">
+    <div className="border border-separator-border bg-background-primary-default mb-8 relative z-0">
       <EventsTableTabs
         selectedTab={selectedTab}
         events={events}

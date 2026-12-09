@@ -41,18 +41,18 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
   };
 
   return (
-    <div className="bg-white sm:border sm:border-black">
-      <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-black">
+    <div className="bg-background-primary-default sm:border sm:border-separator-border">
+      <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-separator-border">
         <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
-          <span className="text-white text-lg">🏠</span>
+          <span className="text-text-white text-lg">🏠</span>
         </div>
         <div>
-          <h5 className="font-space-grotesk text-base sm:text-lg font-bold text-black">Houses & Cusps</h5>
-          <p className="font-open-sans text-xs sm:text-sm text-black/60">The twelve life areas and their ruling signs</p>
+          <h5 className=" text-base sm:text-lg font-bold text-text-primary">Houses & Cusps</h5>
+          <p className=" text-xs sm:text-sm text-text-tertiary">The twelve life areas and their ruling signs</p>
         </div>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 sm:border sm:border-black">
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 sm:border sm:border-separator-border">
         {chartData.houses.map((house, index) => {
           const houseNumber = index + 1;
           const backgroundColor = getHouseColors(houseNumber);
@@ -64,24 +64,24 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
               key={houseNumber}
               className={`p-2 sm:p-4 hover:bg-opacity-80 transition-colors ${!isRightEdge ? 'lg:border-r' : ''
                 } ${!isBottomEdge ? 'sm:border-b' : ''
-                } sm:border-black`}
+                } sm:border-separator-border`}
               style={{ backgroundColor }}
             >
               <div className="flex items-center justify-between mb-3">
                 <div className="flex items-center gap-3">
-                  <span className="w-7 h-7 bg-black text-white flex items-center justify-center text-xs font-bold">
+                  <span className="w-7 h-7 bg-black text-text-white flex items-center justify-center text-xs font-bold">
                     {houseNumber}
                   </span>
-                  <span className="font-space-grotesk text-sm font-semibold text-black">
+                  <span className=" text-sm font-semibold text-text-primary">
                     {houseNames[houseNumber]}
                   </span>
                 </div>
               </div>
               <div className="text-right">
-                <div className="font-space-grotesk text-sm font-bold capitalize text-black">
+                <div className=" text-sm font-bold capitalize text-text-primary">
                   {house.sign}
                 </div>
-                <div className="font-open-sans text-xs text-black/60 font-medium">
+                <div className=" text-xs text-text-tertiary font-medium">
                   {formatAstrologicalDegree(house.cusp)}
                 </div>
               </div>
@@ -91,30 +91,30 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
       </div>
 
       {/* House Legend */}
-      <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-gray-50 sm:border-t sm:border-black">
-        <h6 className="font-space-grotesk text-sm font-semibold text-black mb-3">Understanding the Houses</h6>
+      <div className="mt-4 sm:mt-6 p-3 sm:p-4 bg-background-secondary-default sm:border-t sm:border-separator-border">
+        <h6 className=" text-sm font-semibold text-text-primary mb-3">Understanding the Houses</h6>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-3">
             <div className="w-4 h-4" style={{ backgroundColor: '#ff91e9' }}></div>
-            <p className="font-open-sans text-black">
+            <p className=" text-text-primary">
               <span className="font-medium">Angular Houses (1, 4, 7, 10):</span> Action-oriented, initiating energy
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-4 h-4" style={{ backgroundColor: '#6bdbff' }}></div>
-            <p className="font-open-sans text-black">
+            <p className=" text-text-primary">
               <span className="font-medium">Succedent Houses (2, 5, 8, 11):</span> Stabilizing, sustaining energy
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-4 h-4" style={{ backgroundColor: '#f2e356' }}></div>
-            <p className="font-open-sans text-black">
+            <p className=" text-text-primary">
               <span className="font-medium">Cadent Houses (3, 6, 9, 12):</span> Adaptable, learning energy
             </p>
           </div>
           <div className="flex items-center gap-3">
             <div className="w-4 h-4 bg-black"></div>
-            <p className="font-open-sans text-black">
+            <p className=" text-text-primary">
               <span className="font-medium">Cusp:</span> The exact degree where each house begins
             </p>
           </div>

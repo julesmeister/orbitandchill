@@ -95,7 +95,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
             <div className="w-4 h-4 bg-black animate-bounce [animation-delay:-0.15s]"></div>
             <div className="w-4 h-4 bg-black animate-bounce"></div>
           </div>
-          <p className="text-gray-600 font-open-sans">Loading category...</p>
+          <p className="text-text-secondary">Loading category...</p>
         </div>
       </div>
     );
@@ -105,12 +105,12 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-          <h1 className="text-xl font-bold text-gray-900 mb-2">Category Not Found</h1>
-          <p className="text-gray-600 mb-4">The category you're looking for doesn't exist.</p>
+          <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
+          <h1 className="text-xl font-bold text-text-primary mb-2">Category Not Found</h1>
+          <p className="text-text-secondary mb-4">The category you're looking for doesn't exist.</p>
           <Link 
             href="/blog"
-            className="inline-flex items-center px-4 py-2 bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+            className="inline-flex items-center px-4 py-2 bg-black text-text-white font-medium hover:bg-gray-800 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 mr-2" />
             Back to Blog
@@ -122,10 +122,10 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
 
         {/* Category Header */}
-        <section className="px-[2%] py-8 bg-gray-50 border-b border-gray-200">
+        <section className="px-[2%] py-8 bg-background-secondary-default border-b border-separator-border">
           <div className="w-full">
             {/* Breadcrumbs */}
             {currentCategory && (
@@ -138,7 +138,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
             <div className="flex items-center gap-4 mb-4">
               <Link 
                 href="/blog"
-                className="inline-flex items-center text-sm text-gray-600 hover:text-black transition-colors"
+                className="inline-flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors"
               >
                 <ArrowLeft className="w-4 h-4 mr-1" />
                 All Articles
@@ -147,15 +147,15 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
             
             {currentCategory && (
               <>
-                <h1 className="text-3xl font-bold text-gray-900 mb-2">
+                <h1 className="text-3xl font-bold text-text-primary mb-2">
                   {currentCategory.name}
                 </h1>
                 {currentCategory.description && (
-                  <p className="text-gray-600 text-lg">
+                  <p className="text-text-secondary text-lg">
                     {currentCategory.description}
                   </p>
                 )}
-                <div className="mt-4 text-sm text-gray-500">
+                <div className="mt-4 text-sm text-text-tertiary">
                   {paginationInfo.totalPosts} article{paginationInfo.totalPosts !== 1 ? 's' : ''} in this category
                 </div>
               </>
@@ -165,10 +165,10 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
 
         {/* Featured Posts Carousel - Only show if there are featured posts in this category */}
         {shouldShowCarousel(categoryFeaturedPosts, filters) && (
-          <section className="px-[2%] py-12 border-b border-gray-200">
+          <section className="px-[2%] py-12 border-b border-separator-border">
             <div className="w-full">
               <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-gray-900">Featured in {currentCategory?.name}</h2>
+                <h2 className="text-2xl font-bold text-text-primary">Featured in {currentCategory?.name}</h2>
 
                 {/* Pagination Boxes */}
                 {categoryFeaturedPosts.length > 1 && (
@@ -177,9 +177,9 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                       <button
                         key={index}
                         onClick={() => goToFeaturedPost(index)}
-                        className={`w-6 h-6 border-2 border-black transition-all duration-300 font-space-grotesk font-semibold text-xs ${index === currentFeaturedIndex
-                            ? 'bg-black text-white'
-                            : 'bg-white text-black hover:bg-black hover:text-white'
+                        className={`w-6 h-6 border-2 border-separator-border transition-all duration-300 font-semibold text-xs ${index === currentFeaturedIndex
+                            ? 'bg-black text-text-white'
+                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                           }`}
                         aria-label={`Go to featured article ${index + 1}`}
                       >
@@ -209,7 +209,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
 
               {/* Progress Indicator */}
               {categoryFeaturedPosts.length > 1 && (
-                <div className="mt-6 w-full bg-gray-200 border border-black h-2 overflow-hidden">
+                <div className="mt-6 w-full bg-background-tertiary-default border border-separator-border h-2 overflow-hidden">
                   <div
                     className="h-full bg-black transition-all duration-300 ease-out"
                     style={{
@@ -237,28 +237,28 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                       <div className="w-4 h-4 bg-black animate-bounce [animation-delay:-0.15s]"></div>
                       <div className="w-4 h-4 bg-black animate-bounce"></div>
                     </div>
-                    <p className="text-gray-600 font-open-sans">Loading articles...</p>
+                    <p className="text-text-secondary">Loading articles...</p>
                   </div>
                 )}
 
                 {/* Error State */}
                 {error && (
-                  <div className="text-center py-12 px-6 bg-red-50 border border-red-200 rounded-lg">
-                    <p className="text-red-600">Error: {error}</p>
+                  <div className="text-center py-12 px-6 bg-background-tertiary-error border border-border-error-default rounded-lg">
+                    <p className="text-text-error-primary">Error: {error}</p>
                   </div>
                 )}
 
                 {/* Empty State */}
                 {!isLoading && !error && posts.length === 0 && (
-                  <div className="text-center py-12 px-6 bg-gray-50 border border-gray-200 rounded-lg">
-                    <BookOpen className="w-12 h-12 text-gray-400 mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-gray-900 mb-2">No articles found in this category</h3>
-                    <p className="text-gray-600 mb-4">
+                  <div className="text-center py-12 px-6 bg-background-secondary-default border border-separator-border rounded-lg">
+                    <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
+                    <h3 className="text-lg font-semibold text-text-primary mb-2">No articles found in this category</h3>
+                    <p className="text-text-secondary mb-4">
                       Check back later for new content in {currentCategory?.name}.
                     </p>
                     <Link
                       href="/blog"
-                      className="inline-flex items-center px-4 py-2 bg-black text-white font-medium hover:bg-gray-800 transition-colors"
+                      className="inline-flex items-center px-4 py-2 bg-black text-text-white font-medium hover:bg-gray-800 transition-colors"
                     >
                       <ArrowLeft className="w-4 h-4 mr-2" />
                       Browse All Articles

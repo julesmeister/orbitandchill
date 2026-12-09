@@ -38,15 +38,15 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
       <div className="w-full">
         <div className="flex items-center justify-between mb-6">
           <div>
-            <h3 className="font-space-grotesk text-xl font-bold text-black">Growth Overview</h3>
-            <p className="font-open-sans text-sm text-red-600">Failed to load chart data</p>
+            <h3 className=" text-xl font-bold text-text-primary">Growth Overview</h3>
+            <p className=" text-sm text-text-error-primary">Failed to load chart data</p>
           </div>
         </div>
-        <div className="h-80 bg-white relative border border-red-200 flex items-center justify-center">
+        <div className="h-80 bg-background-primary-default relative border border-border-error-default flex items-center justify-center">
           <div className="text-center">
-            <div className="text-red-500 mb-2">⚠️</div>
-            <p className="font-space-grotesk text-lg font-bold text-red-600 mb-1">Error Loading Data</p>
-            <p className="font-open-sans text-sm text-red-500">{error}</p>
+            <div className="text-text-error-primary mb-2">⚠️</div>
+            <p className=" text-lg font-bold text-text-error-primary mb-1">Error Loading Data</p>
+            <p className=" text-sm text-text-error-primary">{error}</p>
           </div>
         </div>
       </div>
@@ -112,7 +112,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
         x={padding.left - 10}
         y={y + 4}
         textAnchor="end"
-        className="font-open-sans text-xs fill-black/60"
+        className=" text-xs fill-black/60"
       >
         {value}
       </text>
@@ -143,7 +143,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
           x={x}
           y={chartHeight - padding.bottom + 25}
           textAnchor="middle"
-          className="font-open-sans text-sm fill-black/70"
+          className=" text-sm fill-black/70"
         >
           {label}
         </text>
@@ -156,8 +156,8 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
       {/* Header with time period controls */}
       <div className="flex items-center justify-between mb-6">
         <div>
-          <h3 className="font-space-grotesk text-xl font-bold text-black">Growth Overview</h3>
-          <p className="font-open-sans text-sm text-black/60">
+          <h3 className=" text-xl font-bold text-text-primary">Growth Overview</h3>
+          <p className=" text-sm text-text-tertiary">
             Performance trends - {timePeriod === 'daily' ? 'Last 7 days' : timePeriod === 'monthly' ? 'Last 30 days' : 'Last 12 months'}
           </p>
         </div>
@@ -167,22 +167,22 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3 bg-black"></div>
-              <span className="font-open-sans text-sm text-black">Users</span>
+              <span className=" text-sm text-text-primary">Users</span>
             </div>
             <div className="flex items-center space-x-2">
               <div className="w-3 h-3" style={{ backgroundColor: '#51bd94' }}></div>
-              <span className="font-open-sans text-sm text-black">Charts</span>
+              <span className=" text-sm text-text-primary">Charts</span>
             </div>
           </div>
 
-          <div className="flex items-center space-x-1 border border-black">
+          <div className="flex items-center space-x-1 border border-separator-border">
             {(['daily', 'monthly', 'yearly'] as const).map((period) => (
               <button
                 key={period}
                 onClick={() => setTimePeriod(period)}
-                className={`px-4 py-2 font-open-sans text-sm font-medium transition-colors ${timePeriod === period
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-gray-100'
+                className={`px-4 py-2 text-sm font-medium transition-colors ${timePeriod === period
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                   }`}
               >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
@@ -193,7 +193,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
       </div>
 
       {/* Chart area with more height */}
-      <div className="h-80 bg-white relative border border-black">
+      <div className="h-80 bg-background-primary-default relative border border-separator-border">
         <svg
           width="100%"
           height="100%"
@@ -279,28 +279,28 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
       <div className="mt-4 pt-4 border-t border-black/20">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div>
-            <div className="font-space-grotesk text-lg font-bold text-black">
+            <div className=" text-lg font-bold text-text-primary">
               {chartData.length > 0 ? Math.round(chartData.reduce((sum, d) => sum + (d.users || 0), 0) / chartData.length) : 0}
             </div>
-            <div className="font-open-sans text-xs text-black/60">Avg Users</div>
+            <div className=" text-xs text-text-tertiary">Avg Users</div>
           </div>
           <div>
-            <div className="font-space-grotesk text-lg font-bold text-black">
+            <div className=" text-lg font-bold text-text-primary">
               {chartData.length > 0 ? Math.round(chartData.reduce((sum, d) => sum + (d.charts || 0), 0) / chartData.length) : 0}
             </div>
-            <div className="font-open-sans text-xs text-black/60">Avg Charts</div>
+            <div className=" text-xs text-text-tertiary">Avg Charts</div>
           </div>
           <div>
-            <div className="font-space-grotesk text-lg font-bold text-black">
+            <div className=" text-lg font-bold text-text-primary">
               {chartData.length > 0 ? Math.max(...chartData.map(d => d.users || 0)) : 0}
             </div>
-            <div className="font-open-sans text-xs text-black/60">Peak Users</div>
+            <div className=" text-xs text-text-tertiary">Peak Users</div>
           </div>
           <div>
-            <div className="font-space-grotesk text-lg font-bold text-black">
+            <div className=" text-lg font-bold text-text-primary">
               {chartData.length > 0 ? Math.max(...chartData.map(d => d.charts || 0)) : 0}
             </div>
-            <div className="font-open-sans text-xs text-black/60">Peak Charts</div>
+            <div className=" text-xs text-text-tertiary">Peak Charts</div>
           </div>
         </div>
       </div>

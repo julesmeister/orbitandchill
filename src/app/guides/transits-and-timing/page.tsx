@@ -95,23 +95,23 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <div className="font-space-grotesk text-xl font-bold text-black mb-4">Types of Transit Aspects</div>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <div className=" text-xl font-bold text-text-primary mb-4">Types of Transit Aspects</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Harmonious Aspects</div>
-                  <p className="text-black text-sm mb-2">Supportive, flowing energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Harmonious Aspects</div>
+                  <p className="text-text-primary text-sm mb-2">Supportive, flowing energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Conjunction (0°):</strong> New beginnings, intensification</li>
                     <li>• <strong>Trine (120°):</strong> Easy flow, natural talents</li>
                     <li>• <strong>Sextile (60°):</strong> Opportunities, cooperation</li>
                     <li>• Generally feel easier to navigate</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Challenging Aspects</div>
-                  <p className="text-black text-sm mb-2">Growth-oriented, dynamic tension</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Challenging Aspects</div>
+                  <p className="text-text-primary text-sm mb-2">Growth-oriented, dynamic tension</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Square (90°):</strong> Tension, action required</li>
                     <li>• <strong>Opposition (180°):</strong> Balance, external pressure</li>
                     <li>• <strong>Quincunx (150°):</strong> Adjustment, adaptation</li>
@@ -136,7 +136,7 @@ export default function TransitsAndTimingGuidePage() {
               title="The Nature of Planetary Timing"
               description="Understanding how different planetary speeds create various life cycles"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Each planet moves at its own speed, creating different timing cycles in your life. Fast-moving planets (Sun, Moon, Mercury, Venus, Mars) create short-term influences, while slow-moving planets (Jupiter, Saturn, Uranus, Neptune, Pluto) create longer life cycles and major developmental phases.
                 </p>
@@ -171,7 +171,7 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="📅"
                 title="Monthly Cycles"
@@ -184,7 +184,7 @@ export default function TransitsAndTimingGuidePage() {
                   "How can I work with this energy?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -203,30 +203,30 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <div className="font-space-grotesk text-xl font-bold text-black mb-4">Working with Personal Planet Transits</div>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <div className=" text-xl font-bold text-text-primary mb-4">Working with Personal Planet Transits</div>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">☽</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">☽</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Moon Transits:</strong> Track your emotional rhythms and energy levels. Use New and Full Moons for intention-setting and release.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">☿</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">☿</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Mercury Transits:</strong> Time important communications, contracts, and learning. Be extra careful during Mercury retrograde.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">♀</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">♀</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Venus Transits:</strong> Focus on relationships, finances, and creative projects. Venus retrograde is time for relationship review.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">♂</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">♂</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Mars Transits:</strong> Channel energy into appropriate action. Mars retrograde calls for patience and strategy revision.
                   </div>
                 </div>
@@ -245,7 +245,7 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎯"
                 title="Social Planets"
@@ -258,7 +258,7 @@ export default function TransitsAndTimingGuidePage() {
                   "How am I growing and maturing?"
                 ]}
                 backgroundColor="#51bd94"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -277,43 +277,43 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <div className="font-space-grotesk text-xl font-bold text-black mb-4">Major Life Cycle Transits</div>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <div className=" text-xl font-bold text-text-primary mb-4">Major Life Cycle Transits</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Saturn Return (Ages 29, 58, 87)</div>
-                  <p className="text-black text-sm mb-2">Major life restructuring and maturation</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Saturn Return (Ages 29, 58, 87)</div>
+                  <p className="text-text-primary text-sm mb-2">Major life restructuring and maturation</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Taking on adult responsibilities</li>
                     <li>• Career and relationship commitments</li>
                     <li>• Building lasting foundations</li>
                     <li>• Facing reality and limitations</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Uranus Opposition (Age 42)</div>
-                  <p className="text-black text-sm mb-2">Midlife awakening and liberation</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Uranus Opposition (Age 42)</div>
+                  <p className="text-text-primary text-sm mb-2">Midlife awakening and liberation</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Questioning established patterns</li>
                     <li>• Desire for freedom and authenticity</li>
                     <li>• Sudden changes and revelations</li>
                     <li>• Breaking free from limitations</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Neptune Square (Age 42)</div>
-                  <p className="text-black text-sm mb-2">Spiritual crisis and dissolution</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Neptune Square (Age 42)</div>
+                  <p className="text-text-primary text-sm mb-2">Spiritual crisis and dissolution</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Disillusionment with material success</li>
                     <li>• Seeking deeper meaning and purpose</li>
                     <li>• Spiritual or creative awakening</li>
                     <li>• Letting go of ego attachments</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Pluto Square (Ages 36-45)</div>
-                  <p className="text-black text-sm mb-2">Deep transformation and empowerment</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Pluto Square (Ages 36-45)</div>
+                  <p className="text-text-primary text-sm mb-2">Deep transformation and empowerment</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Confronting shadow aspects</li>
                     <li>• Power struggles and transformation</li>
                     <li>• Death and rebirth of identity</li>
@@ -327,7 +327,7 @@ export default function TransitsAndTimingGuidePage() {
               title="Working with Collective Transits"
               description="How to navigate the profound changes brought by slow-moving planets"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Collective planet transits often coincide with major life events and transitions. Unlike personal planet transits, these can't be rushed or avoided - they require patience, surrender, and trust in the process of transformation.
                 </p>
@@ -349,7 +349,7 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🚀"
                 title="Launching Projects"
@@ -362,7 +362,7 @@ export default function TransitsAndTimingGuidePage() {
                   "How can I use favorable timing?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -381,12 +381,12 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Timing Guidelines for Life Events</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Timing Guidelines for Life Events</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Good Times to Start</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Good Times to Start</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter making positive aspects to personal planets</li>
                     <li>• New Moon in a supportive house</li>
                     <li>• Mars in a strong, forward-moving position</li>
@@ -394,9 +394,9 @@ export default function TransitsAndTimingGuidePage() {
                     <li>• Venus supporting relationship or financial ventures</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Times to Wait or Revise</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Times to Wait or Revise</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Mercury retrograde for contracts or communication</li>
                     <li>• Mars retrograde for new initiatives</li>
                     <li>• Saturn making challenging aspects to personal planets</li>
@@ -466,30 +466,30 @@ export default function TransitsAndTimingGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <div className="font-space-grotesk text-xl font-bold text-black mb-4">Transit Tracking Priorities</div>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <div className=" text-xl font-bold text-text-primary mb-4">Transit Tracking Priorities</div>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Daily Tracking</div>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Daily Tracking</div>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Moon phases and sign changes</li>
                     <li>• Mercury, Venus, Mars movements</li>
                     <li>• Void of course Moon periods</li>
                     <li>• Daily emotional and energy patterns</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Monthly Tracking</div>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Monthly Tracking</div>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• New and Full Moon themes</li>
                     <li>• Sun's journey through houses</li>
                     <li>• Personal planet aspect patterns</li>
                     <li>• Upcoming retrograde periods</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Yearly Tracking</div>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Yearly Tracking</div>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Jupiter and Saturn major aspects</li>
                     <li>• Outer planet transits to natal chart</li>
                     <li>• Eclipse cycles and themes</li>
@@ -499,23 +499,23 @@ export default function TransitsAndTimingGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Transit Journal Template</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Transit Journal Template</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Date: ___________</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Date: ___________</h5>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-black text-sm"><strong>Active Transit:</strong> ________________</p>
-                    <p className="text-black text-sm"><strong>Aspect Type:</strong> ________________</p>
-                    <p className="text-black text-sm"><strong>Life Area Affected:</strong> ________________</p>
-                    <p className="text-black text-sm"><strong>How I'm Experiencing It:</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Active Transit:</strong> ________________</p>
+                    <p className="text-text-primary text-sm"><strong>Aspect Type:</strong> ________________</p>
+                    <p className="text-text-primary text-sm"><strong>Life Area Affected:</strong> ________________</p>
+                    <p className="text-text-primary text-sm"><strong>How I'm Experiencing It:</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       Write about events, feelings, opportunities, or challenges...
                     </div>
-                    <p className="text-black text-sm"><strong>Actions Taken:</strong></p>
-                    <div className="border border-gray-300 p-2 h-12 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Actions Taken:</strong></p>
+                    <div className="border border-border-button-default p-2 h-12 text-sm text-text-tertiary">
                       How did I respond or what did I do?
                     </div>
                   </div>

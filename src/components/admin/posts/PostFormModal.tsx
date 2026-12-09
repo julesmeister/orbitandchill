@@ -82,14 +82,14 @@ export default function PostFormModal({
     >
       <div className="max-w-none mx-auto">
         {/* Header */}
-        <div className="bg-white border border-black p-4 mb-4">
+        <div className="bg-background-primary-default border border-separator-border p-4 mb-4">
           <div className="flex justify-between items-center">
-            <h2 className="font-space-grotesk text-3xl font-bold text-black">
+            <h2 className=" text-3xl font-bold text-text-primary">
               {editingPost ? 'Edit Post' : 'Create New Post'}
             </h2>
             <button
               onClick={onCancel}
-              className="group relative p-3 border border-black bg-white text-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden"
+              className="group relative p-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <svg className="relative w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -101,7 +101,7 @@ export default function PostFormModal({
 
         {/* Form Content */}
         <div 
-          className="bg-white border border-black"
+          className="bg-background-primary-default border border-separator-border"
           onClick={(e) => e.stopPropagation()}
         >
           <DiscussionForm
@@ -177,17 +177,17 @@ export default function PostFormModal({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-0 mt-6 border border-black overflow-hidden">
+        <div className="flex gap-0 mt-6 border border-separator-border overflow-hidden">
           <button
             onClick={onCancel}
-            className="group relative flex-1 p-4 bg-white text-black border-r border-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden font-space-grotesk font-semibold"
+            className="group relative flex-1 p-4 bg-background-primary-default text-text-primary border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden font-semibold"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
             <span className="relative">Cancel</span>
           </button>
           <button
             onClick={() => onButtonSubmit(false)}
-            className="group relative flex-1 p-4 bg-white text-black border-r border-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden font-space-grotesk font-semibold"
+            className="group relative flex-1 p-4 bg-background-primary-default text-text-primary border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden font-semibold"
             disabled={isLoading}
           >
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-yellow-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
@@ -195,7 +195,7 @@ export default function PostFormModal({
           </button>
           <button
             onClick={() => onButtonSubmit(true)}
-            className="group relative flex-1 p-4 bg-black text-white hover:bg-gray-800 transition-all duration-300 overflow-hidden font-space-grotesk font-semibold"
+            className="group relative flex-1 p-4 bg-black text-text-white hover:bg-gray-800 transition-all duration-300 overflow-hidden font-semibold"
             disabled={isLoading}
           >
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>

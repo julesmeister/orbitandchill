@@ -143,10 +143,10 @@ const InteractiveHoraryChart: React.FC<InteractiveHoraryChartProps> = ({
           <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
           <div className="w-3 h-3 bg-black animate-bounce"></div>
         </div>
-        <h2 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+        <h2 className=" text-2xl font-bold text-text-primary mb-2">
           Loading astronomical data...
         </h2>
-        <p className="text-black/70">
+        <p className="text-text-secondary">
           Calculating planetary positions and chart structure.
         </p>
       </div>
@@ -244,7 +244,7 @@ const InteractiveHoraryChart: React.FC<InteractiveHoraryChartProps> = ({
                 <span className="capitalize">{data.sign}</span>
               </span>
             </div>
-            <div className="mt-2 text-xs text-gray-600">
+            <div className="mt-2 text-xs text-text-secondary">
               <span className="font-medium">Meaning:</span> {getHouseMeaning(data.number)}
             </div>
           </div>
@@ -289,7 +289,7 @@ const InteractiveHoraryChart: React.FC<InteractiveHoraryChartProps> = ({
             </div>
             <div>House: <span className="font-medium">{data.house}</span></div>
             <div>Position: <span className="font-medium">{degree}°{minute}'</span></div>
-            {data.retrograde && <div className="text-red-600 font-medium">Retrograde ℞</div>}
+            {data.retrograde && <div className="text-text-error-primary font-medium">Retrograde ℞</div>}
             {significatorStatus && (
               <div>Role: <span className="font-medium">{significatorStatus}</span></div>
             )}
@@ -341,7 +341,7 @@ const InteractiveHoraryChart: React.FC<InteractiveHoraryChartProps> = ({
           <div className="text-sm space-y-1">
             <div>Orb: <span className="font-medium">{aspect.orb.toFixed(1)}°</span></div>
             <div>Type: <span className="font-medium capitalize">{aspect.aspect}</span></div>
-            <div className={aspect.applying ? "text-green-600" : "text-orange-600"}>
+            <div className={aspect.applying ? "text-state-success-text" : "text-orange-600"}>
               {aspect.applying ? "Applying" : "Separating"}
             </div>
           </div>

@@ -95,27 +95,27 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
   if (loading) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-blue-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Memory Monitor</h3>
+          <Activity className="h-5 w-5 text-accent-600" />
+          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
-        <div className="text-center text-gray-500">Loading memory statistics...</div>
+        <div className="text-center text-text-tertiary">Loading memory statistics...</div>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-white rounded-lg border border-red-200 p-6">
+      <div className="bg-background-primary-default rounded-lg border border-border-error-default p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-red-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Memory Monitor</h3>
+          <Activity className="h-5 w-5 text-text-error-primary" />
+          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
-        <div className="text-red-600 text-center">{error}</div>
+        <div className="text-text-error-primary text-center">{error}</div>
         <button
           onClick={fetchMemoryStats}
-          className="mt-4 w-full bg-red-600 text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
+          className="mt-4 w-full bg-red-600 text-text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
         >
           Retry
         </button>
@@ -125,12 +125,12 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
   if (!stats) {
     return (
-      <div className="bg-white rounded-lg border border-gray-200 p-6">
+      <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-gray-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Memory Monitor</h3>
+          <Activity className="h-5 w-5 text-text-secondary" />
+          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
-        <div className="text-center text-gray-500">Memory monitoring not available</div>
+        <div className="text-center text-text-tertiary">Memory monitoring not available</div>
       </div>
     );
   }
@@ -138,9 +138,9 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
   const heapUsagePercent = ((stats.current.heapUsed / stats.current.heapTotal) * 100).toFixed(1);
   const getTrendColor = (trend: string) => {
     switch (trend) {
-      case 'increasing': return 'text-red-600';
-      case 'decreasing': return 'text-green-600';
-      default: return 'text-blue-600';
+      case 'increasing': return 'text-text-error-primary';
+      case 'decreasing': return 'text-state-success-text';
+      default: return 'text-accent-600';
     }
   };
 
@@ -153,17 +153,17 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
   };
 
   return (
-    <div className="bg-white rounded-lg border border-gray-200 p-6">
+    <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-2">
-          <Activity className="h-5 w-5 text-blue-600" />
-          <h3 className="text-lg font-semibold text-gray-900">Memory Monitor</h3>
+          <Activity className="h-5 w-5 text-accent-600" />
+          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="flex space-x-2">
           <button
             onClick={fetchMemoryStats}
             disabled={isRefreshing}
-            className="flex items-center space-x-1 px-3 py-1 bg-blue-100 text-blue-700 rounded-md hover:bg-blue-200 transition-colors disabled:opacity-50"
+            className="flex items-center space-x-1 px-3 py-1 bg-accent-100 text-accent-700 rounded-md hover:bg-blue-200 transition-colors disabled:opacity-50"
           >
             <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
@@ -171,7 +171,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
           <button
             onClick={forceGarbageCollection}
             disabled={isRefreshing}
-            className="flex items-center space-x-1 px-3 py-1 bg-green-100 text-green-700 rounded-md hover:bg-green-200 transition-colors disabled:opacity-50"
+            className="flex items-center space-x-1 px-3 py-1 bg-green-100 text-state-success-text rounded-md hover:bg-green-200 transition-colors disabled:opacity-50"
           >
             <Zap className="h-4 w-4" />
             <span>Force GC</span>
@@ -182,23 +182,23 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {/* Current Memory Usage */}
         <div className="space-y-3">
-          <h4 className="font-medium text-gray-900">Current Usage</h4>
+          <h4 className="font-medium text-text-primary">Current Usage</h4>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Heap Used:</span>
+              <span className="text-sm text-text-secondary">Heap Used:</span>
               <span className="text-sm font-medium">{stats.formatted.currentHeapUsed}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Heap Total:</span>
+              <span className="text-sm text-text-secondary">Heap Total:</span>
               <span className="text-sm font-medium">{stats.formatted.currentHeapTotal}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">RSS:</span>
+              <span className="text-sm text-text-secondary">RSS:</span>
               <span className="text-sm font-medium">{stats.formatted.currentRSS}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Usage:</span>
-              <span className={`text-sm font-medium ${heapUsagePercent > '85' ? 'text-red-600' : 'text-green-600'}`}>
+              <span className="text-sm text-text-secondary">Usage:</span>
+              <span className={`text-sm font-medium ${heapUsagePercent > '85' ? 'text-text-error-primary' : 'text-state-success-text'}`}>
                 {heapUsagePercent}%
               </span>
             </div>
@@ -207,14 +207,14 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
         {/* Peak Usage */}
         <div className="space-y-3">
-          <h4 className="font-medium text-gray-900">Peak Usage</h4>
+          <h4 className="font-medium text-text-primary">Peak Usage</h4>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Peak Heap:</span>
+              <span className="text-sm text-text-secondary">Peak Heap:</span>
               <span className="text-sm font-medium">{stats.formatted.peakHeapUsed}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Time:</span>
+              <span className="text-sm text-text-secondary">Time:</span>
               <span className="text-sm font-medium">
                 {new Date(stats.peak.timestamp).toLocaleTimeString()}
               </span>
@@ -224,20 +224,20 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
         {/* Trends */}
         <div className="space-y-3">
-          <h4 className="font-medium text-gray-900">Trends</h4>
+          <h4 className="font-medium text-text-primary">Trends</h4>
           <div className="space-y-2">
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Trend:</span>
+              <span className="text-sm text-text-secondary">Trend:</span>
               <span className={`text-sm font-medium ${getTrendColor(stats.trend)}`}>
                 {getTrendIcon(stats.trend)} {stats.trend}
               </span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Avg Heap:</span>
+              <span className="text-sm text-text-secondary">Avg Heap:</span>
               <span className="text-sm font-medium">{stats.formatted.averageHeapUsed}</span>
             </div>
             <div className="flex justify-between">
-              <span className="text-sm text-gray-600">Snapshots:</span>
+              <span className="text-sm text-text-secondary">Snapshots:</span>
               <span className="text-sm font-medium">{stats.snapshotCount}</span>
             </div>
           </div>
@@ -246,11 +246,11 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
       {/* Memory Usage Bar */}
       <div className="mt-6">
-        <div className="flex justify-between text-sm text-gray-600 mb-2">
+        <div className="flex justify-between text-sm text-text-secondary mb-2">
           <span>Heap Usage</span>
           <span>{heapUsagePercent}%</span>
         </div>
-        <div className="w-full bg-gray-200 rounded-full h-2">
+        <div className="w-full bg-background-tertiary-default rounded-full h-2">
           <div
             className={`h-2 rounded-full transition-all duration-300 ${
               parseFloat(heapUsagePercent) > 85
@@ -264,7 +264,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
         </div>
       </div>
 
-      <div className="mt-4 text-xs text-gray-500 text-center">
+      <div className="mt-4 text-xs text-text-tertiary text-center">
         Last updated: {new Date(stats.current.timestamp).toLocaleString()}
       </div>
     </div>

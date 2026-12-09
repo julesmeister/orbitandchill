@@ -55,10 +55,10 @@ export default function AstrocartographyMap({
         {/* Loading overlay for astrocartography calculations */}
         {isCalculating && (
           <div className="absolute inset-0 bg-white/50 flex items-center justify-center z-40">
-            <div className="bg-white rounded-lg p-4 shadow-lg">
+            <div className="bg-background-primary-default rounded-lg p-4 shadow-lg">
               <div className="flex items-center space-x-3">
                 <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                <span className="text-slate-700">Calculating planetary lines...</span>
+                <span className="text-text-secondary">Calculating planetary lines...</span>
               </div>
             </div>
           </div>

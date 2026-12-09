@@ -36,7 +36,7 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
   return (
     <div className="relative">
       <div
-        className={`border border-black bg-white transition-all duration-300 overflow-hidden ${
+        className={`border border-separator-border bg-background-primary-default transition-all duration-300 overflow-hidden ${
           hasInterpretation ? 'cursor-pointer hover:shadow-lg hover:scale-[1.02]' : 'hover:shadow-lg'
         }`}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
@@ -50,10 +50,10 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
             <div className="flex items-center gap-3">
               <span className="text-3xl">{event.emoji}</span>
               <div>
-                <h3 className="font-space-grotesk font-bold text-xl text-black">
+                <h3 className=" font-bold text-xl text-text-primary">
                   {event.name}
                 </h3>
-                <p className="font-open-sans text-sm text-black/60">
+                <p className=" text-sm text-text-tertiary">
                   {(event.type === 'planetInSign' || event.type === 'retrograde') && event.startDate 
                     ? event.startDate.toLocaleDateString('en-US', { 
                         weekday: 'long', 
@@ -74,29 +74,29 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
               </div>
             </div>
             <span 
-              className="px-3 py-1 text-xs font-open-sans font-semibold text-white rounded-full"
+              className="px-3 py-1 text-xs font-semibold text-text-white rounded-full"
               style={{ backgroundColor: RARITY_BADGES[event.rarity].color }}
             >
               {RARITY_BADGES[event.rarity].text}
             </span>
           </div>
           
-          <p className="font-open-sans text-black/80 mb-4">
+          <p className=" text-text-secondary mb-4">
             {event.description}
           </p>
           
           <div className="space-y-2">
-            <p className="font-open-sans text-sm text-black/60">
+            <p className=" text-sm text-text-tertiary">
               <strong>Impact:</strong> {event.impact}
             </p>
             
             {showCountdown && countdown && (
-              <div className="space-y-2 pt-2 border-t border-gray-200">
+              <div className="space-y-2 pt-2 border-t border-separator-border">
                 {/* Only show countdown for non-ongoing events */}
                 {event.type !== 'planetInSign' && (
                   <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Time until event:</span>
-                    <span className="font-space-grotesk font-bold text-lg text-black">
+                    <span className=" text-sm text-text-tertiary">Time until event:</span>
+                    <span className=" font-bold text-lg text-text-primary">
                       {countdown}
                     </span>
                   </div>
@@ -105,8 +105,8 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
                 {/* Show duration information */}
                 {event.startDate && event.endDate && (
                   <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Duration:</span>
-                    <span className="font-space-grotesk font-semibold text-sm text-black/80">
+                    <span className=" text-sm text-text-tertiary">Duration:</span>
+                    <span className=" font-semibold text-sm text-text-secondary">
                       {formatDurationBetweenDates(event.startDate, event.endDate)}
                       {event.duration?.isOngoing && ' (ongoing)'}
                     </span>
@@ -116,8 +116,8 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
                 {/* Show end date if available */}
                 {event.endDate && (
                   <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Ends:</span>
-                    <span className="font-open-sans text-sm text-black/80">
+                    <span className=" text-sm text-text-tertiary">Ends:</span>
+                    <span className=" text-sm text-text-secondary">
                       {(() => {
                         const currentYear = new Date().getFullYear();
                         const endYear = event.endDate.getFullYear();

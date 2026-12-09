@@ -52,7 +52,7 @@ export default function ValidationToast({
     <div className="fixed bottom-4 right-4 z-[100]">
       <div 
         className={`
-          px-6 py-5 bg-white border-2 border-black shadow-xl max-w-md w-full
+          px-6 py-5 bg-background-primary-default border-2 border-separator-border shadow-xl max-w-md w-full
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-x-0 opacity-100 scale-100' 
@@ -67,12 +67,12 @@ export default function ValidationToast({
             <div className="flex-shrink-0">
               <FontAwesomeIcon 
                 icon={faInfoCircle} 
-                className="w-5 h-5 text-black" 
+                className="w-5 h-5 text-text-primary" 
               />
             </div>
             
             {/* Title */}
-            <h3 className="text-lg font-bold text-black font-space-grotesk">
+            <h3 className="text-lg font-bold text-text-primary">
               {title}
             </h3>
           </div>
@@ -80,12 +80,12 @@ export default function ValidationToast({
           {/* Close button */}
           <button
             onClick={onClose}
-            className="flex-shrink-0 p-1 hover:bg-gray-100 transition-colors duration-200"
+            className="flex-shrink-0 p-1 hover:bg-background-secondary-hover transition-colors duration-200"
             title="Close"
           >
             <FontAwesomeIcon 
               icon={faTimes} 
-              className="w-4 h-4 text-black" 
+              className="w-4 h-4 text-text-primary" 
             />
           </button>
         </div>
@@ -95,7 +95,7 @@ export default function ValidationToast({
           {errors.map((error, index) => (
             <div key={index} className="flex items-start gap-2">
               <div className="w-1 h-1 bg-black rounded-full mt-2 flex-shrink-0"></div>
-              <p className="text-sm text-black font-open-sans leading-relaxed">
+              <p className="text-sm text-text-primary leading-relaxed">
                 {error}
               </p>
             </div>

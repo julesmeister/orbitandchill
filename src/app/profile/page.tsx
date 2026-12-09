@@ -20,7 +20,7 @@ export default function ProfileRedirectPage() {
 
   // Show loading while redirecting
   return (
-    <div className="bg-white">
+    <div className="bg-background-primary-default">
       <section className="px-[5%] py-16">
         <div className="max-w-7xl mx-auto text-center">
           <div className="flex items-center justify-center space-x-2 mb-4">
@@ -28,10 +28,10 @@ export default function ProfileRedirectPage() {
             <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
             <div className="w-3 h-3 bg-black animate-bounce"></div>
           </div>
-          <h1 className="font-space-grotesk text-4xl font-bold text-black mb-4">
+          <h1 className=" text-4xl font-bold text-text-primary mb-4">
             Redirecting...
           </h1>
-          <p className="font-open-sans text-xl text-black/80">Taking you to your profile.</p>
+          <p className=" text-xl text-text-secondary">Taking you to your profile.</p>
         </div>
       </section>
     </div>

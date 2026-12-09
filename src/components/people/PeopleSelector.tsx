@@ -212,20 +212,20 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
 
   if (isLoading && people.length === 0) {
     return (
-      <div className={`flex items-center justify-center p-4 bg-gray-100 rounded-lg ${className}`}>
+      <div className={`flex items-center justify-center p-4 bg-background-secondary-default rounded-lg ${className}`}>
         <div className="flex items-center space-x-1">
-          <div className="w-2 h-2 bg-blue-600 animate-bounce [animation-delay:-0.3s]"></div>
-          <div className="w-2 h-2 bg-blue-600 animate-bounce [animation-delay:-0.15s]"></div>
-          <div className="w-2 h-2 bg-blue-600 animate-bounce"></div>
+          <div className="w-2 h-2 bg-accent-600 animate-bounce [animation-delay:-0.3s]"></div>
+          <div className="w-2 h-2 bg-accent-600 animate-bounce [animation-delay:-0.15s]"></div>
+          <div className="w-2 h-2 bg-accent-600 animate-bounce"></div>
         </div>
-        <span className="ml-2 text-sm text-gray-600">Loading people...</span>
+        <span className="ml-2 text-sm text-text-secondary">Loading people...</span>
       </div>
     );
   }
 
   if (error) {
     return (
-      <div className={`p-4 bg-red-50 border border-red-200 rounded-lg ${className}`}>
+      <div className={`p-4 bg-background-tertiary-error border border-border-error-default rounded-lg ${className}`}>
         <div className="flex items-center text-red-700">
           <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
@@ -249,7 +249,7 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
       <button
         ref={buttonRef}
         onClick={handleToggleDropdown}
-        className="w-full flex items-center justify-between p-3 bg-white border border-gray-300 rounded-lg hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-colors"
+        className="w-full flex items-center justify-between p-3 bg-background-primary-default border border-border-button-default rounded-lg hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-border-focus-ring focus:border-transparent transition-colors"
       >
         <SelectedPersonDisplay
           selectedPerson={selectedPerson}
@@ -257,7 +257,7 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
           isOpen={isOpen}
         />
         <svg 
-          className={`w-5 h-5 text-gray-400 transition-transform ${isOpen ? 'rotate-180' : ''}`} 
+          className={`w-5 h-5 text-text-tertiary transition-transform ${isOpen ? 'rotate-180' : ''}`} 
           fill="none" 
           stroke="currentColor" 
           viewBox="0 0 24 24"
@@ -274,7 +274,7 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
         }`}
       >
         <div
-          className="bg-white border border-gray-200 rounded-lg shadow-lg max-h-[600px] flex flex-col overflow-hidden"
+          className="bg-background-primary-default border border-separator-border rounded-lg shadow-lg max-h-[600px] flex flex-col overflow-hidden"
           style={{
             zIndex: 3000,
             transform: 'translateZ(0)',

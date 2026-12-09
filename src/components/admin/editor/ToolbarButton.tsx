@@ -24,14 +24,14 @@ const ToolbarButton: React.FC<ToolbarButtonProps> = ({
     title={title}
     onMouseDown={(e) => e.preventDefault()} // Prevent losing focus
     className={`
-      p-2 transition-all duration-150 border border-black
+      p-2 transition-all duration-150 border border-separator-border
       ${isActive 
-        ? 'bg-black text-white shadow-inner' 
-        : 'text-black hover:bg-black hover:text-white active:bg-gray-800'
+        ? 'bg-black text-text-white shadow-inner' 
+        : 'text-text-primary hover:bg-black hover:text-text-white active:bg-gray-800'
       }
       ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:shadow-md active:scale-95'}
       flex items-center justify-center min-w-[32px] sm:min-w-[36px] h-8 sm:h-9 text-xs sm:text-sm
-      focus:outline-none focus:ring-2 focus:ring-black/20
+      focus:outline-none focus:ring-2 focus:ring-border-focus-ring
     `}
   >
     {children}

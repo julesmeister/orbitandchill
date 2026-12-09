@@ -53,10 +53,10 @@ export default function ModelSelector({
   return (
     <div>
       <div className="flex items-center justify-between mb-2">
-        <label className="block text-sm font-space-grotesk font-semibold">Model</label>
+        <label className="block text-sm font-semibold">Model</label>
         <button
           onClick={onShowCustomModel}
-          className="text-xs text-blue-600 hover:text-blue-800 font-semibold"
+          className="text-xs text-accent-600 hover:text-accent-800 font-semibold"
         >
           + Add Custom Model
         </button>

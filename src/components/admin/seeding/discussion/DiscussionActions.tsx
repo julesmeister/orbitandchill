@@ -43,16 +43,16 @@ export default function DiscussionActions({
   };
 
   return (
-    <div className="bg-white border border-black p-6">
+    <div className="bg-background-primary-default border border-separator-border p-6">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="font-space-grotesk font-semibold text-black">
+        <h3 className=" font-semibold text-text-primary">
           Actions for: {selectedDiscussion.title}
         </h3>
         <div className="flex gap-2">
           <button
             onClick={handleRandomizeTimes}
             disabled={randomizingTimes}
-            className="px-4 py-2 bg-orange-600 text-white font-medium hover:bg-orange-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 bg-orange-600 text-text-white font-medium hover:bg-orange-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {randomizingTimes ? (
               <>
@@ -71,7 +71,7 @@ export default function DiscussionActions({
           <button
             onClick={handleFixAvatars}
             disabled={fixingAvatars}
-            className="px-4 py-2 bg-purple-600 text-white font-medium hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 bg-purple-600 text-text-white font-medium hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
           >
             {fixingAvatars ? (
               <>
@@ -92,21 +92,21 @@ export default function DiscussionActions({
       
       <div className="grid grid-cols-1 gap-6">
         {/* Custom Comment Section - Full Width */}
-        <div className="border border-gray-200 p-4">
-          <h4 className="font-space-grotesk font-medium text-black mb-3">Add Custom Comment</h4>
+        <div className="border border-separator-border p-4">
+          <h4 className=" font-medium text-text-primary mb-3">Add Custom Comment</h4>
           <div className="space-y-3">
             <textarea
               value={commentText}
               onChange={(e) => setCommentText(e.target.value)}
               placeholder="Enter your custom comment here..."
-              className="w-full px-3 py-2 border border-gray-300 focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"
+              className="w-full px-3 py-2 border border-border-button-default focus:outline-none focus:ring-2 focus:ring-green-500 resize-none"
               rows={4}
             />
             <div className="flex gap-2">
               <button
                 onClick={handleAddCustomComment}
                 disabled={isGenerating || !commentText.trim()}
-                className="px-4 py-2 bg-green-600 text-white font-medium hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-4 py-2 bg-green-600 text-text-white font-medium hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isGenerating ? (
                   <>
@@ -125,7 +125,7 @@ export default function DiscussionActions({
               <button
                 onClick={() => setCommentText('')}
                 disabled={isGenerating || !commentText.trim()}
-                className="px-4 py-2 bg-gray-300 text-gray-700 font-medium hover:bg-gray-400 disabled:opacity-50"
+                className="px-4 py-2 bg-gray-300 text-text-secondary font-medium hover:bg-gray-400 disabled:opacity-50"
               >
                 Clear
               </button>

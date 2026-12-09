@@ -146,7 +146,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                       </span>
                     </div>
                     {planet.retrograde && (
-                      <div className="text-red-600 font-medium">Retrograde</div>
+                      <div className="text-text-error-primary font-medium">Retrograde</div>
                     )}
                   </div>
                 </div>
@@ -624,7 +624,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                           {houseData.sign}
                         </span>
                       </div>
-                      <div className="text-gray-600">
+                      <div className="text-text-secondary">
                         {houseMeanings[houseNumber - 1]}
                       </div>
                     </div>
@@ -681,7 +681,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                 content: (
                   <div>
                     <div className="font-bold text-base mb-1">{signName}</div>
-                    <div className="text-sm text-gray-600">
+                    <div className="text-sm text-text-secondary">
                       {signInfo[signName as keyof typeof signInfo]}
                     </div>
                   </div>
@@ -825,7 +825,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
             })()}
           >
             {/* Callout Box */}
-            <div className="relative bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-lg min-w-[180px] max-w-[280px]">
+            <div className="relative bg-white/95 backdrop-blur-sm border border-separator-border shadow-lg rounded-lg min-w-[180px] max-w-[280px]">
               {/* Content Section */}
               <div className="px-4 py-3">
                 <div className="flex items-center gap-2 mb-1">
@@ -833,11 +833,11 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                     className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: tooltip.color }}
                   />
-                  <div className="text-gray-500 text-xs font-medium uppercase tracking-wide">
+                  <div className="text-text-tertiary text-xs font-medium uppercase tracking-wide">
                     {tooltip.title}
                   </div>
                 </div>
-                <div className="text-gray-900">{tooltip.content}</div>
+                <div className="text-text-primary">{tooltip.content}</div>
               </div>
             </div>
           </div>

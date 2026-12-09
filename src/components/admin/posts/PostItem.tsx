@@ -53,7 +53,7 @@ export default function PostItem({
   onTogglePin
 }: PostItemProps) {
   return (
-    <div className="p-3 md:p-4 hover:bg-gray-50 transition-colors">
+    <div className="p-3 md:p-4 hover:bg-background-secondary-hover transition-colors">
       <div className="flex flex-col xl:flex-row xl:justify-between xl:items-start gap-3 xl:gap-4">
         <div className="flex items-start space-x-3 md:space-x-4 flex-1">
           {/* Checkbox for individual post selection */}
@@ -62,13 +62,13 @@ export default function PostItem({
               type="checkbox"
               checked={isSelected}
               onChange={() => onSelect(thread.id)}
-              className="w-4 h-4 text-black bg-white border-2 border-black rounded focus:ring-black focus:ring-2"
+              className="w-4 h-4 text-text-primary bg-background-primary-default border-2 border-separator-border rounded focus:ring-black focus:ring-2"
             />
           </label>
           
           <div className="flex-1 min-w-0">
             <div className="flex flex-col lg:flex-row lg:items-center lg:space-x-4 mb-2 gap-2 lg:gap-0">
-              <h4 className="text-lg md:text-xl lg:text-lg font-medium text-black font-space-grotesk lg:truncate lg:flex-1 lg:min-w-0">{thread.title}</h4>
+              <h4 className="text-lg md:text-xl lg:text-lg font-medium text-text-primary lg:truncate lg:flex-1 lg:min-w-0">{thread.title}</h4>
               <div className="flex items-center flex-wrap gap-2 lg:flex-shrink-0">
                 {thread.isPinned && (
                   <StatusBadge type="featured">⭐ Featured</StatusBadge>
@@ -82,19 +82,19 @@ export default function PostItem({
               </div>
             </div>
 
-            <p className="text-gray-700 text-sm mb-3 line-clamp-2 font-open-sans">
+            <p className="text-text-secondary text-sm mb-3 line-clamp-2">
               {stripHtmlTags(thread.excerpt || thread.content || 'No description available').substring(0, 150)}
               {(thread.excerpt || thread.content) && stripHtmlTags(thread.excerpt || thread.content).length > 150 ? '...' : ''}
             </p>
 
-            <div className="flex flex-wrap items-center gap-2 text-xs text-gray-600 font-open-sans">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-text-secondary">
               <span>by {thread.authorName || 'Unknown Author'}</span>
               <MetaSeparator />
               <span>{thread.category}</span>
               <MetaSeparator />
               <span 
                 title={formatDetailedDateTime(thread.createdAt)}
-                className="cursor-help hover:text-gray-800 transition-colors"
+                className="cursor-help hover:text-text-primary transition-colors"
               >
                 {formatRelativeTime(thread.createdAt)}
               </span>
@@ -103,7 +103,7 @@ export default function PostItem({
                   <MetaSeparator />
                   <span 
                     title={`Updated: ${formatDetailedDateTime(thread.updatedAt)}`}
-                    className="cursor-help hover:text-gray-800 transition-colors text-orange-600"
+                    className="cursor-help hover:text-text-primary transition-colors text-orange-600"
                   >
                     edited {formatRelativeTime(thread.updatedAt)}
                   </span>
@@ -118,12 +118,12 @@ export default function PostItem({
                   <MetaSeparator />
                   <div className="flex items-center gap-1">
                     {thread.tags.slice(0, 3).map((tag: string, idx: number) => (
-                      <span key={idx} className="bg-gray-100 text-gray-700 px-2 py-0.5 text-xs border border-gray-300">
+                      <span key={idx} className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default">
                         {tag}
                       </span>
                     ))}
                     {thread.tags.length > 3 && (
-                      <span className="bg-gray-100 text-gray-700 px-2 py-0.5 text-xs border border-gray-300">
+                      <span className="bg-background-secondary-default text-text-secondary px-2 py-0.5 text-xs border border-border-button-default">
                         +{thread.tags.length - 3}
                       </span>
                     )}
@@ -135,7 +135,7 @@ export default function PostItem({
         </div>
 
         {/* Action Buttons */}
-        <div className="flex gap-0 xl:ml-4 border border-black overflow-hidden self-start xl:self-auto">
+        <div className="flex gap-0 xl:ml-4 border border-separator-border overflow-hidden self-start xl:self-auto">
           <ActionButton
             href={`/discussions/${thread.slug || thread.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '')}`}
             title={`View ${thread.isBlogPost ? 'blog post' : 'discussion'}`}

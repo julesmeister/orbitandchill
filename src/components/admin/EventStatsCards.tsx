@@ -17,43 +17,43 @@ interface EventStatsCardsProps {
 export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
   return (
     <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-sm text-black/60 mb-1">Total Events</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">
+            <p className=" text-sm text-text-tertiary mb-1">Total Events</p>
+            <p className=" text-2xl font-bold text-text-primary">
               {analytics?.totalEvents || 0}
             </p>
           </div>
-          <div className="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center">
-            <svg className="w-6 h-6 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <div className="w-12 h-12 bg-accent-100 rounded-lg flex items-center justify-center">
+            <svg className="w-6 h-6 text-accent-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
           </div>
         </div>
       </div>
 
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-sm text-black/60 mb-1">This Month</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">
+            <p className=" text-sm text-text-tertiary mb-1">This Month</p>
+            <p className=" text-2xl font-bold text-text-primary">
               {analytics?.eventsThisMonth || 0}
             </p>
           </div>
           <div className="w-12 h-12 bg-green-100 rounded-lg flex items-center justify-center">
-            <svg className="w-6 h-6 text-green-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <svg className="w-6 h-6 text-state-success-text" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7h8m0 0v8m0-8l-8 8-4-4-6 6" />
             </svg>
           </div>
         </div>
       </div>
 
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-sm text-black/60 mb-1">Active Users</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">
+            <p className=" text-sm text-text-tertiary mb-1">Active Users</p>
+            <p className=" text-2xl font-bold text-text-primary">
               {analytics?.usageStats.activeUsers || 0}
             </p>
           </div>
@@ -65,11 +65,11 @@ export default function EventStatsCards({ analytics }: EventStatsCardsProps) {
         </div>
       </div>
 
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-sm text-black/60 mb-1">Average Score</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">
+            <p className=" text-sm text-text-tertiary mb-1">Average Score</p>
+            <p className=" text-2xl font-bold text-text-primary">
               {analytics?.engagementStats.averageScore || 0}/10
             </p>
           </div>

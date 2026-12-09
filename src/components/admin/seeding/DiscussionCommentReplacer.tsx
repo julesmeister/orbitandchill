@@ -94,17 +94,17 @@ export default function DiscussionCommentReplacer({
     <div className="bg-purple-50 border border-purple-200 mb-8 p-6">
       <div className="flex items-center justify-between mb-4">
         <div>
-          <h3 className="font-space-grotesk font-semibold text-purple-800 mb-2">
+          <h3 className=" font-semibold text-purple-800 mb-2">
             Replace Discussion Comments
           </h3>
-          <p className="text-purple-700 font-open-sans">
+          <p className="text-purple-700">
             Replace all comments in an existing discussion with the AI-generated comments from your preview.
           </p>
         </div>
         <button
           onClick={() => setShowSelector(!showSelector)}
           disabled={previewContent.length === 0 || !previewContent[0]?.replies?.length}
-          className="px-6 py-3 bg-purple-600 text-white font-space-grotesk font-semibold hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+          className="px-6 py-3 bg-purple-600 text-text-white font-semibold hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
         >
           {showSelector ? 'Cancel' : 'Replace Comments'}
         </button>
@@ -113,13 +113,13 @@ export default function DiscussionCommentReplacer({
       {showSelector && (
         <div className="mt-4 space-y-4">
           <div>
-            <label className="block text-sm font-medium text-purple-800 mb-2 font-space-grotesk">
+            <label className="block text-sm font-medium text-purple-800 mb-2">
               Select Discussion to Update
             </label>
             <select
               value={selectedDiscussionId}
               onChange={(e) => setSelectedDiscussionId(e.target.value)}
-              className="w-full px-3 py-2 border border-purple-300 bg-white text-black font-open-sans focus:outline-none focus:ring-2 focus:ring-purple-500"
+              className="w-full px-3 py-2 border border-purple-300 bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500"
               disabled={isReplacing}
             >
               <option value="">-- Select a discussion --</option>
@@ -132,14 +132,14 @@ export default function DiscussionCommentReplacer({
           </div>
 
           {selectedDiscussionId && (
-            <div className="bg-white border border-purple-300 p-4 rounded">
+            <div className="bg-background-primary-default border border-purple-300 p-4 rounded">
               <h4 className="font-semibold text-purple-800 mb-2">Preview</h4>
-              <p className="text-sm text-gray-700 mb-2">
+              <p className="text-sm text-text-secondary mb-2">
                 This will replace all existing comments in the selected discussion with{' '}
                 <strong>{previewContent[0]?.replies?.length || 0}</strong> new AI-generated comments.
               </p>
               {forumDiscussions.find(d => d.id === selectedDiscussionId) && (
-                <div className="text-sm text-gray-600">
+                <div className="text-sm text-text-secondary">
                   <p><strong>Current discussion:</strong> {forumDiscussions.find(d => d.id === selectedDiscussionId)?.title}</p>
                   <p><strong>Current comment count:</strong> {forumDiscussions.find(d => d.id === selectedDiscussionId)?.replies}</p>
                   <p><strong>New comment count:</strong> {previewContent[0]?.replies?.length || 0}</p>
@@ -154,7 +154,7 @@ export default function DiscussionCommentReplacer({
                 setShowSelector(false);
                 setSelectedDiscussionId('');
               }}
-              className="px-4 py-2 bg-gray-300 text-black font-space-grotesk font-medium hover:bg-gray-400 transition-colors"
+              className="px-4 py-2 bg-gray-300 text-text-primary font-medium hover:bg-gray-400 transition-colors"
               disabled={isReplacing}
             >
               Cancel
@@ -162,7 +162,7 @@ export default function DiscussionCommentReplacer({
             <button
               onClick={handleReplaceComments}
               disabled={!selectedDiscussionId || isReplacing}
-              className="px-4 py-2 bg-purple-600 text-white font-space-grotesk font-medium hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              className="px-4 py-2 bg-purple-600 text-text-white font-medium hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
             >
               {isReplacing ? 'Replacing...' : 'Confirm Replace'}
             </button>

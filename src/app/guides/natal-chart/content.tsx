@@ -58,38 +58,38 @@ export const renderNatalChartContent = (currentSection: number) => {
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💭</div>
-                  <span className="text-black font-medium">Core personality traits and motivations</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💭</div>
+                  <span className="text-text-primary font-medium">Core personality traits and motivations</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💝</div>
-                  <span className="text-black font-medium">Emotional patterns and needs</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💝</div>
+                  <span className="text-text-primary font-medium">Emotional patterns and needs</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">🗣️</div>
-                  <span className="text-black font-medium">How you communicate and think</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🗣️</div>
+                  <span className="text-text-primary font-medium">How you communicate and think</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">⚡</div>
-                  <span className="text-black font-medium">What drives you and gives you energy</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">⚡</div>
+                  <span className="text-text-primary font-medium">What drives you and gives you energy</span>
                 </div>
               </div>
               <div className="space-y-3">
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">✨</div>
-                  <span className="text-black font-medium">Natural talents and potential challenges</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">✨</div>
+                  <span className="text-text-primary font-medium">Natural talents and potential challenges</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">💕</div>
-                  <span className="text-black font-medium">Relationship patterns and compatibility</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">💕</div>
+                  <span className="text-text-primary font-medium">Relationship patterns and compatibility</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">🎯</div>
-                  <span className="text-black font-medium">Career inclinations and life direction</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🎯</div>
+                  <span className="text-text-primary font-medium">Career inclinations and life direction</span>
                 </div>
                 <div className="flex items-center space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs">🔮</div>
-                  <span className="text-black font-medium">Understanding your highest potential</span>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs">🔮</div>
+                  <span className="text-text-primary font-medium">Understanding your highest potential</span>
                 </div>
               </div>
             </div>
@@ -100,7 +100,7 @@ export const renderNatalChartContent = (currentSection: number) => {
     case 1: // The Big Three
       return (
         <div className="space-y-8">
-          <div className="grid md:grid-cols-3 gap-0 border border-black">
+          <div className="grid md:grid-cols-3 gap-0 border border-separator-border">
             <SectionCard
               icon="☉"
               title="Your Sun Sign"
@@ -113,7 +113,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 "How do I shine and create?"
               ]}
               backgroundColor="#f2e356"
-              className="border-r border-black"
+              className="border-r border-separator-border"
             />
             
             <SectionCard
@@ -128,7 +128,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 "What do I need for emotional fulfillment?"
               ]}
               backgroundColor="#4ade80"
-              className="border-r border-black"
+              className="border-r border-separator-border"
             />
             
             <SectionCard
@@ -152,30 +152,30 @@ export const renderNatalChartContent = (currentSection: number) => {
             description="Understanding the interplay between your core personality layers"
             exampleText="I am essentially practical and perfectionistic (Virgo Sun), but emotionally I need security and nurturing (Cancer Moon), and I present myself as confident and dramatic (Leo Rising). This creates an interesting contrast between my organized nature, emotional sensitivity, and bold exterior."
           >
-            <div className="grid md:grid-cols-3 gap-0 border border-black mb-6">
-              <div className="border-r border-black p-6 text-center" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="grid md:grid-cols-3 gap-0 border border-separator-border mb-6">
+              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: '#ff91e9' }}>
                 <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white text-2xl">🚪</span>
+                  <span className="text-text-white text-2xl">🚪</span>
                 </div>
-                <div className="font-space-grotesk font-bold text-black mb-2">Rising Sign</div>
-                <div className="text-black text-sm font-medium mb-2">The Front Door</div>
-                <div className="text-black text-xs leading-relaxed">What people see first when they meet you.</div>
+                <div className=" font-bold text-text-primary mb-2">Rising Sign</div>
+                <div className="text-text-primary text-sm font-medium mb-2">The Front Door</div>
+                <div className="text-text-primary text-xs leading-relaxed">What people see first when they meet you.</div>
               </div>
-              <div className="border-r border-black p-6 text-center" style={{ backgroundColor: '#f2e356' }}>
+              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: '#f2e356' }}>
                 <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white text-2xl">🏠</span>
+                  <span className="text-text-white text-2xl">🏠</span>
                 </div>
-                <div className="font-space-grotesk font-bold text-black mb-2">Sun Sign</div>
-                <div className="text-black text-sm font-medium mb-2">The Living Room</div>
-                <div className="text-black text-xs leading-relaxed">Where you spend your conscious energy.</div>
+                <div className=" font-bold text-text-primary mb-2">Sun Sign</div>
+                <div className="text-text-primary text-sm font-medium mb-2">The Living Room</div>
+                <div className="text-text-primary text-xs leading-relaxed">Where you spend your conscious energy.</div>
               </div>
               <div className="p-6 text-center" style={{ backgroundColor: '#4ade80' }}>
                 <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
-                  <span className="text-white text-2xl">🛏️</span>
+                  <span className="text-text-white text-2xl">🛏️</span>
                 </div>
-                <div className="font-space-grotesk font-bold text-black mb-2">Moon Sign</div>
-                <div className="text-black text-sm font-medium mb-2">The Bedroom</div>
-                <div className="text-black text-xs leading-relaxed">Your private emotional self.</div>
+                <div className=" font-bold text-text-primary mb-2">Moon Sign</div>
+                <div className="text-text-primary text-sm font-medium mb-2">The Bedroom</div>
+                <div className="text-text-primary text-xs leading-relaxed">Your private emotional self.</div>
               </div>
             </div>
           </IntegrationCard>
@@ -212,35 +212,35 @@ export const renderNatalChartContent = (currentSection: number) => {
     case 2: // Understanding Your Chart Wheel
       return (
         <div className="space-y-8">
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
-            <div className="p-6 border-r border-black" style={{ backgroundColor: '#f2e356' }}>
-              <h4 className="font-space-grotesk text-lg font-bold text-black mb-4 flex items-center">
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+              <h4 className=" text-lg font-bold text-text-primary mb-4 flex items-center">
                 <span className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-                  <span className="text-white text-sm">🧭</span>
+                  <span className="text-text-white text-sm">🧭</span>
                 </span>
                 The Four Angles
               </h4>
               
               <div className="space-y-4">
-                <div className="p-3 bg-white border border-black">
-                  <div className="font-bold text-black text-sm mb-1">Left (around 1st house):</div>
-                  <div className="text-black text-sm font-medium">Your Ascendant (ASC)</div>
-                  <div className="text-black text-xs mt-1 opacity-80">How you appear, your rising sign, first impressions</div>
+                <div className="p-3 bg-background-primary-default border border-separator-border">
+                  <div className="font-bold text-text-primary text-sm mb-1">Left (around 1st house):</div>
+                  <div className="text-text-primary text-sm font-medium">Your Ascendant (ASC)</div>
+                  <div className="text-text-primary text-xs mt-1 opacity-80">How you appear, your rising sign, first impressions</div>
                 </div>
-                <div className="p-3 bg-white border border-black">
-                  <div className="font-bold text-black text-sm mb-1">Top (around 10th house):</div>
-                  <div className="text-black text-sm font-medium">Your Midheaven (MC)</div>
-                  <div className="text-black text-xs mt-1 opacity-80">Career, reputation, public image, life direction</div>
+                <div className="p-3 bg-background-primary-default border border-separator-border">
+                  <div className="font-bold text-text-primary text-sm mb-1">Top (around 10th house):</div>
+                  <div className="text-text-primary text-sm font-medium">Your Midheaven (MC)</div>
+                  <div className="text-text-primary text-xs mt-1 opacity-80">Career, reputation, public image, life direction</div>
                 </div>
-                <div className="p-3 bg-white border border-black">
-                  <div className="font-bold text-black text-sm mb-1">Right (around 7th house):</div>
-                  <div className="text-black text-sm font-medium">Your Descendant (DSC)</div>
-                  <div className="text-black text-xs mt-1 opacity-80">Relationships, partnerships, what you attract</div>
+                <div className="p-3 bg-background-primary-default border border-separator-border">
+                  <div className="font-bold text-text-primary text-sm mb-1">Right (around 7th house):</div>
+                  <div className="text-text-primary text-sm font-medium">Your Descendant (DSC)</div>
+                  <div className="text-text-primary text-xs mt-1 opacity-80">Relationships, partnerships, what you attract</div>
                 </div>
-                <div className="p-3 bg-white border border-black">
-                  <div className="font-bold text-black text-sm mb-1">Bottom (around 4th house):</div>
-                  <div className="text-black text-sm font-medium">Your IC (Imum Coeli)</div>
-                  <div className="text-black text-xs mt-1 opacity-80">Roots, family, private self, inner foundation</div>
+                <div className="p-3 bg-background-primary-default border border-separator-border">
+                  <div className="font-bold text-text-primary text-sm mb-1">Bottom (around 4th house):</div>
+                  <div className="text-text-primary text-sm font-medium">Your IC (Imum Coeli)</div>
+                  <div className="text-text-primary text-xs mt-1 opacity-80">Roots, family, private self, inner foundation</div>
                 </div>
               </div>
             </div>
@@ -284,7 +284,7 @@ export const renderNatalChartContent = (currentSection: number) => {
 
           <div className="grid md:grid-cols-2 gap-6">
             <div className="space-y-4">
-              <h4 className="font-space-grotesk font-bold text-black text-lg">Personal Houses (1-6)</h4>
+              <h4 className=" font-bold text-text-primary text-lg">Personal Houses (1-6)</h4>
               <div className="space-y-3">
                 {[
                   { number: "1st", name: "Identity", keywords: "Self, appearance, first impressions" },
@@ -294,14 +294,14 @@ export const renderNatalChartContent = (currentSection: number) => {
                   { number: "5th", name: "Creativity", keywords: "Romance, children, self-expression" },
                   { number: "6th", name: "Daily Life", keywords: "Work, health, routines" }
                 ].map((house, index) => (
-                  <div key={index} className="p-3 bg-white border border-black">
+                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs font-bold">
+                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
                       </div>
                       <div>
-                        <div className="font-space-grotesk font-bold text-black text-sm">{house.name}</div>
-                        <div className="text-black text-xs opacity-80">{house.keywords}</div>
+                        <div className=" font-bold text-text-primary text-sm">{house.name}</div>
+                        <div className="text-text-primary text-xs opacity-80">{house.keywords}</div>
                       </div>
                     </div>
                   </div>
@@ -310,7 +310,7 @@ export const renderNatalChartContent = (currentSection: number) => {
             </div>
 
             <div className="space-y-4">
-              <h4 className="font-space-grotesk font-bold text-black text-lg">Interpersonal Houses (7-12)</h4>
+              <h4 className=" font-bold text-text-primary text-lg">Interpersonal Houses (7-12)</h4>
               <div className="space-y-3">
                 {[
                   { number: "7th", name: "Partnerships", keywords: "Marriage, business partners, open enemies" },
@@ -320,14 +320,14 @@ export const renderNatalChartContent = (currentSection: number) => {
                   { number: "11th", name: "Community", keywords: "Friends, groups, hopes and dreams" },
                   { number: "12th", name: "Spirituality", keywords: "Subconscious, hidden things, sacrifice" }
                 ].map((house, index) => (
-                  <div key={index} className="p-3 bg-white border border-black">
+                  <div key={index} className="p-3 bg-background-primary-default border border-separator-border">
                     <div className="flex items-center space-x-3">
-                      <div className="w-8 h-8 bg-black text-white flex items-center justify-center text-xs font-bold">
+                      <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center text-xs font-bold">
                         {house.number}
                       </div>
                       <div>
-                        <div className="font-space-grotesk font-bold text-black text-sm">{house.name}</div>
-                        <div className="text-black text-xs opacity-80">{house.keywords}</div>
+                        <div className=" font-bold text-text-primary text-sm">{house.name}</div>
+                        <div className="text-text-primary text-xs opacity-80">{house.keywords}</div>
                       </div>
                     </div>
                   </div>
@@ -368,10 +368,10 @@ export const renderNatalChartContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Sample Mini-Reading</h3>
-            <div className="bg-white border border-black p-6">
-              <div className="text-black text-sm leading-relaxed italic">
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-4">Sample Mini-Reading</h3>
+            <div className="bg-background-primary-default border border-separator-border p-6">
+              <div className="text-text-primary text-sm leading-relaxed italic">
                 "I have a Gemini Sun in the 10th house, Cancer Moon in the 11th house, and Virgo Rising. I have 4 planets in air signs and 3 in earth signs, with most planets in the upper half of my chart.
                 <br/><br/>
                 <strong>This suggests:</strong> I'm intellectual and communicative (Gemini Sun, air emphasis) with career focus (10th house Sun). I need emotional security through friendships and groups (Cancer Moon in 11th). I appear organized and helpful (Virgo Rising). The upper chart emphasis means I'm focused on public life and achievement rather than personal/private matters."

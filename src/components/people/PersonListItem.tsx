@@ -49,7 +49,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
     <div
       key={person.id}
       className={`flex items-center space-x-3 p-3 border-b border-gray-100 last:border-b-0 transition-colors ${
-        isSelected ? 'bg-blue-50 border-blue-200' : 'hover:bg-gray-50'
+        isSelected ? 'bg-accent-50 border-accent-200' : 'hover:bg-background-secondary-hover'
       }`}
     >
       <div
@@ -64,8 +64,8 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
       >
         <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
           isSelected 
-            ? 'bg-blue-100 text-blue-600' 
-            : 'bg-gradient-to-br from-blue-100 to-blue-200 text-blue-600'
+            ? 'bg-accent-100 text-accent-600' 
+            : 'bg-gradient-to-br from-blue-100 to-blue-200 text-accent-600'
         }`}>
           {renderRelationshipIcon(person.relationship)}
         </div>
@@ -83,7 +83,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
                 onFocus={(e) => {
                   e.stopPropagation();
                 }}
-                className="flex-1 text-sm border border-gray-300 rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-blue-500"
+                className="flex-1 text-sm border border-border-button-default rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-border-focus-ring"
                 onKeyDown={(e) => {
                   e.stopPropagation();
                   if (e.key === 'Enter') onSaveEdit(person.id);
@@ -97,7 +97,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
                   e.preventDefault();
                   onSaveEdit(person.id);
                 }}
-                className="text-green-600 hover:text-green-700 p-1"
+                className="text-state-success-text hover:text-state-success-text p-1"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
@@ -109,7 +109,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
                   e.preventDefault();
                   onCancelEdit();
                 }}
-                className="text-red-600 hover:text-red-700 p-1"
+                className="text-text-error-primary hover:text-red-700 p-1"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -118,11 +118,11 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
             </div>
           ) : (
             <>
-              <div className="font-medium text-gray-900 truncate">{person.name}</div>
-              <div className="text-sm text-gray-500 flex items-center">
+              <div className="font-medium text-text-primary truncate">{person.name}</div>
+              <div className="text-sm text-text-tertiary flex items-center">
                 {getRelationshipDisplay(person.relationship)}
                 {person.isDefault && (
-                  <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-green-800">
+                  <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-green-100 text-state-success-text">
                     Default
                   </span>
                 )}
@@ -131,7 +131,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
           )}
         </div>
         {isSelected && !isEditing && (
-          <svg className="w-5 h-5 text-blue-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-accent-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
           </svg>
         )}

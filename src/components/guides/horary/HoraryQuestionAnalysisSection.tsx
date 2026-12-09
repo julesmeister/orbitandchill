@@ -5,51 +5,51 @@ export default function HoraryQuestionAnalysisSection() {
   return (
     <div className="space-y-8">
       {/* Introduction */}
-      <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
-            <span className="text-white text-3xl">🔍</span>
+            <span className="text-text-white text-3xl">🔍</span>
           </div>
           <div>
-            <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">Question Analysis Foundation</h3>
+            <h3 className=" text-2xl font-bold text-text-primary mb-1">Question Analysis Foundation</h3>
             <div className="w-24 h-1 bg-black"></div>
           </div>
         </div>
-        <p className="text-black font-open-sans text-lg leading-relaxed">
+        <p className="text-text-primary text-lg leading-relaxed">
           The foundation of successful horary astrology lies in properly analyzing the question and identifying the correct significators. This step determines the entire interpretation that follows.
         </p>
       </div>
 
       {/* Question Categories */}
-      <div className="border border-black mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#f2e356' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
-              <span className="text-white text-xl">📋</span>
+              <span className="text-text-white text-xl">📋</span>
             </div>
             <div>
-              <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">Question Categories & Significators</h3>
+              <h3 className=" text-2xl font-bold text-text-primary mb-1">Question Categories & Significators</h3>
               <div className="w-24 h-1 bg-black"></div>
             </div>
           </div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-black">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           {/* Career Questions */}
-          <div className="border-r border-black border-b border-black p-8">
+          <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
-                <span className="text-white text-lg">💼</span>
+                <span className="text-text-white text-lg">💼</span>
               </div>
               <div>
-                <h4 className="font-space-grotesk font-bold text-black text-lg">Career & Work</h4>
-                <span className="text-black text-xs font-medium">Professional matters</span>
+                <h4 className=" font-bold text-text-primary text-lg">Career & Work</h4>
+                <span className="text-text-primary text-xs font-medium">Professional matters</span>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-white border border-black p-3">
-                <div className="text-black font-medium text-sm mb-1">"Will I get the promotion?"</div>
-                <div className="text-black text-xs space-y-1">
+              <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="text-text-primary font-medium text-sm mb-1">"Will I get the promotion?"</div>
+                <div className="text-text-primary text-xs space-y-1">
                   <div><span className="font-bold">Querent:</span> 1st house ruler</div>
                   <div><span className="font-bold">Promotion:</span> 10th house ruler</div>
                   <div><span className="font-bold">Process:</span> Applying aspects between 1st and 10th</div>
@@ -59,20 +59,20 @@ export default function HoraryQuestionAnalysisSection() {
           </div>
 
           {/* Relationship Questions */}
-          <div className="border-b border-black p-8">
+          <div className="border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
-                <span className="text-white text-lg">💕</span>
+                <span className="text-text-white text-lg">💕</span>
               </div>
               <div>
-                <h4 className="font-space-grotesk font-bold text-black text-lg">Relationships</h4>
-                <span className="text-black text-xs font-medium">Love & partnerships</span>
+                <h4 className=" font-bold text-text-primary text-lg">Relationships</h4>
+                <span className="text-text-primary text-xs font-medium">Love & partnerships</span>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-white border border-black p-3">
-                <div className="text-black font-medium text-sm mb-1">"Will my relationship work out?"</div>
-                <div className="text-black text-xs space-y-1">
+              <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="text-text-primary font-medium text-sm mb-1">"Will my relationship work out?"</div>
+                <div className="text-text-primary text-xs space-y-1">
                   <div><span className="font-bold">Querent:</span> 1st house ruler + Moon</div>
                   <div><span className="font-bold">Partner:</span> 7th house ruler</div>
                   <div><span className="font-bold">Outcome:</span> Aspects + Venus condition</div>
@@ -82,20 +82,20 @@ export default function HoraryQuestionAnalysisSection() {
           </div>
 
           {/* Lost Objects */}
-          <div className="border-r border-black p-8">
+          <div className="border-r border-separator-border p-8">
             <div className="flex items-center mb-4">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
-                <span className="text-white text-lg">🔑</span>
+                <span className="text-text-white text-lg">🔑</span>
               </div>
               <div>
-                <h4 className="font-space-grotesk font-bold text-black text-lg">Lost Objects</h4>
-                <span className="text-black text-xs font-medium">Finding possessions</span>
+                <h4 className=" font-bold text-text-primary text-lg">Lost Objects</h4>
+                <span className="text-text-primary text-xs font-medium">Finding possessions</span>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-white border border-black p-3">
-                <div className="text-black font-medium text-sm mb-1">"Where are my car keys?"</div>
-                <div className="text-black text-xs space-y-1">
+              <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="text-text-primary font-medium text-sm mb-1">"Where are my car keys?"</div>
+                <div className="text-text-primary text-xs space-y-1">
                   <div><span className="font-bold">Querent:</span> 1st house ruler</div>
                   <div><span className="font-bold">Keys:</span> 2nd house ruler</div>
                   <div><span className="font-bold">Location:</span> House placement of 2nd ruler</div>
@@ -108,17 +108,17 @@ export default function HoraryQuestionAnalysisSection() {
           <div className="p-8">
             <div className="flex items-center mb-4">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
-                <span className="text-white text-lg">🏥</span>
+                <span className="text-text-white text-lg">🏥</span>
               </div>
               <div>
-                <h4 className="font-space-grotesk font-bold text-black text-lg">Health</h4>
-                <span className="text-black text-xs font-medium">Medical concerns</span>
+                <h4 className=" font-bold text-text-primary text-lg">Health</h4>
+                <span className="text-text-primary text-xs font-medium">Medical concerns</span>
               </div>
             </div>
             <div className="space-y-3">
-              <div className="bg-white border border-black p-3">
-                <div className="text-black font-medium text-sm mb-1">"Will my surgery be successful?"</div>
-                <div className="text-black text-xs space-y-1">
+              <div className="bg-background-primary-default border border-separator-border p-3">
+                <div className="text-text-primary font-medium text-sm mb-1">"Will my surgery be successful?"</div>
+                <div className="text-text-primary text-xs space-y-1">
                   <div><span className="font-bold">Querent:</span> 1st house ruler + Moon</div>
                   <div><span className="font-bold">Surgery:</span> 6th house ruler</div>
                   <div><span className="font-bold">Doctor:</span> 7th house ruler</div>
@@ -130,27 +130,27 @@ export default function HoraryQuestionAnalysisSection() {
       </div>
 
       {/* Significator Rules */}
-      <div className="border border-black mb-8" style={{ backgroundColor: '#4ade80' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#4ade80' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
-              <span className="text-white text-2xl">🎭</span>
+              <span className="text-text-white text-2xl">🎭</span>
             </div>
             <div>
-              <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">Significator Identification Rules</h3>
+              <h3 className=" text-2xl font-bold text-text-primary mb-1">Significator Identification Rules</h3>
               <div className="w-24 h-1 bg-black"></div>
             </div>
           </div>
         </div>
         
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-black">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           {/* Primary Significators */}
-          <div className="border-r border-black border-b border-black p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4 text-lg">Primary Significators</h4>
+          <div className="border-r border-separator-border border-b border-separator-border p-8">
+            <h4 className=" font-bold text-text-primary mb-4 text-lg">Primary Significators</h4>
             <div className="space-y-4">
-              <div className="bg-white border border-black p-4">
-                <div className="font-space-grotesk font-bold text-black mb-2">The Querent is ALWAYS:</div>
-                <div className="space-y-2 text-black font-open-sans text-sm">
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <div className=" font-bold text-text-primary mb-2">The Querent is ALWAYS:</div>
+                <div className="space-y-2 text-text-primary text-sm">
                   <div className="flex items-center space-x-2">
                     <div className="w-2 h-2 bg-black"></div>
                     <span><span className="font-bold">1st house ruler</span> (primary)</span>
@@ -165,9 +165,9 @@ export default function HoraryQuestionAnalysisSection() {
           </div>
 
           {/* Quesited Significators */}
-          <div className="border-b border-black p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4 text-lg">Quesited (Thing Asked About)</h4>
-            <div className="space-y-2 text-black font-open-sans text-sm">
+          <div className="border-b border-separator-border p-8">
+            <h4 className=" font-bold text-text-primary mb-4 text-lg">Quesited (Thing Asked About)</h4>
+            <div className="space-y-2 text-text-primary text-sm">
               <div className="flex justify-between">
                 <span>Spouse/Partner:</span>
                 <span className="font-bold">7th house ruler</span>
@@ -201,38 +201,38 @@ export default function HoraryQuestionAnalysisSection() {
 
           {/* Complex Examples */}
           <div className="p-8 col-span-full">
-            <h4 className="font-space-grotesk font-bold text-black mb-6 text-lg">Complex Question Examples</h4>
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-black">
-              <div className="border-r border-black p-6">
-                <div className="text-black font-medium text-sm mb-3">"Should I buy this house?"</div>
-                <div className="bg-white border border-black p-3">
-                  <div className="space-y-2 text-black font-open-sans text-xs">
+            <h4 className=" font-bold text-text-primary mb-6 text-lg">Complex Question Examples</h4>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
+              <div className="border-r border-separator-border p-6">
+                <div className="text-text-primary font-medium text-sm mb-3">"Should I buy this house?"</div>
+                <div className="bg-background-primary-default border border-separator-border p-3">
+                  <div className="space-y-2 text-text-primary text-xs">
                     <div><span className="font-bold">Querent:</span> 1st house ruler + Moon</div>
                     <div><span className="font-bold">House:</span> 4th house ruler</div>
                     <div><span className="font-bold">Money:</span> 2nd house ruler</div>
-                    <div className="text-black/80 italic">1st lord aspects 4th lord + 2nd shows resources</div>
+                    <div className="text-text-secondary italic">1st lord aspects 4th lord + 2nd shows resources</div>
                   </div>
                 </div>
               </div>
-              <div className="border-r border-black p-6">
-                <div className="text-black font-medium text-sm mb-3">"Will my son get into Harvard?"</div>
-                <div className="bg-white border border-black p-3">
-                  <div className="space-y-2 text-black font-open-sans text-xs">
+              <div className="border-r border-separator-border p-6">
+                <div className="text-text-primary font-medium text-sm mb-3">"Will my son get into Harvard?"</div>
+                <div className="bg-background-primary-default border border-separator-border p-3">
+                  <div className="space-y-2 text-text-primary text-xs">
                     <div><span className="font-bold">Querent:</span> 1st house ruler</div>
                     <div><span className="font-bold">Son:</span> 5th house ruler</div>
                     <div><span className="font-bold">Harvard:</span> 9th house ruler</div>
-                    <div className="text-black/80 italic">5th lord applying to 9th lord</div>
+                    <div className="text-text-secondary italic">5th lord applying to 9th lord</div>
                   </div>
                 </div>
               </div>
               <div className="p-6">
-                <div className="text-black font-medium text-sm mb-3">"Is my partner stealing?"</div>
-                <div className="bg-white border border-black p-3">
-                  <div className="space-y-2 text-black font-open-sans text-xs">
+                <div className="text-text-primary font-medium text-sm mb-3">"Is my partner stealing?"</div>
+                <div className="bg-background-primary-default border border-separator-border p-3">
+                  <div className="space-y-2 text-text-primary text-xs">
                     <div><span className="font-bold">Querent:</span> 1st house ruler</div>
                     <div><span className="font-bold">Partner:</span> 7th house ruler</div>
                     <div><span className="font-bold">Business money:</span> 8th house ruler</div>
-                    <div className="text-black/80 italic">7th lord afflicts 8th lord or in 2nd</div>
+                    <div className="text-text-secondary italic">7th lord afflicts 8th lord or in 2nd</div>
                   </div>
                 </div>
               </div>
@@ -242,27 +242,27 @@ export default function HoraryQuestionAnalysisSection() {
       </div>
 
       {/* Moon's Special Role */}
-      <div className="border border-black mb-8" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#ff91e9' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
-              <span className="text-white text-2xl">🌙</span>
+              <span className="text-text-white text-2xl">🌙</span>
             </div>
             <div>
-              <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">Moon's Special Role</h3>
+              <h3 className=" text-2xl font-bold text-text-primary mb-1">Moon's Special Role</h3>
               <div className="w-24 h-1 bg-black"></div>
             </div>
           </div>
-          <p className="text-black font-open-sans leading-relaxed mb-6">
+          <p className="text-text-primary leading-relaxed mb-6">
             The Moon serves multiple crucial functions in horary astrology:
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-black">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           {/* Co-significator */}
-          <div className="border-r border-black border-b border-black p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4">As Co-significator of Querent</h4>
-            <div className="space-y-3 text-black font-open-sans text-sm">
+          <div className="border-r border-separator-border border-b border-separator-border p-8">
+            <h4 className=" font-bold text-text-primary mb-4">As Co-significator of Querent</h4>
+            <div className="space-y-3 text-text-primary text-sm">
               <div className="flex items-start space-x-3">
                 <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
                 <span>Always represents the querent's emotional state</span>
@@ -279,9 +279,9 @@ export default function HoraryQuestionAnalysisSection() {
           </div>
 
           {/* Flow of Events */}
-          <div className="border-b border-black p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4">As the Flow of Events</h4>
-            <div className="space-y-3 text-black font-open-sans text-sm">
+          <div className="border-b border-separator-border p-8">
+            <h4 className=" font-bold text-text-primary mb-4">As the Flow of Events</h4>
+            <div className="space-y-3 text-text-primary text-sm">
               <div className="flex items-start space-x-3">
                 <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
                 <span>Next major aspect shows next significant development</span>
@@ -298,10 +298,10 @@ export default function HoraryQuestionAnalysisSection() {
           </div>
 
           {/* Translation & Collection */}
-          <div className="border-r border-black p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4">Translation of Light</h4>
-            <div className="bg-white border border-black p-4">
-              <div className="text-black font-open-sans text-sm space-y-2">
+          <div className="border-r border-separator-border p-8">
+            <h4 className=" font-bold text-text-primary mb-4">Translation of Light</h4>
+            <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="text-text-primary text-sm space-y-2">
                 <div>When significators don't aspect directly:</div>
                 <div className="text-xs space-y-1 ml-4">
                   <div>1. Moon first aspects one significator</div>
@@ -314,9 +314,9 @@ export default function HoraryQuestionAnalysisSection() {
 
           {/* Collection */}
           <div className="p-8">
-            <h4 className="font-space-grotesk font-bold text-black mb-4">Collection of Light</h4>
-            <div className="bg-white border border-black p-4">
-              <div className="text-black font-open-sans text-sm space-y-2">
+            <h4 className=" font-bold text-text-primary mb-4">Collection of Light</h4>
+            <div className="bg-background-primary-default border border-separator-border p-4">
+              <div className="text-text-primary text-sm space-y-2">
                 <div>When heavier planet receives aspects from both significators:</div>
                 <div className="text-xs space-y-1 ml-4">
                   <div>• The heavier planet becomes a mediator</div>
@@ -329,20 +329,20 @@ export default function HoraryQuestionAnalysisSection() {
       </div>
 
       {/* Practical Steps */}
-      <div className="border border-black mb-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#6bdbff' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
-              <span className="text-white text-xl">✅</span>
+              <span className="text-text-white text-xl">✅</span>
             </div>
             <div>
-              <h3 className="font-space-grotesk text-2xl font-bold text-black mb-1">Practical Analysis Steps</h3>
+              <h3 className=" text-2xl font-bold text-text-primary mb-1">Practical Analysis Steps</h3>
               <div className="w-24 h-1 bg-black"></div>
             </div>
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-black">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border-t border-separator-border">
           {[
             { step: "1", title: "Write exact question clearly", desc: "Precise wording matters" },
             { step: "2", title: "Note precise time crystallized", desc: "Moment of genuine concern" },
@@ -359,23 +359,23 @@ export default function HoraryQuestionAnalysisSection() {
             return (
               <div 
                 key={index} 
-                className={`p-6 ${!isLastRow ? 'border-b' : ''} ${!isLastColumn ? 'border-r' : ''} border-black`}
+                className={`p-6 ${!isLastRow ? 'border-b' : ''} ${!isLastColumn ? 'border-r' : ''} border-separator-border`}
               >
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-black text-white flex items-center justify-center font-bold text-sm mr-3">
+                  <div className="w-8 h-8 bg-black text-text-white flex items-center justify-center font-bold text-sm mr-3">
                     {item.step}
                   </div>
-                  <div className="font-space-grotesk font-bold text-black text-sm">{item.title}</div>
+                  <div className=" font-bold text-text-primary text-sm">{item.title}</div>
                 </div>
-                <div className="text-black font-open-sans text-xs">{item.desc}</div>
+                <div className="text-text-primary text-xs">{item.desc}</div>
               </div>
             );
           })}
         </div>
 
-        <div className="p-8 border-t border-black">
-          <div className="bg-white border border-black p-6 text-center">
-            <div className="text-black font-open-sans text-sm italic">
+        <div className="p-8 border-t border-separator-border">
+          <div className="bg-background-primary-default border border-separator-border p-6 text-center">
+            <div className="text-text-primary text-sm italic">
               <span className="font-bold">Remember:</span> The art of horary lies not just in technical rules, but in understanding the spiritual principle that genuine questions contain their own answers within the cosmic patterns of the asking moment.
             </div>
           </div>

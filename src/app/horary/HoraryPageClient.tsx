@@ -198,16 +198,16 @@ export default function HoraryPageClient() {
 
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-white">
+      <div className="min-h-screen bg-background-primary-default">
         {/* Main Content Section */}
         <section className="px-[5%] py-12">
           {/* Horary Limit Banner for Free Users */}
           <HoraryLimitBanner />
           
           {/* Main Content Grid */}
-          <div className="grid lg:grid-cols-3 gap-0 border border-black mb-12">
+          <div className="grid lg:grid-cols-3 gap-0 border border-separator-border mb-12">
             {/* Question Input Card or Chart Display - 2 columns */}
-            <div className="lg:col-span-2 border-r border-black">
+            <div className="lg:col-span-2 border-r border-separator-border">
               {showQuestionForm ? (
                 <HoraryQuestionForm
                   question={question}
@@ -229,7 +229,7 @@ export default function HoraryPageClient() {
                   <div className="w-full">
                     <button
                       onClick={handleAskAnotherQuestion}
-                      className="w-full flex items-center justify-center px-8 py-8 bg-black text-white hover:bg-gray-800 transition-all duration-300 font-space-grotesk font-bold text-lg"
+                      className="w-full flex items-center justify-center px-8 py-8 bg-black text-text-white hover:bg-gray-800 transition-all duration-300 font-bold text-lg"
                     >
                       <span className="mr-3">❓</span>
                       Ask Another Question
@@ -261,12 +261,12 @@ export default function HoraryPageClient() {
                       />
                     </div>
                   ) : (
-                    <div className="text-center py-12 bg-white/60 backdrop-blur-sm border border-slate-200 rounded-2xl">
+                    <div className="text-center py-12 bg-white/60 backdrop-blur-sm border border-separator-border rounded-2xl">
                       <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <FontAwesomeIcon icon={faQuestion} className="text-slate-500 text-xl" />
+                        <FontAwesomeIcon icon={faQuestion} className="text-text-tertiary text-xl" />
                       </div>
-                      <h3 className="text-lg font-semibold text-slate-800 mb-2">Chart Not Available</h3>
-                      <p className="text-slate-600 mb-4">
+                      <h3 className="text-lg font-semibold text-text-primary mb-2">Chart Not Available</h3>
+                      <p className="text-text-secondary mb-4">
                         This question doesn't have a generated chart yet.
                       </p>
                       <button
@@ -284,7 +284,7 @@ export default function HoraryPageClient() {
                           }
                         }}
                         disabled={isAnalyzing || !selectedQuestion}
-                        className="bg-purple-600 text-white px-6 py-2 rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
+                        className="bg-purple-600 text-text-white px-6 py-2 rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
                       >
                         {isAnalyzing ? 'Generating...' : 'Generate Chart'}
                       </button>

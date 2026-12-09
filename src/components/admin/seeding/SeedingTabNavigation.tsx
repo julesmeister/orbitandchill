@@ -5,14 +5,14 @@ import { SeedingTabNavigationProps } from '@/types/seeding';
 
 export default function SeedingTabNavigation({ activeTab, onTabChange }: SeedingTabNavigationProps) {
   return (
-    <div className="bg-white border border-black mb-8">
-      <div className="flex border-b border-black">
+    <div className="bg-background-primary-default border border-separator-border mb-8">
+      <div className="flex border-b border-separator-border">
         <button
           onClick={() => onTabChange('generation')}
-          className={`flex-1 px-6 py-4 font-space-grotesk font-semibold text-center transition-colors ${
+          className={`flex-1 px-6 py-4 font-semibold text-center transition-colors ${
             activeTab === 'generation'
-              ? 'bg-black text-white'
-              : 'bg-white text-black hover:bg-gray-100'
+              ? 'bg-black text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -24,10 +24,10 @@ export default function SeedingTabNavigation({ activeTab, onTabChange }: Seeding
         </button>
         <button
           onClick={() => onTabChange('management')}
-          className={`flex-1 px-6 py-4 font-space-grotesk font-semibold text-center transition-colors border-l border-black ${
+          className={`flex-1 px-6 py-4 font-semibold text-center transition-colors border-l border-separator-border ${
             activeTab === 'management'
-              ? 'bg-black text-white'
-              : 'bg-white text-black hover:bg-gray-100'
+              ? 'bg-black text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
           }`}
         >
           <div className="flex items-center justify-center gap-2">
@@ -40,14 +40,14 @@ export default function SeedingTabNavigation({ activeTab, onTabChange }: Seeding
       </div>
 
       {/* Tab Descriptions */}
-      <div className="p-4 bg-gray-50">
+      <div className="p-4 bg-background-secondary-default">
         {activeTab === 'generation' && (
-          <p className="text-sm text-gray-700 font-open-sans">
+          <p className="text-sm text-text-secondary">
             Create new discussions by pasting content, processing it with AI, and generating forum discussions with replies.
           </p>
         )}
         {activeTab === 'management' && (
-          <p className="text-sm text-gray-700 font-open-sans">
+          <p className="text-sm text-text-secondary">
             Browse existing discussions and add AI-generated comments to enhance engagement and activity.
           </p>
         )}

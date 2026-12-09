@@ -33,7 +33,7 @@ export default function MobileSearchFilters({
       <section className="px-4 py-4">
         {/* Search Bar */}
         <div className="relative mb-3">
-          <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-black/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="absolute left-3 top-1/2 transform -translate-y-1/2 w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
           </svg>
           <input
@@ -41,7 +41,7 @@ export default function MobileSearchFilters({
             placeholder="Search discussions..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-black placeholder-black/50 focus:outline-none border-2 border-black bg-transparent font-open-sans text-base"
+            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder-black/50 focus:outline-none border-2 border-separator-border bg-transparent text-base"
           />
         </div>
 
@@ -58,7 +58,7 @@ export default function MobileSearchFilters({
           
           <Link 
             href="/discussions/new"
-            className="px-3 py-2 bg-black text-white font-medium border-2 border-black transition-all duration-300 hover:-translate-y-0.5 text-sm flex-shrink-0"
+            className="px-3 py-2 bg-black text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 text-sm flex-shrink-0"
           >
             New
           </Link>

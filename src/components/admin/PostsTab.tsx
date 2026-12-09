@@ -337,7 +337,7 @@ export default function PostsTab({ isLoading }: PostsTabProps) {
         }
         confirmText="Delete"
         cancelText="Cancel"
-        confirmButtonClass="bg-red-600 hover:bg-red-700 text-white"
+        confirmButtonClass="bg-red-600 hover:bg-red-700 text-text-white"
         onConfirm={confirmDelete}
         onCancel={cancelDelete}
         autoClose={15}
@@ -352,7 +352,7 @@ export default function PostsTab({ isLoading }: PostsTabProps) {
         }
         confirmText={`Delete ${selectedPosts.size} Post${selectedPosts.size !== 1 ? 's' : ''}`}
         cancelText="Cancel"
-        confirmButtonClass="bg-red-600 hover:bg-red-700 text-white"
+        confirmButtonClass="bg-red-600 hover:bg-red-700 text-text-white"
         onConfirm={confirmBulkDelete}
         onCancel={cancelBulkDelete}
         autoClose={15}

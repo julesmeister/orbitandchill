@@ -19,10 +19,10 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
   userIsPremium
 }) => {
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-black border-black', backgroundColor: '#4ade80', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-black border-black', backgroundColor: '#f0e3ff', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-black border-black', backgroundColor: '#fffbed', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-black border-black', backgroundColor: '#ff91e9', icon: '📉' }
+    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
+    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: '#f0e3ff', icon: '⚡' },
+    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
+    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: '#ff91e9', icon: '📉' }
   };
 
   const getFirstSentence = (text: string): string => {
@@ -40,13 +40,13 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 bg-black flex items-center justify-center">
-              <span className="text-white text-lg">✨</span>
+              <span className="text-text-white text-lg">✨</span>
             </div>
             <div>
-              <h5 className="font-space-grotesk text-xl font-bold text-black">
+              <h5 className=" text-xl font-bold text-text-primary">
                 Core Personality
               </h5>
-              <p className="font-open-sans text-sm text-black/60">Your fundamental self-expression</p>
+              <p className=" text-sm text-text-tertiary">Your fundamental self-expression</p>
             </div>
           </div>
         </div>
@@ -58,15 +58,15 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[sunDignity];
 
           return (
-            <div className="bg-white sm:border sm:border-black p-3 sm:p-5" style={{ backgroundColor: '#f2e356' }}>
+            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#f2e356' }}>
               <div className="flex items-center mb-3">
                 <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
-                  <span className="text-white text-sm">☉</span>
+                  <span className="text-text-white text-sm">☉</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h6 className="font-space-grotesk text-md font-semibold text-black">Sun</h6>
+                      <h6 className=" text-md font-semibold text-text-primary">Sun</h6>
                       {sunDignity !== 'neutral' && dignityBadge && (
                         <span
                           className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium border ${dignityBadge.color}`}
@@ -94,20 +94,20 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-yellow-400 to-orange-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-black transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                       <FontAwesomeIcon 
                         icon={isFeaturePremium('detailed-modals') && !userIsPremium ? faLock : faEye} 
-                        className="relative text-black group-hover:text-white text-xs group-hover:scale-110 transition-all duration-300" 
+                        className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" 
                       />
                     </button>
                   </div>
-                  <p className="font-open-sans text-xs text-black/60">{sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'} • House {sunPlanet.house}</p>
+                  <p className=" text-xs text-text-tertiary">{sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'} • House {sunPlanet.house}</p>
                 </div>
               </div>
-              <p className="font-open-sans text-sm text-black leading-relaxed">
+              <p className=" text-sm text-text-primary leading-relaxed">
                 {getFirstSentence(getSignInterpretation(sunPlanet.sign, 'sun'))}
               </p>
             </div>
@@ -120,15 +120,15 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[moonDignity];
 
           return (
-            <div className="bg-white sm:border sm:border-black p-3 sm:p-5" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#6bdbff' }}>
               <div className="flex items-center mb-3">
                 <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
-                  <span className="text-white text-sm">☽</span>
+                  <span className="text-text-white text-sm">☽</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center justify-between">
                     <div className="flex items-center gap-2">
-                      <h6 className="font-space-grotesk text-md font-semibold text-black">Moon</h6>
+                      <h6 className=" text-md font-semibold text-text-primary">Moon</h6>
                       {moonDignity !== 'neutral' && dignityBadge && (
                         <span
                           className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium border ${dignityBadge.color}`}
@@ -156,17 +156,17 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-blue-400 to-indigo-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-black transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                      <FontAwesomeIcon icon={faEye} className="relative text-black group-hover:text-white text-xs group-hover:scale-110 transition-all duration-300" />
+                      <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
                     </button>
                   </div>
-                  <p className="font-open-sans text-xs text-black/60">{moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'} • House {moonPlanet.house}</p>
+                  <p className=" text-xs text-text-tertiary">{moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'} • House {moonPlanet.house}</p>
                 </div>
               </div>
-              <p className="font-open-sans text-sm text-black leading-relaxed">
+              <p className=" text-sm text-text-primary leading-relaxed">
                 {getFirstSentence(getSignInterpretation(moonPlanet.sign, 'moon'))}
               </p>
             </div>
@@ -175,14 +175,14 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
 
         {/* Rising Sign */}
         {ascendantSign && (
-          <div className="bg-white sm:border sm:border-black p-3 sm:p-5" style={{ backgroundColor: '#ff91e9' }}>
+          <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#ff91e9' }}>
             <div className="flex items-center mb-3">
               <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
-                <span className="text-white text-sm">↗</span>
+                <span className="text-text-white text-sm">↗</span>
               </div>
               <div className="flex-1">
                 <div className="flex items-center justify-between">
-                  <h6 className="font-space-grotesk text-md font-semibold text-black">Rising</h6>
+                  <h6 className=" text-md font-semibold text-text-primary">Rising</h6>
                   <button
                     onClick={() => openModal(
                       `${ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} Rising`,
@@ -191,17 +191,17 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       '↗',
                       'from-pink-400 to-rose-500'
                     )}
-                    className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-black transition-all duration-300 flex items-center justify-center overflow-hidden"
+                    className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                   >
                     {/* Animated background gradient */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                    <FontAwesomeIcon icon={faEye} className="relative text-black group-hover:text-white text-xs group-hover:scale-110 transition-all duration-300" />
+                    <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
                   </button>
                 </div>
-                <p className="font-open-sans text-xs text-black/60">{ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} • {formatAstrologicalDegree(chartData.ascendant)}</p>
+                <p className=" text-xs text-text-tertiary">{ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} • {formatAstrologicalDegree(chartData.ascendant)}</p>
               </div>
             </div>
-            <p className="font-open-sans text-sm text-black leading-relaxed">
+            <p className=" text-sm text-text-primary leading-relaxed">
               {getFirstSentence(getRisingSignInterpretation(ascendantSign))}
             </p>
           </div>

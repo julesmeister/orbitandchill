@@ -31,7 +31,7 @@ const ChartActionsModule = memo(function ChartActionsModule() {
       <div className="actions-container space-y-4">
         
         {/* Chart Actions - sharing, export, etc. */}
-        <Suspense fallback={<div className="h-12 bg-gray-100 animate-pulse rounded" />}>
+        <Suspense fallback={<div className="h-12 bg-background-secondary-default animate-pulse rounded" />}>
           <ChartActions 
             onDownloadSVG={() => console.log('Download SVG')}
             onDownloadPNG={() => console.log('Download PNG')}

@@ -113,7 +113,7 @@ export default function Tooltip({
             }}
           >
             {/* Tooltip Body */}
-            <div className={`bg-white text-gray-800 text-xs rounded-lg px-3 py-2 whitespace-normal border border-gray-200 min-w-full ${className}`}>
+            <div className={`bg-background-primary-default text-text-primary text-xs rounded-lg px-3 py-2 whitespace-normal border border-separator-border min-w-full ${className}`}>
               {content}
             </div>
             

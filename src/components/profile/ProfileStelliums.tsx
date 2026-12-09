@@ -63,23 +63,23 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
   
   if (!sunSign && !hasDetailedStelliums && !hasSimpleStelliums) {
     return (
-      <div className="font-open-sans text-black/80">
+      <div className=" text-text-secondary">
         <p>Manage your account information and privacy settings</p>
       </div>
     );
   }
 
   return (
-    <div className="font-open-sans text-black/80 space-y-3">
+    <div className=" text-text-secondary space-y-3">
       {/* Sun Sign Display */}
       {sunSign && (
         <div className="flex items-center space-x-3">
-          <div className="w-6 h-6 border border-black flex items-center justify-center" style={{ backgroundColor: getSignColor(sunSign) }}>
-            <span className="text-black text-sm font-bold">☉</span>
+          <div className="w-6 h-6 border border-separator-border flex items-center justify-center" style={{ backgroundColor: getSignColor(sunSign) }}>
+            <span className="text-text-primary text-sm font-bold">☉</span>
           </div>
           <div>
-            <span className="font-space-grotesk text-sm font-bold text-black capitalize">{sunSign}</span>
-            <span className="font-open-sans text-xs text-black/60 ml-2">Sun Sign</span>
+            <span className=" text-sm font-bold text-text-primary capitalize">{sunSign}</span>
+            <span className=" text-xs text-text-tertiary ml-2">Sun Sign</span>
           </div>
         </div>
       )}
@@ -88,11 +88,11 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
       {hasDetailedStelliums && detailedStelliums!.map((stellium, index) => (
         <div 
           key={`${stellium.type}-${stellium.sign || stellium.house}-${index}`} 
-          className="border border-black"
+          className="border border-separator-border"
         >
           {/* Header with background color */}
           <div 
-            className="p-3 border-b border-black"
+            className="p-3 border-b border-separator-border"
             style={{ 
               backgroundColor: stellium.type === 'sign' 
                 ? getSignColor(stellium.sign!) 
@@ -101,13 +101,13 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
           >
             <div className="flex items-center justify-between">
               <div className="flex items-center space-x-2">
-                <div className="w-5 h-5 border border-black bg-white flex items-center justify-center">
-                  <span className="text-black text-xs font-bold">
+                <div className="w-5 h-5 border border-separator-border bg-background-primary-default flex items-center justify-center">
+                  <span className="text-text-primary text-xs font-bold">
                     {stellium.type === 'sign' ? '★' : 'H'}
                   </span>
                 </div>
                 <div>
-                  <div className="font-space-grotesk text-sm font-bold text-black">
+                  <div className=" text-sm font-bold text-text-primary">
                     {stellium.type === 'sign' 
                       ? `${stellium.sign?.charAt(0).toUpperCase()}${stellium.sign?.slice(1)} Stellium`
                       : `${stellium.house}th House Stellium`
@@ -115,26 +115,26 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
                   </div>
                 </div>
               </div>
-              <div className="px-2 py-1 bg-black text-white border border-black">
-                <span className="font-open-sans text-xs font-bold">{stellium.planets.length}</span>
+              <div className="px-2 py-1 bg-black text-text-white border border-separator-border">
+                <span className=" text-xs font-bold">{stellium.planets.length}</span>
               </div>
             </div>
-            <div className="font-open-sans text-xs text-black/80 mt-1">
+            <div className=" text-xs text-text-secondary mt-1">
               {stellium.type === 'sign' ? `Multiple planets in ${stellium.sign}` : houseNames[stellium.house!]}
             </div>
           </div>
 
           {/* Planet Grid */}
-          <div className="p-3 bg-white">
+          <div className="p-3 bg-background-primary-default">
             <div className="grid grid-cols-3 gap-2">
               {stellium.planets.map((planet, planetIndex) => (
-                <div key={`${planet.name}-${planetIndex}`} className="flex items-center space-x-2 p-2 border border-black">
-                  <div className="w-4 h-4 bg-black text-white flex items-center justify-center">
+                <div key={`${planet.name}-${planetIndex}`} className="flex items-center space-x-2 p-2 border border-separator-border">
+                  <div className="w-4 h-4 bg-black text-text-white flex items-center justify-center">
                     <span className="text-xs">
                       {planetIcons[planet.name.toLowerCase()] || '●'}
                     </span>
                   </div>
-                  <span className="font-open-sans text-xs font-medium text-black capitalize truncate">
+                  <span className=" text-xs font-medium text-text-primary capitalize truncate">
                     {planet.name}
                   </span>
                 </div>
@@ -148,20 +148,20 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
       {!hasDetailedStelliums && hasSimpleStelliums && (
         <div className="space-y-2">
           {stelliumSigns && stelliumSigns.length > 0 && (
-            <div className="border border-black">
+            <div className="border border-separator-border">
               <div className="p-2 bg-black">
                 <div className="flex items-center space-x-2">
-                  <span className="w-4 h-4 bg-white text-black flex items-center justify-center">
+                  <span className="w-4 h-4 bg-background-primary-default text-text-primary flex items-center justify-center">
                     <span className="text-xs font-bold">★</span>
                   </span>
-                  <span className="font-space-grotesk text-sm font-bold text-white">Sign Stelliums</span>
+                  <span className=" text-sm font-bold text-text-white">Sign Stelliums</span>
                 </div>
               </div>
-              <div className="p-3 bg-white">
+              <div className="p-3 bg-background-primary-default">
                 <div className="flex flex-wrap gap-2">
                   {stelliumSigns.map((sign) => (
-                    <div key={sign} className="flex items-center space-x-1 p-1 border border-black" style={{ backgroundColor: getSignColor(sign) }}>
-                      <span className="font-open-sans text-xs font-bold text-black capitalize">{sign}</span>
+                    <div key={sign} className="flex items-center space-x-1 p-1 border border-separator-border" style={{ backgroundColor: getSignColor(sign) }}>
+                      <span className=" text-xs font-bold text-text-primary capitalize">{sign}</span>
                     </div>
                   ))}
                 </div>
@@ -170,22 +170,22 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
           )}
           
           {stelliumHouses && stelliumHouses.length > 0 && (
-            <div className="border border-black">
+            <div className="border border-separator-border">
               <div className="p-2 bg-black">
                 <div className="flex items-center space-x-2">
-                  <span className="w-4 h-4 bg-white text-black flex items-center justify-center">
+                  <span className="w-4 h-4 bg-background-primary-default text-text-primary flex items-center justify-center">
                     <span className="text-xs font-bold">H</span>
                   </span>
-                  <span className="font-space-grotesk text-sm font-bold text-white">House Stelliums</span>
+                  <span className=" text-sm font-bold text-text-white">House Stelliums</span>
                 </div>
               </div>
-              <div className="p-3 bg-white">
+              <div className="p-3 bg-background-primary-default">
                 <div className="flex flex-wrap gap-2">
                   {stelliumHouses.map((house) => {
                     const houseNum = parseInt(house);
                     return (
-                      <div key={house} className="flex items-center space-x-1 p-1 border border-black" style={{ backgroundColor: getHouseColor(houseNum) }}>
-                        <span className="font-open-sans text-xs font-bold text-black">{house}th</span>
+                      <div key={house} className="flex items-center space-x-1 p-1 border border-separator-border" style={{ backgroundColor: getHouseColor(houseNum) }}>
+                        <span className=" text-xs font-bold text-text-primary">{house}th</span>
                       </div>
                     );
                   })}

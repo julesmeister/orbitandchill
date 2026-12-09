@@ -21,23 +21,23 @@ export default function ChartLoadingAnimation({
       {showHeader && (
         <div className="flex items-center justify-between mb-6">
           <div>
-            <div className="h-6 w-40 bg-gray-200 animate-pulse rounded mb-2"></div>
-            <div className="h-4 w-48 bg-gray-100 animate-pulse rounded"></div>
+            <div className="h-6 w-40 bg-background-tertiary-default animate-pulse rounded mb-2"></div>
+            <div className="h-4 w-48 bg-background-secondary-default animate-pulse rounded"></div>
           </div>
           <div className="flex items-center space-x-6">
             <div className="flex items-center space-x-4">
               <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-gray-200 animate-pulse"></div>
-                <div className="h-4 w-12 bg-gray-200 animate-pulse rounded"></div>
+                <div className="w-3 h-3 bg-background-tertiary-default animate-pulse"></div>
+                <div className="h-4 w-12 bg-background-tertiary-default animate-pulse rounded"></div>
               </div>
               <div className="flex items-center space-x-2">
-                <div className="w-3 h-3 bg-gray-200 animate-pulse"></div>
-                <div className="h-4 w-12 bg-gray-200 animate-pulse rounded"></div>
+                <div className="w-3 h-3 bg-background-tertiary-default animate-pulse"></div>
+                <div className="h-4 w-12 bg-background-tertiary-default animate-pulse rounded"></div>
               </div>
             </div>
-            <div className="flex items-center space-x-1 border border-gray-200">
+            <div className="flex items-center space-x-1 border border-separator-border">
               {[1, 2, 3].map((i) => (
-                <div key={i} className="px-4 py-2 h-9 w-16 bg-gray-100 animate-pulse"></div>
+                <div key={i} className="px-4 py-2 h-9 w-16 bg-background-secondary-default animate-pulse"></div>
               ))}
             </div>
           </div>
@@ -45,7 +45,7 @@ export default function ChartLoadingAnimation({
       )}
 
       {/* Chart loading animation */}
-      <div className="h-80 bg-white relative border border-black overflow-hidden">
+      <div className="h-80 bg-background-primary-default relative border border-separator-border overflow-hidden">
         <svg
           width="100%"
           height="100%"
@@ -114,7 +114,7 @@ export default function ChartLoadingAnimation({
               x="400"
               y="180"
               textAnchor="middle"
-              className="font-open-sans text-xs fill-black/60"
+              className=" text-xs fill-black/60"
             >
               {subtitle}
             </text>
@@ -131,8 +131,8 @@ export default function ChartLoadingAnimation({
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i}>
-                <div className="h-6 w-8 bg-gray-200 animate-pulse rounded mx-auto mb-1"></div>
-                <div className="h-3 w-16 bg-gray-100 animate-pulse rounded mx-auto"></div>
+                <div className="h-6 w-8 bg-background-tertiary-default animate-pulse rounded mx-auto mb-1"></div>
+                <div className="h-3 w-16 bg-background-secondary-default animate-pulse rounded mx-auto"></div>
               </div>
             ))}
           </div>

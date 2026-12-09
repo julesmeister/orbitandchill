@@ -204,7 +204,7 @@ export default function LocationRequestToast({
     <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
       <div 
         className={`
-          bg-white border-2 border-black shadow-lg max-w-sm pointer-events-auto
+          bg-background-primary-default border-2 border-separator-border shadow-lg max-w-sm pointer-events-auto
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-y-0 opacity-100 scale-100' 
@@ -213,9 +213,9 @@ export default function LocationRequestToast({
         `}
       >
         {/* Header */}
-        <div className="px-4 py-3 border-b border-black bg-gray-50">
+        <div className="px-4 py-3 border-b border-separator-border bg-background-secondary-default">
           <div className="flex items-center gap-3">
-            <div className="flex-shrink-0 text-black">
+            <div className="flex-shrink-0 text-text-primary">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -223,14 +223,14 @@ export default function LocationRequestToast({
             </div>
             
             <div className="flex-1 min-w-0">
-              <h4 className="text-sm font-bold font-space-grotesk text-black">
+              <h4 className="text-sm font-bold text-text-primary">
                 Set Your Location
               </h4>
             </div>
 
             <button
               onClick={onHide}
-              className="flex-shrink-0 text-black hover:opacity-70 transition-opacity"
+              className="flex-shrink-0 text-text-primary hover:opacity-70 transition-opacity"
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -243,15 +243,15 @@ export default function LocationRequestToast({
         <div className="p-4">
           {gpsStatus === 'failed' ? (
             <div className="mb-4">
-              <p className="text-sm text-black mb-2 font-open-sans">
+              <p className="text-sm text-text-primary mb-2">
                 GPS location failed. Please search for your city below:
               </p>
-              <div className="text-xs text-gray-600 font-open-sans">
+              <div className="text-xs text-text-secondary">
                 💡 Try searching "Manila" or "Philippines" for better results
               </div>
             </div>
           ) : (
-            <p className="text-sm text-black mb-4 font-open-sans">
+            <p className="text-sm text-text-primary mb-4">
               For accurate void moon calculations, please set your location:
             </p>
           )}
@@ -261,7 +261,7 @@ export default function LocationRequestToast({
             <button
               onClick={handleEnableGPS}
               disabled={gpsStatus === 'requesting'}
-              className="w-full mb-3 px-4 py-2 bg-black text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-space-grotesk font-bold border border-black"
+              className="w-full mb-3 px-4 py-2 bg-black text-text-white hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-colors text-sm font-bold border border-separator-border"
             >
               {gpsStatus === 'requesting' ? (
                 <span className="flex items-center justify-center">
@@ -277,7 +277,7 @@ export default function LocationRequestToast({
           )}
 
           {gpsStatus !== 'failed' && (
-            <div className="text-center text-xs text-gray-500 mb-3 font-open-sans">or</div>
+            <div className="text-center text-xs text-text-tertiary mb-3">or</div>
           )}
 
           {/* Search Input */}
@@ -287,12 +287,12 @@ export default function LocationRequestToast({
               value={searchQuery}
               onChange={handleSearchChange}
               placeholder="Search for your city..."
-              className="w-full px-3 py-2 border border-black bg-white text-black placeholder-gray-500 text-sm font-open-sans focus:outline-none focus:ring-2 focus:ring-black/20"
+              className="w-full px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 text-sm focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
             />
             
             {isSearching && (
               <div className="absolute right-2 top-2">
-                <svg className="w-4 h-4 animate-spin text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-4 h-4 animate-spin text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                 </svg>
               </div>
@@ -301,14 +301,14 @@ export default function LocationRequestToast({
 
           {/* Search Results */}
           {showResults && searchResults.length > 0 && (
-            <div className="mt-2 border border-black bg-white max-h-48 overflow-y-auto">
+            <div className="mt-2 border border-separator-border bg-background-primary-default max-h-48 overflow-y-auto">
               {searchResults.map((result) => (
                 <button
                   key={result.place_id}
                   onClick={() => handleLocationSelect(result)}
-                  className="w-full text-left px-3 py-2 text-sm hover:bg-gray-100 border-b border-gray-200 last:border-b-0 transition-colors font-open-sans"
+                  className="w-full text-left px-3 py-2 text-sm hover:bg-background-secondary-hover border-b border-separator-border last:border-b-0 transition-colors"
                 >
-                  <div className="text-black truncate">
+                  <div className="text-text-primary truncate">
                     {result.display_name}
                   </div>
                 </button>
@@ -318,7 +318,7 @@ export default function LocationRequestToast({
 
           {/* No Results */}
           {showResults && searchQuery.length >= 3 && searchResults.length === 0 && !isSearching && (
-            <div className="mt-2 p-3 text-sm text-gray-500 border border-gray-300 bg-gray-50 font-open-sans">
+            <div className="mt-2 p-3 text-sm text-text-tertiary border border-border-button-default bg-background-secondary-default">
               No locations found. Try a different search term.
             </div>
           )}
@@ -326,7 +326,7 @@ export default function LocationRequestToast({
           {/* Skip Option */}
           <button
             onClick={onHide}
-            className="w-full mt-3 px-4 py-2 text-sm text-gray-600 hover:text-black transition-colors font-open-sans"
+            className="w-full mt-3 px-4 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
           >
             {gpsStatus === 'failed' 
               ? 'Skip and use New York as fallback' 

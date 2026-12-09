@@ -57,7 +57,7 @@ export const DateInput: React.FC<DateInputProps> = ({
   }, [showMonthDropdown]);
 
   return (
-    <div className="p-4 border-b border-black relative z-50"
+    <div className="p-4 border-b border-separator-border relative z-50"
       style={{ 
         zIndex: 1200,
         isolation: 'isolate',
@@ -65,7 +65,7 @@ export const DateInput: React.FC<DateInputProps> = ({
       }}
     >
       <label className="synapsas-label mb-3 block">
-        Date of Birth {required && <span className="text-red-500">*</span>}
+        Date of Birth {required && <span className="text-text-error-primary">*</span>}
       </label>
       <div className="grid grid-cols-5 gap-3">
         <div className="col-span-2 relative z-60" ref={monthDropdownRef}
@@ -75,17 +75,17 @@ export const DateInput: React.FC<DateInputProps> = ({
             transform: 'translateZ(0)'
           }}
         >
-          <label className="block text-xs font-medium text-black/70 mb-1">Month</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Month</label>
           <div className="synapsas-date-field">
             <button
               type="button"
               onClick={() => setShowMonthDropdown(!showMonthDropdown)}
               className="synapsas-date-select"
             >
-              <span className={dateInput.month ? 'text-black' : 'text-gray-400'}>
+              <span className={dateInput.month ? 'text-text-primary' : 'text-text-tertiary'}>
                 {getMonthLabel(dateInput.month)}
               </span>
-              <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
@@ -113,7 +113,7 @@ export const DateInput: React.FC<DateInputProps> = ({
             transform: 'translateZ(0)'
           }}
         >
-          <label className="block text-xs font-medium text-black/70 mb-1">Day</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Day</label>
           <div className="synapsas-date-field">
             <input
               type="number"
@@ -134,7 +134,7 @@ export const DateInput: React.FC<DateInputProps> = ({
             transform: 'translateZ(0)'
           }}
         >
-          <label className="block text-xs font-medium text-black/70 mb-1">Year</label>
+          <label className="block text-xs font-medium text-text-secondary mb-1">Year</label>
           <div className="synapsas-date-field">
             <input
               type="number"

@@ -95,33 +95,33 @@ export default function MajorArcanaGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Three Acts of The Fool's Journey</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Three Acts of The Fool's Journey</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Act I: The Material World (0-7)</h4>
-                  <p className="text-black text-sm mb-2">Learning basic life skills and establishing identity</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Act I: The Material World (0-7)</h4>
+                  <p className="text-text-primary text-sm mb-2">Learning basic life skills and establishing identity</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Starting the journey with innocence</li>
                     <li>• Developing personal power and skills</li>
                     <li>• Learning about authority and structure</li>
                     <li>• Finding love and making choices</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Act II: The Emotional World (8-14)</h4>
-                  <p className="text-black text-sm mb-2">Facing challenges and developing inner strength</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Act II: The Emotional World (8-14)</h4>
+                  <p className="text-text-primary text-sm mb-2">Facing challenges and developing inner strength</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Building inner strength and courage</li>
                     <li>• Seeking wisdom and spiritual guidance</li>
                     <li>• Experiencing major life changes</li>
                     <li>• Finding balance and practicing moderation</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Act III: The Spiritual World (15-21)</h4>
-                  <p className="text-black text-sm mb-2">Confronting shadows and achieving enlightenment</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Act III: The Spiritual World (15-21)</h4>
+                  <p className="text-text-primary text-sm mb-2">Confronting shadows and achieving enlightenment</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Confronting illusions and shadow work</li>
                     <li>• Experiencing destruction and renewal</li>
                     <li>• Finding hope and spiritual guidance</li>
@@ -146,7 +146,7 @@ export default function MajorArcanaGuidePage() {
               title="Your Personal Archetypal Journey"
               description="How the Major Arcana reflects your own life experiences"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The Fool's Journey is not just an ancient story - it's a map of human psychological and spiritual development. Each card represents experiences and lessons that everyone encounters in their lifetime, though not necessarily in linear order.
                 </p>
@@ -184,7 +184,7 @@ export default function MajorArcanaGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🃏"
                 title="The Fool (0)"
@@ -197,7 +197,7 @@ export default function MajorArcanaGuidePage() {
                   "What potential am I ready to explore?"
                 ]}
                 backgroundColor="#f0e3ff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -216,21 +216,21 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Key Themes of the Early Journey</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Key Themes of the Early Journey</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Personal Development</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Personal Development</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Learning to trust intuition (High Priestess)</li>
                     <li>• Developing creative abilities (Empress)</li>
                     <li>• Understanding authority and structure (Emperor)</li>
                     <li>• Receiving spiritual guidance (Hierophant)</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Life Lessons</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Life Lessons</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Making important choices (Lovers)</li>
                     <li>• Achieving victory through willpower (Chariot)</li>
                     <li>• Balancing masculine and feminine energies</li>
@@ -244,7 +244,7 @@ export default function MajorArcanaGuidePage() {
               title="Recognizing Your Early Journey Cards"
               description="How to identify when these archetypes are active in your life"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The early journey cards often appear during times of new beginnings, learning, and establishing your place in the world. You might encounter The Fool when starting a new job or relationship, The Magician when developing new skills, or The Lovers when facing important life decisions.
                 </p>
@@ -281,7 +281,7 @@ export default function MajorArcanaGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🦁"
                 title="Strength (VIII)"
@@ -294,7 +294,7 @@ export default function MajorArcanaGuidePage() {
                   "What fears do I need to face gently?"
                 ]}
                 backgroundColor="#f2e356"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -313,33 +313,33 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Great Transformation Cards</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Great Transformation Cards</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">The Hanged Man (XII)</h4>
-                  <p className="text-black text-sm mb-2">Surrender and new perspective</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">The Hanged Man (XII)</h4>
+                  <p className="text-text-primary text-sm mb-2">Surrender and new perspective</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Letting go of control</li>
                     <li>• Seeing situations from a new angle</li>
                     <li>• Accepting temporary sacrifice</li>
                     <li>• Finding wisdom in stillness</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Death (XIII)</h4>
-                  <p className="text-black text-sm mb-2">Transformation and rebirth</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Death (XIII)</h4>
+                  <p className="text-text-primary text-sm mb-2">Transformation and rebirth</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Ending old patterns and habits</li>
                     <li>• Embracing necessary change</li>
                     <li>• Releasing what no longer serves</li>
                     <li>• Preparing for new beginnings</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Temperance (XIV)</h4>
-                  <p className="text-black text-sm mb-2">Balance and integration</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Temperance (XIV)</h4>
+                  <p className="text-text-primary text-sm mb-2">Balance and integration</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Finding the middle path</li>
                     <li>• Healing and patience</li>
                     <li>• Integrating opposing forces</li>
@@ -353,7 +353,7 @@ export default function MajorArcanaGuidePage() {
               title="Navigating the Middle Journey"
               description="How to work with the challenges and transformations of cards 8-14"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The middle journey cards often appear during life's most challenging periods - career changes, relationship transitions, health crises, or spiritual awakenings. These cards remind us that struggle and transformation are necessary parts of growth.
                 </p>
@@ -390,7 +390,7 @@ export default function MajorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="😈"
                 title="The Devil (XV)"
@@ -403,7 +403,7 @@ export default function MajorArcanaGuidePage() {
                   "How can I reclaim my personal power?"
                 ]}
                 backgroundColor="#2c2c2c"
-                className="border-r border-black text-white"
+                className="border-r border-separator-border text-text-white"
               />
               
               <SectionCard
@@ -422,23 +422,23 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Path to Enlightenment</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Path to Enlightenment</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">The Healing Cards (17-19)</h4>
-                  <p className="text-black text-sm mb-2">Recovery and spiritual awakening</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">The Healing Cards (17-19)</h4>
+                  <p className="text-text-primary text-sm mb-2">Recovery and spiritual awakening</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>The Star:</strong> Hope and healing after crisis</li>
                     <li>• <strong>The Moon:</strong> Navigating illusions and dreams</li>
                     <li>• <strong>The Sun:</strong> Joy, clarity, and success</li>
                     <li>• Moving from darkness to light</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">The Completion Cards (20-21)</h4>
-                  <p className="text-black text-sm mb-2">Spiritual awakening and cosmic consciousness</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">The Completion Cards (20-21)</h4>
+                  <p className="text-text-primary text-sm mb-2">Spiritual awakening and cosmic consciousness</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Judgement:</strong> Spiritual calling and rebirth</li>
                     <li>• <strong>The World:</strong> Completion and unity</li>
                     <li>• Integration of all previous lessons</li>
@@ -452,7 +452,7 @@ export default function MajorArcanaGuidePage() {
               title="The Return to Wholeness"
               description="How the final journey cards lead to spiritual completion and new beginnings"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The final journey cards represent the most profound spiritual work - confronting our shadow, surviving crisis, and ultimately achieving a state of integrated wholeness. These cards often appear during spiritual emergencies and breakthroughs.
                 </p>
@@ -494,12 +494,12 @@ export default function MajorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Personal Journey Mapping</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Personal Journey Mapping</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Life Phase Indicators</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Life Phase Indicators</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>New Beginnings:</strong> The Fool, The Magician</li>
                     <li>• <strong>Learning & Growth:</strong> High Priestess, Empress, Emperor</li>
                     <li>• <strong>Seeking Guidance:</strong> The Hierophant, The Hermit</li>
@@ -509,9 +509,9 @@ export default function MajorArcanaGuidePage() {
                     <li>• <strong>Integration:</strong> Temperance, The World</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Working with Your Cards</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Working with Your Cards</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Meditate on the card's imagery and symbolism</li>
                     <li>• Journal about how the card's themes appear in your life</li>
                     <li>• Look for the card's lessons in your daily experiences</li>
@@ -523,24 +523,24 @@ export default function MajorArcanaGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Major Arcana Reflection Exercise</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Major Arcana Reflection Exercise</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Current Life Themes</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Current Life Themes</h5>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-black text-sm"><strong>Which cards feel most relevant to your current situation?</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Which cards feel most relevant to your current situation?</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       List 2-3 Major Arcana cards that resonate with your current life...
                     </div>
-                    <p className="text-black text-sm"><strong>What lessons are these cards teaching you?</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>What lessons are these cards teaching you?</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       Reflect on the themes and messages of your chosen cards...
                     </div>
-                    <p className="text-black text-sm"><strong>How can you apply these lessons in your daily life?</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>How can you apply these lessons in your daily life?</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       Consider practical ways to embody the card's wisdom...
                     </div>
                   </div>

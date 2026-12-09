@@ -26,17 +26,17 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
   return (
     <div className="relative">
       <div
-        className={`flex items-center gap-3 p-3 border border-black bg-gray-50 transition-all duration-200 ${
-          hasInterpretation ? 'cursor-pointer hover:bg-gray-100 hover:scale-[1.01]' : ''
+        className={`flex items-center gap-3 p-3 border border-separator-border bg-background-secondary-default transition-all duration-200 ${
+          hasInterpretation ? 'cursor-pointer hover:bg-background-secondary-hover hover:scale-[1.01]' : ''
         }`}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
       >
         <span className="text-2xl">{event.emoji}</span>
         <div className="flex-1">
-          <p className="font-space-grotesk font-semibold text-black">
+          <p className=" font-semibold text-text-primary">
             {event.name}
           </p>
-          <p className="font-open-sans text-sm text-black/60">
+          <p className=" text-sm text-text-tertiary">
             {RARITY_BADGES[event.rarity].text}
             {event.startDate && event.endDate && (
               <span>
@@ -52,7 +52,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {/* Show "Ends" badge if this is the end date */}
             {event.endDate && 
              new Date(event.endDate).toDateString() === new Date(event.date).toDateString() && (
-              <span className="px-2 py-1 text-xs bg-red-600 text-white">
+              <span className="px-2 py-1 text-xs bg-red-600 text-text-white">
                 Ends Today
               </span>
             )}
@@ -61,7 +61,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {event.startDate && 
              new Date(event.startDate).toDateString() !== new Date(event.date).toDateString() &&
              !(event.endDate && new Date(event.endDate).toDateString() === new Date(event.date).toDateString()) && (
-              <span className="px-2 py-1 text-xs bg-black text-white">
+              <span className="px-2 py-1 text-xs bg-black text-text-white">
                 Started {new Date(event.startDate).toLocaleDateString('en-US', { 
                   month: 'short', 
                   day: 'numeric',

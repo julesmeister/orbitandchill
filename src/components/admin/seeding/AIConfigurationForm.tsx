@@ -94,9 +94,9 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
   const availableModels = getSelectedAiProvider(aiProvider)?.models || [];
 
   return (
-    <div className="bg-white border border-black">
-      <div className="p-4 border-b border-black bg-purple-200">
-        <h2 className="font-space-grotesk font-semibold text-black">
+    <div className="bg-background-primary-default border border-separator-border">
+      <div className="p-4 border-b border-separator-border bg-purple-200">
+        <h2 className=" font-semibold text-text-primary">
           AI Configuration
         </h2>
       </div>
@@ -120,7 +120,7 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
         ) : (
           <div>
             <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-space-grotesk font-semibold">Add Custom Model</label>
+              <label className="block text-sm font-semibold">Add Custom Model</label>
             </div>
             <CustomModelInput
               customModel={customModel}

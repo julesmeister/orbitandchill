@@ -49,13 +49,13 @@ export default function ConfirmationToast({
   const getConfirmButtonColors = () => {
     switch (confirmButtonColor) {
       case 'red':
-        return 'bg-red-600 hover:bg-red-700 text-white';
+        return 'bg-red-600 hover:bg-red-700 text-text-white';
       case 'green':
-        return 'bg-green-600 hover:bg-green-700 text-white';
+        return 'bg-green-600 hover:bg-green-700 text-text-white';
       case 'blue':
-        return 'bg-blue-600 hover:bg-blue-700 text-white';
+        return 'bg-accent-600 hover:bg-accent-700 text-text-white';
       default:
-        return 'bg-red-600 hover:bg-red-700 text-white';
+        return 'bg-red-600 hover:bg-red-700 text-text-white';
     }
   };
 
@@ -63,7 +63,7 @@ export default function ConfirmationToast({
     <div className="fixed bottom-4 right-4 z-[9999]">
       <div 
         className={`
-          px-6 py-5 bg-white border-2 border-black shadow-xl max-w-md w-full
+          px-6 py-5 bg-background-primary-default border-2 border-separator-border shadow-xl max-w-md w-full
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-x-0 opacity-100 scale-100' 
@@ -76,7 +76,7 @@ export default function ConfirmationToast({
             {/* Warning icon */}
             <div className="flex-shrink-0">
               <svg 
-                className="w-6 h-6 text-red-600" 
+                className="w-6 h-6 text-text-error-primary" 
                 fill="none" 
                 stroke="currentColor" 
                 viewBox="0 0 24 24"
@@ -92,7 +92,7 @@ export default function ConfirmationToast({
             
             {/* Title */}
             <div className="flex-1 min-w-0">
-              <h3 className="text-lg font-bold text-black font-space-grotesk">
+              <h3 className="text-lg font-bold text-text-primary">
                 {title}
               </h3>
             </div>
@@ -100,7 +100,7 @@ export default function ConfirmationToast({
 
           {/* Message */}
           <div className="mb-5">
-            <p className="text-sm text-gray-700 font-open-sans leading-relaxed">
+            <p className="text-sm text-text-secondary leading-relaxed">
               {message}
             </p>
           </div>
@@ -109,7 +109,7 @@ export default function ConfirmationToast({
           <div className="flex items-center justify-end gap-3">
             <button
               onClick={onCancel}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 hover:bg-gray-200 transition-colors duration-200"
+              className="px-4 py-2 text-sm font-medium text-text-secondary bg-background-secondary-default border border-border-button-default hover:bg-background-tertiary-hover transition-colors duration-200"
             >
               {cancelText}
             </button>

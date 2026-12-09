@@ -71,22 +71,22 @@ export default function VideoSelectionModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-      <div className="bg-white border border-black max-w-lg w-full">
+      <div className="bg-background-primary-default border border-separator-border max-w-lg w-full">
         {/* Header */}
-        <div className="p-6 border-b border-black">
+        <div className="p-6 border-b border-separator-border">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="font-space-grotesk text-2xl font-bold text-black">
+              <h2 className=" text-2xl font-bold text-text-primary">
                 Add Video
               </h2>
-              <p className="font-open-sans text-black/70 mt-1">
+              <p className=" text-text-secondary mt-1">
                 Add a YouTube or Vimeo video to your discussion
               </p>
             </div>
             <button
               onClick={handleClose}
               disabled={isLoading}
-              className="p-2 hover:bg-gray-100 border border-black transition-colors disabled:opacity-50"
+              className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors disabled:opacity-50"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -99,28 +99,28 @@ export default function VideoSelectionModal({
         <form onSubmit={handleSubmit} className="p-6">
           {/* URL Input */}
           <div className="mb-6">
-            <label className="font-space-grotesk font-bold text-black mb-3 block">
-              Video URL <span className="text-red-500">*</span>
+            <label className=" font-bold text-text-primary mb-3 block">
+              Video URL <span className="text-text-error-primary">*</span>
             </label>
             <input
               type="url"
               value={videoUrl}
               onChange={(e) => setVideoUrl(e.target.value)}
               placeholder="https://www.youtube.com/watch?v=... or https://vimeo.com/..."
-              className={`w-full px-4 py-3 border bg-white focus:outline-none focus:ring-2 focus:ring-black/20 font-open-sans ${
-                videoUrl && !validation.isValid ? 'border-red-500' : 'border-black'
+              className={`w-full px-4 py-3 border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring ${
+                videoUrl && !validation.isValid ? 'border-red-500' : 'border-separator-border'
               }`}
               disabled={isLoading}
             />
             
             {/* Validation Message */}
             {videoUrl && !validation.isValid && validation.error && (
-              <p className="text-red-600 text-sm mt-2 font-open-sans">{validation.error}</p>
+              <p className="text-text-error-primary text-sm mt-2">{validation.error}</p>
             )}
             
             {/* Success Message */}
             {validation.isValid && (
-              <div className="flex items-center mt-2 text-green-600 text-sm font-open-sans">
+              <div className="flex items-center mt-2 text-state-success-text text-sm">
                 <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
@@ -132,21 +132,21 @@ export default function VideoSelectionModal({
           {/* Video Preview */}
           {validation.isValid && previewThumbnail && validation.platform && (
             <div className="mb-6">
-              <h3 className="font-space-grotesk font-bold text-black mb-3">Preview</h3>
-              <div className="border border-black p-4 bg-gray-50">
+              <h3 className=" font-bold text-text-primary mb-3">Preview</h3>
+              <div className="border border-separator-border p-4 bg-background-secondary-default">
                 <div className="flex items-start gap-4">
                   <div className="relative flex-shrink-0">
                     <img
                       src={previewThumbnail}
                       alt="Video thumbnail"
-                      className="w-32 h-24 object-cover border border-gray-300 rounded"
+                      className="w-32 h-24 object-cover border border-border-button-default rounded"
                       onError={(e) => {
                         (e.target as HTMLImageElement).src = 'data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMTI4IiBoZWlnaHQ9Ijk2IiB2aWV3Qm94PSIwIDAgMTI4IDk2IiBmaWxsPSJub25lIiB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciPgo8cmVjdCB3aWR0aD0iMTI4IiBoZWlnaHQ9Ijk2IiBmaWxsPSIjRjNGNEY2Ii8+CjxwYXRoIGQ9Ik00OCA0MEw4MCA1Nkw0OCA3MlY0MFoiIGZpbGw9IiM5Q0EzQUYiLz4KPC9zdmc+';
                       }}
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
                       <div className="bg-black bg-opacity-70 rounded-full p-2">
-                        <svg className="w-6 h-6 text-white" fill="currentColor" viewBox="0 0 20 20">
+                        <svg className="w-6 h-6 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                         </svg>
                       </div>
@@ -155,11 +155,11 @@ export default function VideoSelectionModal({
                   <div className="flex-1 min-w-0">
                     <div className="flex items-center gap-2 mb-2">
                       <span className="text-lg">{getPlatformIcon(validation.platform as 'youtube' | 'vimeo')}</span>
-                      <span className="font-space-grotesk font-bold text-black text-sm capitalize">
+                      <span className=" font-bold text-text-primary text-sm capitalize">
                         {validation.platform} Video
                       </span>
                     </div>
-                    <p className="text-sm text-black/70 font-open-sans">
+                    <p className="text-sm text-text-secondary">
                       Ready to attach to your discussion
                     </p>
                   </div>
@@ -170,20 +170,20 @@ export default function VideoSelectionModal({
 
           {/* Supported Platforms */}
           <div className="mb-6">
-            <h3 className="font-space-grotesk font-bold text-black text-sm mb-3">Supported Platforms</h3>
+            <h3 className=" font-bold text-text-primary text-sm mb-3">Supported Platforms</h3>
             <div className="grid grid-cols-2 gap-3">
-              <div className="flex items-center p-3 border border-black bg-white">
+              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default">
                 <span className="text-lg mr-3">📺</span>
                 <div>
-                  <div className="font-space-grotesk font-bold text-black text-sm">YouTube</div>
-                  <div className="text-xs text-black/60 font-open-sans">youtube.com, youtu.be</div>
+                  <div className=" font-bold text-text-primary text-sm">YouTube</div>
+                  <div className="text-xs text-text-tertiary">youtube.com, youtu.be</div>
                 </div>
               </div>
-              <div className="flex items-center p-3 border border-black bg-white">
+              <div className="flex items-center p-3 border border-separator-border bg-background-primary-default">
                 <span className="text-lg mr-3">🎬</span>
                 <div>
-                  <div className="font-space-grotesk font-bold text-black text-sm">Vimeo</div>
-                  <div className="text-xs text-black/60 font-open-sans">vimeo.com</div>
+                  <div className=" font-bold text-text-primary text-sm">Vimeo</div>
+                  <div className="text-xs text-text-tertiary">vimeo.com</div>
                 </div>
               </div>
             </div>
@@ -195,14 +195,14 @@ export default function VideoSelectionModal({
               type="button"
               onClick={handleClose}
               disabled={isLoading}
-              className="px-6 py-3 border border-black bg-white text-black hover:bg-gray-50 transition-colors font-space-grotesk font-bold disabled:opacity-50"
+              className="px-6 py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={!validation.isValid || isLoading}
-              className="px-6 py-3 bg-black text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-space-grotesk font-bold"
+              className="px-6 py-3 bg-black text-text-white hover:bg-gray-800 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
             >
               {isLoading ? (
                 <div className="flex items-center">

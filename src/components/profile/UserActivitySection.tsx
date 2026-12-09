@@ -164,15 +164,15 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
 
   if (isLoading) {
     return (
-      <div className="bg-white">
-        <div className="p-6 border-b border-gray-200">
-          <p className="font-open-sans text-black/60">Loading your activity timeline...</p>
+      <div className="bg-background-primary-default">
+        <div className="p-6 border-b border-separator-border">
+          <p className=" text-text-tertiary">Loading your activity timeline...</p>
         </div>
         <div className="p-6">
           <div className="animate-pulse">
             <div className="space-y-4">
               {[...Array(3)].map((_, i) => (
-                <div key={i} className="flex items-center space-x-4 p-4 bg-gray-50 rounded">
+                <div key={i} className="flex items-center space-x-4 p-4 bg-background-secondary-default rounded">
                   <div className="w-8 h-8 bg-gray-300 rounded"></div>
                   <div className="flex-1 space-y-2">
                     <div className="h-4 bg-gray-300 rounded w-3/4"></div>
@@ -188,16 +188,16 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
   }
 
   return (
-    <div className="bg-white">
-      <div className="p-6 border-b border-black">
+    <div className="bg-background-primary-default">
+      <div className="p-6 border-b border-separator-border">
         <div className="flex items-center justify-between">
           <div>
-            <p className="font-open-sans text-black/60">Your platform usage and interaction timeline</p>
+            <p className=" text-text-tertiary">Your platform usage and interaction timeline</p>
           </div>
           {recentActivities.length > 5 && (
             <button
               onClick={() => setShowAll(!showAll)}
-              className="group relative px-4 py-2 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white overflow-hidden"
+              className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white overflow-hidden"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <span className="relative text-sm">{showAll ? 'Show Less' : 'Show All'}</span>
@@ -208,20 +208,20 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
 
       {/* Activity Summary */}
       {summary && (
-        <div className="p-6 border-b border-black">
-          <h3 className="font-space-grotesk text-lg font-bold text-black mb-4">Activity Summary</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-black">
-            <div className="p-6 text-center border-r border-black" style={{ backgroundColor: '#6bdbff' }}>
-              <div className="font-space-grotesk text-3xl font-bold text-black">{summary.chartActivities}</div>
-              <div className="font-open-sans text-sm font-semibold text-black">CHART ACTIONS</div>
+        <div className="p-6 border-b border-separator-border">
+          <h3 className=" text-lg font-bold text-text-primary mb-4">Activity Summary</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
+            <div className="p-6 text-center border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+              <div className=" text-3xl font-bold text-text-primary">{summary.chartActivities}</div>
+              <div className=" text-sm font-semibold text-text-primary">CHART ACTIONS</div>
             </div>
-            <div className="p-6 text-center border-r border-black md:border-r-0 lg:border-r" style={{ backgroundColor: '#51bd94' }}>
-              <div className="font-space-grotesk text-3xl font-bold text-black">{summary.discussionActivities}</div>
-              <div className="font-open-sans text-sm font-semibold text-black">DISCUSSION ACTIONS</div>
+            <div className="p-6 text-center border-r border-separator-border md:border-r-0 lg:border-r" style={{ backgroundColor: '#51bd94' }}>
+              <div className=" text-3xl font-bold text-text-primary">{summary.discussionActivities}</div>
+              <div className=" text-sm font-semibold text-text-primary">DISCUSSION ACTIONS</div>
             </div>
             <div className="p-6 text-center" style={{ backgroundColor: '#ff91e9' }}>
-              <div className="font-space-grotesk text-3xl font-bold text-black">{summary.eventActivities}</div>
-              <div className="font-open-sans text-sm font-semibold text-black">EVENT ACTIONS</div>
+              <div className=" text-3xl font-bold text-text-primary">{summary.eventActivities}</div>
+              <div className=" text-sm font-semibold text-text-primary">EVENT ACTIONS</div>
             </div>
           </div>
         </div>
@@ -231,21 +231,21 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
       <div className="p-6">
         {recentActivities.length === 0 ? (
           <div className="text-center py-16" style={{ backgroundColor: '#f0e3ff' }}>
-            <div className="w-16 h-16 bg-white border-2 border-black flex items-center justify-center mx-auto mb-6">
-              <svg className="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <div className="w-16 h-16 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
+              <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-2">No Activity Yet</h3>
-            <p className="font-open-sans text-black/60">Start using the platform to see your activity timeline here</p>
+            <h3 className=" text-xl font-bold text-text-primary mb-2">No Activity Yet</h3>
+            <p className=" text-text-tertiary">Start using the platform to see your activity timeline here</p>
           </div>
         ) : (
-          <div className="space-y-0 border border-black">
+          <div className="space-y-0 border border-separator-border">
             {(showAll ? recentActivities : recentActivities.slice(0, 5)).map((activity, index, array) => (
               <div 
                 key={activity.id} 
-                className={`relative p-6 hover:bg-gray-50 transition-all duration-300 group ${
-                  index < array.length - 1 ? 'border-b border-black' : ''
+                className={`relative p-6 hover:bg-background-secondary-hover transition-all duration-300 group ${
+                  index < array.length - 1 ? 'border-b border-separator-border' : ''
                 }`}
               >
                 {/* Activity color indicator */}
@@ -257,7 +257,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
                 <div className="pl-6 flex items-start space-x-4">
                   {/* Activity Icon */}
                   <div 
-                    className="w-8 h-8 border-2 border-black flex items-center justify-center text-black"
+                    className="w-8 h-8 border-2 border-separator-border flex items-center justify-center text-text-primary"
                     style={{ backgroundColor: getActivityColor(activity.activityType) }}
                   >
                     {getActivityIcon(activity.activityType)}
@@ -265,14 +265,14 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
 
                   {/* Activity Details */}
                   <div className="flex-1 min-w-0">
-                    <p className="font-open-sans text-base font-semibold text-black mb-2">
+                    <p className=" text-base font-semibold text-text-primary mb-2">
                       {activity.description}
                     </p>
                     <div className="flex items-center space-x-3">
-                      <span className="px-2 py-1 bg-black text-white text-xs font-semibold border border-black">
+                      <span className="px-2 py-1 bg-black text-text-white text-xs font-semibold border border-separator-border">
                         {(activity.activityType || 'unknown').replace('_', ' ').toUpperCase()}
                       </span>
-                      <span className="font-open-sans text-sm text-black/60 font-medium">
+                      <span className=" text-sm text-text-tertiary font-medium">
                         {formatRelativeTime(activity.createdAt)}
                       </span>
                     </div>
@@ -286,9 +286,9 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
 
       {/* Last Activity */}
       {summary?.lastActivity && (
-        <div className="px-6 py-4 border-t border-black bg-gray-50">
-          <p className="font-open-sans text-sm text-black/60">
-            Last activity: <span className="font-semibold text-black">
+        <div className="px-6 py-4 border-t border-separator-border bg-background-secondary-default">
+          <p className=" text-sm text-text-tertiary">
+            Last activity: <span className="font-semibold text-text-primary">
               {new Date(summary.lastActivity).toLocaleDateString()} at {new Date(summary.lastActivity).toLocaleTimeString()}
             </span>
           </p>

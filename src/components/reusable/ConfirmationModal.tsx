@@ -22,7 +22,7 @@ export default function ConfirmationModal({
   message,
   confirmText = "Delete",
   cancelText = "Cancel",
-  confirmButtonClass = "bg-red-600 hover:bg-red-700 text-white",
+  confirmButtonClass = "bg-red-600 hover:bg-red-700 text-text-white",
   onConfirm,
   onCancel,
   autoClose
@@ -70,7 +70,7 @@ export default function ConfirmationModal({
       {/* Modal positioned at bottom right */}
       <div className="absolute bottom-6 right-6 pointer-events-auto">
         <div className={`
-          bg-white border-2 border-black shadow-lg p-6 max-w-sm
+          bg-background-primary-default border-2 border-separator-border shadow-lg p-6 max-w-sm
           transform transition-all duration-300 ease-out
           ${isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-4 opacity-0 scale-95'}
         `}>
@@ -78,12 +78,12 @@ export default function ConfirmationModal({
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
               <div className="w-10 h-10 bg-black flex items-center justify-center">
-                <span className="text-white text-xl">⚠</span>
+                <span className="text-text-white text-xl">⚠</span>
               </div>
               <div>
-                <h3 className="text-lg font-bold font-space-grotesk text-black">{title}</h3>
+                <h3 className="text-lg font-bold text-text-primary">{title}</h3>
                 {timeLeft !== null && (
-                  <p className="text-xs text-black/60 font-open-sans">
+                  <p className="text-xs text-text-tertiary">
                     Auto-cancel in {timeLeft}s
                   </p>
                 )}
@@ -91,14 +91,14 @@ export default function ConfirmationModal({
             </div>
             <button
               onClick={onCancel}
-              className="text-black/40 hover:text-black transition-colors"
+              className="text-text-tertiary hover:text-text-primary transition-colors"
             >
               <span className="text-lg">×</span>
             </button>
           </div>
 
           {/* Message */}
-          <p className="text-black font-open-sans mb-6 leading-relaxed">
+          <p className="text-text-primary mb-6 leading-relaxed">
             {message}
           </p>
 
@@ -106,13 +106,13 @@ export default function ConfirmationModal({
           <div className="flex gap-3">
             <button
               onClick={onCancel}
-              className="flex-1 px-4 py-3 text-black bg-white border border-black hover:bg-black hover:text-white transition-all duration-300 font-space-grotesk font-bold"
+              className="flex-1 px-4 py-3 text-text-primary bg-background-primary-default border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 font-bold"
             >
               {cancelText}
             </button>
             <button
               onClick={onConfirm}
-              className="flex-1 px-4 py-3 bg-black text-white hover:bg-gray-800 transition-all duration-300 font-space-grotesk font-bold"
+              className="flex-1 px-4 py-3 bg-black text-text-white hover:bg-gray-800 transition-all duration-300 font-bold"
             >
               {confirmText}
             </button>
@@ -120,7 +120,7 @@ export default function ConfirmationModal({
 
           {/* Progress bar for auto-close */}
           {timeLeft !== null && autoClose && (
-            <div className="mt-4 bg-white border border-black h-2 overflow-hidden">
+            <div className="mt-4 bg-background-primary-default border border-separator-border h-2 overflow-hidden">
               <div 
                 className="bg-black h-full transition-all duration-1000 ease-linear"
                 style={{ width: `${((autoClose - timeLeft) / autoClose) * 100}%` }}

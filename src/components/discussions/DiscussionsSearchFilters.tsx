@@ -37,7 +37,7 @@ export default function DiscussionsSearchFilters({
         <div className="">
           <div className="flex flex-col lg:flex-row gap-4 items-end">
             <div className="relative flex-1">
-              <svg className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-black/50" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="absolute left-4 top-1/2 transform -translate-y-1/2 w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
               </svg>
               <input
@@ -45,7 +45,7 @@ export default function DiscussionsSearchFilters({
                 placeholder="Search discussions..."
                 value={searchQuery}
                 onChange={(e) => onSearchChange(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 text-black placeholder-black/50 focus:outline-none border-b-2 border-black bg-transparent font-open-sans text-lg"
+                className="w-full pl-12 pr-4 py-4 text-text-primary placeholder-black/50 focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
               />
             </div>
             
@@ -61,7 +61,7 @@ export default function DiscussionsSearchFilters({
               <div className="flex items-center gap-3">
                 <Link 
                   href="/discussions/new"
-                  className="px-3 py-2 bg-black text-white font-medium border-2 border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-black text-text-white font-medium border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     Start Discussion
@@ -69,7 +69,7 @@ export default function DiscussionsSearchFilters({
                 </Link>
                 <button 
                   onClick={() => setShowDraftsToast(true)}
-                  className="px-3 py-2 bg-transparent text-black font-medium border-2 border-black transition-all duration-300 hover:bg-black hover:text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -80,7 +80,7 @@ export default function DiscussionsSearchFilters({
                 </button>
                 <Link 
                   href="/guides"
-                  className="px-3 py-2 bg-transparent text-black font-medium border-2 border-black transition-all duration-300 hover:bg-black hover:text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
+                  className="px-3 py-2 bg-transparent text-text-primary font-medium border-2 border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 whitespace-nowrap text-sm"
                 >
                   <div className="flex items-center gap-2">
                     Browse Guides
@@ -89,7 +89,7 @@ export default function DiscussionsSearchFilters({
                 <button
                   onClick={onRefresh}
                   disabled={loading}
-                  className="p-2 bg-transparent text-black border-2 border-black hover:bg-black hover:text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="p-2 bg-transparent text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
                   title="Refresh discussions"
                 >
                   <svg 

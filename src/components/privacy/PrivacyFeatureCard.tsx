@@ -19,17 +19,17 @@ export default function PrivacyFeatureCard({
   const borderClasses = [
     showRightBorder ? 'border-r' : '',
     showBottomBorder ? 'border-b' : '',
-    'border-black'
+    'border-separator-border'
   ].filter(Boolean).join(' ');
 
   return (
-    <div className={`flex items-start space-x-3 p-6 bg-white ${borderClasses}`}>
+    <div className={`flex items-start space-x-3 p-6 bg-background-primary-default ${borderClasses}`}>
       <div className="w-8 h-8 bg-black flex items-center justify-center">
         {icon}
       </div>
       <div>
-        <h3 className="font-open-sans font-semibold text-black">{title}</h3>
-        <p className="font-open-sans text-sm text-black/70">{description}</p>
+        <h3 className=" font-semibold text-text-primary">{title}</h3>
+        <p className=" text-sm text-text-secondary">{description}</p>
       </div>
     </div>
   );

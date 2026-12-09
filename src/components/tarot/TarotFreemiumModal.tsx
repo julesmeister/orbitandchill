@@ -33,21 +33,21 @@ export default function TarotFreemiumModal({
 
   return (
     <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white border-2 border-black p-8 max-w-md w-full">
+      <div className="bg-background-primary-default border-2 border-separator-border p-8 max-w-md w-full">
         <div className="text-center">
           {remainingPlays > 0 ? (
             <>
               {/* Still has plays left */}
               <div className="text-6xl mb-4">🔮</div>
-              <h2 className="text-2xl font-bold mb-4 font-space-grotesk text-black">
+              <h2 className="text-2xl font-bold mb-4 text-text-primary">
                 Welcome to Tarot Learning!
               </h2>
-              <div className="bg-blue-50 border border-blue-200 p-4 mb-6">
-                <p className="text-blue-800 font-inter">
+              <div className="bg-accent-50 border border-accent-200 p-4 mb-6">
+                <p className="text-accent-800 font-inter">
                   <strong>Free Daily Limit:</strong> You can play <strong>{remainingPlays}</strong> more interpretation{remainingPlays !== 1 ? 's' : ''} today!
                 </p>
               </div>
-              <p className="text-black/70 mb-6 font-inter">
+              <p className="text-text-secondary mb-6 font-inter">
                 Practice interpreting tarot cards with AI-powered scenarios. Free users get 1 interpretation per day.
               </p>
             </>
@@ -55,7 +55,7 @@ export default function TarotFreemiumModal({
             <>
               {/* Used up daily limit */}
               <div className="text-6xl mb-4">⏰</div>
-              <h2 className="text-2xl font-bold mb-4 font-space-grotesk text-black">
+              <h2 className="text-2xl font-bold mb-4 text-text-primary">
                 Daily Limit Reached
               </h2>
               <div className="bg-orange-50 border border-orange-200 p-4 mb-6">
@@ -66,30 +66,30 @@ export default function TarotFreemiumModal({
                   Reset in approximately {formatResetTime()}
                 </p>
               </div>
-              <p className="text-black/70 mb-6 font-inter">
+              <p className="text-text-secondary mb-6 font-inter">
                 Come back tomorrow for another free interpretation, or upgrade to premium for unlimited access!
               </p>
             </>
           )}
 
           {/* Premium Benefits */}
-          <div className="border-t border-gray-200 pt-6 mb-6">
-            <h3 className="font-bold mb-3 font-space-grotesk text-black">Premium Benefits</h3>
-            <ul className="text-left space-y-2 text-sm text-black/70 font-inter">
+          <div className="border-t border-separator-border pt-6 mb-6">
+            <h3 className="font-bold mb-3 text-text-primary">Premium Benefits</h3>
+            <ul className="text-left space-y-2 text-sm text-text-secondary font-inter">
               <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="text-state-success-text">✓</span>
                 Unlimited daily interpretations
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="text-state-success-text">✓</span>
                 Access to full leaderboard rankings
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="text-state-success-text">✓</span>
                 Advanced card mastery tracking
               </li>
               <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
+                <span className="text-state-success-text">✓</span>
                 Future: 3-card & Celtic Cross spreads
               </li>
             </ul>
@@ -101,7 +101,7 @@ export default function TarotFreemiumModal({
               <>
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-black text-white font-semibold hover:bg-gray-800 transition-colors font-space-grotesk"
+                  className="flex-1 px-4 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
                 >
                   Start Playing
                 </button>
@@ -110,7 +110,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-black hover:text-white transition-colors font-space-grotesk"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-black hover:text-text-white transition-colors"
                 >
                   Upgrade
                 </button>
@@ -119,7 +119,7 @@ export default function TarotFreemiumModal({
               <>
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-gray-100 transition-colors font-space-grotesk"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-background-secondary-hover transition-colors"
                 >
                   Maybe Later
                 </button>
@@ -128,7 +128,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-black text-white font-semibold hover:bg-gray-800 transition-colors font-space-grotesk"
+                  className="flex-1 px-4 py-3 bg-black text-text-white font-semibold hover:bg-gray-800 transition-colors"
                 >
                   Upgrade Now
                 </button>
@@ -137,7 +137,7 @@ export default function TarotFreemiumModal({
           </div>
 
           {remainingPlays === 0 && (
-            <p className="text-xs text-black/50 mt-4 font-inter">
+            <p className="text-xs text-text-tertiary mt-4 font-inter">
               Your daily limit resets at midnight
             </p>
           )}

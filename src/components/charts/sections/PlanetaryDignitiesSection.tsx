@@ -17,10 +17,10 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
   }
 
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-black border-black', backgroundColor: '#4ade80', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-black border-black', backgroundColor: '#f0e3ff', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-black border-black', backgroundColor: '#fffbed', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-black border-black', backgroundColor: '#ff91e9', icon: '📉' }
+    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
+    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: '#f0e3ff', icon: '⚡' },
+    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
+    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: '#ff91e9', icon: '📉' }
   };
 
   const planetSymbols: Record<string, string> = {
@@ -52,14 +52,14 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
   };
 
   return (
-    <div className="bg-white sm:border sm:border-black">
-      <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-black">
+    <div className="bg-background-primary-default sm:border sm:border-separator-border">
+      <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-separator-border">
         <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
-          <span className="text-white text-sm sm:text-lg">✨</span>
+          <span className="text-text-white text-sm sm:text-lg">✨</span>
         </div>
         <div className="flex-1 min-w-0">
-          <h5 className="font-space-grotesk text-base sm:text-lg font-bold text-black">Planetary Dignities & Debilities</h5>
-          <p className="font-open-sans text-xs sm:text-sm text-black/60">How well each planet expresses its energy in its current sign</p>
+          <h5 className=" text-base sm:text-lg font-bold text-text-primary">Planetary Dignities & Debilities</h5>
+          <p className=" text-xs sm:text-sm text-text-tertiary">How well each planet expresses its energy in its current sign</p>
         </div>
       </div>
 
@@ -70,12 +70,12 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           const dignityBadge = dignityBadges[dignity];
 
           return (
-            <div key={planet.name} className="sm:border sm:border-black p-2 sm:p-3 hover:bg-gray-50 transition-colors">
+            <div key={planet.name} className="sm:border sm:border-separator-border p-2 sm:p-3 hover:bg-background-secondary-hover transition-colors">
               <div className="flex items-center gap-2 mb-2">
                 <span className="text-base">{planetSymbols[planet.name] || '●'}</span>
-                <span className="font-space-grotesk font-medium capitalize text-sm">{planet.name}</span>
-                {planet.retrograde && <span className="text-red-500 text-xs font-bold">R</span>}
-                <span className="font-open-sans text-xs text-black/60">in {planet.sign ? planet.sign.charAt(0).toUpperCase() + planet.sign.slice(1) : 'Unknown'}</span>
+                <span className=" font-medium capitalize text-sm">{planet.name}</span>
+                {planet.retrograde && <span className="text-text-error-primary text-xs font-bold">R</span>}
+                <span className=" text-xs text-text-tertiary">in {planet.sign ? planet.sign.charAt(0).toUpperCase() + planet.sign.slice(1) : 'Unknown'}</span>
               </div>
               
               <div className="mb-2">
@@ -88,14 +88,14 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     <span>{dignityBadge.label}</span>
                   </span>
                 ) : (
-                  <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-white text-black border border-black">
+                  <span className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border">
                     <span>✓</span>
                     <span>Neutral</span>
                   </span>
                 )}
               </div>
               
-              <p className="font-open-sans text-xs text-black/80 mb-2">
+              <p className=" text-xs text-text-secondary mb-2">
                 {getDignityDescription(dignity)}
               </p>
               
@@ -116,7 +116,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     'from-purple-400 to-pink-500'
                   );
                 }}
-                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-black text-white border border-black hover:bg-gray-800 transition-colors"
+                className="inline-flex items-center gap-1 px-3 py-1.5 text-xs bg-black text-text-white border border-separator-border hover:bg-gray-800 transition-colors"
               >
                 <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
@@ -133,11 +133,11 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
       <div className="hidden sm:block overflow-x-auto">
         <table className="w-full">
           <thead>
-            <tr className="border-b border-black">
-              <th className="text-left py-3 px-4 font-space-grotesk text-sm font-semibold text-black">Planet</th>
-              <th className="text-left py-3 px-4 font-space-grotesk text-sm font-semibold text-black">Sign</th>
-              <th className="text-left py-3 px-4 font-space-grotesk text-sm font-semibold text-black">Dignity Status</th>
-              <th className="text-left py-3 px-4 font-space-grotesk text-sm font-semibold text-black">Interpretation</th>
+            <tr className="border-b border-separator-border">
+              <th className="text-left py-3 px-4 text-sm font-semibold text-text-primary">Planet</th>
+              <th className="text-left py-3 px-4 text-sm font-semibold text-text-primary">Sign</th>
+              <th className="text-left py-3 px-4 text-sm font-semibold text-text-primary">Dignity Status</th>
+              <th className="text-left py-3 px-4 text-sm font-semibold text-text-primary">Interpretation</th>
             </tr>
           </thead>
           <tbody>
@@ -146,12 +146,12 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
               const dignityBadge = dignityBadges[dignity];
 
               return (
-                <tr key={planet.name} className="border-b border-black hover:bg-gray-50 transition-colors">
+                <tr key={planet.name} className="border-b border-separator-border hover:bg-background-secondary-hover transition-colors">
                   <td className="py-3 px-4">
                     <div className="flex items-center gap-2">
                       <span className="text-lg">{planetSymbols[planet.name] || '●'}</span>
                       <span className="font-medium capitalize">{planet.name}</span>
-                      {planet.retrograde && <span className="text-red-500 text-xs font-bold">R</span>}
+                      {planet.retrograde && <span className="text-text-error-primary text-xs font-bold">R</span>}
                     </div>
                   </td>
                   <td className="py-3 px-4">
@@ -167,7 +167,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                         <span>{dignityBadge.label}</span>
                       </span>
                     ) : (
-                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-white text-black border border-black">
+                      <span className="inline-flex items-center gap-1 px-2.5 py-1 text-xs font-medium bg-background-primary-default text-text-primary border border-separator-border">
                         <span>✓</span>
                         <span>Neutral</span>
                       </span>
@@ -191,7 +191,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                           'from-purple-400 to-pink-500'
                         );
                       }}
-                      className="text-sm text-slate-600 hover:text-slate-800 font-medium hover:underline"
+                      className="text-sm text-text-secondary hover:text-text-primary font-medium hover:underline"
                     >
                       {getDignityDescription(dignity)}
                     </button>
@@ -204,48 +204,48 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
       </div>
 
       {/* Legend */}
-      <div className="p-3 sm:p-4 bg-gray-50 border-t border-black">
-        <h6 className="font-space-grotesk text-xs sm:text-sm font-semibold text-black mb-2 sm:mb-3">Understanding Planetary Dignities</h6>
+      <div className="p-3 sm:p-4 bg-background-secondary-default border-t border-separator-border">
+        <h6 className=" text-xs sm:text-sm font-semibold text-text-primary mb-2 sm:mb-3">Understanding Planetary Dignities</h6>
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 sm:gap-3 text-xs sm:text-sm">
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-black text-black flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
               style={{ backgroundColor: '#4ade80' }}
             >
               <span>👑</span>
               <span>Ruler</span>
             </span>
-            <p className="text-black/60 flex-1">Planet is in its home sign, expressing naturally and powerfully</p>
+            <p className="text-text-tertiary flex-1">Planet is in its home sign, expressing naturally and powerfully</p>
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-black text-black flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
               style={{ backgroundColor: '#f0e3ff' }}
             >
               <span>⚡</span>
               <span>Exalted</span>
             </span>
-            <p className="text-black/60 flex-1">Planet&apos;s best qualities are enhanced and refined</p>
+            <p className="text-text-tertiary flex-1">Planet&apos;s best qualities are enhanced and refined</p>
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-black text-black flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
               style={{ backgroundColor: '#fffbed' }}
             >
               <span>⚠️</span>
               <span>Detriment</span>
             </span>
-            <p className="text-black/60 flex-1">Planet struggles to express its nature, requiring adaptation</p>
+            <p className="text-text-tertiary flex-1">Planet struggles to express its nature, requiring adaptation</p>
           </div>
           <div className="flex items-start gap-2">
             <span
-              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-black text-black flex-shrink-0"
+              className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
               style={{ backgroundColor: '#ff91e9' }}
             >
               <span>📉</span>
               <span>Fall</span>
             </span>
-            <p className="text-black/60 flex-1">Planet&apos;s energy is weakened, offering growth opportunities</p>
+            <p className="text-text-tertiary flex-1">Planet&apos;s energy is weakened, offering growth opportunities</p>
           </div>
         </div>
       </div>

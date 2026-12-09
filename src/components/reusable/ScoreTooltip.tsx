@@ -100,12 +100,12 @@ export default function ScoreTooltip({
   const getScoreRating = (score: number) => {
     if (score >= 9) return { label: 'Exceptional', color: 'text-emerald-600', bg: 'bg-emerald-50' };
     if (score >= 8) return { label: 'Excellent', color: 'text-emerald-600', bg: 'bg-emerald-50' };
-    if (score >= 7) return { label: 'Very Good', color: 'text-blue-600', bg: 'bg-blue-50' };
-    if (score >= 6) return { label: 'Good', color: 'text-blue-600', bg: 'bg-blue-50' };
+    if (score >= 7) return { label: 'Very Good', color: 'text-accent-600', bg: 'bg-accent-50' };
+    if (score >= 6) return { label: 'Good', color: 'text-accent-600', bg: 'bg-accent-50' };
     if (score >= 5) return { label: 'Average', color: 'text-yellow-600', bg: 'bg-yellow-50' };
     if (score >= 4) return { label: 'Fair', color: 'text-orange-600', bg: 'bg-orange-50' };
-    if (score >= 3) return { label: 'Poor', color: 'text-red-600', bg: 'bg-red-50' };
-    return { label: 'Challenging', color: 'text-red-600', bg: 'bg-red-50' };
+    if (score >= 3) return { label: 'Poor', color: 'text-text-error-primary', bg: 'bg-background-tertiary-error' };
+    return { label: 'Challenging', color: 'text-text-error-primary', bg: 'bg-background-tertiary-error' };
   };
 
   const rating = getScoreRating(event.score);
@@ -133,23 +133,23 @@ export default function ScoreTooltip({
             }}
           >
             {/* Tooltip Body with Better Design */}
-            <div className="bg-white rounded-xl border border-gray-200 p-4 min-w-[280px] max-w-[320px]">
+            <div className="bg-background-primary-default rounded-xl border border-separator-border p-4 min-w-[280px] max-w-[320px]">
               {/* Header with Score (hidden for simplified calendar tooltips) */}
               {!simplified && (
                 <>
                   <div className="flex items-center justify-between mb-3">
                     <div className="flex items-center space-x-3">
-                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white ${
+                      <div className={`w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-text-white ${
                         event.title.includes('⚠️') ? 'bg-red-500' :
                         event.score >= 8 ? 'bg-emerald-500' :
-                        event.score >= 6 ? 'bg-blue-500' :
+                        event.score >= 6 ? 'bg-accent-500' :
                         'bg-slate-500'
                       }`}>
                         {event.score}
                       </div>
                       <div>
-                        <div className="text-sm font-semibold text-gray-900">{event.score}/10</div>
-                        <div className="text-xs text-gray-500 uppercase tracking-wide">{event.type}</div>
+                        <div className="text-sm font-semibold text-text-primary">{event.score}/10</div>
+                        <div className="text-xs text-text-tertiary uppercase tracking-wide">{event.type}</div>
                       </div>
                     </div>
                     {/* Bookmark Button */}
@@ -162,7 +162,7 @@ export default function ScoreTooltip({
                         className={`p-2 rounded-lg transition-all duration-200 cursor-pointer ${
                           event.isBookmarked
                             ? 'bg-yellow-100 text-yellow-600 hover:bg-yellow-200'
-                            : 'bg-gray-100 text-gray-400 hover:text-gray-600 hover:bg-gray-200'
+                            : 'bg-background-secondary-default text-text-tertiary hover:text-text-secondary hover:bg-background-tertiary-hover'
                         }`}
                         title={event.isBookmarked ? 'Remove bookmark' : 'Bookmark this event'}
                       >
@@ -188,7 +188,7 @@ export default function ScoreTooltip({
                   
                   {/* Title Section */}
                   <div className="mb-3">
-                    <div className="text-sm font-semibold text-gray-900 text-left max-w-[250px] break-words">{event.title}</div>
+                    <div className="text-sm font-semibold text-text-primary text-left max-w-[250px] break-words">{event.title}</div>
                   </div>
                 </>
               )}
@@ -196,7 +196,7 @@ export default function ScoreTooltip({
               {/* Bookmark button for simplified tooltips */}
               {simplified && onToggleBookmark && (
                 <div className="flex items-center justify-between mb-3">
-                  <div className="text-sm font-semibold text-gray-900 text-left max-w-[200px] truncate">{event.title}</div>
+                  <div className="text-sm font-semibold text-text-primary text-left max-w-[200px] truncate">{event.title}</div>
                   <div
                     onClick={(e) => {
                       e.stopPropagation();
@@ -205,7 +205,7 @@ export default function ScoreTooltip({
                     className={`p-1.5 rounded-lg transition-all duration-200 cursor-pointer ${
                       event.isBookmarked
                         ? 'bg-yellow-100 text-yellow-600 hover:bg-yellow-200'
-                        : 'bg-gray-100 text-gray-400 hover:text-gray-600 hover:bg-gray-200'
+                        : 'bg-background-secondary-default text-text-tertiary hover:text-text-secondary hover:bg-background-tertiary-hover'
                     }`}
                     title={event.isBookmarked ? 'Remove bookmark' : 'Bookmark this event'}
                   >
@@ -231,8 +231,8 @@ export default function ScoreTooltip({
                 {/* Aspects */}
                 {event.aspects && event.aspects.length > 0 && (
                   <div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">Aspects</div>
-                    <div className="text-xs text-gray-700 leading-relaxed">
+                    <div className="text-xs text-text-tertiary uppercase tracking-wide mb-1">Aspects</div>
+                    <div className="text-xs text-text-secondary leading-relaxed">
                       {(() => {
                         // Categorize aspects into harmonious, challenging, and neutral
                         const harmonious = ['trine', 'sextile', 'conjunction'].some(aspect => 
@@ -286,7 +286,7 @@ export default function ScoreTooltip({
 
                   return (
                     <div>
-                      <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">Planetary Positions</div>
+                      <div className="text-xs text-text-tertiary uppercase tracking-wide mb-1">Planetary Positions</div>
                       <div className="space-y-1">
                         {event.planetaryPositions.map((position, index) => {
                         // Parse various formats to check for dignity
@@ -329,7 +329,7 @@ export default function ScoreTooltip({
                         }
                         
                         return (
-                          <div key={index} className="text-xs text-gray-700 leading-relaxed flex items-center justify-between">
+                          <div key={index} className="text-xs text-text-secondary leading-relaxed flex items-center justify-between">
                             <span>{position}</span>
                             {dignityBadge}
                           </div>
@@ -343,8 +343,8 @@ export default function ScoreTooltip({
                 {/* Time Window */}
                 {event.timeWindow && (
                   <div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">Time Window</div>
-                    <div className="text-xs text-gray-700 leading-relaxed">
+                    <div className="text-xs text-text-tertiary uppercase tracking-wide mb-1">Time Window</div>
+                    <div className="text-xs text-text-secondary leading-relaxed">
                       <div className="flex items-center space-x-2">
                         <svg className="w-3 h-3 text-blue-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
@@ -361,7 +361,7 @@ export default function ScoreTooltip({
                           })()}
                         </span>
                       </div>
-                      <div className="mt-1 text-blue-600 font-medium">
+                      <div className="mt-1 text-accent-600 font-medium">
                         Duration: {event.timeWindow.duration}
                       </div>
                     </div>
@@ -371,8 +371,8 @@ export default function ScoreTooltip({
                 {/* Description */}
                 {event.description && (
                   <div>
-                    <div className="text-xs text-gray-500 uppercase tracking-wide mb-1">Description</div>
-                    <div className="text-xs text-gray-700 leading-relaxed">
+                    <div className="text-xs text-text-tertiary uppercase tracking-wide mb-1">Description</div>
+                    <div className="text-xs text-text-secondary leading-relaxed">
                       {event.description}
                     </div>
                   </div>

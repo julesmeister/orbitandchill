@@ -44,7 +44,7 @@ export const UnifiedLocationInput: React.FC<UnifiedLocationInputProps> = ({
 
   // Container classes based on layout mode
   const containerClasses = compact 
-    ? "p-4 border-b border-black relative"
+    ? "p-4 border-b border-separator-border relative"
     : "synapsas-input-group relative";
 
   const containerStyles = {
@@ -59,7 +59,7 @@ export const UnifiedLocationInput: React.FC<UnifiedLocationInputProps> = ({
       style={containerStyles}
     >
       <label className="synapsas-label mb-2 block" htmlFor="location-input">
-        Location of Birth {required && <span className="text-red-500">*</span>}
+        Location of Birth {required && <span className="text-text-error-primary">*</span>}
       </label>
       <input
         id="location-input"
@@ -115,7 +115,7 @@ export const UnifiedLocationInput: React.FC<UnifiedLocationInputProps> = ({
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <div className="w-4 h-4 border-2 border-gray-300 border-t-black rounded-full animate-spin mr-2"></div>
+              <div className="w-4 h-4 border-2 border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
               Searching...
             </div>
           ) : locationOptions.length === 0 ? (

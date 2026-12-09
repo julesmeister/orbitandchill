@@ -95,21 +95,21 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Choosing Your First Deck</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Choosing Your First Deck</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Popular Beginner Decks</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Popular Beginner Decks</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Rider-Waite-Smith:</strong> Classic imagery, widely studied</li>
                     <li>• <strong>Modern Witch:</strong> Contemporary, inclusive artwork</li>
                     <li>• <strong>Everyday Tarot:</strong> Simple, accessible designs</li>
                     <li>• <strong>Radiant Rider-Waite:</strong> Enhanced colors, clear symbols</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">What to Look For</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">What to Look For</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Images that speak to you intuitively</li>
                     <li>• Clear, detailed artwork you can study</li>
                     <li>• Good quality cardstock that shuffles well</li>
@@ -119,30 +119,30 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Common Tarot Myths Debunked</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Common Tarot Myths Debunked</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">❌</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> You must be "gifted" to read tarot. <strong>Truth:</strong> Anyone can learn with practice and study.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">❌</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Tarot predicts a fixed future. <strong>Truth:</strong> Tarot shows current energy and potential outcomes.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">❌</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Someone else must buy your first deck. <strong>Truth:</strong> Choose your own deck based on personal connection.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">❌</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">❌</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Myth:</strong> Tarot is connected to dark forces. <strong>Truth:</strong> Tarot is a tool for self-reflection and personal growth.
                   </div>
                 </div>
@@ -153,7 +153,7 @@ export default function TarotFundamentalsGuidePage() {
               title="Setting Your Intention"
               description="How to approach tarot reading with the right mindset"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Tarot works best when approached with respect, openness, and clear intention. Before each reading, take a moment to center yourself and clarify what you're seeking guidance about. This isn't about predicting the future, but about gaining insight into your current situation and potential paths forward.
                 </p>
@@ -175,7 +175,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎯"
                 title="Card Positioning"
@@ -188,7 +188,7 @@ export default function TarotFundamentalsGuidePage() {
                   "Is this card upright or reversed?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -221,30 +221,30 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Reading Process</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Reading Process</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Before the Reading</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Before the Reading</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Set clear intention and question</li>
                     <li>• Create sacred space and calm environment</li>
                     <li>• Connect with your deck through shuffling</li>
                     <li>• Ground yourself and center your energy</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">During the Reading</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">During the Reading</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Observe first impressions of each card</li>
                     <li>• Consider position meanings and card relationships</li>
                     <li>• Look for patterns and recurring themes</li>
                     <li>• Trust your intuitive insights</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">After the Reading</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">After the Reading</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Summarize key messages and guidance</li>
                     <li>• Suggest practical next steps</li>
                     <li>• Journal about insights and impressions</li>
@@ -258,7 +258,7 @@ export default function TarotFundamentalsGuidePage() {
               title="Developing Your Reading Style"
               description="How to find your unique approach to tarot interpretation"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Every tarot reader develops their own style and approach over time. Some focus heavily on traditional meanings, while others rely more on intuitive interpretation. Some prefer detailed, analytical readings, while others offer brief, focused insights.
                 </p>
@@ -280,7 +280,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎯"
                 title="One-Card Pulls"
@@ -293,7 +293,7 @@ export default function TarotFundamentalsGuidePage() {
                   "What guidance do I most need right now?"
                 ]}
                 backgroundColor="#f2e356"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -328,12 +328,12 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Celtic Cross Spread</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Celtic Cross Spread</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Positions 1-6: The Cross</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Positions 1-6: The Cross</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>1. Present situation:</strong> Current circumstances</li>
                     <li>• <strong>2. Challenge/Cross:</strong> What you're dealing with</li>
                     <li>• <strong>3. Distant past:</strong> Foundation of the situation</li>
@@ -342,9 +342,9 @@ export default function TarotFundamentalsGuidePage() {
                     <li>• <strong>6. Near future:</strong> Immediate next steps</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Positions 7-10: The Staff</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Positions 7-10: The Staff</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>7. Your approach:</strong> How you're handling things</li>
                     <li>• <strong>8. External influences:</strong> Others' impact on situation</li>
                     <li>• <strong>9. Hopes and fears:</strong> Your internal landscape</li>
@@ -354,30 +354,30 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Creating Your Own Spreads</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Creating Your Own Spreads</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">1</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">1</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Define your question:</strong> What specific area of life or situation do you want to explore?
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">2</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">2</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Identify key aspects:</strong> What different angles or components need exploration?
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">3</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">3</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Create position meanings:</strong> Assign a specific focus to each card position.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">4</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">4</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Test and refine:</strong> Try your spread multiple times and adjust as needed.
                   </div>
                 </div>
@@ -388,7 +388,7 @@ export default function TarotFundamentalsGuidePage() {
               title="Choosing the Right Spread"
               description="How to match spreads to questions and situations"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The spread you choose should match the complexity of your question and the depth of insight you're seeking. Simple questions often need simple spreads, while complex life situations may benefit from more elaborate layouts.
                 </p>
@@ -410,7 +410,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="👁️"
                 title="Visual Intuition"
@@ -423,7 +423,7 @@ export default function TarotFundamentalsGuidePage() {
                   "How does this connect to the question?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -442,21 +442,21 @@ export default function TarotFundamentalsGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Developing Your Intuitive Abilities</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Developing Your Intuitive Abilities</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Daily Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Daily Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Morning meditation and centering</li>
                     <li>• Journaling first impressions of cards</li>
                     <li>• Practicing with one-card daily draws</li>
                     <li>• Paying attention to synchronicities</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Intuition Exercises</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Intuition Exercises</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Blind card reading (feel before looking)</li>
                     <li>• Symbol association games</li>
                     <li>• Storytelling with random cards</li>
@@ -480,30 +480,30 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Overcoming Intuitive Blocks</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Overcoming Intuitive Blocks</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🚫</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🚫</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Overthinking:</strong> Trust your first impression rather than analyzing every detail.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">😰</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">😰</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Fear of being wrong:</strong> There's no "wrong" in intuitive reading - only different perspectives.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">📚</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📚</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Over-reliance on books:</strong> Balance traditional meanings with personal insights.
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">⚡</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Rushing:</strong> Take time to connect with each card before moving to the next.
                   </div>
                 </div>
@@ -514,7 +514,7 @@ export default function TarotFundamentalsGuidePage() {
               title="Balancing Knowledge and Intuition"
               description="How to integrate traditional meanings with intuitive insights"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The best tarot readers combine solid knowledge of traditional card meanings with strong intuitive abilities. Start by learning the established meanings, then practice adding your own insights and impressions to create richer, more personalized readings.
                 </p>
@@ -556,21 +556,21 @@ export default function TarotFundamentalsGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Reading Ethics and Boundaries</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Ethics and Boundaries</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Healthy Boundaries</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Healthy Boundaries</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Don't read for others without permission</li>
                     <li>• Avoid reading about people not present</li>
                     <li>• Don't make medical or legal predictions</li>
                     <li>• Respect others' privacy and boundaries</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Empowering Approach</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Empowering Approach</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Focus on guidance, not fixed predictions</li>
                     <li>• Encourage personal responsibility</li>
                     <li>• Present options rather than ultimatums</li>
@@ -580,50 +580,50 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Tarot Reading Checklist</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Tarot Reading Checklist</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Before Reading</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Before Reading</h5>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Clear intention and question formulated</span>
+                      <span className="text-text-primary text-sm">Clear intention and question formulated</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Quiet, sacred space prepared</span>
+                      <span className="text-text-primary text-sm">Quiet, sacred space prepared</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Deck shuffled and connected with</span>
+                      <span className="text-text-primary text-sm">Deck shuffled and connected with</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Mind centered and open</span>
+                      <span className="text-text-primary text-sm">Mind centered and open</span>
                     </div>
                   </div>
-                  <div className="border-b border-gray-200 pb-2 pt-4">
-                    <h5 className="font-space-grotesk font-bold text-black">During Reading</h5>
+                  <div className="border-b border-separator-border pb-2 pt-4">
+                    <h5 className=" font-bold text-text-primary">During Reading</h5>
                   </div>
                   <div className="space-y-2">
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">First impressions noted</span>
+                      <span className="text-text-primary text-sm">First impressions noted</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Position meanings considered</span>
+                      <span className="text-text-primary text-sm">Position meanings considered</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Card relationships explored</span>
+                      <span className="text-text-primary text-sm">Card relationships explored</span>
                     </div>
                     <div className="flex items-center space-x-2">
                       <input type="checkbox" className="form-checkbox" />
-                      <span className="text-black text-sm">Intuitive insights included</span>
+                      <span className="text-text-primary text-sm">Intuitive insights included</span>
                     </div>
                   </div>
                 </div>

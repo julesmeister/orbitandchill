@@ -95,21 +95,21 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Four Suits and Their Domains</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Four Suits and Their Domains</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Fire & Air Suits (Yang Energy)</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Fire & Air Suits (Yang Energy)</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Wands (Fire):</strong> Passion, creativity, inspiration, career</li>
                     <li>• <strong>Swords (Air):</strong> Thoughts, communication, conflict, truth</li>
                     <li>• Active, outward-moving energy</li>
                     <li>• Focus on action and mental processes</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Water & Earth Suits (Yin Energy)</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Water & Earth Suits (Yin Energy)</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Cups (Water):</strong> Emotions, relationships, intuition, spirituality</li>
                     <li>• <strong>Pentacles (Earth):</strong> Money, career, health, material world</li>
                     <li>• Receptive, inward-moving energy</li>
@@ -130,12 +130,12 @@ export default function MinorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Numerical Meanings Across All Suits</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Numerical Meanings Across All Suits</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Ace - 5: Building Foundation</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Ace - 5: Building Foundation</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Ace:</strong> New beginnings, pure potential</li>
                     <li>• <strong>Two:</strong> Choices, partnerships, balance</li>
                     <li>• <strong>Three:</strong> Growth, collaboration, creativity</li>
@@ -143,9 +143,9 @@ export default function MinorArcanaGuidePage() {
                     <li>• <strong>Five:</strong> Conflict, challenge, change</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">6 - 10: Mastery and Completion</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">6 - 10: Mastery and Completion</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Six:</strong> Harmony, healing, generosity</li>
                     <li>• <strong>Seven:</strong> Challenges, testing, perseverance</li>
                     <li>• <strong>Eight:</strong> Movement, progress, skill</li>
@@ -160,7 +160,7 @@ export default function MinorArcanaGuidePage() {
               title="The Poetry of Everyday Life"
               description="How the Minor Arcana reveals the sacred in the ordinary"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   While the Major Arcana deals with life's big spiritual lessons, the Minor Arcana shows us that every moment contains wisdom and meaning. A difficult conversation (Swords), a creative project (Wands), a loving relationship (Cups), or a financial decision (Pentacles) - all carry their own teachings.
                 </p>
@@ -182,7 +182,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🔥"
                 title="Wands (Fire)"
@@ -195,7 +195,7 @@ export default function MinorArcanaGuidePage() {
                   "Where do I need to take action?"
                 ]}
                 backgroundColor="#ff6b6b"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -250,21 +250,21 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Fire & Water Dynamics</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Fire & Water Dynamics</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">When Fire Meets Water</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">When Fire Meets Water</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Passion balanced with emotion</li>
                     <li>• Creative projects inspired by feelings</li>
                     <li>• Action motivated by love and care</li>
                     <li>• Balancing drive with intuition</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Reading Fire & Water Together</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Reading Fire & Water Together</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Wands show what you're passionate about</li>
                     <li>• Cups reveal how you feel about it</li>
                     <li>• Both suits deal with personal fulfillment</li>
@@ -286,7 +286,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="⚔️"
                 title="Swords (Air)"
@@ -299,7 +299,7 @@ export default function MinorArcanaGuidePage() {
                   "Where do I need mental clarity?"
                 ]}
                 backgroundColor="#d4d4d4"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -354,21 +354,21 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Air & Earth Dynamics</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Air & Earth Dynamics</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">When Air Meets Earth</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">When Air Meets Earth</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Ideas manifested into reality</li>
                     <li>• Mental planning for material goals</li>
                     <li>• Clear thinking about practical matters</li>
                     <li>• Communication about resources</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Reading Air & Earth Together</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Reading Air & Earth Together</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Swords show your mental approach</li>
                     <li>• Pentacles reveal material outcomes</li>
                     <li>• Both suits deal with mastery and skill</li>
@@ -390,21 +390,21 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Four Court Card Ranks</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Four Court Card Ranks</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Pages & Knights (Youth Energy)</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Pages & Knights (Youth Energy)</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Pages:</strong> Students, messengers, new beginnings</li>
                     <li>• <strong>Knights:</strong> Action-oriented, adventurous, extreme</li>
                     <li>• Represent learning and exploration phases</li>
                     <li>• Often immature but full of potential</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Queens & Kings (Mature Energy)</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Queens & Kings (Mature Energy)</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Queens:</strong> Nurturing, intuitive, inward mastery</li>
                     <li>• <strong>Kings:</strong> Authoritative, outward mastery, leadership</li>
                     <li>• Represent mastery and wisdom</li>
@@ -438,21 +438,21 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Reading Court Cards</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Court Cards</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">As People in Your Life</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">As People in Your Life</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Consider their elemental nature and maturity level</li>
                     <li>• Look at their approach to life and challenges</li>
                     <li>• Notice their gifts and potential blind spots</li>
                     <li>• Understand how they might influence your situation</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">As Aspects of Yourself</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">As Aspects of Yourself</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Which court card qualities do you need to develop?</li>
                     <li>• What aspects of your personality are highlighted?</li>
                     <li>• How mature is your expression of this element?</li>
@@ -466,7 +466,7 @@ export default function MinorArcanaGuidePage() {
               title="Developing Your Inner Court"
               description="How to work with Court Cards for personal development"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The Court Cards represent different aspects of maturity and mastery within each element. You might be a King of Pentacles in your career (skilled and successful) while being a Page of Cups in relationships (still learning about emotional intimacy).
                 </p>
@@ -508,21 +508,21 @@ export default function MinorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Elemental Combinations in Readings</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Combinations in Readings</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Dominant Elements</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Dominant Elements</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Mostly Wands:</strong> Action, creativity, passion needed</li>
                     <li>• <strong>Mostly Cups:</strong> Emotional healing, relationships, intuition</li>
                     <li>• <strong>Mostly Swords:</strong> Mental clarity, communication, truth</li>
                     <li>• <strong>Mostly Pentacles:</strong> Practical action, material focus</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Missing Elements</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Missing Elements</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>No Wands:</strong> Lack of passion or motivation</li>
                     <li>• <strong>No Cups:</strong> Emotional disconnection or avoidance</li>
                     <li>• <strong>No Swords:</strong> Unclear thinking or poor communication</li>
@@ -532,24 +532,24 @@ export default function MinorArcanaGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Minor Arcana Reading Practice</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Minor Arcana Reading Practice</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Three-Card Practice Reading</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Three-Card Practice Reading</h5>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-black text-sm"><strong>Card 1 (Situation):</strong> _______________</p>
-                    <p className="text-black text-sm"><strong>Card 2 (Action):</strong> _______________</p>
-                    <p className="text-black text-sm"><strong>Card 3 (Outcome):</strong> _______________</p>
-                    <p className="text-black text-sm"><strong>Dominant Element:</strong> _______________</p>
-                    <p className="text-black text-sm"><strong>Key Message:</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Card 1 (Situation):</strong> _______________</p>
+                    <p className="text-text-primary text-sm"><strong>Card 2 (Action):</strong> _______________</p>
+                    <p className="text-text-primary text-sm"><strong>Card 3 (Outcome):</strong> _______________</p>
+                    <p className="text-text-primary text-sm"><strong>Dominant Element:</strong> _______________</p>
+                    <p className="text-text-primary text-sm"><strong>Key Message:</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       What story do these cards tell together?
                     </div>
-                    <p className="text-black text-sm"><strong>Practical Action:</strong></p>
-                    <div className="border border-gray-300 p-2 h-12 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Practical Action:</strong></p>
+                    <div className="border border-border-button-default p-2 h-12 text-sm text-text-tertiary">
                       What specific step can you take based on this reading?
                     </div>
                   </div>

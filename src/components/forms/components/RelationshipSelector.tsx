@@ -63,14 +63,14 @@ export const RelationshipSelector: React.FC<RelationshipSelectorProps> = ({
   }, [showDropdown]);
 
   return (
-    <div className="p-4 md:border-r border-black relative" ref={dropdownRef}
+    <div className="p-4 md:border-r border-separator-border relative" ref={dropdownRef}
       style={{ 
         zIndex: showDropdown ? 1500 : 1,
         isolation: 'isolate'
       }}
     >
       <label className="synapsas-label mb-2 block">
-        Relationship {required && <span className="text-red-500">*</span>}
+        Relationship {required && <span className="text-text-error-primary">*</span>}
       </label>
       <div className="relative">
         <div className="synapsas-date-field">
@@ -79,10 +79,10 @@ export const RelationshipSelector: React.FC<RelationshipSelectorProps> = ({
             onClick={() => setShowDropdown(!showDropdown)}
             className="synapsas-date-select"
           >
-            <span className={relationship ? 'text-black' : 'text-gray-400'}>
+            <span className={relationship ? 'text-text-primary' : 'text-text-tertiary'}>
               {getRelationshipLabel(relationship)}
             </span>
-            <svg className="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
             </svg>
           </button>

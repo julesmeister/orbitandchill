@@ -49,18 +49,18 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
       onDrop={onDrop}
       onClick={onClick}
       className={`
-        relative p-3 border border-gray-200 bg-white transition-all duration-200 cursor-pointer
+        relative p-3 border border-separator-border bg-background-primary-default transition-all duration-200 cursor-pointer
         ${isReorderMode ? 'cursor-move' : 'cursor-pointer'}
         ${isDragging ? 'opacity-50 scale-95' : ''}
-        ${isDragOver ? 'border-black bg-gray-50' : ''}
+        ${isDragOver ? 'border-separator-border bg-background-secondary-default' : ''}
         ${!isAccessible ? 'opacity-60' : ''}
-        ${isReorderMode ? 'hover:border-gray-400' : 'hover:border-black hover:bg-gray-50'}
+        ${isReorderMode ? 'hover:border-gray-400' : 'hover:border-border-button-hover hover:bg-background-secondary-hover'}
       `}
     >
       <div className="flex items-center">
         {/* Drag Handle */}
         {isReorderMode && (
-          <div className="w-5 h-5 flex items-center justify-center mr-3 text-gray-400">
+          <div className="w-5 h-5 flex items-center justify-center mr-3 text-text-tertiary">
             <DragHandleIcon />
           </div>
         )}
@@ -70,7 +70,7 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
           <span className="text-lg mr-3">{section.icon}</span>
           <div className="flex-1">
             <div className="flex items-center gap-2">
-              <h4 className="font-space-grotesk text-sm font-semibold text-black">
+              <h4 className=" text-sm font-semibold text-text-primary">
                 {section.name}
               </h4>
               {section.isPremium && features.length > 0 && !shouldShowFeature(section.id, userIsPremium) && (
@@ -79,10 +79,10 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
                 </span>
               )}
               {!isAccessible && features.length > 0 && (
-                <LockIcon className="w-3 h-3 text-gray-400" />
+                <LockIcon className="w-3 h-3 text-text-tertiary" />
               )}
             </div>
-            <p className="text-xs text-gray-600 mt-0.5">
+            <p className="text-xs text-text-secondary mt-0.5">
               {section.description}
             </p>
           </div>
@@ -90,8 +90,8 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
 
         {/* Order Number */}
         {isReorderMode && (
-          <div className="w-6 h-6 bg-gray-100 border border-gray-300 flex items-center justify-center ml-3">
-            <span className="text-xs font-mono text-gray-600">
+          <div className="w-6 h-6 bg-background-secondary-default border border-border-button-default flex items-center justify-center ml-3">
+            <span className="text-xs font-mono text-text-secondary">
               {index + 1}
             </span>
           </div>
@@ -113,7 +113,7 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
 
       {/* Drop Indicator */}
       {isDragOver && isReorderMode && (
-        <div className="absolute inset-0 border-2 border-black bg-black/5 pointer-events-none" />
+        <div className="absolute inset-0 border-2 border-separator-border bg-black/5 pointer-events-none" />
       )}
     </div>
   );

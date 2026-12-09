@@ -129,16 +129,16 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
   const getMasteryColor = (card: TarotCard): string => {
     const progress = cardProgress[card.id];
     if (!progress || progress.totalAttempts === 0) {
-      return 'bg-white border-black';
+      return 'bg-background-primary-default border-separator-border';
     }
     
     const score = progress.averageScore;
-    if (score >= 90) return 'bg-green-500 border-black text-white';
-    if (score >= 80) return 'bg-[#4ade80] border-black text-black';
-    if (score >= 70) return 'bg-[#f2e356] border-black text-black';
-    if (score >= 60) return 'bg-orange-400 border-black text-black';
-    if (score >= 50) return 'bg-red-400 border-black text-white';
-    return 'bg-red-300 border-black text-white';
+    if (score >= 90) return 'bg-green-500 border-separator-border text-text-white';
+    if (score >= 80) return 'bg-[#4ade80] border-separator-border text-text-primary';
+    if (score >= 70) return 'bg-[#f2e356] border-separator-border text-text-primary';
+    if (score >= 60) return 'bg-orange-400 border-separator-border text-text-primary';
+    if (score >= 50) return 'bg-red-400 border-separator-border text-text-white';
+    return 'bg-red-300 border-separator-border text-text-white';
   };
 
   const getCardIcon = (card: TarotCard): string => {
@@ -166,10 +166,10 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
     return (
       <div className="space-y-6">
         <div className="animate-pulse">
-          <div className="h-8 bg-gray-200  w-1/3 mb-4"></div>
+          <div className="h-8 bg-background-tertiary-default  w-1/3 mb-4"></div>
           <div className="grid grid-cols-6 md:grid-cols-10 lg:grid-cols-13 gap-2">
             {Array.from({ length: 78 }).map((_, i) => (
-              <div key={i} className="h-16 bg-gray-200 "></div>
+              <div key={i} className="h-16 bg-background-tertiary-default "></div>
             ))}
           </div>
         </div>
@@ -181,8 +181,8 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
     <div className="space-y-6">
       {/* Suit Filter Tabs */}
       <div className="mb-4">
-        <h3 className="text-sm font-semibold mb-2 font-space-grotesk text-black">Filter by Suit</h3>
-        <div className="flex gap-0 border border-black overflow-x-auto">
+        <h3 className="text-sm font-semibold mb-2 text-text-primary">Filter by Suit</h3>
+        <div className="flex gap-0 border border-separator-border overflow-x-auto">
           {[
             { key: 'all', label: 'All Cards', count: tarotCards.length },
             { key: 'major', label: 'Major Arcana', count: 22 },
@@ -194,11 +194,11 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
             <button
               key={tab.key}
               onClick={() => setSuitFilter(tab.key as any)}
-              className={`relative group px-4 py-3 font-space-grotesk font-medium text-sm transition-all duration-300 whitespace-nowrap overflow-hidden ${
+              className={`relative group px-4 py-3 font-medium text-sm transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 suitFilter === tab.key
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-black hover:text-white'
-              } ${index < 5 ? 'border-r border-black' : ''}`}
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              } ${index < 5 ? 'border-r border-separator-border' : ''}`}
             >
               {suitFilter !== tab.key && (
                 <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
@@ -213,8 +213,8 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
 
       {/* Mastery Filter Tabs */}
       <div className="mb-4">
-        <h3 className="text-sm font-semibold mb-2 font-space-grotesk text-black">Filter by Mastery Level</h3>
-        <div className="flex gap-0 border border-black overflow-x-auto">
+        <h3 className="text-sm font-semibold mb-2 text-text-primary">Filter by Mastery Level</h3>
+        <div className="flex gap-0 border border-separator-border overflow-x-auto">
           {[
             { key: 'all', label: 'All Levels', icon: '🃏' },
             { key: 'not-started', label: 'Not Started', icon: '⚪' },
@@ -227,11 +227,11 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
             <button
               key={tab.key}
               onClick={() => setMasteryFilter(tab.key as any)}
-              className={`relative group px-3 py-2 font-space-grotesk font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
+              className={`relative group px-3 py-2 font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 masteryFilter === tab.key
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-black hover:text-white'
-              } ${index < 6 ? 'border-r border-black' : ''}`}
+                  ? 'bg-black text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              } ${index < 6 ? 'border-r border-separator-border' : ''}`}
             >
               {masteryFilter !== tab.key && (
                 <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
@@ -247,13 +247,13 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
 
       {/* Results Summary */}
       <div className="flex items-center justify-between mb-4">
-        <p className="text-sm text-black/70 font-inter">
-          Showing <span className="font-semibold text-black">{getFilteredCards().length}</span> of {tarotCards.length} cards
+        <p className="text-sm text-text-secondary font-inter">
+          Showing <span className="font-semibold text-text-primary">{getFilteredCards().length}</span> of {tarotCards.length} cards
         </p>
         <div className="flex gap-2">
           <button
             onClick={() => setShowMatchingExercise(true)}
-            className="text-sm px-4 py-2 bg-black text-white border border-black hover:bg-white hover:text-black transition-colors font-space-grotesk"
+            className="text-sm px-4 py-2 bg-black text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors"
           >
             🎯 Practice Matching
           </button>
@@ -263,7 +263,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 setSuitFilter('all');
                 setMasteryFilter('all');
               }}
-              className="text-xs px-3 py-1 bg-white border border-black text-black hover:bg-black hover:text-white transition-colors font-space-grotesk"
+              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-colors"
             >
               Clear Filters
             </button>
@@ -313,10 +313,10 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   {/* Upright Progress */}
                   <div className="text-xs">
                     <div className="flex justify-between items-center mb-0.5">
-                      <span className="text-gray-600 font-inter">↑</span>
-                      <span className="font-semibold font-space-grotesk">{Math.round(progress.uprightAverage)}%</span>
+                      <span className="text-text-secondary font-inter">↑</span>
+                      <span className="font-semibold">{Math.round(progress.uprightAverage)}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 h-1 border border-black">
+                    <div className="w-full bg-background-tertiary-default h-1 border border-separator-border">
                       <div 
                         className="bg-black h-full transition-all duration-300"
                         style={{ width: `${Math.min(progress.uprightAverage, 100)}%` }}
@@ -327,10 +327,10 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   {/* Reversed Progress */}
                   <div className="text-xs">
                     <div className="flex justify-between items-center mb-0.5">
-                      <span className="text-gray-600 font-inter">↓</span>
-                      <span className="font-semibold font-space-grotesk">{Math.round(progress.reversedAverage)}%</span>
+                      <span className="text-text-secondary font-inter">↓</span>
+                      <span className="font-semibold">{Math.round(progress.reversedAverage)}%</span>
                     </div>
-                    <div className="w-full bg-gray-200 h-1 border border-black">
+                    <div className="w-full bg-background-tertiary-default h-1 border border-separator-border">
                       <div 
                         className="bg-black h-full transition-all duration-300"
                         style={{ width: `${Math.min(progress.reversedAverage, 100)}%` }}
@@ -350,18 +350,18 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   {/* Empty progress bars for cards not started */}
                   <div className="text-xs">
                     <div className="flex justify-between items-center mb-0.5">
-                      <span className="text-gray-400 font-inter">↑</span>
-                      <span className="text-gray-400 font-space-grotesk">—</span>
+                      <span className="text-text-tertiary font-inter">↑</span>
+                      <span className="text-text-tertiary">—</span>
                     </div>
-                    <div className="w-full bg-gray-200 h-1 border border-black"></div>
+                    <div className="w-full bg-background-tertiary-default h-1 border border-separator-border"></div>
                   </div>
                   
                   <div className="text-xs">
                     <div className="flex justify-between items-center mb-0.5">
-                      <span className="text-gray-400 font-inter">↓</span>
-                      <span className="text-gray-400 font-space-grotesk">—</span>
+                      <span className="text-text-tertiary font-inter">↓</span>
+                      <span className="text-text-tertiary">—</span>
                     </div>
-                    <div className="w-full bg-gray-200 h-1 border border-black"></div>
+                    <div className="w-full bg-background-tertiary-default h-1 border border-separator-border"></div>
                   </div>
                 </div>
               )}
@@ -373,15 +373,15 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
       {/* Card Detail Modal */}
       {selectedCard && (
         <div className="fixed inset-0 bg-transparent flex items-center justify-center p-4 z-50">
-          <div className="bg-white  p-6 max-w-md w-full border border-black max-h-[90vh] overflow-y-auto">
+          <div className="bg-background-primary-default  p-6 max-w-md w-full border border-separator-border max-h-[90vh] overflow-y-auto">
             <div className="flex items-start justify-between mb-4">
               <div>
-                <h3 className="text-xl font-bold font-space-grotesk text-black">{selectedCard.name}</h3>
-                <p className="text-black/70 text-sm font-inter">{selectedCard.type}{selectedCard.suit && ` • ${selectedCard.suit}`}</p>
+                <h3 className="text-xl font-bold text-text-primary">{selectedCard.name}</h3>
+                <p className="text-text-secondary text-sm font-inter">{selectedCard.type}{selectedCard.suit && ` • ${selectedCard.suit}`}</p>
               </div>
               <button
                 onClick={() => setSelectedCard(null)}
-                className="text-black/40 hover:text-black text-2xl leading-none"
+                className="text-text-tertiary hover:text-text-primary text-2xl leading-none"
               >
                 ×
               </button>
@@ -390,27 +390,27 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
             {/* Card Icon */}
             <div className="text-center mb-4">
               <div className="text-6xl mb-2">{getCardIcon(selectedCard)}</div>
-              <div className="text-sm text-gray-500">
+              <div className="text-sm text-text-tertiary">
                 {selectedCard.element && `Element: ${selectedCard.element}`}
               </div>
             </div>
 
             {/* Progress Stats */}
             {cardProgress[selectedCard.id] ? (
-              <div className="border border-black mb-4">
-                <div className="p-4 border-b border-black">
-                  <h4 className="font-space-grotesk text-base font-bold text-black">Your Progress</h4>
+              <div className="border border-separator-border mb-4">
+                <div className="p-4 border-b border-separator-border">
+                  <h4 className=" text-base font-bold text-text-primary">Your Progress</h4>
                 </div>
                 
                 <div className="grid grid-cols-2">
                   {/* Mastery Level */}
                   <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-black transition-all duration-200 hover:pl-5">
+                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-green-500" />
-                      <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
                         {Math.round(cardProgress[selectedCard.id].masteryPercentage)}%
                       </span>
-                      <span className="font-medium text-xs text-black text-center">
+                      <span className="font-medium text-xs text-text-primary text-center">
                         Mastery Level
                       </span>
                     </div>
@@ -418,12 +418,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   
                   {/* Average Score */}
                   <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-black transition-all duration-200 hover:pl-5">
-                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-blue-500" />
-                      <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2">
+                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
+                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-accent-500" />
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
                         {Math.round(cardProgress[selectedCard.id].averageScore)}%
                       </span>
-                      <span className="font-medium text-xs text-black text-center">
+                      <span className="font-medium text-xs text-text-primary text-center">
                         Average Score
                       </span>
                     </div>
@@ -431,12 +431,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   
                   {/* Total Attempts */}
                   <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-black transition-all duration-200 hover:pl-5">
+                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-purple-500" />
-                      <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
                         {cardProgress[selectedCard.id].totalAttempts}
                       </span>
-                      <span className="font-medium text-xs text-black text-center">
+                      <span className="font-medium text-xs text-text-primary text-center">
                         Total Attempts
                       </span>
                     </div>
@@ -444,12 +444,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   
                   {/* Familiarity Level */}
                   <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-black transition-all duration-200 hover:pl-5">
+                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
                       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-orange-500" />
-                      <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2 capitalize">
+                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 capitalize">
                         {cardProgress[selectedCard.id].familiarityLevel}
                       </span>
-                      <span className="font-medium text-xs text-black text-center">
+                      <span className="font-medium text-xs text-text-primary text-center">
                         Familiarity
                       </span>
                     </div>
@@ -458,12 +458,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   {/* Upright Score (if available) */}
                   {cardProgress[selectedCard.id].uprightAttempts > 0 && (
                     <div className="group relative">
-                      <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-black transition-all duration-200 hover:pl-5">
+                      <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-separator-border transition-all duration-200 hover:pl-5">
                         <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-emerald-500" />
-                        <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2">
+                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
                           {Math.round(cardProgress[selectedCard.id].uprightAverage)}%
                         </span>
-                        <span className="font-medium text-xs text-black text-center">
+                        <span className="font-medium text-xs text-text-primary text-center">
                           Upright Score
                         </span>
                       </div>
@@ -473,12 +473,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                   {/* Reversed Score (if available) */}
                   {cardProgress[selectedCard.id].reversedAttempts > 0 && (
                     <div className="group relative">
-                      <div className={`flex flex-col items-center justify-center px-3 py-4 transition-all duration-200 hover:pl-5 ${cardProgress[selectedCard.id].uprightAttempts > 0 ? '' : 'border-r border-black'}`}>
+                      <div className={`flex flex-col items-center justify-center px-3 py-4 transition-all duration-200 hover:pl-5 ${cardProgress[selectedCard.id].uprightAttempts > 0 ? '' : 'border-r border-separator-border'}`}>
                         <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-red-500" />
-                        <span className="text-xs px-2 py-1 border border-black text-black font-bold mb-2">
+                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2">
                           {Math.round(cardProgress[selectedCard.id].reversedAverage)}%
                         </span>
-                        <span className="font-medium text-xs text-black text-center">
+                        <span className="font-medium text-xs text-text-primary text-center">
                           Reversed Score
                         </span>
                       </div>
@@ -497,20 +497,20 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
             {/* Card Meanings */}
             <div className="space-y-4 text-sm">
               <div>
-                <h4 className="font-semibold text-green-700 mb-2">Upright Meaning</h4>
-                <p className="text-gray-700">{selectedCard.uprightMeaning}</p>
+                <h4 className="font-semibold text-state-success-text mb-2">Upright Meaning</h4>
+                <p className="text-text-secondary">{selectedCard.uprightMeaning}</p>
                 <div className="mt-2">
                   <span className="font-medium">Keywords: </span>
-                  <span className="text-gray-600">{selectedCard.keywords.upright.join(', ')}</span>
+                  <span className="text-text-secondary">{selectedCard.keywords.upright.join(', ')}</span>
                 </div>
               </div>
               
               <div>
                 <h4 className="font-semibold text-red-700 mb-2">Reversed Meaning</h4>
-                <p className="text-gray-700">{selectedCard.reversedMeaning}</p>
+                <p className="text-text-secondary">{selectedCard.reversedMeaning}</p>
                 <div className="mt-2">
                   <span className="font-medium">Keywords: </span>
-                  <span className="text-gray-600">{selectedCard.keywords.reversed.join(', ')}</span>
+                  <span className="text-text-secondary">{selectedCard.keywords.reversed.join(', ')}</span>
                 </div>
               </div>
             </div>

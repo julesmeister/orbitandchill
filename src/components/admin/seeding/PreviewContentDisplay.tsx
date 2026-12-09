@@ -70,7 +70,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
   };
 
   return (
-    <div id="ai-processed-content" className="bg-white border border-black mb-8">
+    <div id="ai-processed-content" className="bg-background-primary-default border border-separator-border mb-8">
       <PreviewHeader 
         hasReplies={previewContent.some(item => item.replies && item.replies.length > 0)}
         onClearAllReplies={onClearReplies ? handleClearAllReplies : undefined}
@@ -85,9 +85,9 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
               itemKeys: Object.keys(item)
             });
             return (
-              <div key={index} className="border border-red-300 bg-red-50 p-4">
-                <p className="text-red-600">Error: Discussion {index + 1} is missing required data.</p>
-                <p className="text-sm text-red-500">Missing: {!item.transformedTitle ? 'title' : ''} {!item.transformedContent ? 'content' : ''}</p>
+              <div key={index} className="border border-red-300 bg-background-tertiary-error p-4">
+                <p className="text-text-error-primary">Error: Discussion {index + 1} is missing required data.</p>
+                <p className="text-sm text-text-error-primary">Missing: {!item.transformedTitle ? 'title' : ''} {!item.transformedContent ? 'content' : ''}</p>
               </div>
             );
           }
@@ -117,7 +117,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
           };
 
           return (
-            <div key={index} className="border border-gray-300 bg-white">
+            <div key={index} className="border border-border-button-default bg-background-primary-default">
               <DiscussionPreviewCard
                 item={item}
                 originalLength={item.originalLength}
@@ -140,22 +140,22 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
               />
               
               {/* Add Reply Section with Mood Selection */}
-              <div className="px-6 py-4 bg-gray-50 border-t border-gray-200">
+              <div className="px-6 py-4 bg-background-secondary-default border-t border-separator-border">
                 <div className="flex justify-between items-center mb-3">
-                  <div className="text-sm text-gray-600">
+                  <div className="text-sm text-text-secondary">
                     <strong>Preview:</strong> This is how the discussion will appear on the forum
                   </div>
                   <button
                     onClick={() => onAddReply(index)}
                     disabled={generatingReplyForIndex === index || !aiApiKey.trim()}
-                    className="bg-blue-600 hover:bg-blue-700 disabled:bg-gray-400 text-white text-sm px-4 py-2 rounded font-semibold transition-colors duration-200 flex items-center gap-2"
+                    className="bg-accent-600 hover:bg-accent-700 disabled:bg-gray-400 text-text-white text-sm px-4 py-2 rounded font-semibold transition-colors duration-200 flex items-center gap-2"
                   >
                     {generatingReplyForIndex === index ? (
                       <>
                         <div className="flex items-center space-x-1">
-                          <div className="w-1 h-1 bg-white animate-bounce [animation-delay:-0.3s]"></div>
-                          <div className="w-1 h-1 bg-white animate-bounce [animation-delay:-0.15s]"></div>
-                          <div className="w-1 h-1 bg-white animate-bounce"></div>
+                          <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+                          <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+                          <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
                         </div>
                         Generating Reply...
                       </>
@@ -177,14 +177,14 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
               
               {/* Display AI-generated replies */}
               {item.replies && item.replies.length > 0 && (
-                <div className="px-6 py-4 bg-blue-50 border-t border-blue-200">
+                <div className="px-6 py-4 bg-accent-50 border-t border-accent-200">
                   <div className="flex items-center justify-between mb-3">
-                    <h4 className="font-space-grotesk font-semibold text-sm text-blue-800">Generated Replies ({item.replies.length}):</h4>
+                    <h4 className=" font-semibold text-sm text-accent-800">Generated Replies ({item.replies.length}):</h4>
                     <div className="flex items-center gap-2">
                       {item.replies.length > 0 && onClearReplies && (
                         <button
                           onClick={() => onClearReplies(index)}
-                          className="text-xs text-red-600 hover:text-red-800 font-semibold"
+                          className="text-xs text-text-error-primary hover:text-text-error-primary font-semibold"
                         >
                           Clear All
                         </button>
@@ -192,7 +192,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
                       {item.replies.length > 3 && (
                         <button
                           onClick={() => onToggleExpandReplies(index)}
-                          className="text-xs text-blue-600 hover:text-blue-800 font-semibold"
+                          className="text-xs text-accent-600 hover:text-accent-800 font-semibold"
                         >
                           {expandedReplies[index] ? 'Show Less' : 'Show All'}
                         </button>
@@ -220,7 +220,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
                       );
                     })}
                     {!expandedReplies[index] && item.replies.length > 3 && (
-                      <div className="text-xs text-blue-600 italic text-center py-2">
+                      <div className="text-xs text-accent-600 italic text-center py-2">
                         Click "Show All" to see {item.replies.length - 3} more replies...
                       </div>
                     )}

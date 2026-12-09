@@ -266,13 +266,13 @@ export default function DiscussionForm({
   // }, [formData.authorName, mode, onAdminOptionsChange]);
 
   return (
-    <div className="bg-white">
+    <div className="bg-background-primary-default">
       <form onSubmit={handleSubmit} className="space-y-0">
         <div className="">
           {/* Title Section */}
           <div className="p-6">
-            <label className="font-space-grotesk text-lg font-bold text-black mb-4 block">
-              Discussion Title <span className="text-red-500">*</span>
+            <label className=" text-lg font-bold text-text-primary mb-4 block">
+              Discussion Title <span className="text-text-error-primary">*</span>
             </label>
 
             <input
@@ -282,15 +282,15 @@ export default function DiscussionForm({
               value={formData.title}
               onChange={handleInputChange}
               placeholder={`What would you like to ${showBlogPostToggle ? 'write about' : 'discuss'}?`}
-              className="w-full px-4 py-4 border border-black bg-white focus:outline-none focus:ring-2 focus:ring-black/20 text-lg placeholder-black/50 font-open-sans border-b-0"
+              className="w-full px-4 py-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-lg placeholder-black/50 border-b-0"
               required
             />
             
             {/* Slug Editor */}
-            <div className="border-l border-r border-b border-black bg-gray-50 p-3">
+            <div className="border-l border-r border-b border-separator-border bg-background-secondary-default p-3">
               <div className="flex items-center gap-2 mb-2">
-                <span className="text-xs font-open-sans text-black/60">URL:</span>
-                <span className="text-xs font-mono text-black/40">/discussions/</span>
+                <span className="text-xs text-text-tertiary">URL:</span>
+                <span className="text-xs font-mono text-text-tertiary">/discussions/</span>
                 {isEditingSlug ? (
                   <input
                     type="text"
@@ -298,7 +298,7 @@ export default function DiscussionForm({
                     value={formData.slug}
                     onChange={handleInputChange}
                     onBlur={handleSlugBlur}
-                    className="flex-1 text-xs font-mono px-2 py-1 border border-black bg-white focus:outline-none focus:ring-1 focus:ring-black/20"
+                    className="flex-1 text-xs font-mono px-2 py-1 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-1 focus:ring-border-focus-ring"
                     autoFocus
                   />
                 ) : (
@@ -306,7 +306,7 @@ export default function DiscussionForm({
                     <button
                       type="button"
                       onClick={handleSlugEdit}
-                      className="flex-1 text-left text-xs font-mono text-black hover:bg-black/5 px-2 py-1 rounded transition-colors"
+                      className="flex-1 text-left text-xs font-mono text-text-primary hover:bg-black/5 px-2 py-1 rounded transition-colors"
                     >
                       {formData.slug || 'url-will-appear-here'}
                     </button>
@@ -328,15 +328,15 @@ export default function DiscussionForm({
                                 autoFocus={true}
                               />
                             </div>
-                            <span className="text-xs font-open-sans text-black/60">Author</span>
+                            <span className="text-xs text-text-tertiary">Author</span>
                           </>
                         ) : (
                           <>
-                            <span className="text-xs font-open-sans text-black/60 ml-4">Author:</span>
+                            <span className="text-xs text-text-tertiary ml-4">Author:</span>
                             <button
                               type="button"
                               onClick={handleAuthorEdit}
-                              className="text-left text-xs font-open-sans text-black hover:bg-black/5 px-2 py-1 rounded transition-colors border border-transparent"
+                              className="text-left text-xs text-text-primary hover:bg-black/5 px-2 py-1 rounded transition-colors border border-transparent"
                             >
                               {formData.authorName || 'click-to-set-author'}
                             </button>
@@ -350,7 +350,7 @@ export default function DiscussionForm({
                   <button
                     type="button"
                     onClick={resetSlugFromTitle}
-                    className="text-xs font-open-sans text-black/60 hover:text-black underline ml-2"
+                    className="text-xs text-text-tertiary hover:text-text-primary underline ml-2"
                     title="Reset URL from title"
                   >
                     Reset
@@ -361,32 +361,32 @@ export default function DiscussionForm({
             {/* Admin Options - Connected to Title Field */}
             {(showBlogPostToggle || showPublishToggle || showPinToggle) && (
               <div className=" pb-6">
-                <div className="border-l border-r border-b border-t border-black bg-white p-4">
+                <div className="border-l border-r border-b border-t border-separator-border bg-background-primary-default p-4">
                   <div className="flex flex-wrap items-center gap-3">
                     {/* Blog Post Toggle (Admin only) */}
                     {showBlogPostToggle && (
-                      <div className="flex gap-0 border border-black overflow-hidden">
+                      <div className="flex gap-0 border border-separator-border overflow-hidden">
                         <button
                           type="button"
                           onClick={() => handleAdminOptionChange({ isBlogPost: true })}
-                          className={`group relative px-3 py-2 border-r border-black transition-all duration-300 overflow-hidden ${formData.isBlogPost
-                            ? 'bg-[#6bdbff] text-black'
-                            : 'bg-white text-black hover:bg-black hover:text-white'
+                          className={`group relative px-3 py-2 border-r border-separator-border transition-all duration-300 overflow-hidden ${formData.isBlogPost
+                            ? 'bg-[#6bdbff] text-text-primary'
+                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                             }`}
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                          <span className="relative font-medium text-sm font-open-sans">Blog Post</span>
+                          <span className="relative font-medium text-sm">Blog Post</span>
                         </button>
                         <button
                           type="button"
                           onClick={() => handleAdminOptionChange({ isBlogPost: false })}
                           className={`group relative px-3 py-2 transition-all duration-300 overflow-hidden ${!formData.isBlogPost
-                            ? 'bg-[#51bd94] text-black'
-                            : 'bg-white text-black hover:bg-black hover:text-white'
+                            ? 'bg-[#51bd94] text-text-primary'
+                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                             }`}
                         >
                           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-green-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
-                          <span className="relative font-medium text-sm font-open-sans">Forum Thread</span>
+                          <span className="relative font-medium text-sm">Forum Thread</span>
                         </button>
                       </div>
                     )}
@@ -396,22 +396,22 @@ export default function DiscussionForm({
                       <button
                         type="button"
                         onClick={() => handleAdminOptionChange({ isPublished: !formData.isPublished })}
-                        className={`group relative px-3 py-2 border border-black transition-all duration-300 overflow-hidden ${formData.isPublished
-                          ? 'bg-[#51bd94] text-black'
-                          : 'bg-white text-black hover:bg-black hover:text-white'
+                        className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPublished
+                          ? 'bg-[#51bd94] text-text-primary'
+                          : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                           }`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <div className="relative flex items-center">
-                          <div className={`w-4 h-4 border border-black mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPublished ? 'bg-black' : 'bg-white'
+                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPublished ? 'bg-black' : 'bg-background-primary-default'
                             }`}>
                             {formData.isPublished && (
-                              <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                              <svg className="w-2.5 h-2.5 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                               </svg>
                             )}
                           </div>
-                          <span className="font-medium text-sm font-open-sans">Publish</span>
+                          <span className="font-medium text-sm">Publish</span>
                         </div>
                       </button>
                     )}
@@ -421,22 +421,22 @@ export default function DiscussionForm({
                       <button
                         type="button"
                         onClick={() => handleAdminOptionChange({ isPinned: !formData.isPinned })}
-                        className={`group relative px-3 py-2 border border-black transition-all duration-300 overflow-hidden ${formData.isPinned
-                          ? 'bg-[#ff91e9] text-black'
-                          : 'bg-white text-black hover:bg-black hover:text-white'
+                        className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPinned
+                          ? 'bg-[#ff91e9] text-text-primary'
+                          : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                           }`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-pink-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
                         <div className="relative flex items-center">
-                          <div className={`w-4 h-4 border border-black mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPinned ? 'bg-black' : 'bg-white'
+                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPinned ? 'bg-black' : 'bg-background-primary-default'
                             }`}>
                             {formData.isPinned && (
-                              <svg className="w-2.5 h-2.5 text-white" fill="currentColor" viewBox="0 0 20 20">
+                              <svg className="w-2.5 h-2.5 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                                 <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
                               </svg>
                             )}
                           </div>
-                          <span className="font-medium text-sm font-open-sans">⭐ Feature</span>
+                          <span className="font-medium text-sm">⭐ Feature</span>
                         </div>
                       </button>
                     )}
@@ -451,8 +451,8 @@ export default function DiscussionForm({
           {/* Content Section */}
           <div className="p-6">
             <div className="flex items-center justify-between mb-4">
-              <label className="font-space-grotesk text-lg font-bold text-black">
-                Content <span className="text-red-500">*</span>
+              <label className=" text-lg font-bold text-text-primary">
+                Content <span className="text-text-error-primary">*</span>
               </label>
 
               <div className="flex items-center gap-3">
@@ -476,10 +476,10 @@ export default function DiscussionForm({
                 <button
                   type="button"
                   onClick={() => setIsPreviewMode(!isPreviewMode)}
-                  className={`group relative px-3 py-2 border border-black transition-all duration-300 overflow-hidden ${
+                  className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${
                     isPreviewMode 
-                      ? 'bg-black text-white' 
-                      : 'bg-white text-black hover:bg-black hover:text-white'
+                      ? 'bg-black text-text-white' 
+                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                   }`}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -489,7 +489,7 @@ export default function DiscussionForm({
                         <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
                         </svg>
-                        <span className="font-medium text-sm font-open-sans">Edit</span>
+                        <span className="font-medium text-sm">Edit</span>
                       </>
                     ) : (
                       <>
@@ -497,7 +497,7 @@ export default function DiscussionForm({
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                         </svg>
-                        <span className="font-medium text-sm font-open-sans">Preview</span>
+                        <span className="font-medium text-sm">Preview</span>
                       </>
                     )}
                   </div>
@@ -508,11 +508,11 @@ export default function DiscussionForm({
                   <button
                     type="button"
                     onClick={() => setIsExcerptCollapsed(!isExcerptCollapsed)}
-                    className="group relative px-3 py-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-all duration-300 overflow-hidden"
+                    className="group relative px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden"
                   >
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-gray-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                     <div className="relative flex items-center">
-                      <span className="font-medium text-sm font-open-sans mr-2">Excerpt</span>
+                      <span className="font-medium text-sm mr-2">Excerpt</span>
                       <svg
                         className={`w-4 h-4 transition-transform duration-200 ${isExcerptCollapsed ? 'rotate-0' : 'rotate-180'}`}
                         fill="none"
@@ -529,15 +529,15 @@ export default function DiscussionForm({
 
             {isPreviewMode ? (
               /* Preview Mode */
-              <div className="border border-black bg-white">
+              <div className="border border-separator-border bg-background-primary-default">
                 {/* Preview Header */}
-                <div className="border-b border-black p-4 bg-gray-50">
+                <div className="border-b border-separator-border p-4 bg-background-secondary-default">
                   <div className="flex items-center">
-                    <svg className="w-5 h-5 mr-2 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 mr-2 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                     </svg>
-                    <span className="font-space-grotesk font-bold text-black">Post Preview</span>
+                    <span className=" font-bold text-text-primary">Post Preview</span>
                   </div>
                 </div>
                 
@@ -545,20 +545,20 @@ export default function DiscussionForm({
                 <div className="p-8">
                   {/* Preview Title */}
                   {formData.title && (
-                    <h1 className="font-space-grotesk text-3xl font-bold text-black mb-6 border-b border-black pb-3">
+                    <h1 className=" text-3xl font-bold text-text-primary mb-6 border-b border-separator-border pb-3">
                       {formData.title}
                     </h1>
                   )}
                   
                   {/* Preview Meta */}
-                  <div className="flex items-center gap-3 text-sm text-black/60 mb-8 font-open-sans">
+                  <div className="flex items-center gap-3 text-sm text-text-tertiary mb-8">
                     <time>{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}</time>
                     <span>•</span>
                     <span>Draft</span>
                     {formData.category && (
                       <>
                         <span>•</span>
-                        <span className="px-2 py-1 bg-gray-100 border border-black text-xs">
+                        <span className="px-2 py-1 bg-background-secondary-default border border-separator-border text-xs">
                           {formData.category}
                         </span>
                       </>
@@ -567,16 +567,16 @@ export default function DiscussionForm({
                   
                   {/* Preview Embedded Chart */}
                   {formData.embeddedChart && (
-                    <div className="mb-8 border border-black">
-                      <div className="p-4 bg-gray-50 border-b border-black">
-                        <h3 className="font-space-grotesk font-bold text-black text-lg">
+                    <div className="mb-8 border border-separator-border">
+                      <div className="p-4 bg-background-secondary-default border-b border-separator-border">
+                        <h3 className=" font-bold text-text-primary text-lg">
                           📊 {formData.embeddedChart.metadata.chartTitle}
                         </h3>
-                        <p className="text-sm text-black/70 font-open-sans mt-1">
+                        <p className="text-sm text-text-secondary mt-1">
                           {formData.embeddedChart.chartType.charAt(0).toUpperCase() + formData.embeddedChart.chartType.slice(1)} Chart
                         </p>
                       </div>
-                      <div className="p-6 bg-white">
+                      <div className="p-6 bg-background-primary-default">
                         <EmbeddedChartDisplay 
                           chart={formData.embeddedChart} 
                           isPreview={true}
@@ -588,16 +588,16 @@ export default function DiscussionForm({
 
                   {/* Preview Embedded Video */}
                   {formData.embeddedVideo && (
-                    <div className="mb-8 border border-black">
-                      <div className="p-4 bg-gray-50 border-b border-black">
-                        <h3 className="font-space-grotesk font-bold text-black text-lg">
+                    <div className="mb-8 border border-separator-border">
+                      <div className="p-4 bg-background-secondary-default border-b border-separator-border">
+                        <h3 className=" font-bold text-text-primary text-lg">
                           📹 {formData.embeddedVideo.title}
                         </h3>
-                        <p className="text-sm text-black/70 font-open-sans mt-1">
+                        <p className="text-sm text-text-secondary mt-1">
                           {formData.embeddedVideo.platform.charAt(0).toUpperCase() + formData.embeddedVideo.platform.slice(1)} Video
                         </p>
                       </div>
-                      <div className="p-6 bg-white">
+                      <div className="p-6 bg-background-primary-default">
                         <EmbeddedVideoDisplay 
                           video={formData.embeddedVideo} 
                           isPreview={true}
@@ -607,30 +607,30 @@ export default function DiscussionForm({
                   )}
                   
                   {/* Preview Body */}
-                  <div className="prose prose-black max-w-none font-open-sans">
+                  <div className="prose prose-black max-w-none">
                     {formData.content ? (
                       <div 
                         className={`
-                          text-black leading-relaxed text-lg
-                          [&_h1]:font-space-grotesk [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-black [&_h1]:mt-8 [&_h1]:mb-6 [&_h1]:border-b [&_h1]:border-black [&_h1]:pb-3
-                          [&_h2]:font-space-grotesk [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-black [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:border-b [&_h2]:border-black [&_h2]:pb-2
-                          [&_h3]:font-space-grotesk [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-black [&_h3]:mt-6 [&_h3]:mb-3
-                          [&_p]:text-black [&_p]:leading-relaxed [&_p]:mb-6 [&_p]:text-lg
-                          [&_strong]:text-black [&_strong]:font-bold
-                          [&_em]:text-black [&_em]:italic
+                          text-text-primary leading-relaxed text-lg
+                          [&_h1]: [&_h1]:text-3xl [&_h1]:font-bold [&_h1]:text-text-primary [&_h1]:mt-8 [&_h1]:mb-6 [&_h1]:border-b [&_h1]:border-separator-border [&_h1]:pb-3
+                          [&_h2]: [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-text-primary [&_h2]:mt-8 [&_h2]:mb-4 [&_h2]:border-b [&_h2]:border-separator-border [&_h2]:pb-2
+                          [&_h3]: [&_h3]:text-xl [&_h3]:font-bold [&_h3]:text-text-primary [&_h3]:mt-6 [&_h3]:mb-3
+                          [&_p]:text-text-primary [&_p]:leading-relaxed [&_p]:mb-6 [&_p]:text-lg
+                          [&_strong]:text-text-primary [&_strong]:font-bold
+                          [&_em]:text-text-primary [&_em]:italic
                           [&_ul]:list-disc [&_ul]:ml-6 [&_ul]:pl-2 [&_ul]:mb-6 [&_ul]:space-y-2
                           [&_ol]:list-decimal [&_ol]:ml-6 [&_ol]:pl-2 [&_ol]:mb-6 [&_ol]:space-y-2
-                          [&_li]:text-black [&_li]:leading-relaxed [&_li]:text-lg [&_li]:ml-0 [&_li]:pl-1
-                          [&_blockquote]:border-l-4 [&_blockquote]:border-black [&_blockquote]:bg-gray-50 [&_blockquote]:pl-6 [&_blockquote]:pr-4 [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:mb-6 [&_blockquote]:text-black/80
-                          [&_code]:bg-gray-100 [&_code]:px-2 [&_code]:py-1 [&_code]:font-mono [&_code]:text-sm [&_code]:border [&_code]:border-gray-300 [&_code]:rounded
-                          [&_pre]:bg-gray-900 [&_pre]:text-white [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:border [&_pre]:border-black [&_pre]:rounded [&_pre]:mb-6 [&_pre]:overflow-x-auto
-                          [&_a]:text-black [&_a]:underline [&_a]:underline-offset-4 [&_a]:font-medium hover:[&_a]:bg-black hover:[&_a]:text-white [&_a]:transition-colors [&_a]:px-1 [&_a]:py-0.5
-                          [&_img]:rounded [&_img]:border [&_img]:border-black [&_img]:mb-6 [&_img]:max-w-full [&_img]:h-auto
+                          [&_li]:text-text-primary [&_li]:leading-relaxed [&_li]:text-lg [&_li]:ml-0 [&_li]:pl-1
+                          [&_blockquote]:border-l-4 [&_blockquote]:border-separator-border [&_blockquote]:bg-background-secondary-default [&_blockquote]:pl-6 [&_blockquote]:pr-4 [&_blockquote]:py-4 [&_blockquote]:italic [&_blockquote]:mb-6 [&_blockquote]:text-text-secondary
+                          [&_code]:bg-background-secondary-default [&_code]:px-2 [&_code]:py-1 [&_code]:font-mono [&_code]:text-sm [&_code]:border [&_code]:border-border-button-default [&_code]:rounded
+                          [&_pre]:bg-gray-900 [&_pre]:text-text-white [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-sm [&_pre]:border [&_pre]:border-separator-border [&_pre]:rounded [&_pre]:mb-6 [&_pre]:overflow-x-auto
+                          [&_a]:text-text-primary [&_a]:underline [&_a]:underline-offset-4 [&_a]:font-medium hover:[&_a]:bg-black hover:[&_a]:text-text-white [&_a]:transition-colors [&_a]:px-1 [&_a]:py-0.5
+                          [&_img]:rounded [&_img]:border [&_img]:border-separator-border [&_img]:mb-6 [&_img]:max-w-full [&_img]:h-auto
                         `}
                         dangerouslySetInnerHTML={{ __html: formData.content }}
                       />
                     ) : (
-                      <p className="text-black/50 italic font-open-sans">
+                      <p className="text-text-tertiary italic">
                         Your post content will appear here...
                       </p>
                     )}
@@ -638,14 +638,14 @@ export default function DiscussionForm({
                   
                   {/* Preview Tags */}
                   {formData.tags.length > 0 && (
-                    <div className="mt-12 pt-8 border-t border-black">
+                    <div className="mt-12 pt-8 border-t border-separator-border">
                       <div className="flex flex-wrap gap-3 items-center">
-                        <span className="font-space-grotesk text-sm font-bold text-black">Tags:</span>
+                        <span className=" text-sm font-bold text-text-primary">Tags:</span>
                         <div className="flex flex-wrap gap-2">
                           {formData.tags.map((tag, index) => (
                             <span 
                               key={index}
-                              className="inline-flex items-center px-3 py-1 bg-black text-white text-sm border border-black font-open-sans"
+                              className="inline-flex items-center px-3 py-1 bg-black text-text-white text-sm border border-separator-border"
                             >
                               <svg className="w-3 h-3 mr-1" fill="currentColor" viewBox="0 0 20 20">
                                 <path fillRule="evenodd" d="M17.707 9.293a1 1 0 010 1.414l-7 7a1 1 0 01-1.414 0l-7-7A.997.997 0 012 10V5a3 3 0 013-3h5c.256 0 .512.098.707.293l7 7zM5 6a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
@@ -664,8 +664,8 @@ export default function DiscussionForm({
               <div>
                 {/* Attached Media Indicators (Edit Mode Only) */}
                 {(formData.embeddedChart || formData.embeddedVideo) && (
-                  <div className="mb-4 p-3 bg-gray-50 border border-gray-300 rounded">
-                    <div className="flex items-center gap-2 text-sm text-black/70 font-open-sans">
+                  <div className="mb-4 p-3 bg-background-secondary-default border border-border-button-default rounded">
+                    <div className="flex items-center gap-2 text-sm text-text-secondary">
                       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15.172 7l-6.586 6.586a2 2 0 102.828 2.828l6.414-6.586a4 4 0 00-5.656-5.656l-6.415 6.585a6 6 0 108.486 8.486L20.5 13" />
                       </svg>
@@ -680,7 +680,7 @@ export default function DiscussionForm({
                       <button
                         type="button"
                         onClick={() => setIsPreviewMode(true)}
-                        className="ml-auto text-xs text-black underline hover:bg-black hover:text-white px-2 py-1 transition-colors"
+                        className="ml-auto text-xs text-text-primary underline hover:bg-black hover:text-text-white px-2 py-1 transition-colors"
                       >
                         View in Preview
                       </button>
@@ -692,7 +692,7 @@ export default function DiscussionForm({
                 content={formData.content}
                 onChange={handleContentChange}
                 placeholder="Share your thoughts, questions, or insights in detail..."
-                className="border border-black focus-within:border-black"
+                className="border border-separator-border focus-within:border-separator-border"
                 showWordCount={true}
                 showValidation={true}
                 minWords={10}
@@ -705,9 +705,9 @@ export default function DiscussionForm({
 
             {/* Excerpt (Admin only) - Collapsible */}
             {showExcerpt && !isExcerptCollapsed && (
-              <div className="mt-6 pt-6 border-t border-black">
-                <label className="font-space-grotesk text-lg font-bold text-black mb-4 block">
-                  Excerpt <span className="text-black/60 font-open-sans text-sm">(optional)</span>
+              <div className="mt-6 pt-6 border-t border-separator-border">
+                <label className=" text-lg font-bold text-text-primary mb-4 block">
+                  Excerpt <span className="text-text-tertiary text-sm">(optional)</span>
                 </label>
 
                 <textarea
@@ -717,7 +717,7 @@ export default function DiscussionForm({
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Brief description of the post..."
-                  className="w-full px-4 py-3 border border-black bg-white focus:outline-none focus:ring-2 focus:ring-black/20 resize-vertical placeholder-black/50 font-open-sans"
+                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-vertical placeholder-black/50"
                 />
               </div>
             )}
@@ -725,14 +725,14 @@ export default function DiscussionForm({
 
           {/* Category Selection */}
           <div className="p-6">
-            <label className="font-space-grotesk text-lg font-bold text-black mb-4 block">
-              Category <span className="text-red-500">*</span>
+            <label className=" text-lg font-bold text-text-primary mb-4 block">
+              Category <span className="text-text-error-primary">*</span>
             </label>
 
             {(categoriesLoading || loadingData) ? (
-              <div className="flex items-center gap-2 p-4 border border-black">
-                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-black"></div>
-                <span className="text-sm text-black/70">
+              <div className="flex items-center gap-2 p-4 border border-separator-border">
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-separator-border"></div>
+                <span className="text-sm text-text-secondary">
                   Loading categories{categoriesFallback && " (offline mode)"}...
                 </span>
               </div>
@@ -743,9 +743,9 @@ export default function DiscussionForm({
                     key={category.id}
                     type="button"
                     onClick={() => handleAdminOptionChange({ category: category.name })}
-                    className={`px-4 py-2 text-sm font-medium border border-black transition-all duration-300 font-open-sans ${formData.category === category.name
-                      ? 'bg-black text-white'
-                      : 'bg-white text-black hover:bg-black hover:text-white'
+                    className={`px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${formData.category === category.name
+                      ? 'bg-black text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                       }`}
                   >
                     {category.name}
@@ -757,7 +757,7 @@ export default function DiscussionForm({
 
           {/* Tags Section */}
           <div className="p-6">
-            <label className="font-space-grotesk text-lg font-bold text-black mb-4 block">
+            <label className=" text-lg font-bold text-text-primary mb-4 block">
               Tags
             </label>
 
@@ -768,22 +768,22 @@ export default function DiscussionForm({
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagInputKeyDown}
               placeholder="Type a tag and press Enter..."
-              className="w-full px-4 py-3 border border-black bg-white focus:outline-none focus:ring-2 focus:ring-black/20 placeholder-black/50 font-open-sans mb-4"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring placeholder-black/50 mb-4"
             />
 
             {/* Tag Display */}
             {formData.tags.length > 0 && (
-              <div className="flex flex-wrap gap-2 p-4 bg-white border border-black mb-4">
+              <div className="flex flex-wrap gap-2 p-4 bg-background-primary-default border border-separator-border mb-4">
                 {formData.tags.map((tag, index) => (
                   <span
                     key={index}
-                    className="inline-flex items-center px-3 py-1 text-sm bg-black text-white border border-black font-open-sans"
+                    className="inline-flex items-center px-3 py-1 text-sm bg-black text-text-white border border-separator-border"
                   >
                     #{tag}
                     <button
                       type="button"
                       onClick={() => handleRemoveTag(tag)}
-                      className="ml-2 text-white hover:text-gray-300 w-4 h-4 flex items-center justify-center transition-colors"
+                      className="ml-2 text-text-white hover:text-gray-300 w-4 h-4 flex items-center justify-center transition-colors"
                     >
                       ×
                     </button>
@@ -793,12 +793,12 @@ export default function DiscussionForm({
             )}
 
             {/* Popular tags */}
-            <div className="border border-black p-4">
-              <p className="text-sm font-space-grotesk font-bold text-black mb-3">Popular tags:</p>
+            <div className="border border-separator-border p-4">
+              <p className="text-sm font-bold text-text-primary mb-3">Popular tags:</p>
               {loadingData ? (
                 <div className="flex items-center gap-2">
-                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-black"></div>
-                  <span className="text-sm text-black/70">Loading tags...</span>
+                  <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-separator-border"></div>
+                  <span className="text-sm text-text-secondary">Loading tags...</span>
                 </div>
               ) : (
                 <div className="flex flex-wrap gap-2">
@@ -807,7 +807,7 @@ export default function DiscussionForm({
                       key={tag.id}
                       type="button"
                       onClick={() => handleAddTag(tag.name)}
-                      className="bg-white text-black px-3 py-1 text-sm border border-black hover:bg-black hover:text-white transition-all duration-300 font-open-sans"
+                      className="bg-background-primary-default text-text-primary px-3 py-1 text-sm border border-separator-border hover:bg-black hover:text-text-white transition-all duration-300"
                       title={tag.description}
                     >
                       #{tag.name} {tag.usageCount > 10 && <span className="text-xs opacity-70">({tag.usageCount})</span>}
@@ -821,16 +821,16 @@ export default function DiscussionForm({
 
         {/* Actions Footer - Only show if showSubmitButton is true */}
         {showSubmitButton && (
-          <div className="-mx-8 -mb-8 border-t border-black">
+          <div className="-mx-8 -mb-8 border-t border-separator-border">
             <div className={`grid gap-0 ${mode === 'create' && onSaveDraft ? 'grid-cols-2' : 'grid-cols-1'}`}>
               {mode === 'create' && onSaveDraft && (
                 <button
                   type="button"
                   onClick={handleDraftSave}
                   disabled={isLoading}
-                  className={`group relative p-6 text-center font-space-grotesk font-semibold border-r border-black bg-white transition-all duration-300 overflow-hidden ${!isLoading
-                    ? 'text-black hover:bg-black hover:text-white'
-                    : 'text-gray-400 cursor-not-allowed bg-gray-50'
+                  className={`group relative p-6 text-center font-semibold border-r border-separator-border bg-background-primary-default transition-all duration-300 overflow-hidden ${!isLoading
+                    ? 'text-text-primary hover:bg-black hover:text-text-white'
+                    : 'text-text-tertiary cursor-not-allowed bg-background-secondary-default'
                     }`}
                 >
                   {/* Animated background on hover */}
@@ -858,9 +858,9 @@ export default function DiscussionForm({
               <button
                 type="submit"
                 disabled={isLoading}
-                className={`group relative p-6 text-center font-space-grotesk font-semibold transition-all duration-300 overflow-hidden ${!isLoading
-                  ? 'bg-black text-white hover:bg-gray-800 hover:shadow-lg hover:shadow-black/25 hover:-translate-y-0.5'
-                  : 'bg-gray-300 text-gray-500 cursor-not-allowed'
+                className={`group relative p-6 text-center font-semibold transition-all duration-300 overflow-hidden ${!isLoading
+                  ? 'bg-black text-text-white hover:bg-gray-800 hover:shadow-lg hover:shadow-black/25 hover:-translate-y-0.5'
+                  : 'bg-gray-300 text-text-tertiary cursor-not-allowed'
                   }`}
               >
                 {/* Success gradient animation on hover */}

@@ -30,10 +30,10 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
   showPreview = true
 }) => {
   return (
-    <div className="border-b border-black p-2 sm:p-3 bg-white">
+    <div className="border-b border-separator-border p-2 sm:p-3 bg-background-primary-default">
       <div className="flex flex-wrap gap-1 text-sm">
         {/* Text Formatting */}
-        <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
           <ToolbarButton
             onClick={() => onExecCommand('bold')}
             title="Bold (Ctrl+B)"
@@ -57,7 +57,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         </div>
 
         {/* Headings */}
-        <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
           <ToolbarButton
             onClick={() => onFormatBlock('h1')}
             title="Heading 1"
@@ -90,7 +90,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         </div>
 
         {/* Lists & Blocks */}
-        <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
           <ToolbarButton
             onClick={() => onExecCommand('insertUnorderedList')}
             title="Bullet List"
@@ -114,7 +114,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
         </div>
 
         {/* Media & Links */}
-        <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
           <ToolbarButton
             onClick={onAddLink}
             title="Add Link"
@@ -132,7 +132,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
 
         {/* View & Actions */}
         {showPreview && (
-          <div className="flex gap-1 border-r border-black pr-2 sm:pr-3 mr-2 sm:mr-3">
+          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
             <ToolbarButton
               onClick={onTogglePreview}
               isActive={isPreviewMode}

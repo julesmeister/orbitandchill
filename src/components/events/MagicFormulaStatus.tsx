@@ -38,7 +38,7 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
               <h4 className="font-medium text-purple-800 mb-1">Current Status</h4>
               <div className="space-y-1 text-purple-700">
                 <div>Jupiter-Pluto separation: <span className="font-mono">{jupiterPlutoSeparation}°</span></div>
-                <div>In aspect orb: <span className={isJupiterPlutoInOrb ? 'text-green-600 font-medium' : 'text-red-600'}>{isJupiterPlutoInOrb ? 'Yes' : 'No'}</span></div>
+                <div>In aspect orb: <span className={isJupiterPlutoInOrb ? 'text-state-success-text font-medium' : 'text-text-error-primary'}>{isJupiterPlutoInOrb ? 'Yes' : 'No'}</span></div>
                 <div className="text-xs text-purple-600 mt-2">{nextJupiterPlutoConjunction}</div>
               </div>
             </div>
@@ -89,7 +89,7 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
       )}
       
       {/* Moon Reading Feature Promotion */}
-      <div className="mt-4 p-4 bg-blue-50 border border-blue-200 rounded-md">
+      <div className="mt-4 p-4 bg-accent-50 border border-accent-200 rounded-md">
         <div className="flex items-start justify-between">
           <div className="flex items-start">
             <div className="flex-shrink-0">
@@ -98,8 +98,8 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
               </svg>
             </div>
             <div className="ml-3 flex-1">
-              <h4 className="text-sm font-medium text-blue-800">🌙 Moon Matters Most in Electional Astrology</h4>
-              <p className="text-sm text-blue-700 mt-1">
+              <h4 className="text-sm font-medium text-accent-800">🌙 Moon Matters Most in Electional Astrology</h4>
+              <p className="text-sm text-accent-700 mt-1">
                 The Moon is central to electional timing, governing the flow of events. Get your personalized Moon analysis to understand your lunar patterns and optimal timing for personal activities.
               </p>
               <div className="mt-3">
@@ -107,7 +107,7 @@ const MagicFormulaStatus: React.FC<MagicFormulaStatusProps> = ({
                   href="https://www.starsignsaga.com/moon-reading-info" 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-3 py-2 border border-blue-300 shadow-sm text-sm leading-4 font-medium rounded-md text-blue-700 bg-blue-100 hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 transition-colors"
+                  className="inline-flex items-center px-3 py-2 border border-blue-300 shadow-sm text-sm leading-4 font-medium rounded-md text-accent-700 bg-accent-100 hover:bg-blue-200 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-border-focus-ring transition-colors"
                 >
                   🌙 Get Your Moon Reading
                   <svg className="ml-2 -mr-0.5 h-4 w-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

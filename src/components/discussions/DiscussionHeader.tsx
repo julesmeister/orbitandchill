@@ -7,13 +7,13 @@ interface DiscussionHeaderProps {
 
 export default function DiscussionHeader({ discussion }: DiscussionHeaderProps) {
   return (
-    <div className="bg-white border-b border-gray-200">
+    <div className="bg-background-primary-default border-b border-separator-border">
       <div className="px-8 py-6">
         <div className="flex items-start justify-between space-x-4">
           {/* Back Button as Avatar */}
           <Link
             href="/discussions"
-            className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-white font-medium hover:bg-gray-600 transition-colors"
+            className="w-12 h-12 bg-gray-700 rounded-full flex items-center justify-center text-text-white font-medium hover:bg-gray-600 transition-colors"
             title="Back to Discussions"
           >
             <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -25,22 +25,22 @@ export default function DiscussionHeader({ discussion }: DiscussionHeaderProps) 
             {/* Title and Badges */}
             <div className="flex items-center space-x-2 mb-2">
               {discussion.isPinned && (
-                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
                 </svg>
               )}
               {discussion.isLocked && (
-                <svg className="w-5 h-5 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <svg className="w-5 h-5 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                 </svg>
               )}
-              <h1 className="text-2xl font-bold text-gray-900">{discussion.title}</h1>
+              <h1 className="text-2xl font-bold text-text-primary">{discussion.title}</h1>
             </div>
 
             {/* Meta Info */}
-            <div className="flex items-center space-x-4 text-sm text-gray-600 mb-3">
+            <div className="flex items-center space-x-4 text-sm text-text-secondary mb-3">
               <span className="font-medium">{discussion.author}</span>
-              <span className="bg-gray-100 text-gray-700 px-2 py-1 rounded">
+              <span className="bg-background-secondary-default text-text-secondary px-2 py-1 rounded">
                 {discussion.category}
               </span>
               <span>{discussion.lastActivity}</span>
@@ -66,7 +66,7 @@ export default function DiscussionHeader({ discussion }: DiscussionHeaderProps) 
               {discussion.tags.map((tag, index) => (
                 <span
                   key={index}
-                  className="bg-gray-100 text-gray-600 px-2 py-1 rounded text-xs"
+                  className="bg-background-secondary-default text-text-secondary px-2 py-1 rounded text-xs"
                 >
                   #{tag}
                 </span>
@@ -76,13 +76,13 @@ export default function DiscussionHeader({ discussion }: DiscussionHeaderProps) 
 
           {/* Voting */}
           <div className="flex flex-col items-center space-y-1">
-            <button className="p-2 text-gray-500 hover:text-blue-600 hover:bg-gray-100 rounded transition-colors">
+            <button className="p-2 text-text-tertiary hover:text-accent-600 hover:bg-background-secondary-hover rounded transition-colors">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
               </svg>
             </button>
-            <span className="font-medium text-gray-900">{discussion.upvotes}</span>
-            <button className="p-2 text-gray-500 hover:text-red-600 hover:bg-gray-100 rounded transition-colors">
+            <span className="font-medium text-text-primary">{discussion.upvotes}</span>
+            <button className="p-2 text-text-tertiary hover:text-text-error-primary hover:bg-background-secondary-hover rounded transition-colors">
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>

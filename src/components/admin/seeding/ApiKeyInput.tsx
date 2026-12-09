@@ -99,21 +99,21 @@ export default function ApiKeyInput({
 
   return (
     <div>
-      <label className="block text-sm font-space-grotesk font-semibold mb-2">API Key</label>
+      <label className="block text-sm font-semibold mb-2">API Key</label>
       <div className="relative">
         <input
           type={inputType}
           value={apiKey}
           onChange={(e) => onApiKeyChange(e.target.value)}
           placeholder="Enter your AI API key..."
-          className="w-full p-2 pr-40 border border-black font-open-sans"
+          className="w-full p-2 pr-40 border border-separator-border"
         />
         <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
           {/* Paste Button */}
           <button
             type="button"
             onClick={handlePaste}
-            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+            className="p-1.5 text-text-tertiary hover:text-text-primary hover:bg-background-secondary-hover rounded transition-colors"
             aria-label="Paste from clipboard"
             title="Paste from clipboard"
           >
@@ -127,7 +127,7 @@ export default function ApiKeyInput({
             <button
               type="button"
               onClick={handleRestore}
-              className="p-1.5 text-gray-500 hover:text-blue-600 hover:bg-blue-50 rounded transition-colors"
+              className="p-1.5 text-text-tertiary hover:text-accent-600 hover:bg-accent-50 rounded transition-colors"
               aria-label="Restore saved API key"
               title="Restore saved API key from database"
             >
@@ -142,7 +142,7 @@ export default function ApiKeyInput({
             <button
               type="button"
               onClick={handleClear}
-              className="p-1.5 text-gray-500 hover:text-red-600 hover:bg-red-50 rounded transition-colors"
+              className="p-1.5 text-text-tertiary hover:text-text-error-primary hover:bg-background-tertiary-error rounded transition-colors"
               aria-label="Clear API key"
               title="Clear API key"
             >
@@ -156,7 +156,7 @@ export default function ApiKeyInput({
           <button
             type="button"
             onClick={toggleVisibility}
-            className="p-1.5 text-gray-500 hover:text-gray-700 hover:bg-gray-100 rounded transition-colors"
+            className="p-1.5 text-text-tertiary hover:text-text-primary hover:bg-background-secondary-hover rounded transition-colors"
             aria-label={isVisible ? "Hide API key" : "Show API key"}
             title={isVisible ? "Hide API key" : "Show API key"}
           >
@@ -166,31 +166,31 @@ export default function ApiKeyInput({
         
         {/* Paste Notification */}
         {showPasteNotification && (
-          <div className="absolute -top-8 right-0 bg-green-600 text-white text-xs px-2 py-1 rounded shadow-lg animate-fade-in">
+          <div className="absolute -top-8 right-0 bg-green-600 text-text-white text-xs px-2 py-1 rounded shadow-lg animate-fade-in">
             API key pasted!
           </div>
         )}
       </div>
       {!apiKey ? (
-        <p className="text-xs text-red-600 mt-1 font-open-sans">
+        <p className="text-xs text-text-error-primary mt-1">
           API key required for AI transformation
         </p>
       ) : isCheckingDatabase ? (
-        <p className="text-xs text-gray-500 mt-1 font-open-sans">
+        <p className="text-xs text-text-tertiary mt-1">
           Checking database status...
         </p>
       ) : apiKey === savedApiKey ? (
-        <p className="text-xs text-green-600 mt-1 font-open-sans">
+        <p className="text-xs text-state-success-text mt-1">
           ✅ API key saved to database and ready to use
         </p>
       ) : (
         <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-orange-600 font-open-sans">
+          <p className="text-xs text-orange-600">
             ⚠️ API key entered but not saved to database
           </p>
           <button
             onClick={handleSaveToDatabase}
-            className="px-3 py-1 text-xs bg-blue-600 text-white font-semibold hover:bg-blue-700 border-none transition-colors duration-200"
+            className="px-3 py-1 text-xs bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-none transition-colors duration-200"
           >
             Save to Database
           </button>

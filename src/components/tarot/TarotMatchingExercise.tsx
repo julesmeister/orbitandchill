@@ -432,21 +432,21 @@ export default function TarotMatchingExercise({
 
   return (
     <div className="fixed inset-0 bg-transparent flex items-center justify-center p-4 z-50">
-      <div className="bg-white bg-opacity-95 backdrop-blur-sm border border-black max-w-6xl w-full max-h-[90vh] overflow-y-auto">
+      <div className="bg-background-primary-default bg-opacity-95 backdrop-blur-sm border border-separator-border max-w-6xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
-        <div className="p-6 border-b border-black">
+        <div className="p-6 border-b border-separator-border">
           <div className="flex items-center justify-between">
             <div>
-              <h2 className="text-2xl font-bold font-space-grotesk text-black">
+              <h2 className="text-2xl font-bold text-text-primary">
                 🎯 Tarot Card Matching Practice
               </h2>
-              <p className="text-black/70 font-inter mt-1">
+              <p className="text-text-secondary font-inter mt-1">
                 Match tarot cards with their names to improve recognition
               </p>
             </div>
             <button
               onClick={onClose}
-              className="text-black/40 hover:text-black text-2xl leading-none"
+              className="text-text-tertiary hover:text-text-primary text-2xl leading-none"
             >
               ×
             </button>
@@ -456,7 +456,7 @@ export default function TarotMatchingExercise({
         {/* Difficulty Selection */}
         {!gameActive && !gameComplete && (
           <div className="p-6">
-            <h3 className="text-lg font-semibold mb-4 font-space-grotesk">Choose Difficulty</h3>
+            <h3 className="text-lg font-semibold mb-4">Choose Difficulty</h3>
             <div className="grid grid-cols-3 gap-4 mb-6">
               {(['easy', 'medium', 'hard'] as const).map(level => {
                 const settings = getDifficultySettings(level);
@@ -466,11 +466,11 @@ export default function TarotMatchingExercise({
                     onClick={() => setDifficulty(level)}
                     className={`p-4 border-2 transition-colors ${
                       difficulty === level
-                        ? 'border-black bg-black text-white'
-                        : 'border-black bg-white text-black hover:bg-black hover:text-white'
+                        ? 'border-separator-border bg-black text-text-white'
+                        : 'border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                     }`}
                   >
-                    <div className="font-space-grotesk font-semibold capitalize">{level}</div>
+                    <div className=" font-semibold capitalize">{level}</div>
                     <div className="text-sm mt-1">{settings.cardCount} cards</div>
                   </button>
                 );
@@ -479,7 +479,7 @@ export default function TarotMatchingExercise({
             
             <button
               onClick={initializeGame}
-              className="w-full bg-black text-white py-3 px-6 font-semibold font-space-grotesk border-2 border-black hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
+              className="w-full bg-black text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
               disabled={filteredCards.length === 0}
             >
               {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
@@ -491,36 +491,36 @@ export default function TarotMatchingExercise({
         {gameComplete && (
           <div className="p-6 text-center">
             <div className="text-6xl mb-4">🎉</div>
-            <h3 className="text-2xl font-bold mb-4 font-space-grotesk">Exercise Complete!</h3>
+            <h3 className="text-2xl font-bold mb-4">Exercise Complete!</h3>
             <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
               <div className="bg-[#e7fff6] border-2 border-[#4ade80] p-3">
-                <div className="font-semibold text-black font-space-grotesk">Phrases Completed</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{phraseChallenges.length}</div>
+                <div className="font-semibold text-text-primary">Phrases Completed</div>
+                <div className="text-2xl font-bold text-text-primary">{phraseChallenges.length}</div>
               </div>
-              <div className="bg-red-50 border-2 border-red-400 p-3">
-                <div className="font-semibold text-black font-space-grotesk">Incorrect Attempts</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{gameStats.incorrectMatches}</div>
+              <div className="bg-background-tertiary-error border-2 border-red-400 p-3">
+                <div className="font-semibold text-text-primary">Incorrect Attempts</div>
+                <div className="text-2xl font-bold text-text-primary">{gameStats.incorrectMatches}</div>
               </div>
-              <div className="bg-gray-50 border-2 border-black p-3">
-                <div className="font-semibold text-black font-space-grotesk">Time Taken</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{Math.round(gameStats.totalTime)}s</div>
+              <div className="bg-background-secondary-default border-2 border-separator-border p-3">
+                <div className="font-semibold text-text-primary">Time Taken</div>
+                <div className="text-2xl font-bold text-text-primary">{Math.round(gameStats.totalTime)}s</div>
               </div>
-              <div className="bg-white border-2 border-black p-3">
-                <div className="font-semibold text-black font-space-grotesk">Final Score</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{gameStats.score}</div>
+              <div className="bg-background-primary-default border-2 border-separator-border p-3">
+                <div className="font-semibold text-text-primary">Final Score</div>
+                <div className="text-2xl font-bold text-text-primary">{gameStats.score}</div>
               </div>
             </div>
             
             <div className="flex gap-3">
               <button
                 onClick={initializeGame}
-                className="flex-1 bg-black text-white py-3 px-6 font-semibold font-space-grotesk border-2 border-black hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
+                className="flex-1 bg-black text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
               >
                 Play Again
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 bg-white border-2 border-black text-black py-3 px-6 font-semibold font-space-grotesk hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
+                className="flex-1 bg-background-primary-default border-2 border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
               >
                 Close
               </button>
@@ -534,7 +534,7 @@ export default function TarotMatchingExercise({
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
               {/* Left Side - Cards */}
               <div>
-                <h3 className="text-lg font-semibold mb-4 text-center font-space-grotesk">
+                <h3 className="text-lg font-semibold mb-4 text-center">
                   🃏 Tarot Cards
                 </h3>
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-3 gap-3 md:gap-4">
@@ -570,10 +570,10 @@ export default function TarotMatchingExercise({
 
               {/* Right Side - Current Phrase */}
               <div>
-                <h3 className="text-lg font-semibold mb-4 text-center font-space-grotesk">
+                <h3 className="text-lg font-semibold mb-4 text-center">
                   📖 Match This Meaning
                 </h3>
-                <div className="p-6 bg-black text-white text-center border-2 border-black">
+                <div className="p-6 bg-black text-text-white text-center border-2 border-separator-border">
                   {phraseChallenges.length > 0 && currentChallengeIndex < phraseChallenges.length ? (
                     <>
                       <div className="mb-4">
@@ -597,22 +597,22 @@ export default function TarotMatchingExercise({
                 
                 {/* Game Stats - moved from header */}
                 <div className="mt-6 flex gap-3">
-                  <div className="flex-1 flex items-center gap-3 bg-[#4ade80] border-2 border-black px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center">
-                      <span className="text-black font-bold text-xl">✓</span>
+                  <div className="flex-1 flex items-center gap-3 bg-[#4ade80] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+                    <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center">
+                      <span className="text-text-primary font-bold text-xl">✓</span>
                     </div>
                     <div>
-                      <div className="text-xs font-medium text-black/80 font-inter uppercase tracking-wide">CORRECT</div>
-                      <div className="text-lg font-bold text-black font-space-grotesk">{gameStats.correctMatches}</div>
+                      <div className="text-xs font-medium text-text-secondary font-inter uppercase tracking-wide">CORRECT</div>
+                      <div className="text-lg font-bold text-text-primary">{gameStats.correctMatches}</div>
                     </div>
                   </div>
-                  <div className="flex-1 flex items-center gap-3 bg-[#f2e356] border-2 border-black px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center">
-                      <span className="text-black font-bold text-xl">✗</span>
+                  <div className="flex-1 flex items-center gap-3 bg-[#f2e356] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+                    <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center">
+                      <span className="text-text-primary font-bold text-xl">✗</span>
                     </div>
                     <div>
-                      <div className="text-xs font-medium text-black/80 font-inter uppercase tracking-wide">INCORRECT</div>
-                      <div className="text-lg font-bold text-black font-space-grotesk">{gameStats.incorrectMatches}</div>
+                      <div className="text-xs font-medium text-text-secondary font-inter uppercase tracking-wide">INCORRECT</div>
+                      <div className="text-lg font-bold text-text-primary">{gameStats.incorrectMatches}</div>
                     </div>
                   </div>
                 </div>
@@ -620,7 +620,7 @@ export default function TarotMatchingExercise({
             </div>
             
             <div className="mt-8 text-center">
-              <p className="text-sm text-black/70 font-inter">
+              <p className="text-sm text-text-secondary font-inter">
                 Read the phrase and click the card that best matches its meaning.
               </p>
             </div>

@@ -124,7 +124,7 @@ export default function AccountTab() {
               description={user.authProvider === 'anonymous' ? 'Anonymous account' : 'Registered account'}
             >
               <span 
-                className="px-3 py-1 text-xs font-semibold border border-black"
+                className="px-3 py-1 text-xs font-semibold border border-separator-border"
                 style={{ backgroundColor: '#e7fff6', color: '#000' }}
               >
                 Active
@@ -148,7 +148,7 @@ export default function AccountTab() {
             >
               <button
                 onClick={handleDataExport}
-                className="px-4 py-2 bg-white text-black border border-black hover:bg-black hover:text-white transition-colors text-sm font-semibold"
+                className="px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border hover:bg-black hover:text-text-white transition-colors text-sm font-semibold"
               >
                 Export Data
               </button>
@@ -164,17 +164,17 @@ export default function AccountTab() {
         headerColor="#ef4444"
         className="border-red-500"
       >
-        <div className="border border-red-500 p-6 bg-red-50">
+        <div className="border border-red-500 p-6 bg-background-tertiary-error">
           <div className="flex items-start justify-between mb-4">
             <div className="flex-1">
-              <div className="font-space-grotesk text-lg font-semibold text-black mb-2">
+              <div className=" text-lg font-semibold text-text-primary mb-2">
                 Delete Your Account
               </div>
-              <p className="font-open-sans text-sm text-black/70 mb-4">
+              <p className=" text-sm text-text-secondary mb-4">
                 Permanently delete your account and all associated data. This action cannot be undone.
               </p>
-              <div className="p-4 border border-red-300 bg-white">
-                <p className="font-open-sans text-xs text-red-800">
+              <div className="p-4 border border-red-300 bg-background-primary-default">
+                <p className=" text-xs text-text-error-primary">
                   <strong>What gets deleted:</strong> Your profile, birth data, generated charts, forum posts, votes, and all personal information. Some content may be anonymized rather than deleted to preserve forum discussions.
                 </p>
               </div>
@@ -183,7 +183,7 @@ export default function AccountTab() {
           <div className="pt-2">
             <button
               onClick={handleDeleteAccount}
-              className="px-6 py-3 bg-red-600 text-white border border-red-600 hover:bg-red-700 transition-colors font-space-grotesk font-semibold"
+              className="px-6 py-3 bg-red-600 text-text-white border border-red-600 hover:bg-red-700 transition-colors font-semibold"
             >
               Delete Account
             </button>

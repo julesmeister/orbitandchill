@@ -126,23 +126,23 @@ export default function PostsHeader({
       value: getMostRecentActivity() || '—',
       label: threads.length > 0 ? 'Last Activity' : 'No Activity',
       bgGradient: 'from-gray-100 to-gray-50',
-      borderColor: 'border-gray-200',
+      borderColor: 'border-separator-border',
       indicatorColor: 'bg-gray-400',
-      iconColor: 'text-gray-400',
+      iconColor: 'text-text-tertiary',
       icon: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z'
     }
   ];
 
   return (
-    <div className="bg-white border border-black">
+    <div className="bg-background-primary-default border border-separator-border">
       {/* Header Section */}
-      <div className="p-3 lg:p-4 xl:p-3 border-b border-black">
+      <div className="p-3 lg:p-4 xl:p-3 border-b border-separator-border">
         <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3 xl:gap-2">
           <div className="flex-1">
-            <h2 className="text-xl lg:text-2xl xl:text-xl font-bold text-black mb-1 xl:mb-0.5 font-space-grotesk">
+            <h2 className="text-xl lg:text-2xl xl:text-xl font-bold text-text-primary mb-1 xl:mb-0.5">
               Posts & Threads
             </h2>
-            <p className="text-xs text-gray-600 font-open-sans xl:hidden lg:block">
+            <p className="text-xs text-text-secondary xl:hidden lg:block">
               Manage content and categories
             </p>
           </div>
@@ -153,7 +153,7 @@ export default function PostsHeader({
               <button
                 key={index}
                 onClick={button.onClick}
-                className={`group relative ${button.bgColor} text-black px-3 ${button.extraPadding ? 'lg:px-4' : ''} xl:px-${button.extraPadding ? '3' : '2.5'} py-2 xl:py-1.5 text-sm xl:text-xs font-medium ${button.hoverColor} transition-all duration-200 font-open-sans border border-black overflow-hidden`}
+                className={`group relative ${button.bgColor} text-text-primary px-3 ${button.extraPadding ? 'lg:px-4' : ''} xl:px-${button.extraPadding ? '3' : '2.5'} py-2 xl:py-1.5 text-sm xl:text-xs font-medium ${button.hoverColor} transition-all duration-200 border border-separator-border overflow-hidden`}
                 title={button.title}
               >
                 <div className={`absolute inset-0 bg-gradient-to-r from-transparent ${button.gradientColor} to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700`}></div>
@@ -181,10 +181,10 @@ export default function PostsHeader({
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={card.icon} />
                 </svg>
               </div>
-              <div className="text-xl xl:text-lg font-bold text-black font-space-grotesk">
+              <div className="text-xl xl:text-lg font-bold text-text-primary">
                 {card.value}
               </div>
-              <div className="text-xs text-gray-700 font-open-sans">{card.label}</div>
+              <div className="text-xs text-text-secondary">{card.label}</div>
             </div>
           ))}
         </div>

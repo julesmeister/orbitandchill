@@ -52,9 +52,9 @@ export const renderElectionalContent = (currentSection: number) => {
             backgroundColor="#6bdbff"
           />
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
-            <div className="p-8 border-r border-black" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">When to Use Electional Astrology</h3>
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
+            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">When to Use Electional Astrology</h3>
               <div className="space-y-3">
                 {[
                   { icon: "🏢", text: "Business launches and product releases" },
@@ -68,14 +68,14 @@ export const renderElectionalContent = (currentSection: number) => {
                 ].map((item, index) => (
                   <div key={index} className="flex items-center space-x-3">
                     <span className="text-xl">{item.icon}</span>
-                    <span className="text-black text-sm">{item.text}</span>
+                    <span className="text-text-primary text-sm">{item.text}</span>
                   </div>
                 ))}
               </div>
             </div>
 
             <div className="p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">What Electional Cannot Do</h3>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">What Electional Cannot Do</h3>
               <div className="space-y-3">
                 {[
                   "Change your fundamental nature or abilities",
@@ -86,7 +86,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 ].map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
                     <div className="w-2 h-2 bg-black mt-2 flex-shrink-0"></div>
-                    <span className="text-black text-sm">{item}</span>
+                    <span className="text-text-primary text-sm">{item}</span>
                   </div>
                 ))}
               </div>
@@ -110,7 +110,7 @@ export const renderElectionalContent = (currentSection: number) => {
             backgroundColor="#6bdbff"
           />
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
             <SectionCard
               icon="🌕"
               title="Moon Phases"
@@ -123,7 +123,7 @@ export const renderElectionalContent = (currentSection: number) => {
                 "What phase supports my intention?"
               ]}
               backgroundColor="#f2e356"
-              className="border-r border-black"
+              className="border-r border-separator-border"
             />
             
             <SectionCard
@@ -142,43 +142,43 @@ export const renderElectionalContent = (currentSection: number) => {
             />
           </div>
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Moon Phase Timing Guide</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Moon Phase Timing Guide</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs mr-2">●</span>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2 flex items-center">
+                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">●</span>
                     New Moon
                   </h4>
-                  <p className="text-black text-sm mb-2"><strong>Best for:</strong> Fresh starts, planting seeds, setting intentions</p>
-                  <p className="text-black text-xs opacity-80">Quiet energy perfect for planning and beginning new ventures</p>
+                  <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Fresh starts, planting seeds, setting intentions</p>
+                  <p className="text-text-primary text-xs opacity-80">Quiet energy perfect for planning and beginning new ventures</p>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs mr-2">◐</span>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2 flex items-center">
+                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">◐</span>
                     Waxing Moon
                   </h4>
-                  <p className="text-black text-sm mb-2"><strong>Best for:</strong> Building momentum, developing projects, growth</p>
-                  <p className="text-black text-xs opacity-80">Increasing energy supports expansion and development</p>
+                  <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Building momentum, developing projects, growth</p>
+                  <p className="text-text-primary text-xs opacity-80">Increasing energy supports expansion and development</p>
                 </div>
               </div>
               <div className="space-y-4">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs mr-2">○</span>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2 flex items-center">
+                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">○</span>
                     Full Moon
                   </h4>
-                  <p className="text-black text-sm mb-2"><strong>Best for:</strong> Launches, celebrations, culminations</p>
-                  <p className="text-black text-xs opacity-80">Peak energy for maximum visibility and impact</p>
+                  <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Launches, celebrations, culminations</p>
+                  <p className="text-text-primary text-xs opacity-80">Peak energy for maximum visibility and impact</p>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2 flex items-center">
-                    <span className="w-6 h-6 bg-black text-white rounded-full flex items-center justify-center text-xs mr-2">◑</span>
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2 flex items-center">
+                    <span className="w-6 h-6 bg-black text-text-white rounded-full flex items-center justify-center text-xs mr-2">◑</span>
                     Waning Moon
                   </h4>
-                  <p className="text-black text-sm mb-2"><strong>Best for:</strong> Finishing projects, releasing, cleansing</p>
-                  <p className="text-black text-xs opacity-80">Decreasing energy supports completion and letting go</p>
+                  <p className="text-text-primary text-sm mb-2"><strong>Best for:</strong> Finishing projects, releasing, cleansing</p>
+                  <p className="text-text-primary text-xs opacity-80">Decreasing energy supports completion and letting go</p>
                 </div>
               </div>
             </div>
@@ -229,15 +229,15 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Timing Examples by Activity</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Timing Examples by Activity</h3>
             <div className="grid md:grid-cols-3 gap-6">
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3 flex items-center">
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">💼</span>
                   Business Launch
                 </h4>
-                <div className="space-y-2 text-black text-sm">
+                <div className="space-y-2 text-text-primary text-sm">
                   <div><strong>Best Moon:</strong> New or Waxing in Fire signs</div>
                   <div><strong>Key Planet:</strong> Jupiter well-aspected</div>
                   <div><strong>Avoid:</strong> Mercury retrograde</div>
@@ -245,12 +245,12 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
               </div>
               
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3 flex items-center">
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">💒</span>
                   Wedding
                 </h4>
-                <div className="space-y-2 text-black text-sm">
+                <div className="space-y-2 text-text-primary text-sm">
                   <div><strong>Best Moon:</strong> Waxing in Libra/Taurus</div>
                   <div><strong>Key Planet:</strong> Venus strong and well-aspected</div>
                   <div><strong>Avoid:</strong> Mars-Venus squares</div>
@@ -258,12 +258,12 @@ export const renderElectionalContent = (currentSection: number) => {
                 </div>
               </div>
               
-              <div className="bg-white border border-black p-4">
-                <h4 className="font-space-grotesk font-bold text-black mb-3 flex items-center">
+              <div className="bg-background-primary-default border border-separator-border p-4">
+                <h4 className=" font-bold text-text-primary mb-3 flex items-center">
                   <span className="text-xl mr-2">📄</span>
                   Signing Contracts
                 </h4>
-                <div className="space-y-2 text-black text-sm">
+                <div className="space-y-2 text-text-primary text-sm">
                   <div><strong>Best Moon:</strong> Steady earth signs</div>
                   <div><strong>Key Planet:</strong> Mercury direct and supported</div>
                   <div><strong>Avoid:</strong> Mercury retrograde</div>
@@ -290,8 +290,8 @@ export const renderElectionalContent = (currentSection: number) => {
             backgroundColor="#ff91e9"
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-6">Daily Planetary Rulers</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-6">Daily Planetary Rulers</h3>
             <div className="grid md:grid-cols-7 gap-2">
               {[
                 { day: "Sunday", planet: "☉", name: "Sun", color: "#f59e0b", theme: "Leadership, vitality, authority" },
@@ -302,41 +302,41 @@ export const renderElectionalContent = (currentSection: number) => {
                 { day: "Friday", planet: "♀", name: "Venus", color: "#ec4899", theme: "Love, beauty, partnerships" },
                 { day: "Saturday", planet: "♄", name: "Saturn", color: "#374151", theme: "Structure, discipline, endings" }
               ].map((item) => (
-                <div key={item.day} className="bg-white border border-black p-3 text-center">
-                  <div className="text-black font-bold text-xs mb-1">{item.day}</div>
+                <div key={item.day} className="bg-background-primary-default border border-separator-border p-3 text-center">
+                  <div className="text-text-primary font-bold text-xs mb-1">{item.day}</div>
                   <div className="text-2xl mb-1" style={{ color: item.color }}>{item.planet}</div>
-                  <div className="text-black text-xs font-medium mb-2">{item.name}</div>
-                  <div className="text-black text-xs leading-tight">{item.theme}</div>
+                  <div className="text-text-primary text-xs font-medium mb-2">{item.name}</div>
+                  <div className="text-text-primary text-xs leading-tight">{item.theme}</div>
                 </div>
               ))}
             </div>
           </div>
 
-          <div className="grid md:grid-cols-2 gap-0 border border-black">
-            <div className="p-6 border-r border-black" style={{ backgroundColor: '#51bd94' }}>
-              <h4 className="font-space-grotesk text-lg font-bold text-black mb-4">Planetary Hour Basics</h4>
-              <div className="space-y-3 text-black text-sm">
+          <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <h4 className=" text-lg font-bold text-text-primary mb-4">Planetary Hour Basics</h4>
+              <div className="space-y-3 text-text-primary text-sm">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">1</div>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">1</div>
                   <div>Each day and night is divided into 12 planetary hours</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">2</div>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">2</div>
                   <div>Hours vary in length by season (longer days = longer daytime hours)</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">3</div>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">3</div>
                   <div>First hour always matches the day ruler (Sun hour starts Sunday)</div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">4</div>
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">4</div>
                   <div>Hours follow Chaldean order: Sun, Moon, Mars, Mercury, Jupiter, Venus, Saturn</div>
                 </div>
               </div>
             </div>
 
             <div className="p-6" style={{ backgroundColor: '#6bdbff' }}>
-              <h4 className="font-space-grotesk text-lg font-bold text-black mb-4">Practical Applications</h4>
+              <h4 className=" text-lg font-bold text-text-primary mb-4">Practical Applications</h4>
               <div className="space-y-3">
                 {[
                   { planet: "☉ Sun Hour", activity: "Leadership meetings, presentations, authority matters" },
@@ -347,9 +347,9 @@ export const renderElectionalContent = (currentSection: number) => {
                   { planet: "♀ Venus Hour", activity: "Romance, art creation, beauty treatments" },
                   { planet: "♄ Saturn Hour", activity: "Serious work, endings, discipline" }
                 ].map((item, index) => (
-                  <div key={index} className="bg-white border border-black p-2">
-                    <div className="font-bold text-black text-xs mb-1">{item.planet}</div>
-                    <div className="text-black text-xs">{item.activity}</div>
+                  <div key={index} className="bg-background-primary-default border border-separator-border p-2">
+                    <div className="font-bold text-text-primary text-xs mb-1">{item.planet}</div>
+                    <div className="text-text-primary text-xs">{item.activity}</div>
                   </div>
                 ))}
               </div>
@@ -398,30 +398,30 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-            <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Important Reminders</h3>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">⚡</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">⚡</div>
+                <div className="text-text-primary text-sm">
                   <strong>Action still matters most:</strong> Perfect timing with poor execution beats poor timing with great execution, but great execution with good timing is unbeatable.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🎯</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🎯</div>
+                <div className="text-text-primary text-sm">
                   <strong>Practical constraints are real:</strong> Sometimes you must work with the time available rather than the perfect time. Do the best you can within your constraints.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">📈</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📈</div>
+                <div className="text-text-primary text-sm">
                   <strong>Experience builds wisdom:</strong> The more you practice electional timing, the more you'll develop an intuitive sense of cosmic rhythms.
                 </div>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🌟</div>
-                <div className="text-black text-sm">
+                <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌟</div>
+                <div className="text-text-primary text-sm">
                   <strong>Trust the process:</strong> Even when you can't feel the difference immediately, conscious timing creates subtle but real advantages over time.
                 </div>
               </div>

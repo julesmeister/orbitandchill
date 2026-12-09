@@ -95,23 +95,23 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <div className="font-space-grotesk text-xl font-bold text-black mb-4">The Sacred Geometry of Astrology</div>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <div className=" text-xl font-bold text-text-primary mb-4">The Sacred Geometry of Astrology</div>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Four Elements (Triplicities)</div>
-                  <p className="text-black text-sm mb-2">Each element contains three signs</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Four Elements (Triplicities)</div>
+                  <p className="text-text-primary text-sm mb-2">Each element contains three signs</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Fire:</strong> Aries, Leo, Sagittarius</li>
                     <li>• <strong>Earth:</strong> Taurus, Virgo, Capricorn</li>
                     <li>• <strong>Air:</strong> Gemini, Libra, Aquarius</li>
                     <li>• <strong>Water:</strong> Cancer, Scorpio, Pisces</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <div className="font-space-grotesk font-bold text-black mb-2">Three Modalities (Quadruplicities)</div>
-                  <p className="text-black text-sm mb-2">Each modality contains four signs</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <div className=" font-bold text-text-primary mb-2">Three Modalities (Quadruplicities)</div>
+                  <p className="text-text-primary text-sm mb-2">Each modality contains four signs</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Cardinal:</strong> Aries, Cancer, Libra, Capricorn</li>
                     <li>• <strong>Fixed:</strong> Taurus, Leo, Scorpio, Aquarius</li>
                     <li>• <strong>Mutable:</strong> Gemini, Virgo, Sagittarius, Pisces</li>
@@ -139,7 +139,7 @@ export default function ElementsAndModalitiesGuidePage() {
               title="The Ancient Wisdom"
               description="How elements and modalities connect astrology to universal principles"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The four elements and three modalities are not just astrological concepts - they're universal principles found in many wisdom traditions. They represent the fundamental ways energy manifests in the physical world.
                 </p>
@@ -161,7 +161,7 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🔥"
                 title="Fire Element"
@@ -174,7 +174,7 @@ export default function ElementsAndModalitiesGuidePage() {
                   "How do I lead and inspire others?"
                 ]}
                 backgroundColor="#ff6b6b"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -193,7 +193,7 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="💨"
                 title="Air Element"
@@ -206,7 +206,7 @@ export default function ElementsAndModalitiesGuidePage() {
                   "What stimulates my mind?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -225,23 +225,23 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Elemental Characteristics</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Characteristics</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Fire & Air (Yang/Masculine)</h4>
-                  <p className="text-black text-sm mb-2">Extroverted, active, outwardly focused</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Fire & Air (Yang/Masculine)</h4>
+                  <p className="text-text-primary text-sm mb-2">Extroverted, active, outwardly focused</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Fire:</strong> Spontaneous, direct, energetic</li>
                     <li>• <strong>Air:</strong> Intellectual, social, communicative</li>
                     <li>• Both initiate and project energy outward</li>
                     <li>• Need stimulation and external interaction</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Earth & Water (Yin/Feminine)</h4>
-                  <p className="text-black text-sm mb-2">Introverted, receptive, inwardly focused</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Earth & Water (Yin/Feminine)</h4>
+                  <p className="text-text-primary text-sm mb-2">Introverted, receptive, inwardly focused</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Earth:</strong> Practical, stable, methodical</li>
                     <li>• <strong>Water:</strong> Emotional, intuitive, nurturing</li>
                     <li>• Both receive and process energy internally</li>
@@ -283,7 +283,7 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="grid md:grid-cols-3 gap-0 border border-black">
+            <div className="grid md:grid-cols-3 gap-0 border border-separator-border">
               <SectionCard
                 icon="🚀"
                 title="Cardinal"
@@ -296,7 +296,7 @@ export default function ElementsAndModalitiesGuidePage() {
                   "What motivates me to take action?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -311,7 +311,7 @@ export default function ElementsAndModalitiesGuidePage() {
                   "What do I persistently work toward?"
                 ]}
                 backgroundColor="#f2e356"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
 
               <SectionCard
@@ -330,33 +330,33 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Modality Patterns in Life</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Modality Patterns in Life</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Cardinal Seasons</h4>
-                  <p className="text-black text-sm mb-2">Season beginnings, equinoxes and solstices</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Cardinal Seasons</h4>
+                  <p className="text-text-primary text-sm mb-2">Season beginnings, equinoxes and solstices</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Aries:</strong> Spring equinox, new life</li>
                     <li>• <strong>Cancer:</strong> Summer solstice, peak growth</li>
                     <li>• <strong>Libra:</strong> Autumn equinox, balance</li>
                     <li>• <strong>Capricorn:</strong> Winter solstice, structure</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Fixed Seasons</h4>
-                  <p className="text-black text-sm mb-2">Season peaks, stable energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Fixed Seasons</h4>
+                  <p className="text-text-primary text-sm mb-2">Season peaks, stable energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Taurus:</strong> Late spring, abundance</li>
                     <li>• <strong>Leo:</strong> Mid-summer, full expression</li>
                     <li>• <strong>Scorpio:</strong> Deep autumn, transformation</li>
                     <li>• <strong>Aquarius:</strong> Deep winter, innovation</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Mutable Seasons</h4>
-                  <p className="text-black text-sm mb-2">Season transitions, change energy</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Mutable Seasons</h4>
+                  <p className="text-text-primary text-sm mb-2">Season transitions, change energy</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Gemini:</strong> Late spring, exploration</li>
                     <li>• <strong>Virgo:</strong> Late summer, refinement</li>
                     <li>• <strong>Sagittarius:</strong> Late autumn, seeking</li>
@@ -370,7 +370,7 @@ export default function ElementsAndModalitiesGuidePage() {
               title="The Natural Cycle"
               description="How modalities represent the universal pattern of creation, maintenance, and transformation"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   The three modalities mirror the natural cycle found everywhere in life: birth, growth, death, and rebirth. Cardinal energy initiates, Fixed energy maintains and builds, and Mutable energy adapts and transforms.
                 </p>
@@ -392,49 +392,49 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Complete Zodiac Matrix</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Complete Zodiac Matrix</h3>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
                   <thead>
-                    <tr className="bg-black text-white">
-                      <th className="border border-black p-2 text-left">Element</th>
-                      <th className="border border-black p-2 text-center">Cardinal</th>
-                      <th className="border border-black p-2 text-center">Fixed</th>
-                      <th className="border border-black p-2 text-center">Mutable</th>
+                    <tr className="bg-black text-text-white">
+                      <th className="border border-separator-border p-2 text-left">Element</th>
+                      <th className="border border-separator-border p-2 text-center">Cardinal</th>
+                      <th className="border border-separator-border p-2 text-center">Fixed</th>
+                      <th className="border border-separator-border p-2 text-center">Mutable</th>
                     </tr>
                   </thead>
                   <tbody>
                     <tr className="bg-red-100">
-                      <td className="border border-black p-2 font-semibold">Fire</td>
-                      <td className="border border-black p-2 text-center">♈ Aries</td>
-                      <td className="border border-black p-2 text-center">♌ Leo</td>
-                      <td className="border border-black p-2 text-center">♐ Sagittarius</td>
+                      <td className="border border-separator-border p-2 font-semibold">Fire</td>
+                      <td className="border border-separator-border p-2 text-center">♈ Aries</td>
+                      <td className="border border-separator-border p-2 text-center">♌ Leo</td>
+                      <td className="border border-separator-border p-2 text-center">♐ Sagittarius</td>
                     </tr>
                     <tr className="bg-green-100">
-                      <td className="border border-black p-2 font-semibold">Earth</td>
-                      <td className="border border-black p-2 text-center">♑ Capricorn</td>
-                      <td className="border border-black p-2 text-center">♉ Taurus</td>
-                      <td className="border border-black p-2 text-center">♍ Virgo</td>
+                      <td className="border border-separator-border p-2 font-semibold">Earth</td>
+                      <td className="border border-separator-border p-2 text-center">♑ Capricorn</td>
+                      <td className="border border-separator-border p-2 text-center">♉ Taurus</td>
+                      <td className="border border-separator-border p-2 text-center">♍ Virgo</td>
                     </tr>
-                    <tr className="bg-blue-100">
-                      <td className="border border-black p-2 font-semibold">Air</td>
-                      <td className="border border-black p-2 text-center">♎ Libra</td>
-                      <td className="border border-black p-2 text-center">♒ Aquarius</td>
-                      <td className="border border-black p-2 text-center">♊ Gemini</td>
+                    <tr className="bg-accent-100">
+                      <td className="border border-separator-border p-2 font-semibold">Air</td>
+                      <td className="border border-separator-border p-2 text-center">♎ Libra</td>
+                      <td className="border border-separator-border p-2 text-center">♒ Aquarius</td>
+                      <td className="border border-separator-border p-2 text-center">♊ Gemini</td>
                     </tr>
                     <tr className="bg-purple-100">
-                      <td className="border border-black p-2 font-semibold">Water</td>
-                      <td className="border border-black p-2 text-center">♋ Cancer</td>
-                      <td className="border border-black p-2 text-center">♏ Scorpio</td>
-                      <td className="border border-black p-2 text-center">♓ Pisces</td>
+                      <td className="border border-separator-border p-2 font-semibold">Water</td>
+                      <td className="border border-separator-border p-2 text-center">♋ Cancer</td>
+                      <td className="border border-separator-border p-2 text-center">♏ Scorpio</td>
+                      <td className="border border-separator-border p-2 text-center">♓ Pisces</td>
                     </tr>
                   </tbody>
                 </table>
               </div>
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🎯"
                 title="Cardinal Fire: Aries"
@@ -447,7 +447,7 @@ export default function ElementsAndModalitiesGuidePage() {
                   "What battles am I willing to fight?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -466,30 +466,30 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f0e3ff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Understanding Sign Combinations</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Understanding Sign Combinations</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🔥</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Cardinal Fire (Aries):</strong> Initiates with passion and direct action
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🌍</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Fixed Earth (Taurus):</strong> Sustains through practical determination
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">💨</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💨</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Mutable Air (Gemini):</strong> Adapts through intellectual flexibility
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🌊</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Cardinal Water (Cancer):</strong> Initiates through emotional nurturing
                   </div>
                 </div>
@@ -555,21 +555,21 @@ export default function ElementsAndModalitiesGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Elemental Balancing Practices</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Balancing Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Strengthening Weak Elements</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Strengthening Weak Elements</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Fire:</strong> Exercise, dance, adventure, creative projects</li>
                     <li>• <strong>Earth:</strong> Gardening, crafts, nature walks, practical skills</li>
                     <li>• <strong>Air:</strong> Reading, writing, socializing, learning new concepts</li>
                     <li>• <strong>Water:</strong> Meditation, art, therapy, emotional expression</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Balancing Excess Elements</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Balancing Excess Elements</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>Too much Fire:</strong> Grounding practices, patience exercises</li>
                     <li>• <strong>Too much Earth:</strong> Spontaneity, creative expression</li>
                     <li>• <strong>Too much Air:</strong> Body awareness, emotional connection</li>
@@ -579,30 +579,30 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Modal Balancing Strategies</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Modal Balancing Strategies</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Developing Cardinal Energy</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Developing Cardinal Energy</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Practice leadership skills</li>
                     <li>• Set clear goals and deadlines</li>
                     <li>• Take initiative in projects</li>
                     <li>• Start new ventures</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Developing Fixed Energy</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Developing Fixed Energy</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Build consistent routines</li>
                     <li>• Practice persistence</li>
                     <li>• Focus on quality over quantity</li>
                     <li>• Develop expertise in chosen areas</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Developing Mutable Energy</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Developing Mutable Energy</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Practice flexibility</li>
                     <li>• Learn new skills</li>
                     <li>• Embrace change gracefully</li>
@@ -612,30 +612,30 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Common Elemental Patterns</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Common Elemental Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🔥</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🔥</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Fire Dominant:</strong> Passionate and energetic but may lack patience or persistence
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🌍</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌍</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Earth Dominant:</strong> Practical and reliable but may resist change or lack inspiration
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">💨</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💨</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Air Dominant:</strong> Intellectual and communicative but may lack emotional depth or grounding
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🌊</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🌊</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Water Dominant:</strong> Intuitive and empathetic but may be overly emotional or impractical
                   </div>
                 </div>

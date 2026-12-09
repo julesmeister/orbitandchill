@@ -95,21 +95,21 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#51bd94' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">The Science Behind Moon Influence</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">The Science Behind Moon Influence</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Physical Influences</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Physical Influences</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Human body is 60% water (like Earth's oceans)</li>
                     <li>• Moon's gravity creates tides in all bodies of water</li>
                     <li>• Sleep patterns and menstrual cycles follow lunar rhythms</li>
                     <li>• Emergency rooms report increased activity during Full Moons</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Emotional Influences</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Emotional Influences</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Increased sensitivity during Full Moons</li>
                     <li>• Introspective energy during New Moons</li>
                     <li>• Heightened emotions during lunar eclipses</li>
@@ -138,7 +138,7 @@ export default function MoonPhasesGuidePage() {
               title="Ancient Wisdom, Modern Application"
               description="How traditional lunar knowledge applies to contemporary life"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   For thousands of years, cultures worldwide have recognized the Moon's influence on human emotions and behavior. Ancient farmers planted by lunar cycles, while healers and mystics used Moon phases for ritual and healing work.
                 </p>
@@ -160,7 +160,7 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌑"
                 title="New Moon"
@@ -173,7 +173,7 @@ export default function MoonPhasesGuidePage() {
                   "What inner work needs attention?"
                 ]}
                 backgroundColor="#2c2c2c"
-                className="border-r border-black text-white"
+                className="border-r border-separator-border text-text-white"
               />
               
               <SectionCard
@@ -192,7 +192,7 @@ export default function MoonPhasesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌓"
                 title="First Quarter"
@@ -205,7 +205,7 @@ export default function MoonPhasesGuidePage() {
                   "How can I stay motivated?"
                 ]}
                 backgroundColor="#ff91e9"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -224,7 +224,7 @@ export default function MoonPhasesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌕"
                 title="Full Moon"
@@ -237,7 +237,7 @@ export default function MoonPhasesGuidePage() {
                   "What insights am I receiving?"
                 ]}
                 backgroundColor="#f0e3ff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -256,7 +256,7 @@ export default function MoonPhasesGuidePage() {
               />
             </div>
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌗"
                 title="Last Quarter"
@@ -269,7 +269,7 @@ export default function MoonPhasesGuidePage() {
                   "What space am I creating?"
                 ]}
                 backgroundColor="#ff6b6b"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -300,13 +300,13 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Universal Emotional Patterns</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Universal Emotional Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Waxing Moon (New → Full)</h4>
-                  <p className="text-black text-sm mb-2">Building energy, increasing emotion</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Waxing Moon (New → Full)</h4>
+                  <p className="text-text-primary text-sm mb-2">Building energy, increasing emotion</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Optimism and hope increase</li>
                     <li>• Energy levels rise gradually</li>
                     <li>• Motivation and drive strengthen</li>
@@ -314,10 +314,10 @@ export default function MoonPhasesGuidePage() {
                     <li>• Creativity and inspiration flow</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Waning Moon (Full → New)</h4>
-                  <p className="text-black text-sm mb-2">Releasing energy, decreasing emotion</p>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Waning Moon (Full → New)</h4>
+                  <p className="text-text-primary text-sm mb-2">Releasing energy, decreasing emotion</p>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Natural inclination to withdraw</li>
                     <li>• Energy levels gradually decrease</li>
                     <li>• Introspection and reflection increase</li>
@@ -348,30 +348,30 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Tracking Your Personal Patterns</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Tracking Your Personal Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">📊</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">📊</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Energy Levels:</strong> Track how your energy fluctuates throughout the lunar cycle
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">💭</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💭</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Emotional Patterns:</strong> Notice recurring emotional themes during specific phases
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">💤</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">💤</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Sleep Quality:</strong> Observe how different phases affect your sleep and dreams
                   </div>
                 </div>
                 <div className="flex items-start space-x-3">
-                  <div className="w-6 h-6 bg-black text-white flex items-center justify-center text-xs mt-1">🤝</div>
-                  <div className="text-black text-sm">
+                  <div className="w-6 h-6 bg-black text-text-white flex items-center justify-center text-xs mt-1">🤝</div>
+                  <div className="text-text-primary text-sm">
                     <strong>Relationship Dynamics:</strong> Notice how lunar phases affect your interactions with others
                   </div>
                 </div>
@@ -382,7 +382,7 @@ export default function MoonPhasesGuidePage() {
               title="Working with Your Emotional Rhythms"
               description="How to honor and work with your natural lunar-influenced emotional patterns"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   Rather than fighting against your natural emotional rhythms, learning to work with them creates greater ease and flow in your life. When you understand that certain emotions are amplified during specific lunar phases, you can plan accordingly.
                 </p>
@@ -404,7 +404,7 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="grid md:grid-cols-2 gap-0 border border-black">
+            <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
               <SectionCard
                 icon="🌙"
                 title="Monthly Lunar Return"
@@ -417,7 +417,7 @@ export default function MoonPhasesGuidePage() {
                   "How can I nurture myself better?"
                 ]}
                 backgroundColor="#6bdbff"
-                className="border-r border-black"
+                className="border-r border-separator-border"
               />
               
               <SectionCard
@@ -436,30 +436,30 @@ export default function MoonPhasesGuidePage() {
               />
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#f2e356' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Lunar Return Through the Houses</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Return Through the Houses</h3>
               <div className="grid md:grid-cols-3 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 1-4: Personal Foundation</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 1-4: Personal Foundation</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>1st House:</strong> Self-identity and personal needs</li>
                     <li>• <strong>2nd House:</strong> Self-worth and security</li>
                     <li>• <strong>3rd House:</strong> Communication and learning</li>
                     <li>• <strong>4th House:</strong> Home and family emotions</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 5-8: Creative Expression</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 5-8: Creative Expression</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>5th House:</strong> Creativity and romance</li>
                     <li>• <strong>6th House:</strong> Daily routines and health</li>
                     <li>• <strong>7th House:</strong> Partnerships and relationships</li>
                     <li>• <strong>8th House:</strong> Transformation and shared resources</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Houses 9-12: Higher Purpose</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Houses 9-12: Higher Purpose</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• <strong>9th House:</strong> Beliefs and higher learning</li>
                     <li>• <strong>10th House:</strong> Career and public image</li>
                     <li>• <strong>11th House:</strong> Friendships and hopes</li>
@@ -500,7 +500,7 @@ export default function MoonPhasesGuidePage() {
               title="Your Unique Lunar Rhythm"
               description="How your personal lunar cycle differs from the universal one"
             >
-              <div className="text-black/80 space-y-4">
+              <div className="text-text-secondary space-y-4">
                 <p className="leading-relaxed">
                   While everyone experiences the universal lunar cycle, your personal Lunar Return creates your unique emotional rhythm. This is why some people feel more energized during Full Moons while others feel drained - it depends on how the current Moon phase relates to your natal Moon.
                 </p>
@@ -542,12 +542,12 @@ export default function MoonPhasesGuidePage() {
               ]}
             />
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Lunar Phase Practices</h3>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Phase Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">New Moon Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">New Moon Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Set intentions for the coming month</li>
                     <li>• Journal about what you want to create</li>
                     <li>• Meditate on new beginnings</li>
@@ -555,9 +555,9 @@ export default function MoonPhasesGuidePage() {
                     <li>• Practice gratitude for fresh starts</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Full Moon Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Full Moon Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Celebrate what you've accomplished</li>
                     <li>• Practice gratitude for abundance</li>
                     <li>• Release what no longer serves you</li>
@@ -565,9 +565,9 @@ export default function MoonPhasesGuidePage() {
                     <li>• Do emotional clearing work</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Waxing Moon Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Waxing Moon Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Take action on your goals</li>
                     <li>• Build new habits and routines</li>
                     <li>• Network and connect with others</li>
@@ -575,9 +575,9 @@ export default function MoonPhasesGuidePage() {
                     <li>• Invest in growth opportunities</li>
                   </ul>
                 </div>
-                <div className="bg-white border border-black p-4">
-                  <h4 className="font-space-grotesk font-bold text-black mb-2">Waning Moon Practices</h4>
-                  <ul className="text-black text-sm space-y-1">
+                <div className="bg-background-primary-default border border-separator-border p-4">
+                  <h4 className=" font-bold text-text-primary mb-2">Waning Moon Practices</h4>
+                  <ul className="text-text-primary text-sm space-y-1">
                     <li>• Declutter your physical space</li>
                     <li>• Release toxic relationships or habits</li>
                     <li>• Practice forgiveness and letting go</li>
@@ -588,27 +588,27 @@ export default function MoonPhasesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-black p-8" style={{ backgroundColor: '#ff91e9' }}>
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-4">Lunar Journal Template</h3>
-              <div className="bg-white border border-black p-6">
+            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+              <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Journal Template</h3>
+              <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
-                  <div className="border-b border-gray-200 pb-2">
-                    <h5 className="font-space-grotesk font-bold text-black">Date: _____ | Phase: _____ | Sign: _____</h5>
+                  <div className="border-b border-separator-border pb-2">
+                    <h5 className=" font-bold text-text-primary">Date: _____ | Phase: _____ | Sign: _____</h5>
                   </div>
                   <div className="space-y-2">
-                    <p className="text-black text-sm"><strong>Energy Level (1-10):</strong> ______</p>
-                    <p className="text-black text-sm"><strong>Emotional State:</strong> ________________</p>
-                    <p className="text-black text-sm"><strong>Sleep Quality:</strong> ________________</p>
-                    <p className="text-black text-sm"><strong>Key Events Today:</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Energy Level (1-10):</strong> ______</p>
+                    <p className="text-text-primary text-sm"><strong>Emotional State:</strong> ________________</p>
+                    <p className="text-text-primary text-sm"><strong>Sleep Quality:</strong> ________________</p>
+                    <p className="text-text-primary text-sm"><strong>Key Events Today:</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       What happened? Any patterns or synchronicities?
                     </div>
-                    <p className="text-black text-sm"><strong>Intentions/Releases:</strong></p>
-                    <div className="border border-gray-300 p-2 h-16 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Intentions/Releases:</strong></p>
+                    <div className="border border-border-button-default p-2 h-16 text-sm text-text-tertiary">
                       What am I focusing on this lunar phase?
                     </div>
-                    <p className="text-black text-sm"><strong>Gratitude:</strong></p>
-                    <div className="border border-gray-300 p-2 h-12 text-sm text-gray-500">
+                    <p className="text-text-primary text-sm"><strong>Gratitude:</strong></p>
+                    <div className="border border-border-button-default p-2 h-12 text-sm text-text-tertiary">
                       What am I grateful for today?
                     </div>
                   </div>

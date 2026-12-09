@@ -45,15 +45,15 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
   const getPriorityStyle = (priority: string) => {
     switch (priority) {
       case 'urgent':
-        return 'border-l-4 border-red-500 bg-red-50';
+        return 'border-l-4 border-red-500 bg-background-tertiary-error';
       case 'high':
         return 'border-l-4 border-orange-500 bg-orange-50';
       case 'medium':
-        return 'border-l-4 border-blue-500 bg-blue-50';
+        return 'border-l-4 border-blue-500 bg-accent-50';
       case 'low':
-        return 'border-l-4 border-gray-500 bg-gray-50';
+        return 'border-l-4 border-gray-500 bg-background-secondary-default';
       default:
-        return 'border-l-4 border-gray-300 bg-white';
+        return 'border-l-4 border-border-button-default bg-background-primary-default';
     }
   };
 
@@ -78,7 +78,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
   return (
     <div
       className={`relative p-4 border rounded-lg transition-all duration-200 hover:shadow-md ${
-        !notification.isRead ? getPriorityStyle(notification.priority) : 'bg-white border-gray-200'
+        !notification.isRead ? getPriorityStyle(notification.priority) : 'bg-background-primary-default border-separator-border'
       } ${className}`}
     >
       {/* Main notification content */}
@@ -92,27 +92,27 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
         <div className="flex-1 min-w-0">
           {/* Header */}
           <div className="flex items-center justify-between mb-1">
-            <h4 className={`font-medium ${!notification.isRead ? 'text-gray-900' : 'text-gray-700'}`}>
+            <h4 className={`font-medium ${!notification.isRead ? 'text-text-primary' : 'text-text-secondary'}`}>
               {notification.title}
             </h4>
             
             <div className="flex items-center space-x-2">
               {/* Batch indicator */}
               {isBatched && (
-                <span className="px-2 py-1 text-xs bg-blue-100 text-blue-800 rounded-full">
+                <span className="px-2 py-1 text-xs bg-accent-100 text-accent-800 rounded-full">
                   {count} events
                 </span>
               )}
               
               {/* Timestamp */}
-              <span className="text-sm text-gray-500">
+              <span className="text-sm text-text-tertiary">
                 {formatTime(notification.createdAt)}
               </span>
             </div>
           </div>
 
           {/* Message */}
-          <p className={`text-sm ${!notification.isRead ? 'text-gray-800' : 'text-gray-600'} mb-2`}>
+          <p className={`text-sm ${!notification.isRead ? 'text-text-primary' : 'text-text-secondary'} mb-2`}>
             {notification.message}
           </p>
 
@@ -121,7 +121,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
             <div className="mb-3">
               <button
                 onClick={handleToggleDetails}
-                className="text-sm text-blue-600 hover:text-blue-800 flex items-center space-x-1"
+                className="text-sm text-accent-600 hover:text-accent-800 flex items-center space-x-1"
               >
                 <span>{showDetails ? 'Hide details' : 'Show details'}</span>
                 <span className={`transform transition-transform ${showDetails ? 'rotate-180' : ''}`}>
@@ -130,15 +130,15 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
               </button>
 
               {showDetails && (
-                <div className="mt-2 p-3 bg-gray-50 rounded-md">
-                  <h5 className="text-sm font-medium text-gray-700 mb-2">
+                <div className="mt-2 p-3 bg-background-secondary-default rounded-md">
+                  <h5 className="text-sm font-medium text-text-secondary mb-2">
                     {actors.length} people involved:
                   </h5>
                   <div className="flex flex-wrap gap-1">
                     {actors.map((actor: string, index: number) => (
                       <span
                         key={actor}
-                        className="px-2 py-1 text-xs bg-white text-gray-700 rounded border"
+                        className="px-2 py-1 text-xs bg-background-primary-default text-text-secondary rounded border"
                       >
                         {actor}
                       </span>
@@ -146,7 +146,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
                   </div>
                   
                   {contextTitle && (
-                    <p className="mt-2 text-sm text-gray-600">
+                    <p className="mt-2 text-sm text-text-secondary">
                       <span className="font-medium">Context:</span> {contextTitle}
                     </p>
                   )}
@@ -161,7 +161,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
             {notification.entityUrl && (
               <Link
                 href={notification.entityUrl}
-                className="text-sm text-blue-600 hover:text-blue-800 font-medium"
+                className="text-sm text-accent-600 hover:text-accent-800 font-medium"
               >
                 View {notification.entityType}
               </Link>
@@ -172,7 +172,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
               {!notification.isRead && (
                 <button
                   onClick={handleMarkAsRead}
-                  className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded hover:bg-gray-100"
+                  className="text-xs text-text-tertiary hover:text-text-primary px-2 py-1 rounded hover:bg-background-secondary-hover"
                 >
                   Mark read
                 </button>
@@ -180,7 +180,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
               
               <button
                 onClick={handleArchive}
-                className="text-xs text-gray-500 hover:text-gray-700 px-2 py-1 rounded hover:bg-gray-100"
+                className="text-xs text-text-tertiary hover:text-text-primary px-2 py-1 rounded hover:bg-background-secondary-hover"
               >
                 Archive
               </button>
@@ -191,7 +191,7 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
 
       {/* Unread indicator */}
       {!notification.isRead && (
-        <div className="absolute top-2 right-2 w-3 h-3 bg-blue-500 rounded-full"></div>
+        <div className="absolute top-2 right-2 w-3 h-3 bg-accent-500 rounded-full"></div>
       )}
     </div>
   );
@@ -221,8 +221,8 @@ export const CompactBatchNotificationCard: React.FC<BatchNotificationCardProps> 
   return (
     <Link
       href={notification.entityUrl || '/notifications'}
-      className={`block p-3 border-b hover:bg-gray-50 transition-colors ${
-        !notification.isRead ? 'bg-blue-50' : ''
+      className={`block p-3 border-b hover:bg-background-secondary-hover transition-colors ${
+        !notification.isRead ? 'bg-accent-50' : ''
       } ${className}`}
       onClick={() => onMarkAsRead?.(notification.id)}
     >
@@ -231,29 +231,29 @@ export const CompactBatchNotificationCard: React.FC<BatchNotificationCardProps> 
         
         <div className="flex-1 min-w-0">
           <div className="flex items-center justify-between">
-            <p className={`text-sm ${!notification.isRead ? 'font-medium text-gray-900' : 'text-gray-700'}`}>
+            <p className={`text-sm ${!notification.isRead ? 'font-medium text-text-primary' : 'text-text-secondary'}`}>
               {notification.title}
             </p>
             
             <div className="flex items-center space-x-2">
               {isBatched && (
-                <span className="px-1.5 py-0.5 text-xs bg-blue-100 text-blue-800 rounded">
+                <span className="px-1.5 py-0.5 text-xs bg-accent-100 text-accent-800 rounded">
                   {count}
                 </span>
               )}
-              <span className="text-xs text-gray-500">
+              <span className="text-xs text-text-tertiary">
                 {formatTime(notification.createdAt)}
               </span>
             </div>
           </div>
           
-          <p className="text-xs text-gray-600 truncate">
+          <p className="text-xs text-text-secondary truncate">
             {notification.message}
           </p>
         </div>
 
         {!notification.isRead && (
-          <div className="w-2 h-2 bg-blue-500 rounded-full flex-shrink-0"></div>
+          <div className="w-2 h-2 bg-accent-500 rounded-full flex-shrink-0"></div>
         )}
       </div>
     </Link>

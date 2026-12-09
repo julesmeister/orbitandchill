@@ -718,11 +718,11 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
   };
 
   const getActivationColor = (level: string) => {
-    if (level.includes('extremely')) return 'bg-red-100 text-red-800 border-red-200';
+    if (level.includes('extremely')) return 'bg-red-100 text-text-error-primary border-border-error-default';
     if (level.includes('strongly')) return 'bg-orange-100 text-orange-800 border-orange-200';
     if (level.includes('moderately')) return 'bg-yellow-100 text-yellow-800 border-yellow-200';
-    if (level.includes('lightly')) return 'bg-blue-100 text-blue-800 border-blue-200';
-    return 'bg-gray-100 text-gray-800 border-gray-200';
+    if (level.includes('lightly')) return 'bg-accent-100 text-accent-800 border-accent-200';
+    return 'bg-background-secondary-default text-text-primary border-separator-border';
   };
 
   const getFactorTypeIcon = (type: string) => {
@@ -746,32 +746,32 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
   };
 
   return (
-    <div className={`bg-white ${className}`}>
+    <div className={`bg-background-primary-default ${className}`}>
       {/* Header */}
       <div className="py-6">
-        <h2 className="font-space-grotesk text-2xl font-bold text-black mb-2">
+        <h2 className=" text-2xl font-bold text-text-primary mb-2">
           Your Natal Aspects Right Now
         </h2>
-        <p className="font-open-sans text-sm text-black/70">
+        <p className=" text-sm text-text-secondary">
           Discover when your birth patterns are strongest. This shows which of your existing natal aspects are being triggered and amplified by current planetary movements.
         </p>
-        <p className="font-open-sans text-xs text-black/50 mt-2">
+        <p className=" text-xs text-text-tertiary mt-2">
           Updated: {new Date().toLocaleString()}
         </p>
       </div>
 
       {/* Introduction */}
       <div className="py-6 border-t border-black/10">
-        <div className="bg-white border border-black p-4">
-          <h3 className="font-space-grotesk text-lg font-bold text-black mb-3">
+        <div className="bg-background-primary-default border border-separator-border p-4">
+          <h3 className=" text-lg font-bold text-text-primary mb-3">
             Understanding Natal Aspect Activation
           </h3>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
             <div>
-              <p className="text-black/80 mb-3">
+              <p className="text-text-secondary mb-3">
                 Your natal aspects are permanent patterns in your personality. But their expression varies in strength throughout your life based on current planetary movements.
               </p>
-              <p className="text-black/80">
+              <p className="text-text-secondary">
                 When a natal aspect is "activated," those personality themes become more prominent and noticeable in your daily experience.
               </p>
             </div>
@@ -801,7 +801,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
       <div className="py-6">
         <div className="flex items-end justify-between">
           <div>
-            <label className="block text-sm font-semibold text-black mb-2">Activation Intensity:</label>
+            <label className="block text-sm font-semibold text-text-primary mb-2">Activation Intensity:</label>
             <SynapsasDropdown
               options={[
                 { value: 'all', label: 'All Activations' },
@@ -815,7 +815,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
               className="w-64"
             />
           </div>
-          <div className="px-3 py-2 bg-gray-100 border border-gray-300 text-sm font-medium text-gray-700 flex items-center">
+          <div className="px-3 py-2 bg-background-secondary-default border border-border-button-default text-sm font-medium text-text-secondary flex items-center">
             {getFilteredActivations().length} activations
           </div>
         </div>
@@ -824,26 +824,26 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
       {/* Active Natal Aspect Activations */}
       <div className="py-6">
         <div className="flex items-center gap-3 mb-4">
-          <h3 className="font-space-grotesk text-lg font-bold text-black">Your Activated Natal Aspects</h3>
+          <h3 className=" text-lg font-bold text-text-primary">Your Activated Natal Aspects</h3>
           {isLoading && (
-            <div className="flex items-center text-sm text-gray-600">
-              <div className="w-4 h-4 border-2 border-gray-300 border-t-black rounded-full animate-spin mr-2"></div>
+            <div className="flex items-center text-sm text-text-secondary">
+              <div className="w-4 h-4 border-2 border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
               Calculating activations...
             </div>
           )}
         </div>
 
         {!chartData?.aspects ? (
-          <div className="border border-black bg-gray-50 p-6 text-center">
-            <h4 className="font-semibold text-black mb-2">Natal Chart Required</h4>
-            <p className="text-sm text-black/70">
+          <div className="border border-separator-border bg-background-secondary-default p-6 text-center">
+            <h4 className="font-semibold text-text-primary mb-2">Natal Chart Required</h4>
+            <p className="text-sm text-text-secondary">
               Your natal chart data is needed to compare with current planetary positions. Please ensure your chart is loaded.
             </p>
           </div>
         ) : getFilteredActivations().length === 0 && !isLoading ? (
-          <div className="border border-black bg-white p-6 text-center">
-            <h4 className="font-semibold text-black mb-2">No Strong Activations</h4>
-            <p className="text-sm text-black/70">
+          <div className="border border-separator-border bg-background-primary-default p-6 text-center">
+            <h4 className="font-semibold text-text-primary mb-2">No Strong Activations</h4>
+            <p className="text-sm text-text-secondary">
               Your natal aspects are in a relatively quiet phase right now. Check back later or lower the intensity filter to see subtle activations.
             </p>
           </div>
@@ -852,15 +852,15 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
             {getFilteredActivations().map((activation, index) => {
               const isExpanded = expandedActivations.has(index);
               return (
-                <div key={index} className={`border border-black bg-white`}>
+                <div key={index} className={`border border-separator-border bg-background-primary-default`}>
                   {/* Collapsible Header */}
                   <button
                     onClick={() => toggleActivation(index)}
-                    className="w-full text-left p-4 hover:bg-gray-50 transition-colors focus:outline-none focus:bg-gray-50"
+                    className="w-full text-left p-4 hover:bg-background-secondary-hover transition-colors focus:outline-none focus:bg-background-secondary-default"
                   >
                     <div className="flex items-center justify-between">
                       <div className="flex flex-wrap items-center gap-3">
-                        <h4 className="font-space-grotesk font-bold text-black text-lg">
+                        <h4 className=" font-bold text-text-primary text-lg">
                           {activation.natalAspect.planet1} {activation.natalAspect.aspect} {activation.natalAspect.planet2}
                         </h4>
                         <span className={`px-3 py-1.5 text-sm font-semibold border ${getActivationColor(activation.activationLevel)}`}>
@@ -871,9 +871,9 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                         </span>
                       </div>
                       <div className="flex items-center gap-2 ml-4">
-                        <span className="text-xs text-gray-500">{activation.activationFactors.length} factors</span>
+                        <span className="text-xs text-text-tertiary">{activation.activationFactors.length} factors</span>
                         <svg 
-                          className={`w-5 h-5 text-gray-600 transition-transform ${isExpanded ? 'rotate-90' : ''}`}
+                          className={`w-5 h-5 text-text-secondary transition-transform ${isExpanded ? 'rotate-90' : ''}`}
                           fill="none" 
                           stroke="currentColor" 
                           viewBox="0 0 24 24"
@@ -886,8 +886,8 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                     {/* Compact summary when collapsed */}
                     {!isExpanded && (
                       <div className="mt-2">
-                        <p className="text-sm text-gray-600 line-clamp-2">{activation.personalityTheme}</p>
-                        <div className="mt-1 text-xs text-gray-500">
+                        <p className="text-sm text-text-secondary line-clamp-2">{activation.personalityTheme}</p>
+                        <div className="mt-1 text-xs text-text-tertiary">
                           {(() => {
                             const aspectInfo = getFullAspectInfo({
                               planet1: activation.natalAspect.planet1,
@@ -907,11 +907,11 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
 
                   {/* Expanded Content */}
                   {isExpanded && (
-                    <div className="border-t border-gray-200 p-6 space-y-4">
+                    <div className="border-t border-separator-border p-6 space-y-4">
                       {/* Natal Aspect Definition */}
-                      <div className="p-4 bg-blue-50 border border-blue-200">
-                        <h5 className="font-semibold text-black mb-2">Your Natal Aspect:</h5>
-                        <div className="text-sm text-gray-700">
+                      <div className="p-4 bg-accent-50 border border-accent-200">
+                        <h5 className="font-semibold text-text-primary mb-2">Your Natal Aspect:</h5>
+                        <div className="text-sm text-text-secondary">
                           {(() => {
                             const aspectInfo = getFullAspectInfo({
                               planet1: activation.natalAspect.planet1,
@@ -928,8 +928,8 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Hybrid Model Summary */}
-                      <div className="p-3 bg-gray-50 border border-gray-200">
-                        <h5 className="font-semibold text-black mb-2">Activation Analysis:</h5>
+                      <div className="p-3 bg-background-secondary-default border border-separator-border">
+                        <h5 className="font-semibold text-text-primary mb-2">Activation Analysis:</h5>
                         <div className="flex items-center gap-4 text-sm">
                           <div className="flex items-center gap-2">
                             <span className="w-2 h-2 bg-red-500 rounded-full"></span>
@@ -947,8 +947,8 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Current Transits Causing Activation */}
-                      <div className="bg-gray-50 border border-gray-200 p-4">
-                        <h6 className="font-semibold text-black mb-3">Current Transit Triggers:</h6>
+                      <div className="bg-background-secondary-default border border-separator-border p-4">
+                        <h6 className="font-semibold text-text-primary mb-3">Current Transit Triggers:</h6>
                         <div className="space-y-2">
                           {activation.activationFactors.map((factor, idx) => {
                             const getActivationIcon = (type: string) => {
@@ -965,8 +965,8 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                             <div key={idx} className="flex items-start gap-3 text-sm">
                               <span className="text-lg">{getActivationIcon(factor.type)}</span>
                               <div>
-                                <div className="font-medium text-black">{factor.description}</div>
-                                <div className="text-gray-600 text-xs mt-1">
+                                <div className="font-medium text-text-primary">{factor.description}</div>
+                                <div className="text-text-secondary text-xs mt-1">
                                   Strength: {(factor.strength * 100).toFixed(1)}% • 
                                   {factor.details?.aspect ? (
                                     <span> Orb: {factor.details.aspect.orb.toFixed(1)}° • 
@@ -975,7 +975,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                                   ) : ' Active trigger'}
                                 </div>
                                 {factor.details?.transitPlanet && (
-                                  <div className="text-gray-500 text-xs mt-1 italic">
+                                  <div className="text-text-tertiary text-xs mt-1 italic">
                                     {factor.details.transitPlanet}: {PLANET_KEYWORDS[factor.details.transitPlanet] || 'planetary energy'}
                                   </div>
                                 )}
@@ -987,11 +987,11 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
                       </div>
 
                       {/* Duration */}
-                      <div className="border border-black bg-white p-4">
+                      <div className="border border-separator-border bg-background-primary-default p-4">
                         <div className="flex justify-between items-center text-sm">
                           <div>
-                            <span className="font-semibold text-black">Duration:</span>
-                            <span className="text-black/70 ml-2">
+                            <span className="font-semibold text-text-primary">Duration:</span>
+                            <span className="text-text-secondary ml-2">
                               {activation.realTiming.start.toLocaleDateString('en-US', { 
                                 weekday: 'long', 
                                 year: 'numeric', 
@@ -1020,26 +1020,26 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
 
       {/* Key Insights */}
       <div className="py-6 border-t border-black/10">
-        <h3 className="font-space-grotesk text-lg font-bold text-black mb-3">Working with Activated Natal Aspects</h3>
+        <h3 className=" text-lg font-bold text-text-primary mb-3">Working with Activated Natal Aspects</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-3 text-sm">
-            <div className="p-3 bg-white border border-black">
-              <h4 className="font-semibold text-black mb-1">Conscious Integration</h4>
-              <p className="text-black/70 text-xs">When aspects are activated, you have more conscious access to these personality patterns. Use this awareness for growth.</p>
+            <div className="p-3 bg-background-primary-default border border-separator-border">
+              <h4 className="font-semibold text-text-primary mb-1">Conscious Integration</h4>
+              <p className="text-text-secondary text-xs">When aspects are activated, you have more conscious access to these personality patterns. Use this awareness for growth.</p>
             </div>
-            <div className="p-3 bg-white border border-black">
-              <h4 className="font-semibold text-black mb-1">Timing Opportunities</h4>
-              <p className="text-black/70 text-xs">Strong activations are ideal times to work with therapists, coaches, or engage in self-reflection around these themes.</p>
+            <div className="p-3 bg-background-primary-default border border-separator-border">
+              <h4 className="font-semibold text-text-primary mb-1">Timing Opportunities</h4>
+              <p className="text-text-secondary text-xs">Strong activations are ideal times to work with therapists, coaches, or engage in self-reflection around these themes.</p>
             </div>
           </div>
           <div className="space-y-3 text-sm">
-            <div className="p-3 bg-white border border-black">
-              <h4 className="font-semibold text-black mb-1">Life Area Focus</h4>
-              <p className="text-black/70 text-xs">Pay attention to which life areas are being highlighted when these aspects are active - relationships, career, creativity, etc.</p>
+            <div className="p-3 bg-background-primary-default border border-separator-border">
+              <h4 className="font-semibold text-text-primary mb-1">Life Area Focus</h4>
+              <p className="text-text-secondary text-xs">Pay attention to which life areas are being highlighted when these aspects are active - relationships, career, creativity, etc.</p>
             </div>
-            <div className="p-3 bg-white border border-black">
-              <h4 className="font-semibold text-black mb-1">Evolution Over Time</h4>
-              <p className="text-black/70 text-xs">How you express activated aspects evolves as you grow. Each activation is a chance to integrate these energies more maturely.</p>
+            <div className="p-3 bg-background-primary-default border border-separator-border">
+              <h4 className="font-semibold text-text-primary mb-1">Evolution Over Time</h4>
+              <p className="text-text-secondary text-xs">How you express activated aspects evolves as you grow. Each activation is a chance to integrate these energies more maturely.</p>
             </div>
           </div>
         </div>

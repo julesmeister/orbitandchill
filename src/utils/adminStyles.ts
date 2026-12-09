@@ -17,37 +17,37 @@ export type SynapsasColor = keyof typeof synapsasColors;
 // Common admin component classes
 export const adminClasses = {
   // Panels and containers
-  panel: 'bg-white border border-black',
-  panelHeader: 'p-6 border-b border-black',
+  panel: 'bg-background-primary-default border border-separator-border',
+  panelHeader: 'p-6 border-b border-separator-border',
   panelContent: 'p-6',
   
   // Cards
-  card: 'bg-white border border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25',
-  cardHeader: 'p-4 border-b border-black',
+  card: 'bg-background-primary-default border border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25',
+  cardHeader: 'p-4 border-b border-separator-border',
   cardContent: 'p-4',
   
   // Buttons
-  primaryButton: 'px-6 py-2 font-open-sans text-sm bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25',
-  secondaryButton: 'px-4 py-2 font-open-sans text-sm bg-white text-black font-semibold border-2 border-black transition-all duration-300 hover:bg-gray-50',
-  dangerButton: 'px-4 py-2 font-open-sans text-sm bg-red-600 text-white font-semibold border-2 border-red-600 transition-all duration-300 hover:bg-red-700',
+  primaryButton: 'px-6 py-2 text-sm bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25',
+  secondaryButton: 'px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-background-secondary-hover',
+  dangerButton: 'px-4 py-2 text-sm bg-red-600 text-text-white font-semibold border-2 border-red-600 transition-all duration-300 hover:bg-red-700',
   
   // Form elements
-  input: 'w-full px-3 py-2 border border-black focus:outline-none focus:border-black font-open-sans',
-  select: 'w-full px-3 py-2 border border-black focus:outline-none focus:border-black font-open-sans',
-  textarea: 'w-full px-3 py-2 border border-black focus:outline-none focus:border-black font-open-sans resize-vertical',
+  input: 'w-full px-3 py-2 border border-separator-border focus:outline-none focus:border-border-focus-ring',
+  select: 'w-full px-3 py-2 border border-separator-border focus:outline-none focus:border-border-focus-ring',
+  textarea: 'w-full px-3 py-2 border border-separator-border focus:outline-none focus:border-border-focus-ring resize-vertical',
   
   // Status indicators
-  statusSuccess: 'bg-green-50 border-green-200 text-green-800',
-  statusError: 'bg-red-50 border-red-200 text-red-800',
+  statusSuccess: 'bg-green-50 border-green-200 text-state-success-text',
+  statusError: 'bg-background-tertiary-error border-border-error-default text-text-error-primary',
   statusWarning: 'bg-yellow-50 border-yellow-200 text-yellow-800',
-  statusInfo: 'bg-blue-50 border-blue-200 text-blue-800',
+  statusInfo: 'bg-accent-50 border-accent-200 text-accent-800',
   
   // Typography
-  heading1: 'font-space-grotesk text-3xl font-bold text-black mb-2',
-  heading2: 'font-space-grotesk text-2xl font-bold text-black mb-2',
-  heading3: 'font-space-grotesk text-lg font-semibold text-black mb-2',
-  body: 'font-open-sans text-sm text-black/70',
-  label: 'font-open-sans text-xs text-black font-medium'
+  heading1: ' text-3xl font-bold text-text-primary mb-2',
+  heading2: ' text-2xl font-bold text-text-primary mb-2',
+  heading3: ' text-lg font-semibold text-text-primary mb-2',
+  body: ' text-sm text-text-secondary',
+  label: ' text-xs text-text-primary font-medium'
 } as const;
 
 // Helper functions for generating admin styles
@@ -73,9 +73,9 @@ export function createMetricCardStyle(color: SynapsasColor): React.CSSProperties
 
 // Tab styles for admin interfaces
 export function getTabClasses(isActive: boolean, hasRightBorder: boolean = true): string {
-  const baseClasses = 'px-6 py-4 font-space-grotesk font-semibold text-center transition-colors';
-  const activeClasses = isActive ? 'bg-black text-white' : 'bg-white text-black hover:bg-gray-100';
-  const borderClasses = hasRightBorder ? 'border-r border-black' : '';
+  const baseClasses = 'px-6 py-4 font-semibold text-center transition-colors';
+  const activeClasses = isActive ? 'bg-black text-text-white' : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover';
+  const borderClasses = hasRightBorder ? 'border-r border-separator-border' : '';
   
   return `${baseClasses} ${activeClasses} ${borderClasses}`.trim();
 }
@@ -86,10 +86,10 @@ export function getToggleSwitchClasses(isActive: boolean): {
   slider: string;
 } {
   return {
-    container: `relative w-12 h-6 border-2 border-black transition-colors ${
-      isActive ? 'bg-black' : 'bg-white'
+    container: `relative w-12 h-6 border-2 border-separator-border transition-colors ${
+      isActive ? 'bg-black' : 'bg-background-primary-default'
     }`,
-    slider: `absolute top-0.5 w-4 h-4 bg-white border border-black transition-transform ${
+    slider: `absolute top-0.5 w-4 h-4 bg-background-primary-default border border-separator-border transition-transform ${
       isActive ? 'translate-x-5' : 'translate-x-0.5'
     }`
   };

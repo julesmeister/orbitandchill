@@ -108,10 +108,10 @@ export const ChartTooltip: React.FC<ChartTooltipProps> = ({
           }
         })()}
       >
-        <div className="relative bg-white border-2 border-black min-w-[200px] max-w-[320px]">
+        <div className="relative bg-background-primary-default border-2 border-separator-border min-w-[200px] max-w-[320px]">
           {/* Header Section */}
           <div
-            className="px-4 py-3 border-b border-black"
+            className="px-4 py-3 border-b border-separator-border"
             style={{ backgroundColor: tooltip.color || '#f2e356' }}
           >
             <div className="flex items-center gap-3">
@@ -121,15 +121,15 @@ export const ChartTooltip: React.FC<ChartTooltipProps> = ({
                   style={{ backgroundColor: 'white' }}
                 />
               </div>
-              <div className="font-space-grotesk text-sm font-bold text-black uppercase tracking-wide">
+              <div className=" text-sm font-bold text-text-primary uppercase tracking-wide">
                 {tooltip.title}
               </div>
             </div>
           </div>
 
           {/* Content Section */}
-          <div className="px-4 py-4 bg-white">
-            <div className="text-black font-open-sans text-sm leading-relaxed">
+          <div className="px-4 py-4 bg-background-primary-default">
+            <div className="text-text-primary text-sm leading-relaxed">
               {tooltip.content}
             </div>
           </div>

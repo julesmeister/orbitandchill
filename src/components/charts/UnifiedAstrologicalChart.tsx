@@ -107,7 +107,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
             <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
             <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.4s' }}></div>
           </div>
-          <div className="text-slate-600">
+          <div className="text-text-secondary">
             {!isClient ? 'Initializing chart...' : 'Loading astronomical data...'}
           </div>
         </div>
@@ -193,7 +193,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
                 <span className="capitalize">{data.sign}</span>
               </span>
             </div>
-            <div className="mt-2 text-xs text-gray-600">
+            <div className="mt-2 text-xs text-text-secondary">
               <span className="font-medium">Meaning:</span> {getHouseMeaning(data.number)}
             </div>
           </div>
@@ -236,7 +236,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
             </div>
             <div>House: <span className="font-medium">{data.house}</span></div>
             <div>Position: <span className="font-medium">{degree}°{minute}'</span></div>
-            {data.retrograde && <div className="text-red-600 font-medium">Retrograde ℞</div>}
+            {data.retrograde && <div className="text-text-error-primary font-medium">Retrograde ℞</div>}
           </div>
         </div>
       ),
@@ -285,7 +285,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
           <div className="text-sm space-y-1">
             <div>Orb: <span className="font-medium">{aspect.orb.toFixed(1)}°</span></div>
             <div>Type: <span className="font-medium capitalize">{aspect.aspect}</span></div>
-            <div className={aspect.applying ? "text-green-600" : "text-orange-600"}>
+            <div className={aspect.applying ? "text-state-success-text" : "text-orange-600"}>
               {aspect.applying ? "Applying" : "Separating"}
             </div>
           </div>
@@ -318,7 +318,7 @@ const UnifiedAstrologicalChart: React.FC<UnifiedAstrologicalChartProps> = ({
     >
       {title && (
         <div className="text-center mb-4">
-          <h2 className="text-2xl font-bold text-gray-900">{title}</h2>
+          <h2 className="text-2xl font-bold text-text-primary">{title}</h2>
         </div>
       )}
       

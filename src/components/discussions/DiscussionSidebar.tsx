@@ -59,7 +59,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
     <div className="sticky top-6 space-y-0">
       {/* Featured Image */}
       {firstImage && (
-        <div className="bg-white border-b border-black relative group cursor-pointer" onClick={() => setShowImageModal(true)}>
+        <div className="bg-background-primary-default border-b border-separator-border relative group cursor-pointer" onClick={() => setShowImageModal(true)}>
           <img 
             src={firstImage.url} 
             alt={firstImage.alt || "Discussion featured image"} 
@@ -70,7 +70,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
               e.stopPropagation();
               setShowImageModal(true);
             }}
-            className="absolute bottom-2 right-2 bg-black text-white px-3 py-1 text-xs font-open-sans hover:bg-gray-800 transition-colors opacity-0 group-hover:opacity-100"
+            className="absolute bottom-2 right-2 bg-black text-text-white px-3 py-1 text-xs hover:bg-gray-800 transition-colors opacity-0 group-hover:opacity-100"
           >
             View Full
           </button>
@@ -78,9 +78,9 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
       )}
 
       {/* Author Info Card */}
-      <div className="bg-white border-b border-black p-4">
+      <div className="bg-background-primary-default border-b border-separator-border p-4">
         <div className="flex items-center space-x-3 mb-4">
-          <div className="w-16 h-16 border border-black flex items-center justify-center flex-shrink-0 bg-gray-100 overflow-hidden">
+          <div className="w-16 h-16 border border-separator-border flex items-center justify-center flex-shrink-0 bg-background-secondary-default overflow-hidden">
             {avatarSrc ? (
               <Image
                 src={avatarSrc}
@@ -94,95 +94,95 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
                   target.style.display = 'none';
                   const parent = target.parentElement;
                   if (parent) {
-                    parent.innerHTML = `<span class="text-black font-bold text-lg font-space-grotesk">${initials}</span>`;
+                    parent.innerHTML = `<span class="text-text-primary font-bold text-lg">${initials}</span>`;
                   }
                 }}
               />
             ) : (
-              <span className="text-black font-bold text-lg font-space-grotesk">
+              <span className="text-text-primary font-bold text-lg">
                 {initials}
               </span>
             )}
           </div>
           <div>
-            <h4 className="font-space-grotesk font-bold text-black text-lg">{discussion.author}</h4>
-            <p className="text-sm text-black/60 font-open-sans">Discussion Author</p>
+            <h4 className=" font-bold text-text-primary text-lg">{discussion.author}</h4>
+            <p className="text-sm text-text-tertiary">Discussion Author</p>
           </div>
         </div>
         <div className="space-y-3 text-sm">
-          <div className="flex items-start justify-between border-b border-black pb-2 gap-4">
-            <span className="text-black/60 font-open-sans flex-shrink-0">Created</span>
-            <span className="text-black font-medium font-open-sans text-right leading-relaxed">{formatDate(discussion.createdAt || discussion.lastActivity)}</span>
+          <div className="flex items-start justify-between border-b border-separator-border pb-2 gap-4">
+            <span className="text-text-tertiary flex-shrink-0">Created</span>
+            <span className="text-text-primary font-medium text-right leading-relaxed">{formatDate(discussion.createdAt || discussion.lastActivity)}</span>
           </div>
-          <div className="flex items-start justify-between border-b border-black pb-2 gap-4">
-            <span className="text-black/60 font-open-sans flex-shrink-0">Reading time</span>
-            <span className="text-black font-medium font-open-sans text-right">{estimateReadingTime(discussion.content || discussion.excerpt)}</span>
+          <div className="flex items-start justify-between border-b border-separator-border pb-2 gap-4">
+            <span className="text-text-tertiary flex-shrink-0">Reading time</span>
+            <span className="text-text-primary font-medium text-right">{estimateReadingTime(discussion.content || discussion.excerpt)}</span>
           </div>
           <div className="flex items-start justify-between gap-4">
-            <span className="text-black/60 font-open-sans flex-shrink-0">Last activity</span>
-            <span className="text-black font-medium font-open-sans text-right leading-relaxed">{formatDate(discussion.lastActivity)}</span>
+            <span className="text-text-tertiary flex-shrink-0">Last activity</span>
+            <span className="text-text-primary font-medium text-right leading-relaxed">{formatDate(discussion.lastActivity)}</span>
           </div>
         </div>
       </div>
 
       {/* Discussion Metrics */}
-      <div className="bg-white border-b border-black p-4">
-        <h4 className="font-space-grotesk font-bold text-black mb-4 text-lg">
+      <div className="bg-background-primary-default border-b border-separator-border p-4">
+        <h4 className=" font-bold text-text-primary mb-4 text-lg">
           Discussion Metrics
         </h4>
 
         <div className="grid grid-cols-2 gap-3">
           {/* Views */}
-          <div className="text-center p-4 border border-black bg-white">
+          <div className="text-center p-4 border border-separator-border bg-background-primary-default">
             <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
               </svg>
             </div>
-            <div className="text-lg font-bold text-black font-space-grotesk">{discussion.views.toLocaleString()}</div>
-            <div className="text-xs text-black/60 font-open-sans">Views</div>
+            <div className="text-lg font-bold text-text-primary">{discussion.views.toLocaleString()}</div>
+            <div className="text-xs text-text-tertiary">Views</div>
           </div>
 
           {/* Replies */}
-          <div className="text-center p-4 border border-black bg-white">
+          <div className="text-center p-4 border border-separator-border bg-background-primary-default">
             <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
             </div>
-            <div className="text-lg font-bold text-black font-space-grotesk">{discussion.replies}</div>
-            <div className="text-xs text-black/60 font-open-sans">Replies</div>
+            <div className="text-lg font-bold text-text-primary">{discussion.replies}</div>
+            <div className="text-xs text-text-tertiary">Replies</div>
           </div>
 
           {/* Upvotes */}
-          <div className="text-center p-4 border border-black bg-white">
+          <div className="text-center p-4 border border-separator-border bg-background-primary-default">
             <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
               </svg>
             </div>
-            <div className="text-lg font-bold text-black font-space-grotesk">{discussion.upvotes}</div>
-            <div className="text-xs text-black/60 font-open-sans">Upvotes</div>
+            <div className="text-lg font-bold text-text-primary">{discussion.upvotes}</div>
+            <div className="text-xs text-text-tertiary">Upvotes</div>
           </div>
 
           {/* Engagement */}
-          <div className="text-center p-4 border border-black bg-white">
+          <div className="text-center p-4 border border-separator-border bg-background-primary-default">
             <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
-              <svg className="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
             </div>
-            <div className="text-lg font-bold text-black font-space-grotesk">{Math.round(((discussion.replies + discussion.upvotes) / discussion.views) * 100)}%</div>
-            <div className="text-xs text-black/60 font-open-sans">Engagement</div>
+            <div className="text-lg font-bold text-text-primary">{Math.round(((discussion.replies + discussion.upvotes) / discussion.views) * 100)}%</div>
+            <div className="text-xs text-text-tertiary">Engagement</div>
           </div>
         </div>
 
       </div>
 
       {/* Vote on Discussion */}
-      <div className="bg-white border-b border-black p-4">
-        <h4 className="font-space-grotesk font-bold text-black mb-3 text-lg">Rate this Discussion</h4>
+      <div className="bg-background-primary-default border-b border-separator-border p-4">
+        <h4 className=" font-bold text-text-primary mb-3 text-lg">Rate this Discussion</h4>
         <div className="flex items-center justify-center">
           <VoteButtons
             type="discussion"
@@ -196,45 +196,45 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
           />
         </div>
         {showAuthPrompt ? (
-          <p className="text-xs text-black font-open-sans text-center mt-3 px-2">
+          <p className="text-xs text-text-primary text-center mt-3 px-2">
             Creating anonymous user session... Please try voting again.
           </p>
         ) : (
-          <p className="text-xs text-black/60 font-open-sans text-center mt-3">
+          <p className="text-xs text-text-tertiary text-center mt-3">
             Help the community by rating this discussion
           </p>
         )}
       </div>
 
       {/* Related Discussions */}
-      <div className="bg-white p-4">
-        <h4 className="font-space-grotesk font-bold text-black mb-4 text-lg">Related Discussions</h4>
+      <div className="bg-background-primary-default p-4">
+        <h4 className=" font-bold text-text-primary mb-4 text-lg">Related Discussions</h4>
         <div className="space-y-0">
           {relatedDiscussions.slice(0, 3).map((related, index) => (
             <Link
               key={related.id}
               href={`/discussions/${related.slug || related.id}`}
-              className="group block p-3 border border-black border-b-0 last:border-b hover:bg-black hover:text-white transition-all duration-300"
+              className="group block p-3 border border-separator-border border-b-0 last:border-b hover:bg-black hover:text-text-white transition-all duration-300"
             >
               <div className="flex items-start space-x-3">
-                <div className="flex-shrink-0 w-8 h-8 bg-black group-hover:bg-white flex items-center justify-center transition-colors">
-                  <svg className="w-4 h-4 text-white group-hover:text-black transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <div className="flex-shrink-0 w-8 h-8 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors">
+                  <svg className="w-4 h-4 text-text-white group-hover:text-text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
                 </div>
                 <div className="flex-1 min-w-0">
-                  <p className="text-sm font-medium text-black group-hover:text-white transition-colors leading-relaxed font-open-sans">
+                  <p className="text-sm font-medium text-text-primary group-hover:text-text-white transition-colors leading-relaxed">
                     {related.title.length > 50 ? related.title.substring(0, 50) + '...' : related.title}
                   </p>
-                  <div className="flex items-center space-x-4 mt-2 text-xs text-black/60 group-hover:text-white/60 transition-colors">
-                    <span className="flex items-center font-open-sans">
+                  <div className="flex items-center space-x-4 mt-2 text-xs text-text-tertiary group-hover:text-white/60 transition-colors">
+                    <span className="flex items-center">
                       <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                       </svg>
                       {related.views}
                     </span>
-                    <span className="flex items-center font-open-sans">
+                    <span className="flex items-center">
                       <svg className="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                       </svg>
@@ -263,7 +263,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             />
             <button
               onClick={() => setShowImageModal(false)}
-              className="absolute top-4 right-4 bg-black text-white p-2 hover:bg-gray-800 transition-colors"
+              className="absolute top-4 right-4 bg-black text-text-white p-2 hover:bg-gray-800 transition-colors"
               aria-label="Close modal"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">

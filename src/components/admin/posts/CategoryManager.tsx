@@ -222,27 +222,27 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
   if (!isVisible) return null;
 
   return (
-    <div className="bg-white border border-black p-4">
+    <div className="bg-background-primary-default border border-separator-border p-4">
       <div className="flex justify-between items-center mb-4">
-        <h3 className="text-lg font-semibold text-black font-space-grotesk">Manage Categories</h3>
+        <h3 className="text-lg font-semibold text-text-primary">Manage Categories</h3>
         <div className="flex gap-2">
           <button
             onClick={handleResetCategories}
-            className="bg-gray-100 text-black px-3 py-2 text-sm font-medium hover:bg-gray-200 transition-colors duration-200 font-open-sans border border-black"
+            className="bg-background-secondary-default text-text-primary px-3 py-2 text-sm font-medium hover:bg-background-tertiary-hover transition-colors duration-200 border border-separator-border"
             title="Reset to default categories"
           >
             Reset to Defaults
           </button>
           <button
             onClick={handleRecalculateUsage}
-            className="bg-[#51bd94] text-black px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 font-open-sans border border-black"
+            className="bg-[#51bd94] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
             title="Recalculate usage counts based on actual posts"
           >
             Fix Usage Counts
           </button>
           <button
             onClick={handleCleanupCategoryNames}
-            className="bg-[#f2e356] text-black px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 font-open-sans border border-black"
+            className="bg-[#f2e356] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
             title="Remove trailing numbers from category names"
           >
             Clean Names
@@ -258,7 +258,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             value={newCategory}
             onChange={(e) => setNewCategory(e.target.value)}
             placeholder="Add new category..."
-            className="flex-1 px-3 py-2 border border-black bg-white text-black placeholder-gray-500 font-open-sans focus:outline-none focus:ring-2 focus:ring-black/20"
+            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-border-focus-ring"
             onKeyDown={(e) => {
               if (e.key === 'Enter') {
                 e.preventDefault();
@@ -269,7 +269,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           <button
             onClick={handleAddCategory}
             disabled={!newCategory.trim()}
-            className="bg-[#51bd94] text-black px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 font-open-sans border border-black disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[#51bd94] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add
           </button>
@@ -278,7 +278,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
         {/* Categories List */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <p className="text-sm text-gray-600 font-open-sans">
+            <p className="text-sm text-text-secondary">
               Current categories ({categories.length})
               {categoriesFallback && (
                 <span className="ml-2 text-xs bg-yellow-100 text-yellow-800 px-2 py-1 rounded border border-yellow-300">
@@ -286,7 +286,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 </span>
               )}
               {categoriesLoading && (
-                <span className="ml-2 text-xs bg-blue-100 text-blue-800 px-2 py-1 rounded border border-blue-300">
+                <span className="ml-2 text-xs bg-accent-100 text-accent-800 px-2 py-1 rounded border border-blue-300">
                   Loading...
                 </span>
               )}
@@ -294,7 +294,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             {categoriesError && (
               <button
                 onClick={refreshCategories}
-                className="text-xs bg-red-100 text-red-800 px-2 py-1 rounded border border-red-300 hover:bg-red-200 transition-colors"
+                className="text-xs bg-red-100 text-text-error-primary px-2 py-1 rounded border border-red-300 hover:bg-red-200 transition-colors"
                 title="Retry loading categories"
               >
                 Retry
@@ -304,13 +304,13 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
             {categories.map((category) => (
-              <div key={category.id} className="flex items-center gap-2 bg-gray-50 border border-black p-2">
+              <div key={category.id} className="flex items-center gap-2 bg-background-secondary-default border border-separator-border p-2">
                 {editingCategory?.id === category.id ? (
                   <input
                     type="text"
                     value={editingCategory.value}
                     onChange={(e) => setEditingCategory({id: category.id, value: e.target.value})}
-                    className="flex-1 px-2 py-1 border border-black bg-white text-black font-open-sans text-sm focus:outline-none"
+                    className="flex-1 px-2 py-1 border border-separator-border bg-background-primary-default text-text-primary text-sm focus:outline-none"
                     onKeyDown={(e) => {
                       if (e.key === 'Enter') {
                         e.preventDefault();
@@ -326,22 +326,22 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 ) : (
                   <div className="flex-1 flex items-center gap-2">
                     <div 
-                      className="w-3 h-3 rounded-full border border-black"
+                      className="w-3 h-3 rounded-full border border-separator-border"
                       style={{ backgroundColor: category.color }}
                       title={`Color: ${category.color}`}
                     />
                     <div className="flex items-center gap-3">
-                      <span className="text-sm text-black font-open-sans">
+                      <span className="text-sm text-text-primary">
                         {category.name}
                         {category.isDefault && (
-                          <span className="ml-1 text-xs text-gray-500">(default)</span>
+                          <span className="ml-1 text-xs text-text-tertiary">(default)</span>
                         )}
                       </span>
                       {(() => {
                         // Use real count from admin stats instead of stale database usageCount
                         const realCount = stats.categoryCounts[category.name] || 0;
                         return (
-                          <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-medium text-white bg-gray-500 rounded-full">
+                          <span className="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-medium text-text-white bg-gray-500 rounded-full">
                             {realCount}
                           </span>
                         );
@@ -353,7 +353,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                 <div className="flex gap-1">
                   <button
                     onClick={() => setEditingCategory({id: category.id, value: category.name})}
-                    className="p-1 text-gray-600 hover:text-black hover:bg-white border border-transparent hover:border-black transition-all duration-200"
+                    className="p-1 text-text-secondary hover:text-text-primary hover:bg-background-primary-hover border border-transparent hover:border-border-button-hover transition-all duration-200"
                     title="Edit category"
                     disabled={categoriesLoading}
                   >
@@ -365,7 +365,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
                   {!category.isDefault && (
                     <button
                       onClick={() => handleDeleteCategory(category.id)}
-                      className="p-1 text-gray-600 hover:text-red-600 hover:bg-white border border-transparent hover:border-red-600 transition-all duration-200"
+                      className="p-1 text-text-secondary hover:text-text-error-primary hover:bg-background-primary-hover border border-transparent hover:border-red-600 transition-all duration-200"
                       title="Delete category"
                       disabled={categoriesLoading}
                     >

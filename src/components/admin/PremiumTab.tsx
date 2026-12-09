@@ -69,10 +69,10 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="font-space-grotesk text-3xl font-bold text-black mb-2">
+          <h1 className=" text-3xl font-bold text-text-primary mb-2">
             Premium Features
           </h1>
-          <p className="font-open-sans text-black/70">
+          <p className=" text-text-secondary">
             Control which features are available to free vs premium users
           </p>
         </div>
@@ -81,13 +81,13 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
           <div className="flex items-center gap-3">
             <button
               onClick={resetToDefaults}
-              className="px-4 py-2 font-open-sans text-sm bg-white text-black font-semibold border-2 border-black transition-all duration-300 hover:bg-gray-50"
+              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-background-secondary-hover"
             >
               Reset to Defaults
             </button>
             <button
               onClick={saveChanges}
-              className="px-6 py-2 font-open-sans text-sm bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="px-6 py-2 text-sm bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
             >
               Save Changes
             </button>
@@ -113,17 +113,17 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
       />
 
       {/* Features List */}
-      <div className="bg-white border border-black">
-        <div className="p-6 border-b border-black">
-          <h3 className="font-space-grotesk text-lg font-bold text-black">
+      <div className="bg-background-primary-default border border-separator-border">
+        <div className="p-6 border-b border-separator-border">
+          <h3 className=" text-lg font-bold text-text-primary">
             Features ({filteredFeatures.length})
           </h3>
-          <p className="font-open-sans text-sm text-black/70">
+          <p className=" text-sm text-text-secondary">
             Manage which features are available to different user tiers
           </p>
         </div>
         
-        <div className="divide-y divide-black">
+        <div className="divide-y divide-separator-border">
           {filteredFeatures.map((feature) => (
             <PremiumFeatureCard
               key={feature.id}
@@ -136,12 +136,12 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
         {filteredFeatures.length === 0 && (
           <div className="p-12 text-center">
             <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
-              <span className="text-white text-2xl">🔍</span>
+              <span className="text-text-white text-2xl">🔍</span>
             </div>
-            <h3 className="font-space-grotesk text-lg font-bold text-black mb-2">
+            <h3 className=" text-lg font-bold text-text-primary mb-2">
               No features found
             </h3>
-            <p className="font-open-sans text-black/70">
+            <p className=" text-text-secondary">
               Try adjusting your filter criteria
             </p>
           </div>

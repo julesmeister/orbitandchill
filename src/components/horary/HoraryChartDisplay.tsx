@@ -111,19 +111,19 @@ export default function HoraryChartDisplay({
   return (
     <div className="space-y-8">
       {/* Header Section with Question and Answer */}
-      <div className="border-t border-black bg-white p-8">
+      <div className="border-t border-separator-border bg-background-primary-default p-8">
         <div className="flex items-start justify-between mb-6">
           <div className="flex-1">
             {/* Header */}
             <div className="flex items-center gap-4 mb-6">
               <div className="w-16 h-16 bg-black flex items-center justify-center">
-                <span className="text-white text-2xl">🔮</span>
+                <span className="text-text-white text-2xl">🔮</span>
               </div>
               <div>
-                <h2 className="font-space-grotesk text-3xl font-bold text-black mb-2">Horary Oracle</h2>
+                <h2 className=" text-3xl font-bold text-text-primary mb-2">Horary Oracle</h2>
                 <div className="space-y-1">
-                  <div className="flex items-center gap-2 text-sm text-black/70 font-open-sans">
-                    <span className="text-black">⏰</span>
+                  <div className="flex items-center gap-2 text-sm text-text-secondary">
+                    <span className="text-text-primary">⏰</span>
                     <span>
                       Cast on {questionDate.toLocaleDateString('en-US', { 
                         weekday: 'long', 
@@ -137,8 +137,8 @@ export default function HoraryChartDisplay({
                       })}
                     </span>
                   </div>
-                  <div className="flex items-center gap-2 text-sm text-black/70 font-open-sans">
-                    <span className="text-black">📍</span>
+                  <div className="flex items-center gap-2 text-sm text-text-secondary">
+                    <span className="text-text-primary">📍</span>
                     <span>
                       {question?.location || 
                        question?.customLocation?.name || 
@@ -156,7 +156,7 @@ export default function HoraryChartDisplay({
           <div className="flex gap-3">
             <button
               onClick={handleDownload}
-              className="px-6 py-3 bg-white border border-black text-black hover:bg-black hover:text-white transition-all duration-300 font-medium"
+              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
               title="Download Chart"
             >
               <span className="mr-2">💾</span>
@@ -165,7 +165,7 @@ export default function HoraryChartDisplay({
             {onShare && (
               <button
                 onClick={onShare}
-                className="px-6 py-3 bg-white border border-black text-black hover:bg-black hover:text-white transition-all duration-300 font-medium"
+                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-black hover:text-text-white transition-all duration-300 font-medium"
                 title="Share Chart"
               >
                 <span className="mr-2">📤</span>
@@ -176,20 +176,20 @@ export default function HoraryChartDisplay({
         </div>
 
         {/* Question Display */}
-        <div className="border border-black bg-gray-50 p-6 mb-6">
+        <div className="border border-separator-border bg-background-secondary-default p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
             <div className="w-8 h-8 bg-black flex items-center justify-center">
-              <span className="text-white text-sm font-bold">Q</span>
+              <span className="text-text-white text-sm font-bold">Q</span>
             </div>
-            <h3 className="font-space-grotesk font-bold text-black">Your Question</h3>
+            <h3 className=" font-bold text-text-primary">Your Question</h3>
           </div>
-          <p className={`text-black font-open-sans text-lg leading-relaxed ${!showFullQuestion && question.question.length > 150 ? 'line-clamp-3' : ''}`}>
+          <p className={`text-text-primary text-lg leading-relaxed ${!showFullQuestion && question.question.length > 150 ? 'line-clamp-3' : ''}`}>
             "{question.question}"
           </p>
           {question.question.length > 150 && (
             <button
               onClick={() => setShowFullQuestion(!showFullQuestion)}
-              className="text-black text-sm mt-3 hover:bg-black hover:text-white px-3 py-1 border border-black transition-all duration-300 font-medium"
+              className="text-text-primary text-sm mt-3 hover:bg-black hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium"
             >
               {showFullQuestion ? 'Show less' : 'Show more'}
             </button>
@@ -200,23 +200,23 @@ export default function HoraryChartDisplay({
         {question.answer && (
           <div className="grid md:grid-cols-2 gap-6">
             {/* Answer Card */}
-            <div className={`border border-black p-6 ${
+            <div className={`border border-separator-border p-6 ${
               question.answer === 'Yes' 
                 ? 'bg-green-50' 
                 : question.answer === 'No' 
-                ? 'bg-red-50' 
+                ? 'bg-background-tertiary-error' 
                 : 'bg-yellow-50'
             }`}>
               <div className="flex items-center gap-3 mb-4">
                 <div className="w-10 h-10 bg-black flex items-center justify-center">
-                  <span className="text-white text-sm font-bold">A</span>
+                  <span className="text-text-white text-sm font-bold">A</span>
                 </div>
-                <h4 className="font-space-grotesk font-bold text-black">Oracle's Answer</h4>
+                <h4 className=" font-bold text-text-primary">Oracle's Answer</h4>
               </div>
-              <div className="text-4xl font-bold mb-3 text-black font-space-grotesk">
+              <div className="text-4xl font-bold mb-3 text-text-primary">
                 {question.answer}
               </div>
-              <p className="text-sm text-black font-open-sans">
+              <p className="text-sm text-text-primary">
                 {question.answer === 'Yes' 
                   ? 'The stars favor your inquiry' 
                   : question.answer === 'No' 
@@ -228,17 +228,17 @@ export default function HoraryChartDisplay({
 
             {/* Timing Card */}
             {question.timing && (
-              <div className="border border-black bg-blue-50 p-6">
+              <div className="border border-separator-border bg-accent-50 p-6">
                 <div className="flex items-center gap-3 mb-4">
                   <div className="w-10 h-10 bg-black flex items-center justify-center">
-                    <span className="text-white text-sm">⏰</span>
+                    <span className="text-text-white text-sm">⏰</span>
                   </div>
-                  <h4 className="font-space-grotesk font-bold text-black">Cosmic Timing</h4>
+                  <h4 className=" font-bold text-text-primary">Cosmic Timing</h4>
                 </div>
-                <div className="text-xl font-bold text-black mb-3 font-space-grotesk">
+                <div className="text-xl font-bold text-text-primary mb-3">
                   {question.timing}
                 </div>
-                <p className="text-sm text-black font-open-sans">
+                <p className="text-sm text-text-primary">
                   When the celestial forces align
                 </p>
               </div>
@@ -248,7 +248,7 @@ export default function HoraryChartDisplay({
       </div>
 
       {/* Chart Display */}
-      <div className="border-t border-black bg-white p-6">
+      <div className="border-t border-separator-border bg-background-primary-default p-6">
         <div className="w-full flex justify-center">
           <InteractiveHoraryChart
             svgContent={svgContent}

@@ -14,7 +14,7 @@ export default function ChartLoadingDisplay({
   selectedTime
 }: ChartLoadingDisplayProps) {
   return (
-    <div className="bg-white border border-black p-12">
+    <div className="bg-background-primary-default border border-separator-border p-12">
       <LoadingSpinner
         variant="dots"
         size="md"

@@ -27,9 +27,9 @@ export default function ValidationStatus({
 
   const getConfidenceColor = (level: 'high' | 'medium' | 'low') => {
     switch (level) {
-      case 'high': return 'text-green-700 bg-green-100 border-green-200';
+      case 'high': return 'text-state-success-text bg-green-100 border-green-200';
       case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
-      case 'low': return 'text-red-700 bg-red-100 border-red-200';
+      case 'low': return 'text-red-700 bg-red-100 border-border-error-default';
     }
   };
 
@@ -37,13 +37,13 @@ export default function ValidationStatus({
     switch (accuracy) {
       case 'excellent':
         return (
-          <svg className="w-5 h-5 text-green-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-state-success-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         );
       case 'good':
         return (
-          <svg className="w-5 h-5 text-blue-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-accent-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         );
@@ -55,7 +55,7 @@ export default function ValidationStatus({
         );
       case 'poor':
         return (
-          <svg className="w-5 h-5 text-red-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <svg className="w-5 h-5 text-text-error-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
           </svg>
         );
@@ -75,8 +75,8 @@ export default function ValidationStatus({
             </svg>
           </div>
           <div>
-            <h4 className="font-semibold text-slate-800">Professional Validation</h4>
-            <p className="text-sm text-slate-600">{summary}</p>
+            <h4 className="font-semibold text-text-primary">Professional Validation</h4>
+            <p className="text-sm text-text-secondary">{summary}</p>
           </div>
         </div>
         <button
@@ -85,7 +85,7 @@ export default function ValidationStatus({
           aria-label={showDetails ? "Hide validation details" : "Show validation details"}
         >
           <svg 
-            className={`w-5 h-5 text-slate-500 transition-transform ${showDetails ? 'rotate-180' : ''}`} 
+            className={`w-5 h-5 text-text-tertiary transition-transform ${showDetails ? 'rotate-180' : ''}`} 
             fill="none" 
             stroke="currentColor" 
             viewBox="0 0 24 24"
@@ -113,8 +113,8 @@ export default function ValidationStatus({
       </div>
 
       {/* Professional Note */}
-      <div className="p-3 bg-blue-50 border border-blue-200 rounded-lg mb-3">
-        <p className="text-sm text-blue-800">{professionalNote}</p>
+      <div className="p-3 bg-accent-50 border border-accent-200 rounded-lg mb-3">
+        <p className="text-sm text-accent-800">{professionalNote}</p>
       </div>
 
       {/* Expanded Details */}
@@ -122,8 +122,8 @@ export default function ValidationStatus({
         <div className="space-y-4">
           {/* Accuracy Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-              <h6 className="font-medium text-slate-800 mb-2">Validation Status</h6>
+            <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+              <h6 className="font-medium text-text-primary mb-2">Validation Status</h6>
               <div className="space-y-1 text-sm">
                 <div className="flex justify-between">
                   <span>Overall Accuracy:</span>
@@ -131,7 +131,7 @@ export default function ValidationStatus({
                 </div>
                 <div className="flex justify-between">
                   <span>Meets Professional Standards:</span>
-                  <span className={`font-medium ${details.isAccurate ? 'text-green-600' : 'text-red-600'}`}>
+                  <span className={`font-medium ${details.isAccurate ? 'text-state-success-text' : 'text-text-error-primary'}`}>
                     {details.isAccurate ? 'Yes' : 'No'}
                   </span>
                 </div>
@@ -142,9 +142,9 @@ export default function ValidationStatus({
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-              <h6 className="font-medium text-slate-800 mb-2">Technical Standards</h6>
-              <ul className="text-sm text-slate-600 space-y-1">
+            <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+              <h6 className="font-medium text-text-primary mb-2">Technical Standards</h6>
+              <ul className="text-sm text-text-secondary space-y-1">
                 <li>• Professional astronomy-engine calculations</li>
                 <li>• Empirically calibrated map projections</li>
                 <li>• Time zone accuracy validation</li>
@@ -184,29 +184,29 @@ export default function ValidationStatus({
           )}
 
           {/* Professional Comparison */}
-          <div className="p-3 bg-slate-50 border border-slate-200 rounded-lg">
-            <h6 className="font-medium text-slate-800 mb-2">Professional Software Comparison</h6>
+          <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+            <h6 className="font-medium text-text-primary mb-2">Professional Software Comparison</h6>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>
-                <div className="font-medium text-slate-700">Our System</div>
-                <div className="text-slate-600">
+                <div className="font-medium text-text-secondary">Our System</div>
+                <div className="text-text-secondary">
                   Astronomy-engine + calibrated projections
                 </div>
               </div>
               <div>
-                <div className="font-medium text-slate-700">Solar Fire</div>
-                <div className="text-slate-600">
+                <div className="font-medium text-text-secondary">Solar Fire</div>
+                <div className="text-text-secondary">
                   Industry standard for professional astrologers
                 </div>
               </div>
               <div>
-                <div className="font-medium text-slate-700">AstroMapPro</div>
-                <div className="text-slate-600">
+                <div className="font-medium text-text-secondary">AstroMapPro</div>
+                <div className="text-text-secondary">
                   Specialized astrocartography software
                 </div>
               </div>
             </div>
-            <p className="text-xs text-slate-500 mt-2">
+            <p className="text-xs text-text-tertiary mt-2">
               Our calculations use the same astronomical foundations as professional software
               with additional empirical calibration for maximum accuracy.
             </p>

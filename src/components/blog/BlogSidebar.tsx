@@ -73,7 +73,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
   return (
     <aside className="space-y-8">
       {/* Search Box */}
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <h3 className="text-lg font-bold mb-4 flex items-center">
           <Search className="w-5 h-5 mr-2" />
           Search Posts
@@ -84,14 +84,14 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
             placeholder="Search blog posts..."
             value={filters.searchQuery || ''}
             onChange={handleSearchChange}
-            className="w-full px-4 py-2 border border-gray-300 rounded-none focus:outline-none focus:border-black transition-colors duration-200"
+            className="w-full px-4 py-2 border border-border-button-default rounded-none focus:outline-none focus:border-border-focus-ring transition-colors duration-200"
           />
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-gray-400" />
+          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
         </div>
       </div>
 
       {/* Categories */}
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <h3 className="text-lg font-bold mb-4">Categories</h3>
         <ul className="space-y-2">
           {categories.map((category) => (
@@ -100,8 +100,8 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
                 onClick={() => handleCategoryClick(category.id, category.name)}
                 className={`w-full text-left px-3 py-2 rounded-none border transition-colors duration-200 ${
                   currentCategoryId === category.id
-                    ? 'bg-black text-white border-black'
-                    : 'bg-white text-gray-700 border-gray-300 hover:border-black'
+                    ? 'bg-black text-text-white border-separator-border'
+                    : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
                 }`}
               >
                 <span className="flex justify-between items-center">
@@ -115,7 +115,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       </div>
 
       {/* Popular Tags */}
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6">
         <h3 className="text-lg font-bold mb-4 flex items-center">
           <Tag className="w-5 h-5 mr-2" />
           Popular Tags
@@ -127,8 +127,8 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
               onClick={() => handleTagClick(tag)}
               className={`px-3 py-1 text-sm border rounded-sm transition-colors duration-200 ${
                 filters.tags?.includes(tag)
-                  ? 'bg-black text-white border-black'
-                  : 'bg-white text-gray-700 border-gray-300 hover:border-black'
+                  ? 'bg-black text-text-white border-separator-border'
+                  : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
               }`}
             >
               {tag}
@@ -139,25 +139,25 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
       {/* Popular Posts */}
       {popularPosts.length > 0 && (
-        <div className="bg-white border border-black p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6">
           <h3 className="text-lg font-bold mb-4 flex items-center">
             <TrendingUp className="w-5 h-5 mr-2" />
             Popular Posts
           </h3>
           <ul className="space-y-3">
             {popularPosts.map((post, index) => (
-              <li key={post.id} className="pb-3 border-b border-gray-200 last:border-0 last:pb-0">
+              <li key={post.id} className="pb-3 border-b border-separator-border last:border-0 last:pb-0">
                 <a
                   href={`/discussions/${post.slug}`}
                   className="group"
                 >
-                  <span className="text-sm font-bold text-gray-500 mr-2">
+                  <span className="text-sm font-bold text-text-tertiary mr-2">
                     {String(index + 1).padStart(2, '0')}.
                   </span>
-                  <span className="text-sm text-gray-700 group-hover:text-blue-600 transition-colors duration-200">
+                  <span className="text-sm text-text-secondary group-hover:text-accent-600 transition-colors duration-200">
                     {post.title}
                   </span>
-                  <span className="block text-xs text-gray-500 mt-1 ml-7">
+                  <span className="block text-xs text-text-tertiary mt-1 ml-7">
                     {post.viewCount.toLocaleString()} views
                   </span>
                 </a>
@@ -169,22 +169,22 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
 
       {/* Recent Posts */}
       {recentPosts.length > 0 && (
-        <div className="bg-white border border-black p-6">
+        <div className="bg-background-primary-default border border-separator-border p-6">
           <h3 className="text-lg font-bold mb-4 flex items-center">
             <Calendar className="w-5 h-5 mr-2" />
             Recent Posts
           </h3>
           <ul className="space-y-3">
             {recentPosts.map((post) => (
-              <li key={post.id} className="pb-3 border-b border-gray-200 last:border-0 last:pb-0">
+              <li key={post.id} className="pb-3 border-b border-separator-border last:border-0 last:pb-0">
                 <a
                   href={`/discussions/${post.slug}`}
                   className="block group"
                 >
-                  <span className="text-sm text-gray-700 group-hover:text-blue-600 transition-colors duration-200">
+                  <span className="text-sm text-text-secondary group-hover:text-accent-600 transition-colors duration-200">
                     {post.title}
                   </span>
-                  <span className="text-xs text-gray-500 mt-1 block">
+                  <span className="text-xs text-text-tertiary mt-1 block">
                     {new Date(post.publishedAt).toLocaleDateString('en-US', {
                       month: 'short',
                       day: 'numeric',

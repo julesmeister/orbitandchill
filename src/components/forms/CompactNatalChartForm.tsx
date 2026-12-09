@@ -80,17 +80,17 @@ const CompactNatalChartForm = ({
   };
 
   return (
-    <div className="w-full bg-white" style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}>
+    <div className="w-full bg-background-primary-default" style={{ overflow: 'visible', position: 'relative', zIndex: 1 }}>
       <form onSubmit={handleSubmit} className="space-y-0" style={{ overflow: 'visible' }}>
         {/* Name & Relationship Section */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-b border-black relative"
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-b border-separator-border relative"
           style={{ 
             overflow: 'visible'
           }}
         >
-          <div className="p-4 md:border-r border-black">
+          <div className="p-4 md:border-r border-separator-border">
             <label className="synapsas-label mb-2 block">
-              Name <span className="text-red-500">*</span>
+              Name <span className="text-text-error-primary">*</span>
             </label>
             <input
               type="text"
@@ -141,7 +141,7 @@ const CompactNatalChartForm = ({
         />
 
         {/* Notes Section */}
-        <div className="p-4 border-b border-black">
+        <div className="p-4 border-b border-separator-border">
           <label className="synapsas-label mb-2 block">
             Notes (Optional)
           </label>

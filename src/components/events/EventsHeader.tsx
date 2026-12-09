@@ -99,7 +99,7 @@ export default function EventsHeader({
       {/* Background decoration */}
       <div className="absolute inset-0">
         <div className="absolute top-20 left-20 w-96 h-96 bg-purple-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse"></div>
-        <div className="absolute top-40 right-20 w-96 h-96 bg-blue-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse delay-1000"></div>
+        <div className="absolute top-40 right-20 w-96 h-96 bg-accent-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse delay-1000"></div>
         <div className="absolute bottom-20 left-1/2 w-96 h-96 bg-indigo-500 rounded-full mix-blend-multiply filter blur-3xl opacity-10 animate-pulse delay-2000"></div>
       </div>
       
@@ -115,7 +115,7 @@ export default function EventsHeader({
       <div className="relative z-10 max-w-[1600px] mx-auto px-6 pt-16 pb-12">
         <div className="flex justify-between items-center">
           <div>
-            <h1 className="text-5xl font-bold text-white mb-4 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
+            <h1 className="text-5xl font-bold text-text-white mb-4 bg-gradient-to-r from-white to-purple-200 bg-clip-text text-transparent">
               Events Dashboard
             </h1>
             <p className="text-xl text-gray-300 mb-8 max-w-2xl">
@@ -125,15 +125,15 @@ export default function EventsHeader({
             {/* Stats */}
             <div className="flex space-x-6 text-sm flex-wrap">
               <div className="backdrop-blur-sm bg-white/10 rounded-xl px-6 py-4 border border-white/20">
-                <div className="text-2xl font-bold text-white">{events.length}</div>
+                <div className="text-2xl font-bold text-text-white">{events.length}</div>
                 <div className="text-gray-300">Total Events</div>
               </div>
               <div className="backdrop-blur-sm bg-white/10 rounded-xl px-6 py-4 border border-white/20">
-                <div className="text-2xl font-bold text-white">{events.filter(e => e.type === 'benefic').length}</div>
+                <div className="text-2xl font-bold text-text-white">{events.filter(e => e.type === 'benefic').length}</div>
                 <div className="text-gray-300">Favorable</div>
               </div>
               <div className="backdrop-blur-sm bg-white/10 rounded-xl px-6 py-4 border border-white/20">
-                <div className="text-2xl font-bold text-white">{events.filter(e => e.isGenerated).length}</div>
+                <div className="text-2xl font-bold text-text-white">{events.filter(e => e.isGenerated).length}</div>
                 <div className="text-gray-300">AI Generated</div>
               </div>
               {challengingEventsCount > 0 && (
@@ -151,8 +151,8 @@ export default function EventsHeader({
               onClick={() => setShowCalendar(!showCalendar)}
               className={`group relative overflow-hidden px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 min-w-[220px] ${
                 showCalendar
-                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-white shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 hover:from-emerald-400 hover:to-teal-400'
-                  : 'bg-white/15 backdrop-blur-md text-white border-2 border-white/30 shadow-xl hover:bg-white/25 hover:border-white/50 hover:shadow-2xl'
+                  ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-text-white shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 hover:from-emerald-400 hover:to-teal-400'
+                  : 'bg-white/15 backdrop-blur-md text-text-white border-2 border-white/30 shadow-xl hover:bg-white/25 hover:border-white/50 hover:shadow-2xl'
               }`}
             >
               <div className="relative z-10 flex items-center justify-between w-full">
@@ -189,8 +189,8 @@ export default function EventsHeader({
                 isTimingGenerating 
                   ? 'bg-purple-300/50 text-white/60 cursor-not-allowed shadow-lg'
                   : showTimingOptions && selectedPriorities.length > 0
-                  ? 'bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-white shadow-xl shadow-purple-500/30 hover:shadow-2xl hover:shadow-purple-500/50 hover:from-purple-500 hover:via-violet-500 hover:to-indigo-500'
-                  : 'bg-gradient-to-r from-purple-500 to-violet-500 text-white shadow-xl shadow-purple-500/25 hover:shadow-2xl hover:shadow-purple-500/40 hover:from-purple-400 hover:to-violet-400'
+                  ? 'bg-gradient-to-r from-purple-600 via-violet-600 to-indigo-600 text-text-white shadow-xl shadow-purple-500/30 hover:shadow-2xl hover:shadow-purple-500/50 hover:from-purple-500 hover:via-violet-500 hover:to-indigo-500'
+                  : 'bg-gradient-to-r from-purple-500 to-violet-500 text-text-white shadow-xl shadow-purple-500/25 hover:shadow-2xl hover:shadow-purple-500/40 hover:from-purple-400 hover:to-violet-400'
               }`}
             >
               <div className="relative z-10 flex items-center justify-between w-full">
@@ -239,8 +239,8 @@ export default function EventsHeader({
               }}
               className={`group relative overflow-hidden px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 min-w-[220px] ${
                 showAddForm
-                  ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white shadow-xl shadow-red-500/25 hover:shadow-2xl hover:shadow-red-500/40 hover:from-red-400 hover:to-pink-400'
-                  : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/40 hover:from-blue-400 hover:to-cyan-400'
+                  ? 'bg-gradient-to-r from-red-500 to-pink-500 text-text-white shadow-xl shadow-red-500/25 hover:shadow-2xl hover:shadow-red-500/40 hover:from-red-400 hover:to-pink-400'
+                  : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-text-white shadow-xl shadow-blue-500/25 hover:shadow-2xl hover:shadow-blue-500/40 hover:from-blue-400 hover:to-cyan-400'
               }`}
             >
               <div className="relative z-10 flex items-center justify-between w-full">
@@ -278,7 +278,7 @@ export default function EventsHeader({
                 value={newEvent.title}
                 onChange={(e) => setNewEvent({...newEvent, title: e.target.value})}
                 onFocus={handleInputFocus}
-                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-text-white placeholder-white/50 focus:ring-2 focus:ring-border-focus-ring focus:border-transparent"
                 placeholder="Enter event name"
                 required
               />
@@ -291,7 +291,7 @@ export default function EventsHeader({
                 value={newEvent.date}
                 onChange={(e) => setNewEvent({...newEvent, date: e.target.value})}
                 onFocus={handleInputFocus}
-                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent [color-scheme:dark]"
+                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-text-white focus:ring-2 focus:ring-border-focus-ring focus:border-transparent [color-scheme:dark]"
                 required
               />
             </div>
@@ -303,7 +303,7 @@ export default function EventsHeader({
                 value={newEvent.time}
                 onChange={(e) => setNewEvent({...newEvent, time: e.target.value})}
                 onFocus={handleInputFocus}
-                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white focus:ring-2 focus:ring-blue-500 focus:border-transparent [color-scheme:dark]"
+                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-text-white focus:ring-2 focus:ring-border-focus-ring focus:border-transparent [color-scheme:dark]"
               />
             </div>
             
@@ -314,7 +314,7 @@ export default function EventsHeader({
                 onChange={(e) => setNewEvent({...newEvent, description: e.target.value})}
                 onFocus={handleInputFocus}
                 rows={3}
-                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-white placeholder-white/50 focus:ring-2 focus:ring-blue-500 focus:border-transparent resize-none"
+                className="w-full px-4 py-2 bg-white/10 backdrop-blur-sm border border-white/20 rounded-lg text-text-white placeholder-white/50 focus:ring-2 focus:ring-border-focus-ring focus:border-transparent resize-none"
                 placeholder="Describe the astrological significance..."
               />
             </div>
@@ -326,8 +326,8 @@ export default function EventsHeader({
                 disabled={isAnalyzingEvent}
                 className={`w-full px-4 py-2 rounded-lg font-medium transition-all duration-200 shadow-lg ${
                   isAnalyzingEvent 
-                    ? 'bg-gray-400 text-white cursor-not-allowed'
-                    : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-white hover:from-blue-600 hover:to-cyan-600'
+                    ? 'bg-gray-400 text-text-white cursor-not-allowed'
+                    : 'bg-gradient-to-r from-blue-500 to-cyan-500 text-text-white hover:from-blue-600 hover:to-cyan-600'
                 }`}
                 style={{ height: 'calc(3rem * 1.5 + 1rem)' }}
               >
@@ -351,7 +351,7 @@ export default function EventsHeader({
       }`}>
         <div className="relative z-10 max-w-[1600px] mx-auto px-6">
           <div className="mt-4">
-            <h3 className="text-lg font-semibold text-white mb-4">What would you like to prioritize?</h3>
+            <h3 className="text-lg font-semibold text-text-white mb-4">What would you like to prioritize?</h3>
             <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3">
               {timingPriorities.map((priority) => (
                 <button
@@ -366,14 +366,14 @@ export default function EventsHeader({
                   {selectedPriorities.includes(priority.id) && (
                     <div className="absolute top-2 right-2">
                       <div className="w-6 h-6 bg-purple-500 rounded-full flex items-center justify-center">
-                        <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={3} d="M5 13l4 4L19 7" />
                         </svg>
                       </div>
                     </div>
                   )}
                   <div className="text-3xl mb-2">{priority.icon}</div>
-                  <div className="text-sm font-medium text-white">{priority.label}</div>
+                  <div className="text-sm font-medium text-text-white">{priority.label}</div>
                   <div className="text-xs text-white/60 mt-1">{priority.description}</div>
                 </button>
               ))}

@@ -23,7 +23,7 @@ interface SystemHealthChartProps {
 export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHealthChartProps) {
   if (isLoading) {
     return (
-      <div className="h-48 flex items-center justify-center bg-white border border-black">
+      <div className="h-48 flex items-center justify-center bg-background-primary-default border border-separator-border">
         <LoadingSpinner
           variant="dots"
           size="sm"
@@ -73,8 +73,8 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
   };
 
   return (
-    <div className="bg-white border border-black p-6">
-      <h3 className="font-space-grotesk text-lg font-bold text-black mb-4">System Health</h3>
+    <div className="bg-background-primary-default border border-separator-border p-6">
+      <h3 className=" text-lg font-bold text-text-primary mb-4">System Health</h3>
       
       <div className="grid grid-cols-2 gap-6">
         {/* Memory Usage Donut Chart */}
@@ -106,10 +106,10 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
             {/* Center text */}
             <div className="absolute inset-0 flex items-center justify-center">
               <div className="text-center">
-                <div className="font-space-grotesk text-lg font-bold text-black">
+                <div className=" text-lg font-bold text-text-primary">
                   {memoryUsage.toFixed(1)}%
                 </div>
-                <div className="font-open-sans text-xs text-black/60">Memory</div>
+                <div className=" text-xs text-text-tertiary">Memory</div>
               </div>
             </div>
           </div>
@@ -118,42 +118,42 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
         {/* Status Indicators */}
         <div className="space-y-3">
           {/* Overall System Status */}
-          <div className="flex items-center justify-between p-3 border border-black">
-            <span className="font-open-sans text-sm text-black">System</span>
+          <div className="flex items-center justify-between p-3 border border-separator-border">
+            <span className=" text-sm text-text-primary">System</span>
             <div className="flex items-center space-x-2">
               <div 
                 className="w-3 h-3"
                 style={{ backgroundColor: getStatusColor(overallStatus) }}
               ></div>
-              <span className="font-open-sans text-xs text-black/60 capitalize">
+              <span className=" text-xs text-text-tertiary capitalize">
                 {overallStatus}
               </span>
             </div>
           </div>
 
           {/* Database Status */}
-          <div className="flex items-center justify-between p-3 border border-black">
-            <span className="font-open-sans text-sm text-black">Database</span>
+          <div className="flex items-center justify-between p-3 border border-separator-border">
+            <span className=" text-sm text-text-primary">Database</span>
             <div className="flex items-center space-x-2">
               <div 
                 className="w-3 h-3"
                 style={{ backgroundColor: getStatusColor(dbStatus) }}
               ></div>
-              <span className="font-open-sans text-xs text-black/60 capitalize">
+              <span className=" text-xs text-text-tertiary capitalize">
                 {dbStatus}
               </span>
             </div>
           </div>
 
           {/* API Status */}
-          <div className="flex items-center justify-between p-3 border border-black">
-            <span className="font-open-sans text-sm text-black">API</span>
+          <div className="flex items-center justify-between p-3 border border-separator-border">
+            <span className=" text-sm text-text-primary">API</span>
             <div className="flex items-center space-x-2">
               <div 
                 className="w-3 h-3"
                 style={{ backgroundColor: getStatusColor(apiStatus) }}
               ></div>
-              <span className="font-open-sans text-xs text-black/60 capitalize">
+              <span className=" text-xs text-text-tertiary capitalize">
                 {apiStatus}
               </span>
             </div>
@@ -167,18 +167,18 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
           <div className="grid grid-cols-2 gap-4 text-center">
             {healthMetrics.database.responseTime && (
               <div>
-                <div className="font-space-grotesk text-sm font-bold text-black">
+                <div className=" text-sm font-bold text-text-primary">
                   {healthMetrics.database.responseTime}ms
                 </div>
-                <div className="font-open-sans text-xs text-black/60">DB Response</div>
+                <div className=" text-xs text-text-tertiary">DB Response</div>
               </div>
             )}
             {healthMetrics.api.responseTime && (
               <div>
-                <div className="font-space-grotesk text-sm font-bold text-black">
+                <div className=" text-sm font-bold text-text-primary">
                   {healthMetrics.api.responseTime}ms
                 </div>
-                <div className="font-open-sans text-xs text-black/60">API Response</div>
+                <div className=" text-xs text-text-tertiary">API Response</div>
               </div>
             )}
           </div>

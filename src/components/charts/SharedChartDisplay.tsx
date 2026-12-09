@@ -37,9 +37,9 @@ export default function SharedChartDisplay({
   const chartName = SharedChartService.getChartDisplayName(chart);
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-black bg-white">
+    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-separator-border bg-background-primary-default">
       {/* Main Chart */}
-      <div className="lg:col-span-4 border-black lg:border-r">
+      <div className="lg:col-span-4 border-separator-border lg:border-r">
         <NatalChartDisplay
           svgContent={chart.chartData}
           chartName={chartName}
@@ -52,7 +52,7 @@ export default function SharedChartDisplay({
       </div>
 
       {/* Sidebar with Birth Data */}
-      <div className="lg:col-span-2 bg-white">
+      <div className="lg:col-span-2 bg-background-primary-default">
         {/* Birth Data Summary */}
         <BirthDataSummary
           birthData={birthData}
@@ -60,17 +60,17 @@ export default function SharedChartDisplay({
         />
 
         {/* Create Your Own Chart CTA */}
-        <div className="p-6 border-t border-black">
+        <div className="p-6 border-t border-separator-border">
           <div className="text-center">
-            <h3 className="font-space-grotesk text-lg font-bold text-black mb-3">
+            <h3 className=" text-lg font-bold text-text-primary mb-3">
               Create Your Own Chart
             </h3>
-            <p className="font-open-sans text-sm text-black/80 mb-6">
+            <p className=" text-sm text-text-secondary mb-6">
               Discover your cosmic blueprint with our free natal chart generator
             </p>
             <button
               onClick={handleCreateChart}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-black text-white font-semibold border-2 border-black transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-black text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25"
             >
               Get Started
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

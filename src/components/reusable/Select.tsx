@@ -52,19 +52,19 @@ export default function Select({
         onClick={() => !disabled && setIsOpen(!isOpen)}
         disabled={disabled}
         className={`
-          w-full px-4 py-3 text-left bg-white border border-gray-300 rounded-lg shadow-sm
-          focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent
+          w-full px-4 py-3 text-left bg-background-primary-default border border-border-button-default rounded-lg shadow-sm
+          focus:outline-none focus:ring-2 focus:ring-border-focus-ring focus:border-transparent
           transition-colors duration-200
           ${disabled ? 'opacity-50 cursor-not-allowed' : 'hover:border-gray-400 cursor-pointer'}
           ${isOpen ? 'ring-2 ring-blue-500 border-transparent' : ''}
         `}
       >
         <div className="flex items-center justify-between">
-          <span className={`block truncate ${selectedOption ? 'text-gray-900' : 'text-gray-500'}`}>
+          <span className={`block truncate ${selectedOption ? 'text-text-primary' : 'text-text-tertiary'}`}>
             {selectedOption ? selectedOption.label : placeholder}
           </span>
           <svg
-            className={`w-5 h-5 text-gray-400 transition-transform duration-200 ${
+            className={`w-5 h-5 text-text-tertiary transition-transform duration-200 ${
               isOpen ? 'rotate-180' : 'rotate-0'
             }`}
             fill="none"
@@ -77,7 +77,7 @@ export default function Select({
       </button>
 
       {isOpen && (
-        <div className="absolute z-10 w-full mt-1 bg-white border border-gray-300 rounded-lg shadow-lg">
+        <div className="absolute z-10 w-full mt-1 bg-background-primary-default border border-border-button-default rounded-lg shadow-lg">
           <div className="py-1 max-h-60 overflow-auto">
             {options.map((option) => (
               <button
@@ -85,15 +85,15 @@ export default function Select({
                 type="button"
                 onClick={() => handleSelect(option.value)}
                 className={`
-                  w-full px-4 py-3 text-left hover:bg-gray-50 focus:bg-gray-50 focus:outline-none
+                  w-full px-4 py-3 text-left hover:bg-background-secondary-hover focus:bg-background-secondary-default focus:outline-none
                   transition-colors duration-150
-                  ${option.value === value ? 'bg-blue-50 text-blue-700' : 'text-gray-900'}
+                  ${option.value === value ? 'bg-accent-50 text-accent-700' : 'text-text-primary'}
                 `}
               >
                 <div className="flex items-center justify-between">
                   <span className="block truncate">{option.label}</span>
                   {option.value === value && (
-                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                    <svg className="w-5 h-5 text-accent-600" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   )}

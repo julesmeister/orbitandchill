@@ -58,9 +58,9 @@ export default function ChartDisplayContainer({
   onShare
 }: ChartDisplayContainerProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-black bg-white">
+    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-separator-border bg-background-primary-default">
       {/* Main Chart */}
-      <div className="lg:col-span-4 border-black lg:border-r">
+      <div className="lg:col-span-4 border-separator-border lg:border-r">
         <NatalChartDisplay
           svgContent={cachedChart.svg}
           chartName={
@@ -85,7 +85,7 @@ export default function ChartDisplayContainer({
       </div>
 
       {/* Sidebar with Actions */}
-      <div className="lg:col-span-2 bg-white">
+      <div className="lg:col-span-2 bg-background-primary-default">
         {/* Quick Actions */}
         <ChartQuickActions
           onRegenerateChart={onRegenerateChart}
@@ -107,7 +107,7 @@ export default function ChartDisplayContainer({
 
         {/* Interpretation Sidebar with Draggable Sections - Show when interpretation tab is active */}
         {activeTab === 'interpretation' && cachedChart?.metadata?.chartData && (
-          <div className="border-t border-black">
+          <div className="border-t border-separator-border">
             <InterpretationSidebar 
               className="border-0"
               onSectionClick={(sectionId) => {
