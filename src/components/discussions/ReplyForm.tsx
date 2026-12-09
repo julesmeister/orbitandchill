@@ -1,3 +1,4 @@
+import { Button } from "@/components/base/buttons/button";
 import { Textarea } from "@/components/base/textarea/textarea";
 import { ReplyFormState } from '../../types/threads';
 import { useUserStore } from '../../store/userStore';
@@ -107,13 +108,13 @@ export default function ReplyForm({
               </span>
               <div className="flex gap-2">
                 {replyingTo && (
-                  <button
+                  <Button
+                    variant="secondary"
                     type="button"
                     onClick={onCancel}
-                    className="rounded-xl border border-border-button-default bg-background-primary-default px-5 py-2.5 text-body-medium text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover"
                   >
                     Cancel
-                  </button>
+                  </Button>
                 )}
                 <button
                   type="submit"

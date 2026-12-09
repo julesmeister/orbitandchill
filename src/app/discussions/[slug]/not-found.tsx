@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Skeleton } from "@/components/base/skeleton/skeleton";
 import Link from 'next/link';
 
 export default function NotFound() {
@@ -9,9 +10,9 @@ export default function NotFound() {
         <div className="max-w-4xl mx-auto text-center">
           {/* Three-dot loading animation pattern (adapted for error state) */}
           <div className="flex items-center justify-center space-x-2 mb-8">
-            <div className="w-3 h-3 bg-text-primary [animation-delay:-0.3s] animate-pulse"></div>
-            <div className="w-3 h-3 bg-text-primary [animation-delay:-0.15s] animate-pulse"></div>
-            <div className="w-3 h-3 bg-text-primary animate-pulse"></div>
+            <Skeleton className="w-3 h-3 [animation-delay:-0.3s]" />
+            <Skeleton className="w-3 h-3 [animation-delay:-0.15s]" />
+            <Skeleton className="w-3 h-3" />
           </div>
 
           {/* Large 404 Display */}

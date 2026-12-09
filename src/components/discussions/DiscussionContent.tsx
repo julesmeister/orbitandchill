@@ -1,3 +1,4 @@
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { DiscussionTemp } from '../../types/threads';
 import EmbeddedChartDisplay from '../charts/EmbeddedChartDisplay';
@@ -242,24 +243,26 @@ export default function DiscussionContent({
             <div className="text-xs text-text-tertiary mt-2 flex justify-between items-center">
               <span>Ctrl+Enter to save, Esc to cancel, or click outside to auto-save</span>
               <div className="flex gap-2">
-                <button
+                <Button
+                  variant="ghost"
+                  size="small"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (onSaveEdit) onSaveEdit();
                   }}
-                  className="px-2 py-1 bg-green-600 text-text-white text-xs rounded hover:bg-green-700 transition-colors"
                 >
                   Save
-                </button>
-                <button
+                </Button>
+                <Button
+                  variant="ghost"
+                  size="small"
                   onClick={(e) => {
                     e.stopPropagation();
                     if (onCancelEdit) onCancelEdit();
                   }}
-                  className="px-2 py-1 bg-gray-400 text-text-white text-xs rounded hover:bg-gray-500 transition-colors"
                 >
                   Cancel
-                </button>
+                </Button>
               </div>
             </div>
           </div>

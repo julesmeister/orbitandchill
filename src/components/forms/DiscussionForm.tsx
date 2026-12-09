@@ -307,13 +307,15 @@ export default function DiscussionForm({
                   />
                 ) : (
                   <>
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="small"
+                      className="flex-1"
                       type="button"
                       onClick={handleSlugEdit}
-                      className="flex-1 text-left text-xs font-mono text-text-primary hover:bg-background-secondary-hover px-2 py-1 rounded transition-colors"
                     >
                       {formData.slug || 'url-will-appear-here'}
-                    </button>
+                    </Button>
                     
                     {/* Author Field (shown when not editing slug) */}
                     {showAuthorField && (
@@ -337,13 +339,14 @@ export default function DiscussionForm({
                         ) : (
                           <>
                             <span className="text-xs text-text-tertiary ml-4">Author:</span>
-                            <button
+                            <Button
+                              variant="secondary"
+                              size="small"
                               type="button"
                               onClick={handleAuthorEdit}
-                              className="text-left text-xs text-text-primary hover:bg-background-secondary-hover px-2 py-1 rounded transition-colors border border-transparent"
                             >
                               {formData.authorName || 'click-to-set-author'}
-                            </button>
+                            </Button>
                           </>
                         )}
                       </>
@@ -351,14 +354,15 @@ export default function DiscussionForm({
                   </>
                 )}
                 {hasManuallyEditedSlug && (
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="small"
                     type="button"
                     onClick={resetSlugFromTitle}
-                    className="text-xs text-text-tertiary hover:text-text-primary underline ml-2"
                     title="Reset URL from title"
                   >
                     Reset
-                  </button>
+                  </Button>
                 )}
               </div>
             </div>
@@ -594,13 +598,15 @@ export default function DiscussionForm({
                             : "Video attached"
                         }
                       </span>
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="small"
+                        className="ms-auto"
                         type="button"
                         onClick={() => setIsPreviewMode(true)}
-                        className="ms-auto rounded-md px-2 py-1 text-caption-1-medium text-accent-600 transition-colors hover:bg-background-secondary-hover"
                       >
                         View in Preview
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 )}

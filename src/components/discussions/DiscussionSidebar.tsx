@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import Link from 'next/link';
 import Image from 'next/image';
 import { useState } from 'react';
@@ -65,15 +66,16 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             alt={firstImage.alt || "Discussion featured image"} 
             className="w-full h-auto object-cover"
           />
-          <button
+          <Button
+            variant="primary"
+            size="small"
             onClick={(e) => {
               e.stopPropagation();
               setShowImageModal(true);
             }}
-            className="absolute bottom-2 right-2 rounded-lg bg-accent-600 px-3 py-1 text-caption-1-medium text-text-white transition-colors hover:bg-accent-700 opacity-0 group-hover:opacity-100"
           >
             View Full
-          </button>
+          </Button>
         </div>
       )}
 

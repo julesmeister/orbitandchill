@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useUserStore } from '@/store/userStore';
@@ -176,12 +177,12 @@ export default function DiscussionsPageClient() {
                     </svg>
                     <span>Showing cached discussions ({cacheAge})</span>
                   </div>
-                  <button
+                  <Button
+                    variant="ghost"
                     onClick={forceRefresh}
-                    className="text-accent-600 hover:text-accent-800 font-medium transition-colors"
                   >
                     Refresh now
-                  </button>
+                  </Button>
                 </div>
               )}
               {currentDiscussions.length === 0 ? (

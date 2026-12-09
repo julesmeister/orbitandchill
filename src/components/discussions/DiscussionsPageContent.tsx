@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { Button } from "@/components/base/buttons/button";
 import Link from 'next/link';
 import DiscussionCardSimple from './DiscussionCardSimple';
 import { Discussion } from '@/types/discussion';
@@ -45,12 +46,12 @@ export default function DiscussionsPageContent({
             </svg>
           </div>
           <p className="text-text-error-primary mb-4">{error}</p>
-          <button 
+          <Button
+            variant="primary"
             onClick={onRetry}
-            className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
           >
             Try Again
-          </button>
+          </Button>
         </div>
       </div>
     );
