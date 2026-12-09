@@ -48,7 +48,7 @@ export default function UserRow({
   const isAnonymous = user.authProvider === 'anonymous';
 
   return (
-    <div key={user.id} className={`px-8 py-4 border-b border-separator-border hover:bg-black/5 transition-colors ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
+    <div key={user.id} className={`px-8 py-4 border-b border-separator-border hover:bg-background-secondary-hover transition-colors ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           {/* Checkbox - Only show for API data */}
@@ -57,12 +57,12 @@ export default function UserRow({
               type="checkbox"
               checked={isSelected}
               onChange={() => onToggleSelection(user.id)}
-              className="w-4 h-4 border border-separator-border rounded focus:ring-2 focus:ring-black"
+              className="size-4 rounded border border-border-button-default accent-accent-600 focus:ring-2 focus:ring-border-focus-ring"
             />
           )}
 
           {/* Avatar */}
-          <div className="w-12 h-12 flex items-center justify-center text-text-white font-medium text-sm bg-text-primary">
+          <div className="flex size-12 items-center justify-center rounded-full bg-text-primary text-body-medium text-text-white">
             {isAnonymous ? (
               <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
                 <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
@@ -75,19 +75,19 @@ export default function UserRow({
           {/* User Info */}
           <div className="flex-1">
             <div className="flex items-center space-x-2">
-              <h4 className=" text-sm font-medium text-text-primary">
+              <h4 className="text-body-medium text-text-primary">
                 {isAnonymous ? 'Anonymous User' : user.username}
               </h4>
               {isAnonymous && (
-                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-text-primary text-text-white border border-separator-border">
+                <span className="inline-flex items-center rounded-full bg-text-primary px-2 py-0.5 text-caption-1-medium text-text-white">
                   Anonymous
                 </span>
               )}
-              <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium text-text-primary border border-separator-border" style={{ backgroundColor: activity.color }}>
+              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-caption-1-medium text-text-primary border border-separator-border" style={{ backgroundColor: activity.color }}>
                 {activity.level}
               </span>
               {user.hasNatalChart && (
-                <span className="inline-flex items-center px-2 py-0.5 text-xs font-medium bg-green-100 text-state-success-text border border-green-300">
+                <span className="inline-flex items-center rounded-full border border-border-button-default bg-background-secondary-default px-2 py-0.5 text-caption-1-medium text-state-success-text">
                   Has Chart
                 </span>
               )}

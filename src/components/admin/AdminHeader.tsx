@@ -85,11 +85,11 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
               </div>
               
               <div className="min-w-0 flex-1">
-                <h1 className=" text-xl md:text-2xl lg:text-3xl xl:text-4xl font-bold text-text-primary tracking-tight">
+                <h1 className=" text-title-1-semibold text-text-primary">
                   <span className="hidden lg:inline">Admin Dashboard</span>
                   <span className="lg:hidden">Admin</span>
                 </h1>
-                <p className=" text-sm md:text-base lg:text-lg text-text-secondary mt-1">
+                <p className=" text-body-regular text-text-secondary mt-1">
                   <span className="hidden lg:inline">Welcome back, </span>
                   <span className="font-semibold text-text-primary">{adminName}</span>
                   <span className="hidden xl:inline mx-3 text-text-tertiary">•</span>
@@ -102,7 +102,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
               {/* Status Card - Responsive text */}
               <div className="flex h-12 items-center space-x-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 shadow-xs lg:px-4">
                 <div className={`w-3 h-3 rounded-full ${getSystemStatus().color}`}></div>
-                <span className=" text-xs md:text-sm font-medium text-text-primary hidden md:inline">{getSystemStatus().label}</span>
+                <span className=" text-caption-1-medium md:text-body-medium text-text-primary hidden md:inline">{getSystemStatus().label}</span>
               </div>
 
               {/* Quick Stats - Google Analytics Link */}

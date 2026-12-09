@@ -1,5 +1,5 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import AdminDropdown from '@/components/reusable/AdminDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { SearchField } from "@/components/base/search-field/search-field";
 
 interface UsersFiltersProps {
   itemsPerPage: number;
@@ -22,37 +22,37 @@ export default function UsersFilters({
   onUserFilterChange,
   onTimeFilterChange,
   onSearchChange,
-  onPageReset
+  onPageReset,
 }: UsersFiltersProps) {
   return (
-    <div className="px-8 py-4 border-b border-separator-border" style={{ backgroundColor: '#f2e356' }}>
-      <div className="flex items-center space-x-4">
+    <div className="border-b border-separator-border bg-background-secondary-default px-4 py-3 md:px-8 md:py-4">
+      <div className="flex flex-wrap items-center gap-3">
         <AdminDropdown
-          options={['5', '10', '15', '25', '50']}
+          options={["5", "10", "15", "25", "50"]}
           value={itemsPerPage.toString()}
           onChange={(value) => {
-            onItemsPerPageChange(parseInt(value));
+            onItemsPerPageChange(parseInt(value, 10));
             onPageReset();
           }}
           label="Show"
         />
         <AdminDropdown
-          options={['Named Users', 'All Users', 'Anonymous Users', 'Active Users']}
+          options={["Named Users", "All Users", "Anonymous Users", "Active Users"]}
           value={userFilter}
           onChange={onUserFilterChange}
         />
         <AdminDropdown
-          options={['Last 30 days', 'Last 7 days', 'Last 24 hours']}
+          options={["Last 30 days", "Last 7 days", "Last 24 hours"]}
           value={timeFilter}
           onChange={onTimeFilterChange}
         />
-        <div className="flex-1">
-          <input
-            type="text"
+        <div className="min-w-48 flex-1">
+          <SearchField
+            aria-label="Search users"
             placeholder="Search users..."
+            shape="rounded"
             value={searchQuery}
-            onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-border-focus-ring"
+            onChange={onSearchChange}
           />
         </div>
       </div>
