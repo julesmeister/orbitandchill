@@ -27,7 +27,7 @@ export default function HoraryLimitBanner() {
     <div className="mb-6">
       {/* Limit Reached Banner */}
       {!limits.canAskQuestion && (
-        <div className="bg-yellow-50 border-2 border-yellow-300 p-4 mb-4">
+        <div className="bg-yellow-50 border border-yellow-300 p-4 mb-4">
           <div className="flex items-start gap-3">
             <FontAwesomeIcon icon={faLock} className="text-yellow-600 mt-1" />
             <div className="flex-1">

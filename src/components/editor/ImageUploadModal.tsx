@@ -72,7 +72,7 @@ export default function ImageUploadModal({
       />
       
       {/* Modal */}
-      <div className="fixed bottom-4 right-4 z-[100] w-[480px] max-w-[calc(100vw-2rem)] bg-background-primary-default border-2 border-separator-border shadow-2xl">
+      <div className="fixed bottom-4 right-4 z-[100] w-[480px] max-w-[calc(100vw-2rem)] bg-background-primary-default border border-separator-border shadow-2xl">
         {/* Header */}
         <div className="flex items-center justify-between p-4 border-b border-separator-border">
           <h3 className=" text-lg font-bold text-text-primary">
@@ -91,7 +91,7 @@ export default function ImageUploadModal({
         {/* Content */}
         <div className="p-6">
           {/* ImgBB Recommendation - Synapsas Style */}
-          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300">
+          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:shadow-lg transition-all duration-300">
             <div className="flex items-start space-x-4">
               <div className="flex-shrink-0 w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
                 <FontAwesomeIcon icon={faExternalLinkAlt} className="w-5 h-5 text-accent-600" />
@@ -107,7 +107,7 @@ export default function ImageUploadModal({
                   href="https://imgbb.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 hover:-translate-y-0.5 hover:shadow-md transition-all duration-300"
+                  className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 hover:shadow-md transition-all duration-300"
                 >
                   Go to ImgBB.com
                   <FontAwesomeIcon icon={faExternalLinkAlt} className="w-4 h-4 ml-2" />

@@ -12,7 +12,7 @@ export default function HoraryReferenceCards() {
           {/* Chart Validity */}
           <div className="border-r border border-separator-border p-6" style={{ backgroundColor: '#4ade80' }}>
             <div className="text-center mb-4">
-              <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">✓</span>
               </div>
               <h4 className=" font-bold text-text-primary">Radical Chart</h4>
@@ -40,7 +40,7 @@ export default function HoraryReferenceCards() {
           {/* Moon Conditions */}
           <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="text-center mb-4">
-              <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">☽</span>
               </div>
               <h4 className=" font-bold text-text-primary">Moon States</h4>
@@ -68,7 +68,7 @@ export default function HoraryReferenceCards() {
           {/* Aspects */}
           <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="text-center mb-4">
-              <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">⚹</span>
               </div>
               <h4 className=" font-bold text-text-primary">Aspects</h4>
@@ -96,7 +96,7 @@ export default function HoraryReferenceCards() {
           {/* Timing */}
           <div className="border-b border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className="text-center mb-4">
-              <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">⏰</span>
               </div>
               <h4 className=" font-bold text-text-primary">Timing</h4>
@@ -127,7 +127,7 @@ export default function HoraryReferenceCards() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-0 border-x border-t border-separator-border">
         {/* Traditional Method Card */}
         <div className="border-r border-separator-border bg-background-primary-default p-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mb-4">
             <span className="text-text-white text-xl">📚</span>
           </div>
           <h3 className=" text-lg font-bold text-text-primary mb-3">Traditional Method</h3>
@@ -138,7 +138,7 @@ export default function HoraryReferenceCards() {
 
         {/* Precise Timing Card */}
         <div className="border-r border-separator-border bg-background-primary-default p-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mb-4">
             <span className="text-text-white text-xl">⏰</span>
           </div>
           <h3 className=" text-lg font-bold text-text-primary mb-3">Precise Timing</h3>
@@ -149,7 +149,7 @@ export default function HoraryReferenceCards() {
 
         {/* Seven Planets Card */}
         <div className="border-r border-separator-border bg-background-primary-default p-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mb-4">
             <span className="text-text-white text-xl">⭐</span>
           </div>
           <h3 className=" text-lg font-bold text-text-primary mb-3">Seven Planets</h3>
@@ -160,7 +160,7 @@ export default function HoraryReferenceCards() {
 
         {/* Clear Answers Card */}
         <div className="border-separator-border bg-background-primary-default p-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mb-4">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mb-4">
             <span className="text-text-white text-xl">🧭</span>
           </div>
           <h3 className=" text-lg font-bold text-text-primary mb-3">Clear Answers</h3>
@@ -174,7 +174,7 @@ export default function HoraryReferenceCards() {
       <div className="text-center">
         <div className="border border-separator-border bg-background-primary-default p-6">
           <div className="flex items-center justify-center">
-            <div className="w-3 h-3 bg-black rounded-full mr-3"></div>
+            <div className="w-3 h-3 bg-text-primary rounded-full mr-3"></div>
             <span className=" font-bold text-text-primary">
               Powered by traditional horary astrology methods following William Lilly's principles
             </span>

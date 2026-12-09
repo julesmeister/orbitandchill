@@ -19,7 +19,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
   });
 
   return (
-    <article className="bg-background-primary-default border-2 border-separator-border rounded-none overflow-hidden hover:shadow-xl transition-shadow duration-300 relative">
+    <article className="bg-background-primary-default border border-separator-border rounded-none overflow-hidden transition-shadow duration-300 relative">
       {/* Featured Badge */}
       <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-separator-border px-3 py-1 flex items-center">
         <Star className="w-4 h-4 mr-1 fill-black" />

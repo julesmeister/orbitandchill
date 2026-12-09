@@ -12,10 +12,10 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
   if (!showPremiumModal) return null;
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-background-primary-default p-8 max-w-md w-full border-2 border-separator-border">
+    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-background-primary-default p-8 max-w-md w-full border border-separator-border">
         <div className="text-center">
-          <div className="w-16 h-16 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-4">
             ⭐
           </div>
           <h3 className="text-2xl font-bold mb-4 text-text-primary">Premium Feature</h3>
@@ -24,26 +24,26 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
           </p>
           <div className="space-y-3 mb-6">
             <div className="flex items-center gap-2 text-sm">
-              <div className="w-2 h-2 bg-black"></div>
+              <div className="w-2 h-2 bg-text-primary"></div>
               <span className="font-inter text-text-secondary">Learn all 78 tarot card meanings</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
-              <div className="w-2 h-2 bg-black"></div>
+              <div className="w-2 h-2 bg-text-primary"></div>
               <span className="font-inter text-text-secondary">Get personalized AI feedback on interpretations</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
-              <div className="w-2 h-2 bg-black"></div>
+              <div className="w-2 h-2 bg-text-primary"></div>
               <span className="font-inter text-text-secondary">Track your progress and accuracy</span>
             </div>
             <div className="flex items-center gap-2 text-sm">
-              <div className="w-2 h-2 bg-black"></div>
+              <div className="w-2 h-2 bg-text-primary"></div>
               <span className="font-inter text-text-secondary">Compete on global leaderboard</span>
             </div>
           </div>
           <div className="flex gap-3">
             <button
               onClick={() => setShowPremiumModal(false)}
-              className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
+              className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
             >
               Maybe Later
             </button>
@@ -52,7 +52,7 @@ export default function TarotPremiumModal({ showPremiumModal, setShowPremiumModa
                 setShowPremiumModal(false);
                 // TODO: Navigate to premium upgrade page
               }}
-              className="flex-1 px-4 py-3 bg-accent-600 text-text-white border-2 border-separator-border font-semibold hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 font-inter"
+              className="flex-1 px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-semibold transition-all duration-300 font-inter"
             >
               Upgrade Now
             </button>

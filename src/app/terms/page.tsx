@@ -48,7 +48,7 @@ export default function TermsPage() {
               </p>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-separator-border">
                 <div className="flex items-start space-x-3 p-6 border-r border-b border-separator-border bg-background-primary-default">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                     <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
                     </svg>
@@ -59,7 +59,7 @@ export default function TermsPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-3 p-6 border-b border-separator-border bg-background-primary-default">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                     <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
                     </svg>
@@ -70,7 +70,7 @@ export default function TermsPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-3 p-6 border-r border-separator-border bg-background-primary-default">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                     <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                     </svg>
@@ -81,7 +81,7 @@ export default function TermsPage() {
                   </div>
                 </div>
                 <div className="flex items-start space-x-3 p-6 bg-background-primary-default">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                     <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
                     </svg>
@@ -322,7 +322,7 @@ export default function TermsPage() {
               <div className="flex flex-col sm:flex-row gap-4">
                 <Link 
                   href="/contact" 
-                  className="inline-flex items-center space-x-2 bg-accent-600 text-text-white px-8 py-4 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                  className="inline-flex items-center space-x-2 bg-accent-600 text-text-white px-8 py-4 border border-separator-border font-semibold transition-all duration-300"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -331,7 +331,7 @@ export default function TermsPage() {
                 </Link>
                 <a 
                   href={`mailto:${BRAND.email}`} 
-                  className="inline-flex items-center space-x-2 bg-transparent text-text-primary px-8 py-4 border-2 border-separator-border font-semibold transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+                  className="inline-flex items-center space-x-2 bg-transparent text-text-primary px-8 py-4 border border-separator-border font-semibold transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 12a4 4 0 10-8 0 4 4 0 008 0zm0 0v1.5a2.5 2.5 0 005 0V12a9 9 0 10-9 9m4.5-1.206a8.959 8.959 0 01-4.5 1.207" />

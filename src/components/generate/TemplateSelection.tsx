@@ -23,7 +23,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
           <div 
             className={`p-8 cursor-pointer transition-all duration-300 border-r border-separator-border md:border-r lg:border-r ${
               selectedTemplate === 'destiny-matrix' 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
             }`}
             onClick={() => onTemplateChange('destiny-matrix')}
@@ -32,7 +32,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
             }}
           >
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 border-2 border-current rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 border border-current rounded-full flex items-center justify-center">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11.049 2.927c.3-.921 1.603-.921 1.902 0l1.519 4.674a1 1 0 00.95.69h4.915c.969 0 1.371 1.24.588 1.81l-3.976 2.888a1 1 0 00-.363 1.118l1.518 4.674c.3.922-.755 1.688-1.538 1.118l-3.976-2.888a1 1 0 00-1.176 0l-3.976 2.888c-.783.57-1.838-.197-1.538-1.118l1.518-4.674a1 1 0 00-.363-1.118l-3.976-2.888c-.784-.57-.38-1.81.588-1.81h4.914a1 1 0 00.951-.69l1.519-4.674z" />
                 </svg>
@@ -46,7 +46,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
           <div 
             className={`p-8 cursor-pointer transition-all duration-300 border-r border-separator-border md:border-r-0 lg:border-r ${
               selectedTemplate === 'natal-chart' 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
             }`}
             onClick={() => onTemplateChange('natal-chart')}
@@ -55,7 +55,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
             }}
           >
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 border-2 border-current rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 border border-current rounded-full flex items-center justify-center">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
                 </svg>
@@ -69,7 +69,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
           <div 
             className={`p-8 cursor-pointer transition-all duration-300 ${
               selectedTemplate === 'custom' 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
             }`}
             onClick={() => onTemplateChange('custom')}
@@ -78,7 +78,7 @@ export default function TemplateSelection({ selectedTemplate, onTemplateChange }
             }}
           >
             <div className="text-center">
-              <div className="w-16 h-16 mx-auto mb-4 border-2 border-current rounded-full flex items-center justify-center">
+              <div className="w-16 h-16 mx-auto mb-4 border border-current rounded-full flex items-center justify-center">
                 <svg className="w-8 h-8" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100 4m0-4v2m0-6V4" />
                 </svg>

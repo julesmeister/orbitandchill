@@ -54,7 +54,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
   return (
     <div className="bg-background-primary-default sm:border sm:border-separator-border">
       <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-separator-border">
-        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
+        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
           <span className="text-text-white text-sm sm:text-lg">✨</span>
         </div>
         <div className="flex-1 min-w-0">

@@ -55,7 +55,7 @@ export default function BirthDataSummary({ birthData, personName, timeZone, utcO
     <div className="bg-background-primary-default">
       <div className="p-6 border-b border-separator-border">
         <div className="flex items-center">
-          <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+          <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
             <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
             </svg>

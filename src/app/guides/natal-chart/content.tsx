@@ -154,7 +154,7 @@ export const renderNatalChartContent = (currentSection: number) => {
           >
             <div className="grid md:grid-cols-3 gap-0 border border-separator-border mb-6">
               <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
-                <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-4">
                   <span className="text-text-white text-2xl">🚪</span>
                 </div>
                 <div className=" font-bold text-text-primary mb-2">Rising Sign</div>
@@ -162,7 +162,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 <div className="text-text-primary text-xs leading-relaxed">What people see first when they meet you.</div>
               </div>
               <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-                <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-4">
                   <span className="text-text-white text-2xl">🏠</span>
                 </div>
                 <div className=" font-bold text-text-primary mb-2">Sun Sign</div>
@@ -170,7 +170,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 <div className="text-text-primary text-xs leading-relaxed">Where you spend your conscious energy.</div>
               </div>
               <div className="p-6 text-center" style={{ backgroundColor: '#4ade80' }}>
-                <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
+                <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-4">
                   <span className="text-text-white text-2xl">🛏️</span>
                 </div>
                 <div className=" font-bold text-text-primary mb-2">Moon Sign</div>
@@ -215,7 +215,7 @@ export const renderNatalChartContent = (currentSection: number) => {
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
             <div className="p-6 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4 flex items-center">
-                <span className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                <span className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">🧭</span>
                 </span>
                 The Four Angles

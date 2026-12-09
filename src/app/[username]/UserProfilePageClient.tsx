@@ -412,7 +412,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
             <div className="lg:col-span-3 p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center space-x-4 mb-4">
                 <div className="relative">
-                  <div className="w-16 h-16 border-2 border-separator-border bg-background-primary-default p-1">
+                  <div className="w-16 h-16 border border-separator-border bg-background-primary-default p-1">
                     <Image
                       src={getCurrentAvatar()}
                       alt={profileUser.username}
@@ -765,7 +765,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     onClick={() => setActiveActivityTab('forum')}
                     className={`px-6 py-3 font-semibold border-r border-separator-border transition-colors text-sm ${
                       activeActivityTab === 'forum' 
-                        ? 'bg-black text-text-white' 
+                        ? 'bg-text-primary text-text-white' 
                         : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                     }`}
                   >
@@ -775,7 +775,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     onClick={() => setActiveActivityTab('recent')}
                     className={`px-6 py-3 font-semibold transition-colors text-sm ${
                       activeActivityTab === 'recent'
-                        ? 'bg-black text-text-white'
+                        ? 'bg-text-primary text-text-white'
                         : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                     }`}
                   >
@@ -801,8 +801,8 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
       {/* Avatar Selection Modal */}
       {isOwnProfile && showAvatarModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-background-primary-default border-2 border-separator-border max-w-4xl w-full max-h-[80vh] overflow-y-auto">
+        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50 p-4">
+          <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[80vh] overflow-y-auto">
             <div className="p-6 border-b border-separator-border">
               <h3 className=" text-xl font-bold text-text-primary mb-2">Choose Avatar</h3>
               <p className=" text-sm text-text-secondary">Select an avatar for your profile</p>
@@ -813,7 +813,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   <button
                     key={index}
                     onClick={() => handleAvatarSelect(avatarPath)}
-                    className={`w-12 h-12 border-2 bg-background-primary-default p-1 transition-all duration-200 ${
+                    className={`w-12 h-12 border bg-background-primary-default p-1 transition-all duration-200 ${
                       selectedAvatar === avatarPath
                         ? 'border-blue-500 bg-accent-50'
                         : 'border-separator-border hover:border-gray-500'

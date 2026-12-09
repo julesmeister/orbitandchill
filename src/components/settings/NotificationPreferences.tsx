@@ -300,7 +300,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
             className="px-4 py-2 bg-accent-600 text-text-white rounded-md hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed flex items-center space-x-2"
           >
             {isSaving && (
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+              <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
             )}
             <span>{isSaving ? 'Saving...' : 'Save Preferences'}</span>
           </button>

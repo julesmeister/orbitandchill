@@ -53,7 +53,7 @@ export default function DiscussionsPagination({
           className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
             currentPage === 1
               ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
-              : "text-text-primary hover:bg-black hover:text-text-white"
+              : "text-text-primary hover:bg-accent-600 hover:text-text-white"
           }`}
         >
           <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -106,8 +106,8 @@ export default function DiscussionsPagination({
                   onClick={() => onPageChange(pageNumber as number)}
                   className={`w-10 h-10 text-sm font-medium border border-separator-border transition-all duration-300 ${
                     isCurrentPage
-                      ? "bg-black text-text-white"
-                      : "text-text-primary hover:bg-black hover:text-text-white"
+                      ? "bg-text-primary text-text-white"
+                      : "text-text-primary hover:bg-accent-600 hover:text-text-white"
                   }`}
                 >
                   {pageNumber}
@@ -124,7 +124,7 @@ export default function DiscussionsPagination({
           className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
             currentPage === totalPages
               ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
-              : "text-text-primary hover:bg-black hover:text-text-white"
+              : "text-text-primary hover:bg-accent-600 hover:text-text-white"
           }`}
         >
           Next

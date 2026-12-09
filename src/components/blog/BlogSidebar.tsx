@@ -100,7 +100,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
                 onClick={() => handleCategoryClick(category.id, category.name)}
                 className={`w-full text-left px-3 py-2 rounded-none border transition-colors duration-200 ${
                   currentCategoryId === category.id
-                    ? 'bg-black text-text-white border-separator-border'
+                    ? 'bg-text-primary text-text-white border-separator-border'
                     : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
                 }`}
               >
@@ -127,7 +127,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
               onClick={() => handleTagClick(tag)}
               className={`px-3 py-1 text-sm border rounded-sm transition-colors duration-200 ${
                 filters.tags?.includes(tag)
-                  ? 'bg-black text-text-white border-separator-border'
+                  ? 'bg-text-primary text-text-white border-separator-border'
                   : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
               }`}
             >

@@ -116,7 +116,7 @@ export default function HoraryChartDisplay({
           <div className="flex-1">
             {/* Header */}
             <div className="flex items-center gap-4 mb-6">
-              <div className="w-16 h-16 bg-black flex items-center justify-center">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center">
                 <span className="text-text-white text-2xl">🔮</span>
               </div>
               <div>
@@ -178,7 +178,7 @@ export default function HoraryChartDisplay({
         {/* Question Display */}
         <div className="border border-separator-border bg-background-secondary-default p-6 mb-6">
           <div className="flex items-center gap-3 mb-4">
-            <div className="w-8 h-8 bg-black flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-sm font-bold">Q</span>
             </div>
             <h3 className=" font-bold text-text-primary">Your Question</h3>
@@ -208,7 +208,7 @@ export default function HoraryChartDisplay({
                 : 'bg-yellow-50'
             }`}>
               <div className="flex items-center gap-3 mb-4">
-                <div className="w-10 h-10 bg-black flex items-center justify-center">
+                <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                   <span className="text-text-white text-sm font-bold">A</span>
                 </div>
                 <h4 className=" font-bold text-text-primary">Oracle's Answer</h4>
@@ -230,7 +230,7 @@ export default function HoraryChartDisplay({
             {question.timing && (
               <div className="border border-separator-border bg-accent-50 p-6">
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                  <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                     <span className="text-text-white text-sm">⏰</span>
                   </div>
                   <h4 className=" font-bold text-text-primary">Cosmic Timing</h4>

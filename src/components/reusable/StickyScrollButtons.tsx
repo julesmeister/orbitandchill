@@ -55,9 +55,9 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
         onClick={scrollToTop}
         disabled={isAtTop}
         className={`
-          w-12 h-12 border-2 border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
+          w-12 h-12 border border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
           transition-all duration-200 group
-          ${isAtTop ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
+          ${isAtTop ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}
         `}
         title="Scroll to top"
       >
@@ -76,9 +76,9 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
         onClick={scrollToBottom}
         disabled={isAtBottom}
         className={`
-          w-12 h-12 border-2 border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
+          w-12 h-12 border border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
           transition-all duration-200 group
-          ${isAtBottom ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
+          ${isAtBottom ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}
         `}
         title="Scroll to bottom"
       >
@@ -95,7 +95,7 @@ export default function StickyScrollButtons({ className = "" }: StickyScrollButt
       {/* Current Position Indicator */}
       <div className="w-12 h-1 bg-background-primary-default border border-separator-border mt-2">
         <div 
-          className="h-full bg-black transition-all duration-300"
+          className="h-full bg-text-primary transition-all duration-300"
           style={{ 
             width: `${Math.min(100, Math.max(0, (window.pageYOffset / (document.documentElement.scrollHeight - window.innerHeight)) * 100))}%` 
           }}

@@ -55,7 +55,7 @@ const SafeImage: React.FC<SafeImageProps> = ({
       {/* Loading state */}
       {imageLoading && (
         <div className="absolute inset-0 bg-background-secondary-default animate-pulse flex items-center justify-center z-10">
-          <div className="w-8 h-8 border-2 border-border-button-default border-t-gray-600 rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border border-border-button-default border-t-gray-600 rounded-full animate-spin"></div>
         </div>
       )}
       

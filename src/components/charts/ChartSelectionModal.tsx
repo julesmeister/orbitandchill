@@ -96,7 +96,7 @@ export default function ChartSelectionModal({ isOpen, onClose, onChartSelect }: 
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50 p-4">
       <div className="bg-background-primary-default border border-separator-border max-w-2xl w-full max-h-[90vh] overflow-y-auto">
         {/* Header */}
         <div className="p-6 border-b border-separator-border">
@@ -155,7 +155,7 @@ export default function ChartSelectionModal({ isOpen, onClose, onChartSelect }: 
                   disabled={!option.available}
                   className={`p-4 border border-separator-border text-left transition-all duration-300 ${
                     selectedChartType === option.type
-                      ? 'bg-black text-text-white'
+                      ? 'bg-text-primary text-text-white'
                       : option.available 
                         ? 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         : 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
@@ -209,7 +209,7 @@ export default function ChartSelectionModal({ isOpen, onClose, onChartSelect }: 
             >
               {isGenerating ? (
                 <div className="flex items-center">
-                  <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                  <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
                   Generating...
                 </div>
               ) : (

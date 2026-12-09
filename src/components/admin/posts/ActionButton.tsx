@@ -19,7 +19,7 @@ const gradientStyles = {
   delete: 'from-transparent via-red-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%]'
 };
 
-const baseStyles = "group relative px-3 md:px-4 py-2 md:py-3 border-r border-separator-border hover:bg-black hover:text-text-white transition-all duration-300 overflow-hidden";
+const baseStyles = "group relative px-3 md:px-4 py-2 md:py-3 border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden";
 
 export default function ActionButton({ 
   onClick, 
@@ -47,7 +47,7 @@ export default function ActionButton({
 
   const finalClassName = `${baseStyles} ${
     isActive 
-      ? 'bg-[var(--color-brand-pink)] text-text-primary hover:bg-black hover:text-text-white' 
+      ? 'bg-[var(--color-brand-pink)] text-text-primary hover:bg-accent-600 hover:text-text-white' 
       : 'bg-background-primary-default text-text-primary'
   } ${className}`;
 

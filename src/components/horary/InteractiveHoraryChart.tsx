@@ -139,9 +139,9 @@ const InteractiveHoraryChart: React.FC<InteractiveHoraryChartProps> = ({
     return (
       <div className="text-center py-16">
         <div className="flex items-center justify-center space-x-2 mb-4">
-          <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-          <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-          <div className="w-3 h-3 bg-black animate-bounce"></div>
+          <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+          <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+          <div className="w-3 h-3 bg-text-primary animate-bounce"></div>
         </div>
         <h2 className=" text-2xl font-bold text-text-primary mb-2">
           Loading astronomical data...

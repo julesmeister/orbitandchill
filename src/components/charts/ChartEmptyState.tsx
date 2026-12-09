@@ -61,7 +61,7 @@ export default function ChartEmptyState({
     <div className="border border-separator-border bg-background-primary-default">
       <div className="p-12 text-center">
         {/* Icon */}
-        <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-8">
+        <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-8">
           {isLoading || isGenerating ? (
             <div className="text-2xl animate-pulse">{content.icon}</div>
           ) : (
@@ -85,7 +85,7 @@ export default function ChartEmptyState({
         {content.showFeatureCards && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border mb-12">
           <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-            <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
               </svg>
@@ -95,7 +95,7 @@ export default function ChartEmptyState({
           </div>
 
           <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-            <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
               </svg>
@@ -105,7 +105,7 @@ export default function ChartEmptyState({
           </div>
 
           <div className="p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-            <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
@@ -120,7 +120,7 @@ export default function ChartEmptyState({
         <div className="flex flex-col sm:flex-row gap-4 justify-center mb-12">
           <button
             onClick={() => router.push('/')}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
           >
             Create Your Chart
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -130,7 +130,7 @@ export default function ChartEmptyState({
 
           <button
             onClick={() => router.push('/guides/natal-chart')}
-            className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
+            className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
           >
             <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />

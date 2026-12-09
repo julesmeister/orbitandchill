@@ -103,12 +103,12 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
 
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
-      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
+      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-text-primary flex items-center justify-center mr-4`}>
         <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
       </div>
       <div>
         <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
-        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
+        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-text-primary mt-1`}></div>
       </div>
     </div>
   );
@@ -120,7 +120,7 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
   }) => (
     <div 
       className={`border border-separator-border p-4 cursor-pointer transition-all duration-200 ${
-        isSelected ? 'bg-accent-100 border-2' : 'bg-background-primary-default hover:bg-background-secondary-hover'
+        isSelected ? 'bg-accent-100 border' : 'bg-background-primary-default hover:bg-background-secondary-hover'
       }`}
       onClick={onClick}
     >

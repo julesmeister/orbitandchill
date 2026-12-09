@@ -113,7 +113,7 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
 
       {/* Drop Indicator */}
       {isDragOver && isReorderMode && (
-        <div className="absolute inset-0 border-2 border-separator-border bg-black/5 pointer-events-none" />
+        <div className="absolute inset-0 border border-separator-border bg-black/5 pointer-events-none" />
       )}
     </div>
   );

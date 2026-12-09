@@ -27,13 +27,13 @@ export default function PremiumFilters({
               onClick={() => setActiveSection(section)}
               className={`relative group px-3 py-2 font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 activeSection === section
-                  ? 'bg-black text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  ? 'bg-text-primary text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
               } ${index < sectionTabs.length - 1 ? 'border-r border-separator-border' : ''}`}
             >
               {/* Slide animation for inactive tabs */}
               {activeSection !== section && (
-                <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+                <div className="absolute inset-0 bg-text-primary translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
               )}
               <span className="relative z-10">{section}</span>
             </button>

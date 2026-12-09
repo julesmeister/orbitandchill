@@ -83,7 +83,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
   return (
     <div className="fixed inset-0 z-50 pointer-events-none">
       {/* Bottom Sheet Container */}
-      <div className={`fixed bottom-0 right-0 w-full max-w-md bg-background-primary-default border-2 border-separator-border shadow-lg pointer-events-auto transform transition-transform duration-300 ease-out max-h-[90vh] overflow-y-auto ${
+      <div className={`fixed bottom-0 right-0 w-full max-w-md bg-background-primary-default border border-separator-border shadow-lg pointer-events-auto transform transition-transform duration-300 ease-out max-h-[90vh] overflow-y-auto ${
         isVisible ? 'translate-y-0' : 'translate-y-full'
       }`}>
         {/* Header */}
@@ -140,7 +140,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
                 </div>
                 <div className="w-full bg-background-tertiary-default h-3 border border-separator-border">
                   <div 
-                    className="bg-black h-full transition-all duration-500"
+                    className="bg-text-primary h-full transition-all duration-500"
                     style={{ width: `${progressPercentage}%` }}
                   ></div>
                 </div>
@@ -164,7 +164,7 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
                     key={threshold.level}
                     className={`flex items-center gap-4 p-3 border border-separator-border transition-all duration-300 ${
                       isCurrentLevel 
-                        ? 'bg-black text-text-white' 
+                        ? 'bg-text-primary text-text-white' 
                         : isCompleted 
                           ? 'bg-green-100 text-text-primary' 
                           : 'bg-background-secondary-default text-text-tertiary'

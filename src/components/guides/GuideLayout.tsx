@@ -72,7 +72,7 @@ export default function GuideLayout({
               </svg>
               <span>All Guides</span>
             </Link>
-            <div className="w-1 h-6 bg-black"></div>
+            <div className="w-1 h-6 bg-text-primary"></div>
             <span 
               className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border"
               style={{ backgroundColor: getLevelColor(guide.level) }}
@@ -87,7 +87,7 @@ export default function GuideLayout({
             </div>
             <div className="w-40 bg-background-tertiary-default rounded-full h-2 border border-separator-border">
               <div 
-                className="bg-black h-2 rounded-full transition-all duration-300"
+                className="bg-text-primary h-2 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercentage}%` }}
               ></div>
             </div>
@@ -109,7 +109,7 @@ export default function GuideLayout({
                     onClick={() => onSectionChange(index)}
                     className={`w-full text-left p-3 border border-separator-border transition-all duration-300 group relative ${
                       currentSection === index
-                        ? 'bg-black text-text-white'
+                        ? 'bg-text-primary text-text-white'
                         : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                     }`}
                   >
@@ -126,7 +126,7 @@ export default function GuideLayout({
                           ? 'bg-background-primary-default text-text-primary border border-separator-border'
                           : currentSection === index
                           ? 'bg-background-primary-default text-text-primary'
-                          : 'bg-black text-text-white'
+                          : 'bg-text-primary text-text-white'
                       }`}>
                         {completedSections.has(index) ? (
                           <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
@@ -173,10 +173,10 @@ export default function GuideLayout({
                 <button
                   onClick={() => onSectionChange(Math.max(0, currentSection - 1))}
                   disabled={currentSection === 0}
-                  className={`flex items-center space-x-2 px-6 py-3 font-medium border-2 transition-all duration-300 ${
+                  className={`flex items-center space-x-2 px-6 py-3 font-medium border transition-all duration-300 ${
                     currentSection === 0
                       ? 'text-text-tertiary border-border-button-default cursor-not-allowed'
-                      : 'text-text-primary border-separator-border hover:bg-black hover:text-text-white'
+                      : 'text-text-primary border-separator-border hover:bg-accent-600 hover:text-text-white'
                   }`}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -189,7 +189,7 @@ export default function GuideLayout({
                   {!completedSections.has(currentSection) && (
                     <button
                       onClick={() => onSectionComplete(currentSection)}
-                      className="bg-accent-600 text-text-white px-6 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium"
+                      className="bg-accent-600 text-text-white px-6 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium"
                     >
                       Mark Complete
                     </button>
@@ -198,7 +198,7 @@ export default function GuideLayout({
                   {currentSection < guide.sections.length - 1 ? (
                     <button
                       onClick={() => onSectionChange(currentSection + 1)}
-                      className="bg-accent-600 text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
+                      className="bg-accent-600 text-text-white px-8 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
                     >
                       <span>Next Section</span>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -210,7 +210,7 @@ export default function GuideLayout({
                       <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                       <Link
                         href="/guides"
-                        className="bg-accent-600 text-text-white px-8 py-3 border-2 border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
+                        className="bg-accent-600 text-text-white px-8 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2"
                       >
                         <span>More Guides</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

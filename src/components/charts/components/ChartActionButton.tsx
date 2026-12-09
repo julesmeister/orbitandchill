@@ -21,13 +21,13 @@ const ChartActionButton = memo(function ChartActionButton({
       disabled={disabled}
       aria-label={`${title} - ${subtitle}`}
       aria-describedby={disabled ? `${title.toLowerCase().replace(/\s+/g, '-')}-disabled` : undefined}
-      className={`group relative p-4 transition-all duration-300 hover:bg-black overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-border-focus-ring focus:ring-offset-2 ${className}`}
+      className={`group relative p-4 transition-all duration-300 hover:bg-text-primary overflow-hidden disabled:opacity-50 disabled:cursor-not-allowed focus:outline-none focus:ring-2 focus:ring-border-focus-ring focus:ring-offset-2 ${className}`}
     >
       {/* Animated background gradient */}
       <div className={`absolute inset-0 ${gradientClass} transition-transform duration-700`}></div>
 
       <div className="relative flex flex-col items-center text-center space-y-2">
-        <div className="w-10 h-10 bg-black group-hover:bg-background-primary-default transition-colors duration-300 flex items-center justify-center group-hover:scale-110 transition-transform">
+        <div className="w-10 h-10 bg-text-primary group-hover:bg-background-primary-default transition-colors duration-300 flex items-center justify-center group-hover:scale-110 transition-transform">
           {icon}
         </div>
         <div>

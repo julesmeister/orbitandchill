@@ -43,9 +43,9 @@ export default function MobileCategoryFilter({
               <button
                 key={category}
                 onClick={() => onCategoryChange(category)}
-                className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 text-sm font-medium border-2 border-separator-border transition-all duration-200 ${
+                className={`flex-shrink-0 flex items-center gap-2 px-3 py-2 text-sm font-medium border border-separator-border transition-all duration-200 ${
                   isSelected
-                    ? 'bg-black text-text-white'
+                    ? 'bg-text-primary text-text-white'
                     : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                 }`}
               >
@@ -55,7 +55,7 @@ export default function MobileCategoryFilter({
                 <span className={`text-xs px-1.5 py-0.5 rounded-full min-w-[20px] text-center ${
                   isSelected 
                     ? 'bg-background-primary-default text-text-primary' 
-                    : 'bg-black text-text-white'
+                    : 'bg-text-primary text-text-white'
                 }`}>
                   {categoryCount}
                 </span>

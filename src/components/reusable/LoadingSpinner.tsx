@@ -52,13 +52,13 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   const renderDots = () => (
     <div className={`flex items-center justify-center space-x-2 ${screenCentered ? 'mb-8' : 'mb-4'}`}>
       <div 
-        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-black'} animate-bounce [animation-delay:-0.3s]`}
+        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-text-primary'} animate-bounce [animation-delay:-0.3s]`}
       ></div>
       <div 
-        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-black'} animate-bounce [animation-delay:-0.15s]`}
+        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-text-primary'} animate-bounce [animation-delay:-0.15s]`}
       ></div>
       <div 
-        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-black'} animate-bounce`}
+        className={`${sizeClasses[size].dots} ${color === 'white' ? 'bg-background-primary-default' : 'bg-text-primary'} animate-bounce`}
       ></div>
     </div>
   );

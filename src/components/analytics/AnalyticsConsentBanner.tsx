@@ -51,7 +51,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           <div className="flex-1 p-4 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
-                <div className="w-6 h-6 bg-black flex items-center justify-center flex-shrink-0">
+                <div className="w-6 h-6 bg-text-primary flex items-center justify-center flex-shrink-0">
                   <span className="text-text-white text-sm">🍪</span>
                 </div>
                 <div>
@@ -101,12 +101,12 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                 <div className="relative px-4 flex items-center justify-between w-full">
                   <div className="flex items-center gap-2">
-                    <div className="w-4 h-4 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
+                    <div className="w-4 h-4 bg-text-primary group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
                       <span className="text-text-white group-hover:text-text-primary text-xs transition-colors duration-300">?</span>
                     </div>
                     <span>What data?</span>
                   </div>
-                  <div className="w-5 h-5 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
+                  <div className="w-5 h-5 bg-text-primary group-hover:bg-background-primary-default flex items-center justify-center transition-colors duration-300">
                     <span className="text-text-white group-hover:text-text-primary text-xs group-open:rotate-180 transition-all duration-300">▼</span>
                   </div>
                 </div>
@@ -115,7 +115,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 {/* We Collect Section - Green */}
                 <div className="p-3 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-4 h-4 bg-black flex items-center justify-center">
+                    <div className="w-4 h-4 bg-text-primary flex items-center justify-center">
                       <span className="text-text-white text-xs">✓</span>
                     </div>
                     <p className=" text-xs font-bold text-text-primary">We collect:</p>
@@ -132,7 +132,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 {/* We Do NOT Collect Section - Purple */}
                 <div className="p-3" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
                   <div className="flex items-center gap-2 mb-2">
-                    <div className="w-4 h-4 bg-black flex items-center justify-center">
+                    <div className="w-4 h-4 bg-text-primary flex items-center justify-center">
                       <span className="text-text-white text-xs">✗</span>
                     </div>
                     <p className=" text-xs font-bold text-text-primary">We do NOT collect:</p>

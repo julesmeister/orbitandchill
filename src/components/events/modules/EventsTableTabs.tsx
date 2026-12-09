@@ -30,14 +30,14 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('all')}
             className={`px-6 py-4 h-full flex items-center font-semibold transition-all duration-200 border-separator-border ${
               selectedTab === 'all'
-                ? 'bg-black text-text-white border-r'
+                ? 'bg-text-primary text-text-white border-r'
                 : 'text-text-primary hover:bg-background-secondary-hover border-r'
             }`}
           >
             All Events
             <span
               className={`ml-2 px-2 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'all' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'all' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -49,7 +49,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('generated')}
             className={`px-6 py-4 h-full flex items-center font-semibold transition-all duration-200 border-separator-border ${
               selectedTab === 'generated'
-                ? 'bg-black text-text-white border-r'
+                ? 'bg-text-primary text-text-white border-r'
                 : 'text-text-primary hover:bg-background-secondary-hover border-r'
             }`}
           >
@@ -57,7 +57,7 @@ export function EventsTableTabs({
             Generated Events
             <span
               className={`ml-2 px-2 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'generated' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'generated' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -69,7 +69,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('bookmarked')}
             className={`px-6 py-4 h-full flex items-center font-semibold transition-all duration-200 border-separator-border ${
               selectedTab === 'bookmarked'
-                ? 'bg-black text-text-white border-r'
+                ? 'bg-text-primary text-text-white border-r'
                 : 'text-text-primary hover:bg-background-secondary-hover border-r'
             }`}
           >
@@ -77,7 +77,7 @@ export function EventsTableTabs({
             Bookmarked
             <span
               className={`ml-2 px-2 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'bookmarked' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'bookmarked' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -89,7 +89,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('manual')}
             className={`px-6 py-4 h-full flex items-center font-semibold transition-all duration-200 ${
               selectedTab === 'manual'
-                ? 'bg-black text-text-white'
+                ? 'bg-text-primary text-text-white'
                 : 'text-text-primary hover:bg-background-secondary-hover'
             }`}
           >
@@ -97,7 +97,7 @@ export function EventsTableTabs({
             Manual Events
             <span
               className={`ml-2 px-2 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'manual' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'manual' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -128,14 +128,14 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('all')}
             className={`px-3 py-3 flex flex-col items-center font-medium text-xs transition-all duration-200 border-r border-separator-border ${
               selectedTab === 'all'
-                ? 'bg-black text-text-white'
+                ? 'bg-text-primary text-text-white'
                 : 'text-text-primary hover:bg-background-secondary-hover'
             }`}
           >
             <span className="mb-1">All Events</span>
             <span
               className={`px-1.5 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'all' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'all' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -147,7 +147,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('generated')}
             className={`px-3 py-3 flex flex-col items-center font-medium text-xs transition-all duration-200 ${
               selectedTab === 'generated'
-                ? 'bg-black text-text-white'
+                ? 'bg-text-primary text-text-white'
                 : 'text-text-primary hover:bg-background-secondary-hover'
             }`}
           >
@@ -157,7 +157,7 @@ export function EventsTableTabs({
             </div>
             <span
               className={`px-1.5 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'generated' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'generated' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -171,7 +171,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('bookmarked')}
             className={`px-3 py-3 flex flex-col items-center font-medium text-xs transition-all duration-200 border-r border-separator-border ${
               selectedTab === 'bookmarked'
-                ? 'bg-black text-text-white'
+                ? 'bg-text-primary text-text-white'
                 : 'text-text-primary hover:bg-background-secondary-hover'
             }`}
           >
@@ -181,7 +181,7 @@ export function EventsTableTabs({
             </div>
             <span
               className={`px-1.5 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'bookmarked' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'bookmarked' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >
@@ -193,7 +193,7 @@ export function EventsTableTabs({
             onClick={() => setSelectedTab('manual')}
             className={`px-3 py-3 flex flex-col items-center font-medium text-xs transition-all duration-200 ${
               selectedTab === 'manual'
-                ? 'bg-black text-text-white'
+                ? 'bg-text-primary text-text-white'
                 : 'text-text-primary hover:bg-background-secondary-hover'
             }`}
           >
@@ -203,7 +203,7 @@ export function EventsTableTabs({
             </div>
             <span
               className={`px-1.5 py-0.5 text-xs border border-separator-border ${
-                selectedTab === 'manual' ? 'bg-background-primary-default text-text-primary' : 'bg-black text-text-white'
+                selectedTab === 'manual' ? 'bg-background-primary-default text-text-primary' : 'bg-text-primary text-text-white'
               }`}
               suppressHydrationWarning
             >

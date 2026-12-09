@@ -70,14 +70,14 @@ export default function ConfirmationModal({
       {/* Modal positioned at bottom right */}
       <div className="absolute bottom-6 right-6 pointer-events-auto">
         <div className={`
-          bg-background-primary-default border-2 border-separator-border shadow-lg p-6 max-w-sm
+          bg-background-primary-default border border-separator-border shadow-lg p-6 max-w-sm
           transform transition-all duration-300 ease-out
           ${isVisible ? 'translate-y-0 opacity-100 scale-100' : 'translate-y-4 opacity-0 scale-95'}
         `}>
           {/* Header */}
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
-              <div className="w-10 h-10 bg-black flex items-center justify-center">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                 <span className="text-text-white text-xl">⚠</span>
               </div>
               <div>
@@ -122,7 +122,7 @@ export default function ConfirmationModal({
           {timeLeft !== null && autoClose && (
             <div className="mt-4 bg-background-primary-default border border-separator-border h-2 overflow-hidden">
               <div 
-                className="bg-black h-full transition-all duration-1000 ease-linear"
+                className="bg-text-primary h-full transition-all duration-1000 ease-linear"
                 style={{ width: `${((autoClose - timeLeft) / autoClose) * 100}%` }}
               />
             </div>

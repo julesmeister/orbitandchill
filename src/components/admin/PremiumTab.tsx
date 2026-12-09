@@ -81,13 +81,13 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
           <div className="flex items-center gap-3">
             <button
               onClick={resetToDefaults}
-              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-background-secondary-hover"
+              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-background-secondary-hover"
             >
               Reset to Defaults
             </button>
             <button
               onClick={saveChanges}
-              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
             >
               Save Changes
             </button>
@@ -135,7 +135,7 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
         
         {filteredFeatures.length === 0 && (
           <div className="p-12 text-center">
-            <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
+            <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-4">
               <span className="text-text-white text-2xl">🔍</span>
             </div>
             <h3 className=" text-lg font-bold text-text-primary mb-2">

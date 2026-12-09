@@ -7,12 +7,12 @@ export default function HoraryTraditionalMethodsSection() {
       {/* Introduction */}
       <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">📚</span>
           </div>
           <div>
             <h3 className=" text-2xl font-bold text-text-primary mb-1">Time-Tested Wisdom</h3>
-            <div className="w-24 h-1 bg-black"></div>
+            <div className="w-24 h-1 bg-text-primary"></div>
           </div>
         </div>
         <p className="text-text-primary text-lg leading-relaxed">
@@ -24,12 +24,12 @@ export default function HoraryTraditionalMethodsSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">🏠</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">The House System</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
           <p className="text-text-primary leading-relaxed mb-6">
@@ -59,7 +59,7 @@ export default function HoraryTraditionalMethodsSection() {
                 className={`p-8 ${!isLastRow ? 'border-b' : ''} ${!isLastColumn ? 'border-r' : ''} border-separator-border group hover:bg-white/50 transition-colors duration-200`}
               >
                 <div className="flex items-center mb-4">
-                  <div className="w-12 h-12 bg-black flex items-center justify-center mr-4 group-hover:bg-gray-800 transition-colors">
+                  <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4 group-hover:bg-gray-800 transition-colors">
                     <span className="text-text-white text-xl">{item.icon}</span>
                   </div>
                   <div>
@@ -83,12 +83,12 @@ export default function HoraryTraditionalMethodsSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: '#4ade80' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-2xl">🎭</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Significators: The Key Players</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
           <p className="text-text-primary text-sm mb-6">Understanding who represents what in your horary chart</p>
@@ -98,7 +98,7 @@ export default function HoraryTraditionalMethodsSection() {
           {/* Querent */}
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <svg className="w-5 h-5 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
                 </svg>
@@ -111,7 +111,7 @@ export default function HoraryTraditionalMethodsSection() {
             <div className="space-y-3">
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">1st House & Its Ruler</div>
                     <div className="text-text-primary text-xs">Primary representation</div>
@@ -120,7 +120,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">Moon as Co-significator</div>
                     <div className="text-text-primary text-xs">Secondary representation</div>
@@ -133,7 +133,7 @@ export default function HoraryTraditionalMethodsSection() {
           {/* Quesited */}
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">🎯</span>
               </div>
               <div>
@@ -144,7 +144,7 @@ export default function HoraryTraditionalMethodsSection() {
             <div className="space-y-3">
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">7th House</div>
                     <div className="text-text-primary text-xs">Partners, opponents</div>
@@ -153,7 +153,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">10th House</div>
                     <div className="text-text-primary text-xs">Bosses, authorities</div>
@@ -162,7 +162,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">5th House</div>
                     <div className="text-text-primary text-xs">Children, romance</div>
@@ -171,7 +171,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">2nd House</div>
                     <div className="text-text-primary text-xs">Lost objects, money</div>
@@ -184,7 +184,7 @@ export default function HoraryTraditionalMethodsSection() {
           {/* Co-significators */}
           <div className="border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">🌙</span>
               </div>
               <div>
@@ -195,7 +195,7 @@ export default function HoraryTraditionalMethodsSection() {
             <div className="space-y-3">
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">Moon (Querent)</div>
                     <div className="text-text-primary text-xs">Always represents questioner</div>
@@ -204,7 +204,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">Moon (Development)</div>
                     <div className="text-text-primary text-xs">Shows event progression</div>
@@ -213,7 +213,7 @@ export default function HoraryTraditionalMethodsSection() {
               </div>
               <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="flex items-start space-x-3">
-                  <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                  <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                   <div>
                     <div className="text-text-primary font-medium text-sm">Part of Fortune</div>
                     <div className="text-text-primary text-xs">Material outcomes</div>
@@ -255,19 +255,19 @@ export default function HoraryTraditionalMethodsSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">⚖️</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">The Three Essential Judgments</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
 
         <div className="p-8">
           <div className="flex items-center mb-6">
-            <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl font-bold">1</span>
             </div>
             <h4 className=" font-bold text-text-primary text-xl">Radical Chart Assessment</h4>
@@ -351,7 +351,7 @@ export default function HoraryTraditionalMethodsSection() {
 
         <div className="p-8 pt-0">
           <div className="flex items-center mb-6">
-            <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl font-bold">2</span>
             </div>
             <h4 className=" font-bold text-text-primary text-xl">Planetary Condition Analysis</h4>
@@ -436,7 +436,7 @@ export default function HoraryTraditionalMethodsSection() {
 
         <div className="p-8 pt-0">
           <div className="flex items-center mb-6">
-            <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+            <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl font-bold">3</span>
             </div>
             <h4 className=" font-bold text-text-primary text-xl">Aspect Analysis</h4>

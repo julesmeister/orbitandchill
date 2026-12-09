@@ -92,7 +92,7 @@ export default function LevelBadge({
   if (!levelConfig) {
     // Fallback for unknown levels
     return (
-      <div className={`${sizeConfig.container} bg-background-tertiary-default flex items-center justify-center border-2 border-separator-border ${className}`}>
+      <div className={`${sizeConfig.container} bg-background-tertiary-default flex items-center justify-center border border-separator-border ${className}`}>
         <span className={`${sizeConfig.text} font-bold text-text-secondary`}>?</span>
       </div>
     );
@@ -124,7 +124,7 @@ export default function LevelBadge({
             {!isMaxLevel && (
               <div className="w-20 bg-background-tertiary-default h-1.5 border border-separator-border mt-1 ml-auto">
                 <div 
-                  className="bg-black h-full transition-all duration-300"
+                  className="bg-text-primary h-full transition-all duration-300"
                   style={{ width: `${progressPercentage}%` }}
                 ></div>
               </div>
@@ -139,7 +139,7 @@ export default function LevelBadge({
 
         {/* Level Badge */}
         <div 
-          className={`${sizeConfig.container} relative border-2 border-separator-border bg-background-primary-default shadow-md flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg`}
+          className={`${sizeConfig.container} relative border border-separator-border bg-background-primary-default shadow-md flex-shrink-0 cursor-pointer transition-all duration-300 hover:scale-105 hover:shadow-lg`}
           title={`${levelConfig.name} - ${levelConfig.description}`}
           style={{ aspectRatio: '2/3' }} // Tarot card proportions
           onClick={() => setIsModalOpen(true)}

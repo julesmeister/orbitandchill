@@ -163,7 +163,7 @@ export default function EmbeddedChartDisplay({
         <div className="p-4 bg-background-secondary-default border-b border-separator-border">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">
                   {chart.chartType === 'natal' ? '🌟' : chart.chartType === 'horary' ? '🔮' : '📅'}
                 </span>
@@ -422,7 +422,7 @@ export default function EmbeddedChartDisplay({
 
       {/* Full Chart Modal */}
       {showChartModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50 p-4">
           <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="p-6 border-b border-separator-border">

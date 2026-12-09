@@ -44,8 +44,8 @@ export default function RenameToast({
 
   return (
     <div className="fixed bottom-6 right-6 z-[9999]">
-      <div className="bg-background-primary-default border-2 border-separator-border shadow-lg max-w-sm w-80">
-        <div className="px-4 py-3 border-b border-separator-border bg-black">
+      <div className="bg-background-primary-default border border-separator-border shadow-lg max-w-sm w-80">
+        <div className="px-4 py-3 border-b border-separator-border bg-text-primary">
           <h3 className=" font-bold text-text-white text-sm">
             Rename Event
           </h3>

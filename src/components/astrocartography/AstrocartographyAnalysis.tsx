@@ -75,7 +75,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
 
   return (
     <div className="fixed inset-0 bg-black/60 backdrop-blur-sm flex items-center justify-center z-50 p-4">
-      <div className="bg-background-primary-default shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden border-2 border-slate-900">
+      <div className="bg-background-primary-default shadow-2xl max-w-4xl w-full max-h-[92vh] overflow-hidden border border-slate-900">
         {/* Compact header */}
         <div className="sticky top-0 bg-gradient-to-r from-slate-900 to-slate-800 text-text-white px-6 py-3">
           <div className="flex items-center justify-between">
@@ -99,7 +99,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
               {loadingLocation && (
                 <div className="flex items-center gap-2 ml-4 mr-4">
                   <div className="relative w-4 h-4">
-                    <div className="absolute inset-0 rounded-full border-2 border-cyan-400 border-r-transparent animate-spin"></div>
+                    <div className="absolute inset-0 rounded-full border border-cyan-400 border-r-transparent animate-spin"></div>
                   </div>
                   <span className="text-cyan-300 font-mono tracking-wider text-xs">PROCESSING</span>
                 </div>
@@ -160,7 +160,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                           <h3 className="text-xl font-bold text-slate-900">
                             {countryInfo?.countryName || 'Analyzing...'}
                           </h3>
-                          <div className="w-5 h-5 rounded-full border-2 border-blue-500 border-r-transparent animate-spin"></div>
+                          <div className="w-5 h-5 rounded-full border border-blue-500 border-r-transparent animate-spin"></div>
                         </div>
                       </div>
                       <div className="ml-4 space-y-2">
@@ -269,7 +269,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                       >
                         <div className="flex items-center space-x-4">
                           <div 
-                            className="w-4 h-4 border-2 border-white shadow-sm"
+                            className="w-4 h-4 border border-white shadow-sm"
                             style={{ backgroundColor: proximityResult.line.color }}
                           />
                           <div className="flex flex-col">
@@ -322,7 +322,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                       <div className="flex items-center justify-between mb-3">
                         <div className="flex items-center space-x-3">
                           <div 
-                            className="w-4 h-4 border-2 border-white shadow-sm"
+                            className="w-4 h-4 border border-white shadow-sm"
                             style={{ backgroundColor: paranProximity.paran.color }}
                           />
                           <span className="font-bold uppercase tracking-wide text-sm text-text-primary">

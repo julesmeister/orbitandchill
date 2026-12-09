@@ -46,7 +46,7 @@ export default function EmbeddedVideoDisplay({
         >
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">{getPlatformIcon(video.platform)}</span>
               </div>
               <div>
@@ -92,7 +92,7 @@ export default function EmbeddedVideoDisplay({
                 <div className="absolute inset-0 flex items-center justify-center">
                   <button
                     onClick={handlePlayVideo}
-                    className="bg-black bg-opacity-70 hover:bg-opacity-90 rounded-full p-4 transition-all duration-200"
+                    className="bg-text-primary bg-opacity-70 hover:bg-opacity-90 rounded-full p-4 transition-all duration-200"
                   >
                     <svg className="w-8 h-8 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
@@ -139,7 +139,7 @@ export default function EmbeddedVideoDisplay({
                   <div className="absolute inset-0 flex items-center justify-center">
                     <button
                       onClick={() => setIsPlaying(true)}
-                      className="bg-black bg-opacity-70 hover:bg-opacity-90 rounded-full p-6 transition-all duration-200"
+                      className="bg-text-primary bg-opacity-70 hover:bg-opacity-90 rounded-full p-6 transition-all duration-200"
                     >
                       <svg className="w-12 h-12 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                         <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
@@ -230,7 +230,7 @@ export default function EmbeddedVideoDisplay({
 
       {/* Full Video Modal */}
       {showVideoModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-90 flex items-center justify-center z-50 p-4">
+        <div className="fixed inset-0 bg-text-primary bg-opacity-90 flex items-center justify-center z-50 p-4">
           <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[90vh] overflow-y-auto">
             {/* Modal Header */}
             <div className="p-6 border-b border-separator-border">

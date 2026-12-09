@@ -20,8 +20,8 @@ export default function ToggleSwitch({
     <button
       onClick={() => !disabled && onChange(!enabled)}
       disabled={disabled}
-      className={`relative inline-flex h-6 w-12 items-center border-2 border-separator-border transition-colors ${
-        enabled ? 'bg-black' : 'bg-background-primary-default'
+      className={`relative inline-flex h-6 w-12 items-center border border-separator-border transition-colors ${
+        enabled ? 'bg-text-primary' : 'bg-background-primary-default'
       } ${disabled ? 'opacity-50 cursor-not-allowed' : ''} ${className}`}
     >
       <span

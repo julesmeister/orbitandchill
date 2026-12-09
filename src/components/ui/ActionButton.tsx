@@ -26,11 +26,11 @@ export default function ActionButton({
   isLoading = false,
   className = ""
 }: ActionButtonProps) {
-  const baseClasses = "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed";
+  const baseClasses = "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
   
   const variantClasses = {
-    primary: "bg-black text-text-white border-separator-border hover:shadow-lg",
-    secondary: "bg-transparent text-text-primary border-border-button-default hover:bg-black hover:text-text-white hover:border-border-button-hover",
+    primary: "bg-accent-600 text-text-white border-separator-border hover:shadow-lg",
+    secondary: "bg-transparent text-text-primary border-border-button-default hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover",
     outline: "bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover"
   };
 

@@ -76,7 +76,7 @@ const VoteButton = React.memo(({
 }) => {
   const getButtonClasses = () => {
     const baseClasses = `relative flex items-center justify-center ${sizeConfig.elementPadding} transition-all duration-300 group active:scale-95`;
-    const stateClasses = isActive ? 'bg-black text-text-white' : 'text-text-primary hover:bg-black hover:text-text-white';
+    const stateClasses = isActive ? 'bg-text-primary text-text-white' : 'text-text-primary hover:bg-accent-600 hover:text-text-white';
     const disabledClasses = disabled ? 'cursor-not-allowed opacity-50' : '';
 
     if (layout === 'horizontal') {
@@ -138,7 +138,7 @@ const VoteCount = React.memo(({
   sizeConfig: typeof SIZE_CONFIG[keyof typeof SIZE_CONFIG];
   layout: keyof typeof LAYOUT_CONFIG;
 }) => (
-  <div className={`flex items-center justify-center ${sizeConfig.elementPadding} ${sizeConfig.textSize} font-semibold text-text-white bg-black ${sizeConfig.minWidth}`}>
+  <div className={`flex items-center justify-center ${sizeConfig.elementPadding} ${sizeConfig.textSize} font-semibold text-text-white bg-text-primary ${sizeConfig.minWidth}`}>
     {count}
     {layout === 'compact' && <span className="ml-1">votes</span>}
   </div>

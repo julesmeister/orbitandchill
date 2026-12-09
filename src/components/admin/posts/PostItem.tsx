@@ -62,7 +62,7 @@ export default function PostItem({
               type="checkbox"
               checked={isSelected}
               onChange={() => onSelect(thread.id)}
-              className="w-4 h-4 text-text-primary bg-background-primary-default border-2 border-separator-border rounded focus:ring-black focus:ring-2"
+              className="w-4 h-4 text-text-primary bg-background-primary-default border border-separator-border rounded focus:ring-black focus:ring-2"
             />
           </label>
           

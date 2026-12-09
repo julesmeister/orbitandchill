@@ -134,7 +134,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
         <div className="grid grid-cols-2 gap-3">
           {/* Views */}
           <div className="text-center p-4 border border-separator-border bg-background-primary-default">
-            <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary mx-auto mb-3 flex items-center justify-center">
               <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
@@ -146,7 +146,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
 
           {/* Replies */}
           <div className="text-center p-4 border border-separator-border bg-background-primary-default">
-            <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary mx-auto mb-3 flex items-center justify-center">
               <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
               </svg>
@@ -157,7 +157,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
 
           {/* Upvotes */}
           <div className="text-center p-4 border border-separator-border bg-background-primary-default">
-            <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary mx-auto mb-3 flex items-center justify-center">
               <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
               </svg>
@@ -168,7 +168,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
 
           {/* Engagement */}
           <div className="text-center p-4 border border-separator-border bg-background-primary-default">
-            <div className="w-8 h-8 bg-black mx-auto mb-3 flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary mx-auto mb-3 flex items-center justify-center">
               <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
@@ -217,7 +217,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
               className="group block p-3 border border-separator-border border-b-0 last:border-b hover:bg-accent-600 hover:text-text-white transition-all duration-300"
             >
               <div className="flex items-start space-x-3">
-                <div className="flex-shrink-0 w-8 h-8 bg-black group-hover:bg-background-primary-default flex items-center justify-center transition-colors">
+                <div className="flex-shrink-0 w-8 h-8 bg-text-primary group-hover:bg-background-primary-default flex items-center justify-center transition-colors">
                   <svg className="w-4 h-4 text-text-white group-hover:text-text-primary transition-colors" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
@@ -251,7 +251,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
       {/* Image Modal */}
       {showImageModal && firstImage && (
         <div 
-          className="fixed inset-0 bg-black bg-opacity-75 z-50 flex items-center justify-center p-4"
+          className="fixed inset-0 bg-text-primary bg-opacity-75 z-50 flex items-center justify-center p-4"
           onClick={() => setShowImageModal(false)}
         >
           <div className="relative max-w-6xl max-h-[90vh]">

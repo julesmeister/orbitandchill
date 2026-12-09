@@ -63,7 +63,7 @@ export default function ConfirmationToast({
     <div className="fixed bottom-4 right-4 z-[9999]">
       <div 
         className={`
-          px-6 py-5 bg-background-primary-default border-2 border-separator-border shadow-xl max-w-md w-full
+          px-6 py-5 bg-background-primary-default border border-separator-border shadow-xl max-w-md w-full
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-x-0 opacity-100 scale-100' 

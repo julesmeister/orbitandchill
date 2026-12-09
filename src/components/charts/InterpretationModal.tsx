@@ -71,7 +71,7 @@ const InterpretationModal: React.FC<InterpretationModalProps> = ({
         <div className="bg-background-primary-default border-b border-separator-border p-4 sm:p-6">
           <div className="flex items-start gap-3">
             {/* Icon */}
-            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
+            <div className="w-10 h-10 sm:w-12 sm:h-12 bg-text-primary flex items-center justify-center text-lg sm:text-xl flex-shrink-0">
               <span className="text-text-white">{icon}</span>
             </div>
             
@@ -91,7 +91,7 @@ const InterpretationModal: React.FC<InterpretationModalProps> = ({
             {/* Close button - positioned absolutely on mobile */}
             <button
               onClick={onClose}
-              className="group relative w-8 h-8 sm:w-10 sm:h-10 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden flex-shrink-0 absolute right-4 top-4 sm:relative sm:right-auto sm:top-auto"
+              className="group relative w-8 h-8 sm:w-10 sm:h-10 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden flex-shrink-0 absolute right-4 top-4 sm:relative sm:right-auto sm:top-auto"
             >
               {/* Animated background gradient */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>

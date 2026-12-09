@@ -290,7 +290,7 @@ export default function UserPreferences() {
     <div className="max-w-4xl mx-auto p-6">
       {/* Account Deletion Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-background-primary-default border-4 border-separator-border p-6 max-w-md w-full mx-4">
             <h3 className=" text-lg font-bold text-text-primary mb-4">
               Delete Your Account
@@ -390,7 +390,7 @@ export default function UserPreferences() {
                       <button
                         onClick={() => handlePreferenceChange(pref.key, !preferences[pref.key])}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          preferences[pref.key] ? 'bg-black' : 'bg-background-tertiary-default'
+                          preferences[pref.key] ? 'bg-text-primary' : 'bg-background-tertiary-default'
                         }`}
                       >
                         <span
@@ -512,7 +512,7 @@ export default function UserPreferences() {
           >
             {isSaving ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent animate-spin rounded-full"></div>
+                <div className="w-4 h-4 border border-white border-t-transparent animate-spin rounded-full"></div>
                 Saving...
               </>
             ) : (

@@ -13,12 +13,12 @@ export function HeroCard({ icon, title, description, backgroundColor = '#6bdbff'
   return (
     <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
-        <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
+        <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
           <span className="text-text-white text-3xl">{icon}</span>
         </div>
         <div>
           <h3 className=" text-2xl font-bold text-text-primary mb-2">{title}</h3>
-          <div className="w-24 h-0.5 bg-black"></div>
+          <div className="w-24 h-0.5 bg-text-primary"></div>
         </div>
       </div>
       <p className="text-text-primary leading-relaxed text-lg">{description}</p>
@@ -43,19 +43,19 @@ export function InfoGrid({ title, items, backgroundColor = '#f2e356' }: InfoGrid
   return (
     <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
-        <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">✨</span>
         </div>
         <div>
           <h3 className=" text-xl font-bold text-text-primary mb-1">{title}</h3>
-          <div className="w-20 h-px bg-black"></div>
+          <div className="w-20 h-px bg-text-primary"></div>
         </div>
       </div>
       <div className="grid md:grid-cols-2 gap-6">
         {items.map((item, index) => (
           <div key={index} className="space-y-4">
             <div className="flex items-start space-x-3">
-              <div className="w-2 h-2 bg-black mt-2 flex-shrink-0"></div>
+              <div className="w-2 h-2 bg-text-primary mt-2 flex-shrink-0"></div>
               <div>
                 <div className="font-medium text-text-primary">{item.title}</div>
                 <div className="text-text-primary text-sm opacity-80">{item.description}</div>
@@ -88,7 +88,7 @@ export function SectionCard({ icon, title, subtitle, description, keyQuestions, 
   return (
     <div className={`p-6 ${className}`} style={{ backgroundColor }}>
       <div className="flex items-center mb-4">
-        <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-2xl">{icon}</span>
         </div>
         <div>
@@ -123,13 +123,13 @@ export function IntegrationCard({ title, description, children, exampleText }: I
   return (
     <div className="border border-separator-border p-8 bg-background-primary-default">
       <div className="flex items-center mb-6">
-        <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🔄</span>
         </div>
         <div>
           <h3 className=" text-2xl font-bold text-text-primary mb-1">{title}</h3>
           <p className="text-text-primary text-sm opacity-80">{description}</p>
-          <div className="w-24 h-0.5 bg-black mt-3"></div>
+          <div className="w-24 h-0.5 bg-text-primary mt-3"></div>
         </div>
       </div>
       
@@ -138,7 +138,7 @@ export function IntegrationCard({ title, description, children, exampleText }: I
       {exampleText && (
         <div className="border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <div className="flex items-center mb-4">
-            <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+            <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
               <span className="text-text-white text-sm">📝</span>
             </div>
             <div className=" font-bold text-text-primary">Example Integration:</div>
@@ -170,13 +170,13 @@ export function AssessmentExercise({ title, description, items, backgroundColor 
   return (
     <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
-        <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🔍</span>
         </div>
         <div>
           <h4 className=" text-2xl font-bold text-text-primary mb-1">{title}</h4>
           <p className="text-text-primary text-sm opacity-80">{description}</p>
-          <div className="w-20 h-px bg-black mt-2"></div>
+          <div className="w-20 h-px bg-text-primary mt-2"></div>
         </div>
       </div>
       <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
@@ -186,7 +186,7 @@ export function AssessmentExercise({ title, description, items, backgroundColor 
             className={`p-6 bg-background-primary-default ${index < items.length - 1 ? 'border-r border-separator-border' : ''}`}
           >
             <div className="flex items-start space-x-3">
-              <div className="w-6 h-6 bg-black flex items-center justify-center mt-1">
+              <div className="w-6 h-6 bg-text-primary flex items-center justify-center mt-1">
                 <span className="text-text-white text-xs">{item.number}</span>
               </div>
               <div className="text-text-primary text-sm leading-relaxed">
@@ -223,7 +223,7 @@ export function VisualChart({ title, description, points, centerContent }: Visua
         <div className="py-8 px-10">
           <div className="relative w-32 h-32 mx-auto">
             {/* Main circle */}
-            <div className="w-full h-full bg-background-primary-default border-2 border-separator-border"></div>
+            <div className="w-full h-full bg-background-primary-default border border-separator-border"></div>
             
             {/* Chart points */}
             {points.map((point, index) => (
@@ -231,7 +231,7 @@ export function VisualChart({ title, description, points, centerContent }: Visua
                 <div className={`absolute text-xs font-bold text-text-primary ${point.position}`}>
                   {point.label}
                 </div>
-                <div className={`absolute w-2 h-2 bg-black ${point.position.replace('-6', '1').replace('-bottom-6', 'bottom-1').replace('-top-6', 'top-1').replace('-left-6', 'left-1').replace('-right-6', 'right-1')}`}></div>
+                <div className={`absolute w-2 h-2 bg-text-primary ${point.position.replace('-6', '1').replace('-bottom-6', 'bottom-1').replace('-top-6', 'top-1').replace('-left-6', 'left-1').replace('-right-6', 'right-1')}`}></div>
               </div>
             ))}
             
@@ -243,8 +243,8 @@ export function VisualChart({ title, description, points, centerContent }: Visua
             )}
             
             {/* Cross lines */}
-            <div className="absolute top-1/2 left-0 w-full h-px bg-black opacity-30"></div>
-            <div className="absolute left-1/2 top-0 w-px h-full bg-black opacity-30"></div>
+            <div className="absolute top-1/2 left-0 w-full h-px bg-text-primary opacity-30"></div>
+            <div className="absolute left-1/2 top-0 w-px h-full bg-text-primary opacity-30"></div>
           </div>
         </div>
         <div className="text-text-primary text-xs mt-2 italic opacity-80">{description}</div>
@@ -271,7 +271,7 @@ export function SymbolGrid({ title, subtitle, items, backgroundColor = '#ff91e9'
   return (
     <div className="p-6" style={{ backgroundColor }}>
       <h4 className=" text-lg font-bold text-text-primary mb-4 flex items-center">
-        <span className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+        <span className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
           <span className="text-text-white text-sm">⭐</span>
         </span>
         {title}
@@ -279,7 +279,7 @@ export function SymbolGrid({ title, subtitle, items, backgroundColor = '#ff91e9'
       
       <div className="mb-6">
         <div className="text-text-primary font-semibold text-sm mb-3 flex items-center">
-          <div className="w-2 h-2 bg-black mr-2"></div>
+          <div className="w-2 h-2 bg-text-primary mr-2"></div>
           {subtitle}
         </div>
         <div className="grid grid-cols-1 gap-2">
@@ -287,7 +287,7 @@ export function SymbolGrid({ title, subtitle, items, backgroundColor = '#ff91e9'
             <div key={index} className="border border-separator-border p-3 bg-background-primary-default">
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                     <span className="text-text-white font-bold text-lg">{item.symbol}</span>
                   </div>
                   <div>
@@ -322,20 +322,20 @@ export function NextSteps({ title, description, steps, backgroundColor = '#51bd9
   return (
     <div className="border border-separator-border p-8" style={{ backgroundColor }}>
       <div className="flex items-center mb-6">
-        <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
           <span className="text-text-white text-xl">🚀</span>
         </div>
         <div>
           <h3 className=" text-2xl font-bold text-text-primary mb-1">{title}</h3>
           <p className="text-text-primary text-sm opacity-80">{description}</p>
-          <div className="w-24 h-0.5 bg-black mt-3"></div>
+          <div className="w-24 h-0.5 bg-text-primary mt-3"></div>
         </div>
       </div>
       
       <div className="space-y-4">
         {steps.map((step) => (
           <div key={step.number} className="flex items-start space-x-4 p-4 bg-background-primary-default border border-separator-border">
-            <div className="w-8 h-8 bg-black flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 bg-text-primary flex items-center justify-center flex-shrink-0">
               <span className="text-text-white text-sm font-bold">{step.number}</span>
             </div>
             <div>

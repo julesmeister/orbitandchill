@@ -11,7 +11,7 @@ export default function ProfileCompletePrompt({ isProfileComplete }: ProfileComp
   if (isProfileComplete) return null;
 
   return (
-    <div className="mt-8 bg-gradient-to-r from-amber-50 to-yellow-50 border-2 border-amber-200 rounded-2xl p-6 shadow-lg">
+    <div className="mt-8 bg-gradient-to-r from-amber-50 to-yellow-50 border border-amber-200 rounded-2xl p-6 shadow-lg">
       <div className="flex items-start">
         <div className="flex-shrink-0">
           <div className="w-12 h-12 bg-amber-100 rounded-xl flex items-center justify-center">

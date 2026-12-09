@@ -98,7 +98,7 @@ export const renderHoraryContent = (currentSection: number) => {
                   "Questions that violate others' privacy"
                 ].map((item, index) => (
                   <div key={index} className="flex items-start space-x-3">
-                    <div className="w-2 h-2 bg-black mt-2 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-text-primary mt-2 flex-shrink-0"></div>
                     <span className="text-text-primary text-sm">{item}</span>
                   </div>
                 ))}

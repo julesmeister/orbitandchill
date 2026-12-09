@@ -148,7 +148,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                 </svg>
                 <span>All Guides</span>
               </Link>
-              <div className="w-1 h-6 bg-black"></div>
+              <div className="w-1 h-6 bg-text-primary"></div>
               <span 
                 className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border"
                 style={{ backgroundColor: getLevelColor(guide.level) }}
@@ -163,7 +163,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
               </div>
               <div className="w-32 bg-background-tertiary-default h-2 border border-separator-border">
                 <div 
-                  className="bg-black h-full transition-all duration-300"
+                  className="bg-text-primary h-full transition-all duration-300"
                   style={{ width: `${progressPercentage}%` }}
                 ></div>
               </div>
@@ -185,7 +185,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                       onClick={() => navigateToSection(index)}
                       className={`w-full text-left px-4 py-3 transition-all duration-200 flex items-center justify-between group relative ${
                         currentSection === index
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'text-text-primary hover:pl-6'
                       }`}
                     >
@@ -199,7 +199,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                       <div className="flex items-center space-x-3">
                         <div className={`w-6 h-6 flex items-center justify-center text-xs border border-separator-border ${
                           completedSections.has(index)
-                            ? 'bg-black text-text-white'
+                            ? 'bg-text-primary text-text-white'
                             : currentSection === index
                             ? 'bg-background-primary-default text-text-primary'
                             : 'bg-background-primary-default text-text-primary'
@@ -249,10 +249,10 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                   <button
                     onClick={() => navigateToSection(Math.max(0, currentSection - 1))}
                     disabled={currentSection === 0}
-                    className={`flex items-center gap-2 px-6 py-3 font-semibold border-2 border-separator-border transition-all duration-300 ${
+                    className={`flex items-center gap-2 px-6 py-3 font-semibold border border-separator-border transition-all duration-300 ${
                       currentSection === 0
                         ? 'text-text-tertiary border-border-button-default cursor-not-allowed'
-                        : 'text-text-primary hover:bg-black hover:text-text-white hover:-translate-y-0.5'
+                        : 'text-text-primary hover:bg-accent-600 hover:text-text-white'
                     }`}
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -265,7 +265,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {!completedSections.has(currentSection) && (
                       <button
                         onClick={() => handleSectionComplete(currentSection)}
-                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
+                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
                       >
                         Mark Complete
                       </button>
@@ -274,7 +274,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                     {currentSection < guide.sections.length - 1 ? (
                       <button
                         onClick={() => navigateToSection(currentSection + 1)}
-                        className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
+                        className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2"
                       >
                         <span>Next Section</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -286,7 +286,7 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
                         <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                         <Link
                           href="/guides"
-                          className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center gap-2"
+                          className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 flex items-center gap-2"
                         >
                           <span>More Guides</span>
                           <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

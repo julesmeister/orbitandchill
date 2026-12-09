@@ -43,7 +43,7 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
   return (
     <div className="bg-background-primary-default sm:border sm:border-separator-border">
       <div className="flex items-center p-3 sm:p-6 sm:border-b sm:border-separator-border">
-        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
+        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
           <span className="text-text-white text-lg">🏠</span>
         </div>
         <div>
@@ -113,7 +113,7 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-4 h-4 bg-black"></div>
+            <div className="w-4 h-4 bg-text-primary"></div>
             <p className=" text-text-primary">
               <span className="font-medium">Cusp:</span> The exact degree where each house begins
             </p>

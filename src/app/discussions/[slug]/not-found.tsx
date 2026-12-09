@@ -9,9 +9,9 @@ export default function NotFound() {
         <div className="max-w-4xl mx-auto text-center">
           {/* Three-dot loading animation pattern (adapted for error state) */}
           <div className="flex items-center justify-center space-x-2 mb-8">
-            <div className="w-3 h-3 bg-black [animation-delay:-0.3s] animate-pulse"></div>
-            <div className="w-3 h-3 bg-black [animation-delay:-0.15s] animate-pulse"></div>
-            <div className="w-3 h-3 bg-black animate-pulse"></div>
+            <div className="w-3 h-3 bg-text-primary [animation-delay:-0.3s] animate-pulse"></div>
+            <div className="w-3 h-3 bg-text-primary [animation-delay:-0.15s] animate-pulse"></div>
+            <div className="w-3 h-3 bg-text-primary animate-pulse"></div>
           </div>
 
           {/* Large 404 Display */}
@@ -34,7 +34,7 @@ export default function NotFound() {
           <div className="flex flex-col sm:flex-row gap-4 items-center justify-center">
             <Link
               href="/discussions"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
@@ -44,7 +44,7 @@ export default function NotFound() {
             
             <Link
               href="/"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />

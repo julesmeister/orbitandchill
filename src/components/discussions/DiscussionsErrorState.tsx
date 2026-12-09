@@ -20,7 +20,7 @@ export default function DiscussionsErrorState({ error, onRetry }: DiscussionsErr
           {onRetry && (
             <button 
               onClick={onRetry}
-              className="mt-4 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border hover:bg-accent-700 transition-colors"
+              className="mt-4 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border hover:bg-accent-700 transition-colors"
             >
               Try Again
             </button>

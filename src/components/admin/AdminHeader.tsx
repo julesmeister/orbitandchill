@@ -26,7 +26,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
             <div className="flex items-center justify-between mb-3">
               {/* Mobile Logo + Title */}
               <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-black flex items-center justify-center">
+                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
                   <svg className="w-4 h-4 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                   </svg>
@@ -78,7 +78,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
           <div className="hidden md:flex justify-between items-center">
             <div className="flex items-center space-x-3 lg:space-x-6 min-w-0 flex-1">
               {/* Logo */}
-              <div className="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 bg-black flex items-center justify-center flex-shrink-0">
+              <div className="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 bg-text-primary flex items-center justify-center flex-shrink-0">
                 <svg className="w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
                 </svg>

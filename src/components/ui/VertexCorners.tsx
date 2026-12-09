@@ -16,9 +16,9 @@ interface VertexCornersProps {
   
   /**
    * Border thickness
-   * @default 'border-2' (2px)
+   * @default 'border' (2px)
    */
-  thickness?: 'border' | 'border-2' | 'border-4';
+  thickness?: 'border' | 'border' | 'border-4';
   
   /**
    * Border color
@@ -55,7 +55,7 @@ interface VertexCornersProps {
 const VertexCorners: React.FC<VertexCornersProps> = ({
   show = true,
   size = 'w-2 h-2',
-  thickness = 'border-2',
+  thickness = 'border',
   color = 'border-separator-border',
   duration = 'duration-300',
   className = ''

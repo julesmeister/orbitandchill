@@ -70,7 +70,7 @@ export default function SharedChartDisplay({
             </p>
             <button
               onClick={handleCreateChart}
-              className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-black/25"
+              className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:shadow-lg"
             >
               Get Started
               <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">

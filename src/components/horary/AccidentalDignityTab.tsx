@@ -194,7 +194,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
     return (
       <div 
         className={`border border-separator-border p-4 cursor-pointer transition-all duration-200 ${
-          selectedPlanet === dignity.planet ? `${getAspectTypeStyle('neutral').badge.replace('border-separator-border', 'border-2')}` : 'bg-background-primary-default hover:bg-background-secondary-hover'
+          selectedPlanet === dignity.planet ? `${getAspectTypeStyle('neutral').badge.replace('border-separator-border', 'border')}` : 'bg-background-primary-default hover:bg-background-secondary-hover'
         }`}
         onClick={() => setSelectedPlanet(dignity.planet)}
       >
@@ -524,7 +524,7 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
             onClick={() => setActiveSection(tab.id as any)}
             className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
             }`}
           >
@@ -578,16 +578,16 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
           </div>
 
           {/* Key principle */}
-          <div className="bg-background-primary-default border-2 border-separator-border p-6">
+          <div className="bg-background-primary-default border border-separator-border p-6">
             <div className="text-center mb-6">
               <h4 className=" font-bold text-xl text-text-primary mb-2">⚽ The Football Manager Principle</h4>
               <p className="text-sm text-text-secondary">Understanding the fundamental difference between skill and performance</p>
             </div>
             
             <div className="grid md:grid-cols-2 gap-4 mb-6">
-              <div className="bg-background-primary-default border-2 border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4">
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                     <span className="text-text-white text-lg">🎯</span>
                   </div>
                   <div className=" font-bold text-lg text-text-primary">Essential Dignity</div>
@@ -600,9 +600,9 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
                 </div>
               </div>
               
-              <div className="bg-background-primary-default border-2 border-separator-border p-4">
+              <div className="bg-background-primary-default border border-separator-border p-4">
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                     <span className="text-text-white text-lg">⚡</span>
                   </div>
                   <div className=" font-bold text-lg text-text-primary">Accidental Dignity</div>
@@ -616,9 +616,9 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
               </div>
             </div>
             
-            <div className="bg-background-secondary-default border-2 border-separator-border p-4">
+            <div className="bg-background-secondary-default border border-separator-border p-4">
               <div className="flex items-start">
-                <div className="w-8 h-8 bg-black flex items-center justify-center mr-3 mt-1">
+                <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3 mt-1">
                   <span className="text-text-white text-lg">💭</span>
                 </div>
                 <div>

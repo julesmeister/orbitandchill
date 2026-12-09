@@ -11,7 +11,7 @@ export default function SeedingTabNavigation({ activeTab, onTabChange }: Seeding
           onClick={() => onTabChange('generation')}
           className={`flex-1 px-6 py-4 font-semibold text-center transition-colors ${
             activeTab === 'generation'
-              ? 'bg-black text-text-white'
+              ? 'bg-text-primary text-text-white'
               : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
           }`}
         >
@@ -26,7 +26,7 @@ export default function SeedingTabNavigation({ activeTab, onTabChange }: Seeding
           onClick={() => onTabChange('management')}
           className={`flex-1 px-6 py-4 font-semibold text-center transition-colors border-l border-separator-border ${
             activeTab === 'management'
-              ? 'bg-black text-text-white'
+              ? 'bg-text-primary text-text-white'
               : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
           }`}
         >

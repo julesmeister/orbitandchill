@@ -47,8 +47,8 @@ export default function PremiumFeatureCard({ feature, onToggle }: PremiumFeature
             <span className=" text-sm text-text-primary">Enabled</span>
             <button
               onClick={() => onToggle(feature.id, 'isEnabled')}
-              className={`relative w-12 h-6 border-2 border-separator-border transition-colors ${
-                feature.isEnabled ? 'bg-black' : 'bg-background-primary-default'
+              className={`relative w-12 h-6 border border-separator-border transition-colors ${
+                feature.isEnabled ? 'bg-text-primary' : 'bg-background-primary-default'
               }`}
             >
               <div
@@ -64,8 +64,8 @@ export default function PremiumFeatureCard({ feature, onToggle }: PremiumFeature
             <span className=" text-sm text-text-primary">Premium</span>
             <button
               onClick={() => onToggle(feature.id, 'isPremium')}
-              className={`relative w-12 h-6 border-2 border-separator-border transition-colors ${
-                feature.isPremium ? 'bg-black' : 'bg-background-primary-default'
+              className={`relative w-12 h-6 border border-separator-border transition-colors ${
+                feature.isPremium ? 'bg-text-primary' : 'bg-background-primary-default'
               }`}
             >
               <div

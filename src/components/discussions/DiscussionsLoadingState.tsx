@@ -26,9 +26,9 @@ export default function DiscussionsLoadingState() {
             <div className="flex items-end gap-4">
               <div className="w-64 h-14 border border-separator-border bg-background-secondary-default animate-pulse"></div>
               <div className="flex items-center gap-3">
-                <div className="w-24 h-14 border-2 border-separator-border bg-background-secondary-default animate-pulse"></div>
-                <div className="w-36 h-14 border-2 border-separator-border bg-background-secondary-default animate-pulse"></div>
-                <div className="w-32 h-14 border-2 border-separator-border bg-background-secondary-default animate-pulse"></div>
+                <div className="w-24 h-14 border border-separator-border bg-background-secondary-default animate-pulse"></div>
+                <div className="w-36 h-14 border border-separator-border bg-background-secondary-default animate-pulse"></div>
+                <div className="w-32 h-14 border border-separator-border bg-background-secondary-default animate-pulse"></div>
               </div>
             </div>
           </div>

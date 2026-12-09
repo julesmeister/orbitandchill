@@ -17,11 +17,11 @@ export default function CTAButton({
   icon,
   className = ''
 }: CTAButtonProps) {
-  const baseClasses = "inline-flex items-center gap-3 px-8 py-4 font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl";
+  const baseClasses = "inline-flex items-center gap-3 px-8 py-4 font-semibold border border-separator-border transition-all duration-300";
   
   const variantClasses = {
-    primary: "bg-black text-text-white hover:shadow-black/25",
-    secondary: "bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:shadow-black/15"
+    primary: "bg-text-primary text-text-white",
+    secondary: "bg-transparent text-text-primary hover:bg-accent-600 hover:text-text-white"
   };
 
   return (

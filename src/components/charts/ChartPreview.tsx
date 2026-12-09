@@ -51,7 +51,7 @@ const ChartPreview: React.FC<ChartPreviewProps> = ({
           </div>
 
           {/* Overlay with action */}
-          <div className="absolute inset-0 bg-black bg-opacity-0 hover:bg-opacity-10 transition-all duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-lg">
+          <div className="absolute inset-0 bg-text-primary bg-opacity-0 hover:bg-opacity-10 transition-all duration-200 flex items-center justify-center opacity-0 hover:opacity-100 rounded-lg">
             <Link
               href="/chart"
               className="bg-background-primary-default text-text-primary px-4 py-2 rounded-lg shadow-lg font-medium hover:bg-background-secondary-hover transition-colors"

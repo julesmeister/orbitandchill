@@ -176,7 +176,7 @@ export default function DiscussionsPageClient() {
                       key={category}
                       onClick={() => handleCategoryChange(category)}
                       className={`w-full text-left px-4 py-3 transition-all duration-200 flex items-center justify-between group relative ${selectedCategory === category
-                        ? 'bg-black text-text-white'
+                        ? 'bg-text-primary text-text-white'
                         : 'text-text-primary hover:pl-6'
                         }`}
                     >
@@ -241,7 +241,7 @@ export default function DiscussionsPageClient() {
                     </p>
                     <Link
                       href="/discussions/new"
-                      className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5"
+                      className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
                     >
                       Start the First Discussion
                     </Link>
@@ -319,13 +319,13 @@ export default function DiscussionsPageClient() {
             <div className="flex items-center justify-center gap-4">
               <Link
                 href="/community/guidelines"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
               >
                 Read Full Guidelines
               </Link>
               <Link
                 href="/contact"
-                className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
+                className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
               >
                 Report an Issue
               </Link>

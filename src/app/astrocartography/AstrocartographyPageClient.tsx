@@ -202,7 +202,7 @@ export default function AstrocartographyPageClient() {
 
       {/* Fullscreen Map Modal */}
       {isFullscreen && (
-        <Suspense fallback={<div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
+        <Suspense fallback={<div className="fixed inset-0 bg-text-primary bg-opacity-75 flex items-center justify-center z-50">
           <div className="text-text-white">Loading fullscreen map...</div>
         </div>}>
           <FullscreenMapModal

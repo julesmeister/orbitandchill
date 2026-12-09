@@ -71,7 +71,7 @@ export default function SeedingControlPanel({
               <div className="mb-6">
                 <div className="w-full bg-background-tertiary-default border border-separator-border h-4">
                   <div 
-                    className="h-full bg-black transition-all duration-300"
+                    className="h-full bg-text-primary transition-all duration-300"
                     style={{ width: `${seedingProgress}%` }}
                   ></div>
                 </div>

@@ -827,7 +827,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
           <h3 className=" text-lg font-bold text-text-primary">Your Activated Natal Aspects</h3>
           {isLoading && (
             <div className="flex items-center text-sm text-text-secondary">
-              <div className="w-4 h-4 border-2 border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
+              <div className="w-4 h-4 border border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
               Calculating activations...
             </div>
           )}

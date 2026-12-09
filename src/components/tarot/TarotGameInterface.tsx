@@ -70,7 +70,7 @@ export default function TarotGameInterface({
       <div className="px-6 py-12">
         {/* AI Configuration Warning */}
         {!hasValidConfig && (
-          <div className="mb-6 bg-yellow-100 border-2 border-yellow-300 p-4">
+          <div className="mb-6 bg-yellow-100 border border-yellow-300 p-4">
             <div className="flex items-center gap-2">
               <span className="text-2xl">⚠️</span>
               <div>
@@ -131,7 +131,7 @@ export default function TarotGameInterface({
 
               {/* Traditional Meaning - only shown after evaluation */}
               {gameState.feedback && (
-                <div className="bg-background-primary-default border-2 border-separator-border p-4 mt-6">
+                <div className="bg-background-primary-default border border-separator-border p-4 mt-6">
                   <h4 className="font-semibold mb-2 text-text-primary">
                     Traditional Meaning ({gameState.cardOrientation})
                   </h4>
@@ -155,7 +155,7 @@ export default function TarotGameInterface({
             {/* Main Content */}
             <div>
               {/* Situation */}
-              <div className="bg-blue-200 border-2 border-separator-border p-6 mb-6">
+              <div className="bg-blue-200 border border-separator-border p-6 mb-6">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-semibold text-text-primary">📖 Situation</h3>
                   <button
@@ -179,7 +179,7 @@ export default function TarotGameInterface({
                     value={gameState.userInterpretation}
                     onChange={(e) => updateUserInterpretation(e.target.value)}
                     placeholder="Write your interpretation here... Consider what guidance this card would offer in this situation."
-                    className="w-full h-40 p-4 border-2 border-separator-border font-inter resize-none focus:outline-none focus:ring-2 focus:ring-black"
+                    className="w-full h-40 p-4 border border-separator-border font-inter resize-none focus:outline-none focus:ring-2 focus:ring-black"
                   />
                   {gameState.userInterpretation.trim() && (
                     <button
@@ -190,7 +190,7 @@ export default function TarotGameInterface({
                         });
                       }}
                       disabled={gameState.isLoading}
-                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-all duration-300 font-inter"
+                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-all duration-300 font-inter"
                     >
                       {gameState.isLoading ? 'Evaluating...' : 'Submit Interpretation'}
                     </button>
@@ -199,7 +199,7 @@ export default function TarotGameInterface({
               ) : (
                 <div>
                   <h3 className="text-xl font-bold mb-4 text-text-primary">AI Feedback</h3>
-                  <div className="bg-green-200 border-2 border-separator-border p-6 mb-6">
+                  <div className="bg-green-200 border border-separator-border p-6 mb-6">
                     <div className="text-text-primary font-inter space-y-4">
                       {gameState.feedback.split('\n\n').map((section, index) => {
                         // Clean up asterisks and markdown formatting
@@ -252,13 +252,13 @@ export default function TarotGameInterface({
                         setSituationLoadingToast(true);
                         nextCard();
                       }}
-                      className="flex-1 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
+                      className="flex-1 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
                     >
                       Next Card
                     </button>
                     <button
                       onClick={endGame}
-                      className="px-6 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
+                      className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
                     >
                       End Game
                     </button>
@@ -269,7 +269,7 @@ export default function TarotGameInterface({
 
             {/* Hints Section */}
             <div>
-              <div className="bg-background-secondary-default border-2 border-separator-border p-6">
+              <div className="bg-background-secondary-default border border-separator-border p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold text-text-primary">Beginner Hints</h3>
                   <button
@@ -379,7 +379,7 @@ export default function TarotGameInterface({
               </div>
 
               {/* User Level Progress */}
-              <div className="mt-4 p-4 bg-background-primary-default border-2 border-separator-border">
+              <div className="mt-4 p-4 bg-background-primary-default border border-separator-border">
                 <h4 className="font-semibold text-text-primary mb-3">Level Progress</h4>
                 <div className="space-y-2">
                   <div className="flex justify-between items-center">
@@ -388,7 +388,7 @@ export default function TarotGameInterface({
                   </div>
                   <div className="w-full bg-background-tertiary-default h-2 border border-separator-border">
                     <div
-                      className="bg-black h-full transition-all duration-300"
+                      className="bg-text-primary h-full transition-all duration-300"
                       style={{ width: `${calculateLevelProgress(userProgress.totalScore)}%` }}
                     ></div>
                   </div>
@@ -402,7 +402,7 @@ export default function TarotGameInterface({
               {/* End Game Button */}
               <button
                 onClick={endGame}
-                className="w-full mt-6 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
+                className="w-full mt-6 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter"
               >
                 End Game
               </button>

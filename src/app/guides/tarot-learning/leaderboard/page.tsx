@@ -82,9 +82,9 @@ export default function TarotLeaderboardPage() {
   };
 
   const getRankStyle = (index: number) => {
-    if (index === 0) return 'bg-yellow-400 text-text-primary border-2 border-separator-border';
-    if (index === 1) return 'bg-background-tertiary-default text-text-primary border-2 border-separator-border';
-    if (index === 2) return 'bg-orange-400 text-text-primary border-2 border-separator-border';
+    if (index === 0) return 'bg-yellow-400 text-text-primary border border-separator-border';
+    if (index === 1) return 'bg-background-tertiary-default text-text-primary border border-separator-border';
+    if (index === 2) return 'bg-orange-400 text-text-primary border border-separator-border';
     return 'bg-background-primary-default text-text-primary border border-separator-border';
   };
 
@@ -103,7 +103,7 @@ export default function TarotLeaderboardPage() {
         <div className="min-h-screen bg-background-primary-default px-6 py-12">
           <div className="max-w-4xl mx-auto text-center">
             <h1 className="text-3xl font-bold mb-4">Tarot Learning Leaderboard</h1>
-            <div className="bg-yellow-50 border-2 border-yellow-400 p-8 rounded">
+            <div className="bg-yellow-50 border border-yellow-400 p-8 rounded">
               <div className="text-6xl mb-4">🔒</div>
               <h2 className="text-xl font-bold mb-4">Premium Feature</h2>
               <p className="text-text-secondary mb-6 font-inter">
@@ -185,8 +185,8 @@ export default function TarotLeaderboardPage() {
                   onClick={() => setTimeFilter(filter.key as TimeFilter)}
                   className={`px-4 py-2 font-medium text-sm transition-all duration-300 ${
                     timeFilter === filter.key
-                      ? 'bg-black text-text-white'
-                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                      ? 'bg-text-primary text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                   } ${index < 3 ? 'border-r border-separator-border' : ''}`}
                 >
                   {filter.label}
@@ -207,8 +207,8 @@ export default function TarotLeaderboardPage() {
                   onClick={() => setSortBy(sort.key as SortBy)}
                   className={`px-4 py-2 font-medium text-sm transition-all duration-300 ${
                     sortBy === sort.key
-                      ? 'bg-black text-text-white'
-                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                      ? 'bg-text-primary text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                   } ${index < 3 ? 'border-r border-separator-border' : ''}`}
                 >
                   {sort.label}
@@ -236,13 +236,13 @@ export default function TarotLeaderboardPage() {
         <section className="px-6 md:px-12 lg:px-20 py-8">
           {loading ? (
             <div className="text-center py-12">
-              <div className="animate-spin w-8 h-8 border-2 border-separator-border border-t-transparent rounded-full mx-auto mb-4"></div>
+              <div className="animate-spin w-8 h-8 border border-separator-border border-t-transparent rounded-full mx-auto mb-4"></div>
               <p className="text-text-secondary font-inter">Loading leaderboard...</p>
             </div>
           ) : (
             <>
               {/* Table Header */}
-              <div className="bg-background-secondary-default border-2 border-separator-border p-4 font-bold text-sm grid grid-cols-7 gap-4">
+              <div className="bg-background-secondary-default border border-separator-border p-4 font-bold text-sm grid grid-cols-7 gap-4">
                 <div>Rank</div>
                 <div className="col-span-2">Player</div>
                 <div className="text-center">Score</div>
@@ -252,7 +252,7 @@ export default function TarotLeaderboardPage() {
               </div>
 
               {/* Table Body */}
-              <div className="border-2 border-t-0 border-separator-border">
+              <div className="border border-t-0 border-separator-border">
                 {paginatedLeaderboard.map((entry, index) => {
                   const globalIndex = startIndex + index;
                   const isCurrentUser = user?.id === entry.id;
@@ -344,7 +344,7 @@ export default function TarotLeaderboardPage() {
                           key={page}
                           onClick={() => setCurrentPage(page)}
                           className={`w-8 h-8 border border-separator-border text-sm transition-colors ${
-                            currentPage === page ? 'bg-black text-text-white' : 'hover:bg-black hover:text-text-white'
+                            currentPage === page ? 'bg-text-primary text-text-white' : 'hover:bg-accent-600 hover:text-text-white'
                           }`}
                         >
                           {page}

@@ -371,7 +371,7 @@ export default function DiscussionForm({
                           onClick={() => handleAdminOptionChange({ isBlogPost: true })}
                           className={`group relative px-3 py-2 border-r border-separator-border transition-all duration-300 overflow-hidden ${formData.isBlogPost
                             ? 'bg-[var(--color-brand-sky)] text-text-primary'
-                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                             }`}
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -382,7 +382,7 @@ export default function DiscussionForm({
                           onClick={() => handleAdminOptionChange({ isBlogPost: false })}
                           className={`group relative px-3 py-2 transition-all duration-300 overflow-hidden ${!formData.isBlogPost
                             ? 'bg-[var(--color-brand-green)] text-text-primary'
-                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                             }`}
                         >
                           <div className="absolute inset-0 bg-gradient-to-l from-transparent via-green-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
@@ -398,12 +398,12 @@ export default function DiscussionForm({
                         onClick={() => handleAdminOptionChange({ isPublished: !formData.isPublished })}
                         className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPublished
                           ? 'bg-[var(--color-brand-green)] text-text-primary'
-                          : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                          : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                           }`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                         <div className="relative flex items-center">
-                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPublished ? 'bg-black' : 'bg-background-primary-default'
+                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPublished ? 'bg-text-primary' : 'bg-background-primary-default'
                             }`}>
                             {formData.isPublished && (
                               <svg className="w-2.5 h-2.5 text-text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -423,12 +423,12 @@ export default function DiscussionForm({
                         onClick={() => handleAdminOptionChange({ isPinned: !formData.isPinned })}
                         className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPinned
                           ? 'bg-[var(--color-brand-pink)] text-text-primary'
-                          : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                          : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                           }`}
                       >
                         <div className="absolute inset-0 bg-gradient-to-l from-transparent via-pink-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
                         <div className="relative flex items-center">
-                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPinned ? 'bg-black' : 'bg-background-primary-default'
+                          <div className={`w-4 h-4 border border-separator-border mr-2 flex items-center justify-center transition-all duration-200 ${formData.isPinned ? 'bg-text-primary' : 'bg-background-primary-default'
                             }`}>
                             {formData.isPinned && (
                               <svg className="w-2.5 h-2.5 text-text-white" fill="currentColor" viewBox="0 0 20 20">
@@ -478,8 +478,8 @@ export default function DiscussionForm({
                   onClick={() => setIsPreviewMode(!isPreviewMode)}
                   className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${
                     isPreviewMode 
-                      ? 'bg-black text-text-white' 
-                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                      ? 'bg-text-primary text-text-white' 
+                      : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                   }`}
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -744,8 +744,8 @@ export default function DiscussionForm({
                     type="button"
                     onClick={() => handleAdminOptionChange({ category: category.name })}
                     className={`px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${formData.category === category.name
-                      ? 'bg-black text-text-white'
-                      : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                      ? 'bg-text-primary text-text-white'
+                      : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                       }`}
                   >
                     {category.name}
@@ -829,7 +829,7 @@ export default function DiscussionForm({
                   onClick={handleDraftSave}
                   disabled={isLoading}
                   className={`group relative p-6 text-center font-semibold border-r border-separator-border bg-background-primary-default transition-all duration-300 overflow-hidden ${!isLoading
-                    ? 'text-text-primary hover:bg-black hover:text-text-white'
+                    ? 'text-text-primary hover:bg-accent-600 hover:text-text-white'
                     : 'text-text-tertiary cursor-not-allowed bg-background-secondary-default'
                     }`}
                 >
@@ -841,7 +841,7 @@ export default function DiscussionForm({
                   <div className="relative flex items-center justify-center">
                     {isLoading ? (
                       <>
-                        <div className="w-4 h-4 border-2 border-gray-400 border-t-transparent rounded-full animate-spin mr-2"></div>
+                        <div className="w-4 h-4 border border-gray-400 border-t-transparent rounded-full animate-spin mr-2"></div>
                         Saving Draft...
                       </>
                     ) : (
@@ -859,7 +859,7 @@ export default function DiscussionForm({
                 type="submit"
                 disabled={isLoading}
                 className={`group relative p-6 text-center font-semibold transition-all duration-300 overflow-hidden ${!isLoading
-                  ? 'bg-black text-text-white hover:bg-gray-800 hover:shadow-lg hover:shadow-black/25 hover:-translate-y-0.5'
+                  ? 'bg-accent-600 text-text-white hover:bg-accent-700 hover:shadow-lg'
                   : 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
                   }`}
               >
@@ -871,7 +871,7 @@ export default function DiscussionForm({
                 <div className="relative flex items-center justify-center">
                   {isLoading ? (
                     <>
-                      <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                      <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
                       Publishing...
                     </>
                   ) : (

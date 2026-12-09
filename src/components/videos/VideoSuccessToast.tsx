@@ -51,7 +51,7 @@ export default function VideoSuccessToast({
         }
       `}
     >
-      <div className="bg-green-50 border-2 border-green-500 shadow-lg">
+      <div className="bg-green-50 border border-green-500 shadow-lg">
         {/* Header */}
         <div className="p-3 bg-green-500">
           <div className="flex items-center justify-between">

@@ -22,7 +22,7 @@ export default function PriorityButton({
       onClick={() => onToggle(priority.id)}
       className={`w-full flex items-center gap-3 p-3 border transition-all duration-200 text-sm hover:shadow-sm ${
         isSelected
-          ? 'bg-black text-text-white border-separator-border'
+          ? 'bg-text-primary text-text-white border-separator-border'
           : 'bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover'
       } ${className}`}
     >

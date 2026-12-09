@@ -14,9 +14,9 @@ const LiveClock = dynamic(() => import("./LiveClock"), {
     <div className="flex items-center justify-center">
       <div className="flex items-center gap-3">
         <div className="flex items-center space-x-1">
-          <div className="w-2 h-2 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-          <div className="w-2 h-2 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-          <div className="w-2 h-2 bg-black animate-bounce"></div>
+          <div className="w-2 h-2 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+          <div className="w-2 h-2 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+          <div className="w-2 h-2 bg-text-primary animate-bounce"></div>
         </div>
         <div className="text-lg text-text-secondary">
           Loading time...
@@ -71,7 +71,7 @@ export default function HoraryQuestionForm({
           <div className="lg:border-r border-separator-border flex flex-col" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="p-4 flex-1">
               <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-black flex items-center justify-center">
+                <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                   <span className="text-text-white text-lg">🔮</span>
                 </div>
                 <div>
@@ -106,8 +106,8 @@ export default function HoraryQuestionForm({
                     setCustomTimeData(null);
                   }}
                   className={`px-3 py-2 text-xs font-semibold border border-separator-border transition-all duration-300 ${!useCustomTime
-                    ? 'bg-black text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                    ? 'bg-text-primary text-text-white'
+                    : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                     }`}
                 >
                   🕐 Current
@@ -118,8 +118,8 @@ export default function HoraryQuestionForm({
                     setUseCustomTime(true);
                   }}
                   className={`px-3 py-2 text-xs font-semibold border border-separator-border transition-all duration-300 ${useCustomTime
-                    ? 'bg-black text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                    ? 'bg-text-primary text-text-white'
+                    : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                     }`}
                 >
                   ⏰ Custom
@@ -188,7 +188,7 @@ export default function HoraryQuestionForm({
               <div className="space-y-3">
                 <div className="flex items-center gap-2 mb-3">
                   <h3 className=" text-sm font-bold text-text-primary">Custom Chart Time</h3>
-                  <div className="flex-1 h-px bg-black"></div>
+                  <div className="flex-1 h-px bg-text-primary"></div>
                 </div>
                 
                 <HoraryTimeForm

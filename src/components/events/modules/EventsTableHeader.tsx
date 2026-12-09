@@ -36,7 +36,7 @@ export function EventsTableHeader({
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-black flex items-center justify-center">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center">
                 <svg className="w-6 h-6 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
                 </svg>
@@ -45,7 +45,7 @@ export function EventsTableHeader({
                 <h2 className=" text-xl font-bold text-text-primary">
                   {getTabTitle()}
                 </h2>
-                <div className="w-16 h-0.5 bg-black mt-1"></div>
+                <div className="w-16 h-0.5 bg-text-primary mt-1"></div>
               </div>
             </div>
             {hideChallengingDates && (
@@ -68,7 +68,7 @@ export function EventsTableHeader({
                 onClick={() => setSelectedType(type)}
                 className={`inline-flex items-center justify-center px-4 py-2 font-medium transition-all duration-200 border-separator-border ${
                   selectedType === type
-                    ? 'bg-black text-text-white'
+                    ? 'bg-text-primary text-text-white'
                     : 'text-text-primary hover:bg-background-secondary-hover'
                 } ${index < 3 ? 'border-r' : ''}`}
               >
@@ -93,7 +93,7 @@ export function EventsTableHeader({
         {/* Mobile Header */}
         <div className="px-4 py-4 border-b border-separator-border">
           <div className="flex items-center space-x-3">
-            <div className="w-8 h-8 bg-black flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
               <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
@@ -102,7 +102,7 @@ export function EventsTableHeader({
               <h2 className=" text-base font-bold text-text-primary">
                 {getTabTitle()}
               </h2>
-              <div className="w-12 h-0.5 bg-black mt-1"></div>
+              <div className="w-12 h-0.5 bg-text-primary mt-1"></div>
             </div>
           </div>
 
@@ -133,7 +133,7 @@ export function EventsTableHeader({
               onClick={() => setSelectedType(type)}
               className={`px-3 py-3 flex flex-col items-center font-medium text-xs transition-all duration-200 ${
                 selectedType === type
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'text-text-primary hover:bg-background-secondary-hover'
               } ${index === 1 || index === 3 ? '' : 'border-r border-separator-border'} ${index < 2 ? 'border-b border-separator-border' : ''}`}
             >

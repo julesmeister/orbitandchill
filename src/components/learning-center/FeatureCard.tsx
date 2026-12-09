@@ -36,13 +36,13 @@ export default function FeatureCard({
       style={{ backgroundColor }}
     >
       <div className="flex items-start space-x-4 mb-6">
-        <div className="w-16 h-16 bg-black flex items-center justify-center flex-shrink-0">
+        <div className="w-16 h-16 bg-text-primary flex items-center justify-center flex-shrink-0">
           {icon}
         </div>
         <div className="flex-1">
           <h3 className=" text-2xl font-bold text-text-primary mb-2">{title}</h3>
           <div className="inline-flex items-center space-x-2 px-3 py-1.5 bg-background-primary-default text-text-primary text-xs font-semibold border border-separator-border">
-            <span className={`w-2 h-2 bg-black ${badge.animated ? 'animate-pulse' : ''}`}></span>
+            <span className={`w-2 h-2 bg-text-primary ${badge.animated ? 'animate-pulse' : ''}`}></span>
             <span>{badge.text}</span>
           </div>
         </div>

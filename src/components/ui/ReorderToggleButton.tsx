@@ -16,7 +16,7 @@ export const ReorderToggleButton: React.FC<ReorderToggleButtonProps> = ({
     onClick={onToggle}
     className={`h-8 px-3 text-xs font-medium border transition-colors ${
       isReorderMode
-        ? 'bg-black text-text-white border-separator-border'
+        ? 'bg-text-primary text-text-white border-separator-border'
         : 'bg-background-primary-default text-text-primary border-border-button-default hover:bg-background-secondary-hover'
     } ${className}`}
   >

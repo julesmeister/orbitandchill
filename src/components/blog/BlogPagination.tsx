@@ -96,7 +96,7 @@ const BlogPagination: React.FC<BlogPaginationProps> = ({
                     onClick={() => onPageChange(page as number)}
                     className={`px-3 py-2 text-sm font-medium border rounded-none transition-colors duration-200 ${
                       currentPage === page
-                        ? 'bg-black text-text-white border-separator-border'
+                        ? 'bg-text-primary text-text-white border-separator-border'
                         : 'bg-background-primary-default text-text-secondary border-border-button-default hover:bg-background-secondary-hover hover:border-border-button-hover'
                     }`}
                     aria-label={`Go to page ${page}`}

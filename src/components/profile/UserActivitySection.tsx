@@ -231,7 +231,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
       <div className="p-6">
         {recentActivities.length === 0 ? (
           <div className="text-center py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-            <div className="w-16 h-16 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
+            <div className="w-16 h-16 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-6">
               <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
               </svg>
@@ -257,7 +257,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
                 <div className="pl-6 flex items-start space-x-4">
                   {/* Activity Icon */}
                   <div 
-                    className="w-8 h-8 border-2 border-separator-border flex items-center justify-center text-text-primary"
+                    className="w-8 h-8 border border-separator-border flex items-center justify-center text-text-primary"
                     style={{ backgroundColor: getActivityColor(activity.activityType) }}
                   >
                     {getActivityIcon(activity.activityType)}

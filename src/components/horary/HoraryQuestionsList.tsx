@@ -48,12 +48,12 @@ export default function HoraryQuestionsList({
         <div className="p-6 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
-              <div className="w-12 h-12 bg-black flex items-center justify-center">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center">
                 <span className="text-text-white text-lg">📜</span>
               </div>
               <div>
                 <h3 className=" text-xl font-bold text-text-primary">Past Questions</h3>
-                <div className="w-16 h-0.5 bg-black mt-1"></div>
+                <div className="w-16 h-0.5 bg-text-primary mt-1"></div>
               </div>
             </div>
             <div className="flex items-center gap-2">
@@ -80,7 +80,7 @@ export default function HoraryQuestionsList({
         <div className="min-h-[400px]">
           {(userQuestions || []).length === 0 ? (
             <div className="text-center py-16">
-              <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
+              <div className="w-16 h-16 bg-text-primary flex items-center justify-center mx-auto mb-4">
                 <span className="text-text-white text-xl">🔮</span>
               </div>
               <h4 className=" font-bold text-text-primary text-lg mb-2">No Questions Yet</h4>
@@ -95,14 +95,14 @@ export default function HoraryQuestionsList({
                   className="group p-4 hover:bg-background-secondary-hover transition-all duration-300 cursor-pointer relative"
                 >
                   {/* Hover accent bar */}
-                  <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
+                  <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-text-primary"></div>
 
                   {/* Content with proper spacing */}
                   <div className="ml-2">
                     {/* Header with number and delete button */}
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center space-x-3">
-                        <div className="w-6 h-6 bg-black flex items-center justify-center">
+                        <div className="w-6 h-6 bg-text-primary flex items-center justify-center">
                           <span className="text-text-white text-xs font-bold">
                             {(currentPage - 1) * itemsPerPage + index + 1}
                           </span>
@@ -204,8 +204,8 @@ export default function HoraryQuestionsList({
                       key={pageNumber}
                       onClick={() => setCurrentPage(pageNumber)}
                       className={`w-10 h-10 text-sm font-bold transition-all border border-separator-border ${currentPage === pageNumber
-                        ? 'bg-black text-text-white'
-                        : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                        ? 'bg-text-primary text-text-white'
+                        : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                         }`}
                     >
                       {pageNumber}

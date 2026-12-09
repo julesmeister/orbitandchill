@@ -95,7 +95,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
               onClick={() => setActiveTab('discussions')}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 ${
                 activeTab === 'discussions'
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
@@ -105,7 +105,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
               onClick={() => setActiveTab('replies')}
               className={`px-4 py-2 text-sm font-semibold transition-all duration-300 border-l border-separator-border ${
                 activeTab === 'replies'
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
@@ -120,7 +120,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
           <div className="space-y-3">
             {discussions.length === 0 ? (
               <div className="text-center py-12" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-                <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-4">
                   <svg className="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                   </svg>
@@ -160,7 +160,7 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
           <div className="space-y-3">
             {replies.length === 0 ? (
               <div className="text-center py-12" style={{ backgroundColor: '#e7fff6' }}>
-                <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-4">
+                <div className="w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-4">
                   <svg className="w-6 h-6 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
                   </svg>

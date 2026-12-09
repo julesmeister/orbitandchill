@@ -340,9 +340,9 @@ export default function AuthorAutocomplete({
           {isLoading ? (
             <div className="p-8 text-center">
               <div className="flex items-center justify-center space-x-3 mb-4">
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce"></div>
               </div>
               <span className="text-base text-text-secondary">Searching users...</span>
             </div>

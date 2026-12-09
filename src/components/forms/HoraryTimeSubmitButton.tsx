@@ -14,7 +14,7 @@ const HoraryTimeSubmitButton = React.memo(({
     <button
       type="button"
       onClick={onCancel}
-      className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-black transition-all duration-300 overflow-hidden"
+      className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-text-primary transition-all duration-300 overflow-hidden"
     >
       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
       <span className="relative group-hover:text-text-white transition-colors duration-300">Cancel</span>
@@ -25,7 +25,7 @@ const HoraryTimeSubmitButton = React.memo(({
       className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
         !isFormValid
           ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
-          : 'bg-black text-text-white hover:bg-gray-800'
+          : 'bg-accent-600 text-text-white hover:bg-accent-700'
       }`}
     >
       {isFormValid && (

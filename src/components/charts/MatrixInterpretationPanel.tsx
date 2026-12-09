@@ -125,7 +125,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
     <div className="margin-large padding-global">
       <div className="container-large">
         {/* Synapsas-style Card Design */}
-        <div className="bg-background-primary-default border-2 border-separator-border">
+        <div className="bg-background-primary-default border border-separator-border">
           {/* Header Section with Synapsas Colors */}
           <div
             className="px-8 py-6 border-b-2 border-separator-border"
@@ -133,7 +133,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
           >
             <div className="flex items-center space-x-6">
               <div
-                className="w-20 h-20 border-2 border-separator-border flex items-center justify-center text-text-white font-black"
+                className="w-20 h-20 border border-separator-border flex items-center justify-center text-text-white font-black"
                 style={{
                   backgroundColor: arcana.color
                 }}
@@ -147,7 +147,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                 <p className=" text-xl text-text-secondary mb-2">Arcana {arcanaNumber}: {arcana.name}</p>
                 {aspectType && (
                   <div
-                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-text-primary border-2 border-separator-border"
+                    className="inline-flex items-center px-3 py-1 text-sm font-semibold text-text-primary border border-separator-border"
                     style={{
                       backgroundColor: '#fffbed' // Synapsas light yellow
                     }}
@@ -181,7 +181,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Overview & Strengths */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border-2 border-separator-border"
+                      className="p-6 border border-separator-border"
                       style={{
                         backgroundColor: '#91e4ff' // Synapsas blue
                       }}
@@ -193,7 +193,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                     </div>
 
                     <div
-                      className="p-6 border-2 border-separator-border"
+                      className="p-6 border border-separator-border"
                       style={{
                         backgroundColor: '#1bff6f' // Synapsas green
                       }}
@@ -208,7 +208,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                   {/* Challenges & Guidance */}
                   <div className="space-y-6">
                     <div
-                      className="p-6 border-2 border-separator-border"
+                      className="p-6 border border-separator-border"
                       style={{
                         backgroundColor: 'var(--color-brand-yellow)' // Synapsas yellow
                       }}
@@ -220,7 +220,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                     </div>
 
                     <div
-                      className="p-6 border-2 border-separator-border"
+                      className="p-6 border border-separator-border"
                       style={{
                         backgroundColor: '#fccbf2' // Synapsas purple
                       }}
@@ -238,14 +238,14 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
             {/* No Matrix Interpretation Available */}
             {!matrixInterpretation && aspectType === null && (
               <div
-                className="p-6 border-2 border-separator-border"
+                className="p-6 border border-separator-border"
                 style={{
                   backgroundColor: '#e7fff6' // Synapsas light green
                 }}
               >
                 <div className="flex items-start space-x-3">
                   <div
-                    className="w-6 h-6 border-2 border-separator-border flex items-center justify-center flex-shrink-0 mt-0.5"
+                    className="w-6 h-6 border border-separator-border flex items-center justify-center flex-shrink-0 mt-0.5"
                     style={{
                       backgroundColor: '#19181a' // Synapsas black
                     }}

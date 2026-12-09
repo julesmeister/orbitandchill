@@ -120,7 +120,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black flex items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-sm sm:text-lg">🌟</span>
             </div>
             <div className="min-w-0 flex-1">
@@ -139,7 +139,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
           <div key={`sign-${stellium.sign}`} className="bg-background-primary-default sm:border sm:border-separator-border p-2 sm:p-5" 
                style={{ backgroundColor: stelliumColors[stellium.sign] || '#f8f9fa' }}>
             <div className="flex items-center mb-4">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
                 <span className="text-text-white text-sm sm:text-lg">🔥</span>
               </div>
               <div className="flex-1 min-w-0">
@@ -180,7 +180,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
           <div key={`house-${stellium.house}`} className="bg-background-primary-default sm:border sm:border-separator-border p-2 sm:p-5" 
                style={{ backgroundColor: getHouseColor(stellium.house) }}>
             <div className="flex items-center mb-4">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
+              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
                 <span className="text-text-white text-sm sm:text-lg">🏠</span>
               </div>
               <div className="flex-1 min-w-0">

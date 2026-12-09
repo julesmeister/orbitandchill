@@ -393,7 +393,7 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
 
       {/* Clear Archive Confirmation */}
       {showConfirmClear && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
           <div className="bg-background-primary-default p-6 rounded-lg max-w-md mx-4">
             <h3 className="text-lg font-semibold text-text-primary mb-4">Clear Archive</h3>
             <p className="text-text-secondary mb-4">

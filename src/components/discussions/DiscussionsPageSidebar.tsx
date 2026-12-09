@@ -35,7 +35,7 @@ export default function DiscussionsPageSidebar({
               onClick={() => onCategoryChange(category)}
               className={`w-full text-left px-6 py-4 transition-all duration-200 flex items-center justify-between group relative ${
                 selectedCategory === category
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'text-text-primary hover:pl-8'
               }`}
             >

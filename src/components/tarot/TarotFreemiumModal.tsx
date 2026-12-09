@@ -32,8 +32,8 @@ export default function TarotFreemiumModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-background-primary-default border-2 border-separator-border p-8 max-w-md w-full">
+    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-background-primary-default border border-separator-border p-8 max-w-md w-full">
         <div className="text-center">
           {remainingPlays > 0 ? (
             <>
@@ -110,7 +110,7 @@ export default function TarotFreemiumModal({
                     onUpgrade?.();
                     onClose();
                   }}
-                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-colors"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-colors"
                 >
                   Upgrade
                 </button>
@@ -119,7 +119,7 @@ export default function TarotFreemiumModal({
               <>
                 <button
                   onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border-2 border-separator-border font-semibold hover:bg-background-secondary-hover transition-colors"
+                  className="flex-1 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-background-secondary-hover transition-colors"
                 >
                   Maybe Later
                 </button>

@@ -22,7 +22,7 @@ export default function AdditionalFeatureCard({
   return (
     <div className={`group p-8 hover:bg-background-secondary-hover transition-all duration-300 relative ${className}`}>
       <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300" style={{ backgroundColor: '#19181a' }}></div>
-      <div className="w-12 h-12 bg-black flex items-center justify-center mb-4">
+      <div className="w-12 h-12 bg-text-primary flex items-center justify-center mb-4">
         {icon}
       </div>
       <h4 className=" font-semibold text-text-primary mb-2">{title}</h4>

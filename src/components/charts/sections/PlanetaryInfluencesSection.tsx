@@ -67,7 +67,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-black flex items-center justify-center">
+            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-sm sm:text-lg">🪐</span>
             </div>
             <div className="min-w-0 flex-1">
@@ -91,7 +91,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                 <div className="flex flex-col gap-2 sm:gap-0">
                   {/* Row 1: Planet icon and name */}
                   <div className="flex items-start gap-2 sm:gap-3">
-                    <div className="w-6 h-6 sm:w-7 sm:h-7 bg-black flex items-center justify-center flex-shrink-0">
+                    <div className="w-6 h-6 sm:w-7 sm:h-7 bg-text-primary flex items-center justify-center flex-shrink-0">
                       <span className="text-text-white text-xs sm:text-sm">{planetIcons[planet.name] || '●'}</span>
                     </div>
                     <div className="flex-1">
@@ -134,7 +134,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                                 planetColors[planet.name] || 'from-slate-400 to-gray-500'
                               );
                             }}
-                            className="group relative inline-flex items-center gap-1 px-3 py-1.5 bg-black/10 hover:bg-black transition-all duration-300 border border-separator-border overflow-hidden"
+                            className="group relative inline-flex items-center gap-1 px-3 py-1.5 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden"
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                             <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
@@ -182,7 +182,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                               planetColors[planet.name] || 'from-slate-400 to-gray-500'
                             );
                           }}
-                          className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-black transition-all duration-300 border border-separator-border overflow-hidden"
+                          className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden"
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                           <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-sm group-hover:scale-110 transition-all duration-300" />

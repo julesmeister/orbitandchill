@@ -37,7 +37,7 @@ export default function QuickFilters({
               }}
               className={`group px-4 py-2 border border-separator-border transition-all duration-200 text-xs font-medium hover:shadow-md rounded ${
                 isActive
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >

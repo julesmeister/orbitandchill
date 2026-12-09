@@ -82,8 +82,8 @@ export default function EventTimePicker({
             const borderClasses = calculateGridBorders(index, timeOptions.length, 7);
             const selectionClasses = getSelectionClasses(
               isSelected,
-              'bg-black text-text-white',
-              'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              'bg-text-primary text-text-white',
+              'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
             );
 
             return (
@@ -130,7 +130,7 @@ export default function EventTimePicker({
                 {/* Previous Minute Button */}
                 <button
                   onClick={() => onNavigateMinutes('prev')}
-                  className="group relative px-3 py-2 bg-background-primary-default border-2 border-separator-border border-r-0 text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center"
+                  className="group relative px-3 py-2 bg-background-primary-default border border-separator-border border-r-0 text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center"
                   title="Previous minute"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -146,17 +146,17 @@ export default function EventTimePicker({
                   max="59"
                   value={minuteIncrement}
                   onChange={(e) => onMinuteIncrementChange(e.target.value)}
-                  className="w-16 px-2 py-2 text-center text-sm font-medium border-2 border-separator-border border-r-0 bg-background-primary-default h-[38px] focus:outline-none focus:bg-background-secondary-default transition-all duration-200"
+                  className="w-16 px-2 py-2 text-center text-sm font-medium border border-separator-border border-r-0 bg-background-primary-default h-[38px] focus:outline-none focus:bg-background-secondary-default transition-all duration-200"
                   title="Set minute increment/decrement value"
                 />
 
                 {/* Minutes label */}
-                <span className="px-2 py-2 bg-background-primary-default border-2 border-separator-border border-r-0 text-sm font-medium text-text-primary h-[38px] flex items-center">mins</span>
+                <span className="px-2 py-2 bg-background-primary-default border border-separator-border border-r-0 text-sm font-medium text-text-primary h-[38px] flex items-center">mins</span>
 
                 {/* Next Minute Button */}
                 <button
                   onClick={() => onNavigateMinutes('next')}
-                  className="group relative px-3 py-2 bg-background-primary-default border-2 border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center"
+                  className="group relative px-3 py-2 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center"
                   title="Next minute"
                 >
                   <div className="absolute inset-0 bg-gradient-to-l from-transparent via-blue-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>

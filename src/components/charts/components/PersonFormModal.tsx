@@ -46,7 +46,7 @@ const PersonFormModal = memo(function PersonFormModal({
       {!isEdit && (
         <div className="p-6 border-b border-separator-border overflow-visible" style={{ backgroundColor: headerColor }}>
           <div className="flex items-center mb-4">
-            <div className="w-10 h-10 bg-black flex items-center justify-center mr-4">
+            <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-4">
               {headerIcon}
             </div>
             <div>
@@ -69,7 +69,7 @@ const PersonFormModal = memo(function PersonFormModal({
       {/* Form Header */}
       <div className="flex items-center justify-between p-6 border-b border-separator-border" style={{ backgroundColor: formHeaderColor }}>
         <div className="flex items-center">
-          <div className="w-10 h-10 bg-black flex items-center justify-center mr-4">
+          <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-4">
             {formIcon}
           </div>
           <div>

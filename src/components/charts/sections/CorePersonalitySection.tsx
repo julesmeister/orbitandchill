@@ -39,7 +39,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-black flex items-center justify-center">
+            <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-lg">✨</span>
             </div>
             <div>
@@ -60,7 +60,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           return (
             <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className="flex items-center mb-3">
-                <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
+                <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">☉</span>
                 </div>
                 <div className="flex-1">
@@ -94,7 +94,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-yellow-400 to-orange-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -122,7 +122,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           return (
             <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center mb-3">
-                <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
+                <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">☽</span>
                 </div>
                 <div className="flex-1">
@@ -156,7 +156,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-blue-400 to-indigo-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -177,7 +177,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
         {ascendantSign && (
           <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className="flex items-center mb-3">
-              <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
+              <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-sm">↗</span>
               </div>
               <div className="flex-1">
@@ -191,7 +191,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       '↗',
                       'from-pink-400 to-rose-500'
                     )}
-                    className="group relative w-6 h-6 bg-black/10 hover:bg-black border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                    className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
                   >
                     {/* Animated background gradient */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>

@@ -53,9 +53,9 @@ const SectionButton: React.FC<SectionButtonProps> = ({
       className={`group relative p-4 xl:p-3 2xl:p-8 transition-all duration-300 hover:bg-background-secondary-hover ${borderClasses} ${className}`}
       style={{ backgroundColor }}
     >
-      <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
+      <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-text-primary"></div>
       <div className="relative text-center">
-        <div className="w-8 h-8 xl:w-10 xl:h-10 2xl:w-12 2xl:h-12 bg-black flex items-center justify-center mb-2 mx-auto">
+        <div className="w-8 h-8 xl:w-10 xl:h-10 2xl:w-12 2xl:h-12 bg-text-primary flex items-center justify-center mb-2 mx-auto">
           {icon}
         </div>
         <h3 className=" text-sm lg:text-base xl:text-base 2xl:text-lg font-bold text-text-primary mb-1">

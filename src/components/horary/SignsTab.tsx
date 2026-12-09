@@ -81,7 +81,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
 
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
-      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
+      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-text-primary flex items-center justify-center mr-4`}>
         <svg 
           width={size === 'lg' ? '32' : '24'} 
           height={size === 'lg' ? '32' : '24'} 
@@ -92,7 +92,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
       </div>
       <div>
         <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
-        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
+        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-text-primary mt-1`}></div>
       </div>
     </div>
   );
@@ -114,7 +114,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
     return (
       <div 
         className={`border border-separator-border p-3 cursor-pointer transition-all duration-200 ${
-          isSelected ? 'bg-accent-100 border-2' : 
+          isSelected ? 'bg-accent-100 border' : 
           hasPlanet ? 'bg-yellow-50 hover:bg-accent-50' : 
           'bg-background-primary-default hover:bg-background-secondary-hover'
         }`}
@@ -402,7 +402,7 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
             onClick={() => setActiveSection(tab.id as any)}
             className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
             }`}
           >

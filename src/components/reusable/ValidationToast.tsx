@@ -52,7 +52,7 @@ export default function ValidationToast({
     <div className="fixed bottom-4 right-4 z-[100]">
       <div 
         className={`
-          px-6 py-5 bg-background-primary-default border-2 border-separator-border shadow-xl max-w-md w-full
+          px-6 py-5 bg-background-primary-default border border-separator-border shadow-xl max-w-md w-full
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-x-0 opacity-100 scale-100' 
@@ -94,7 +94,7 @@ export default function ValidationToast({
         <div className="space-y-2">
           {errors.map((error, index) => (
             <div key={index} className="flex items-start gap-2">
-              <div className="w-1 h-1 bg-black rounded-full mt-2 flex-shrink-0"></div>
+              <div className="w-1 h-1 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
               <p className="text-sm text-text-primary leading-relaxed">
                 {error}
               </p>

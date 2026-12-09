@@ -173,7 +173,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
                 onClick={() => setTimePeriod(period)}
                 className={`px-4 py-2 text-sm font-medium transition-colors ${
                   timePeriod === period
-                    ? 'bg-black text-text-white'
+                    ? 'bg-text-primary text-text-white'
                     : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                 }`}
               >
@@ -195,7 +195,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
                 {/* Timeline connector with more space */}
                 <div className="flex flex-col items-center">
                   <div
-                    className="w-12 h-12 border-2 border-separator-border flex items-center justify-center text-text-white"
+                    className="w-12 h-12 border border-separator-border flex items-center justify-center text-text-white"
                     style={{ backgroundColor: getTypeColor(activity.type) }}
                   >
                     {getTypeIcon(activity.type)}

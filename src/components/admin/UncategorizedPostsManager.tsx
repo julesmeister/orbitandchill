@@ -231,7 +231,7 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
                 onDragOver={(e) => handleDragOver(e, category.name)}
                 onDragLeave={handleDragLeave}
                 onDrop={(e) => handleDrop(e, category.name)}
-                className={`p-3 border-2 border-dashed transition-all duration-200 ${
+                className={`p-3 border border-dashed transition-all duration-200 ${
                   dropTarget === category.name
                     ? 'border-blue-400 bg-accent-50'
                     : 'border-border-button-default bg-background-primary-default hover:border-gray-400'

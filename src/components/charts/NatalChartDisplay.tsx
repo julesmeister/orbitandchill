@@ -196,7 +196,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
         {/* Content */}
         <div className="relative z-10">
           <div className="flex items-center mb-4">
-            <div className="w-8 h-8 mr-3 rounded-full overflow-hidden border-2 border-separator-border bg-background-primary-default">
+            <div className="w-8 h-8 mr-3 rounded-full overflow-hidden border border-separator-border bg-background-primary-default">
               <NextImage
                 src={personAvatar || user?.preferredAvatar || user?.profilePictureUrl || getAvatarByIdentifier(personName || user?.username || 'Anonymous')}
                 alt={`${personName || user?.username}'s avatar`}
@@ -247,14 +247,14 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                   {/* Chart View Controls */}
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     {/* Chart System Selector */}
-                    <div className="flex border-2 border-separator-border">
+                    <div className="flex border border-separator-border">
                       {(['placidus', 'draconian', 'vedic'] as ChartSystem[]).map((system) => (
                         <button
                           key={system}
                           onClick={() => updateChartPreferences({ chartSystem: system })}
                           className={`px-4 py-2 text-sm font-medium transition-colors border-r-2 border-separator-border last:border-r-0 ${
                             (chartPreferences.chartSystem || 'placidus') === system
-                              ? 'bg-black text-text-white'
+                              ? 'bg-text-primary text-text-white'
                               : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                           }`}
                         >
@@ -267,9 +267,9 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                       onClick={() => updateChartPreferences({
                         showCelestialPointAspects: !chartPreferences.showCelestialPointAspects
                       })}
-                      className={`flex items-center gap-2 px-4 py-2 border-2 border-separator-border font-medium transition-colors ${
+                      className={`flex items-center gap-2 px-4 py-2 border border-separator-border font-medium transition-colors ${
                         chartPreferences.showCelestialPointAspects
-                          ? 'bg-black text-text-white hover:bg-gray-800'
+                          ? 'bg-accent-600 text-text-white hover:bg-accent-700'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                     >

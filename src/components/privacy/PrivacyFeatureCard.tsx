@@ -24,7 +24,7 @@ export default function PrivacyFeatureCard({
 
   return (
     <div className={`flex items-start space-x-3 p-6 bg-background-primary-default ${borderClasses}`}>
-      <div className="w-8 h-8 bg-black flex items-center justify-center">
+      <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
         {icon}
       </div>
       <div>

@@ -366,7 +366,7 @@ export default function DiscussionContent({
               if (paragraph.startsWith('- ') || paragraph.startsWith('* ')) {
                 return (
                   <div key={index} className="flex items-start mb-2">
-                    <div className="w-2 h-2 bg-black rounded-full mt-2 sm:mt-3 mr-3 sm:mr-4 flex-shrink-0"></div>
+                    <div className="w-2 h-2 bg-text-primary rounded-full mt-2 sm:mt-3 mr-3 sm:mr-4 flex-shrink-0"></div>
                     <p className="text-text-primary leading-relaxed text-base sm:text-lg flex-1 mb-2">{paragraph.slice(2)}</p>
                   </div>
                 );

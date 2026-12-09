@@ -207,12 +207,12 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
 
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
-      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
+      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-text-primary flex items-center justify-center mr-4`}>
         <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
       </div>
       <div>
         <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
-        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
+        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-text-primary mt-1`}></div>
       </div>
     </div>
   );
@@ -439,7 +439,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
             onClick={() => setActiveSection(tab.id as any)}
             className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id 
-                ? 'bg-black text-text-white' 
+                ? 'bg-text-primary text-text-white' 
                 : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
             }`}
           >

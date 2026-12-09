@@ -464,10 +464,10 @@ export default function TarotMatchingExercise({
                   <button
                     key={level}
                     onClick={() => setDifficulty(level)}
-                    className={`p-4 border-2 transition-colors ${
+                    className={`p-4 border transition-colors ${
                       difficulty === level
-                        ? 'border-separator-border bg-black text-text-white'
-                        : 'border-separator-border bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                        ? 'border-separator-border bg-text-primary text-text-white'
+                        : 'border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                     }`}
                   >
                     <div className=" font-semibold capitalize">{level}</div>
@@ -479,7 +479,7 @@ export default function TarotMatchingExercise({
             
             <button
               onClick={initializeGame}
-              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-background-primary-disabled disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
+              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border border-separator-border transition-all duration-300 disabled:bg-background-primary-disabled disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
               disabled={filteredCards.length === 0}
             >
               {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
@@ -493,19 +493,19 @@ export default function TarotMatchingExercise({
             <div className="text-6xl mb-4">🎉</div>
             <h3 className="text-2xl font-bold mb-4">Exercise Complete!</h3>
             <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
-              <div className="bg-[#e7fff6] border-2 border-[#4ade80] p-3">
+              <div className="bg-[#e7fff6] border border-[#4ade80] p-3">
                 <div className="font-semibold text-text-primary">Phrases Completed</div>
                 <div className="text-2xl font-bold text-text-primary">{phraseChallenges.length}</div>
               </div>
-              <div className="bg-background-tertiary-error border-2 border-red-400 p-3">
+              <div className="bg-background-tertiary-error border border-red-400 p-3">
                 <div className="font-semibold text-text-primary">Incorrect Attempts</div>
                 <div className="text-2xl font-bold text-text-primary">{gameStats.incorrectMatches}</div>
               </div>
-              <div className="bg-background-secondary-default border-2 border-separator-border p-3">
+              <div className="bg-background-secondary-default border border-separator-border p-3">
                 <div className="font-semibold text-text-primary">Time Taken</div>
                 <div className="text-2xl font-bold text-text-primary">{Math.round(gameStats.totalTime)}s</div>
               </div>
-              <div className="bg-background-primary-default border-2 border-separator-border p-3">
+              <div className="bg-background-primary-default border border-separator-border p-3">
                 <div className="font-semibold text-text-primary">Final Score</div>
                 <div className="text-2xl font-bold text-text-primary">{gameStats.score}</div>
               </div>
@@ -514,13 +514,13 @@ export default function TarotMatchingExercise({
             <div className="flex gap-3">
               <button
                 onClick={initializeGame}
-                className="flex-1 bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
+                className="flex-1 bg-accent-600 text-text-white py-3 px-6 font-semibold border border-separator-border transition-all duration-300"
               >
                 Play Again
               </button>
               <button
                 onClick={onClose}
-                className="flex-1 bg-background-primary-default border-2 border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
+                className="flex-1 bg-background-primary-default border border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300"
               >
                 Close
               </button>
@@ -573,7 +573,7 @@ export default function TarotMatchingExercise({
                 <h3 className="text-lg font-semibold mb-4 text-center">
                   📖 Match This Meaning
                 </h3>
-                <div className="p-6 bg-text-primary text-text-white text-center border-2 border-separator-border">
+                <div className="p-6 bg-text-primary text-text-white text-center border border-separator-border">
                   {phraseChallenges.length > 0 && currentChallengeIndex < phraseChallenges.length ? (
                     <>
                       <div className="mb-4">
@@ -597,8 +597,8 @@ export default function TarotMatchingExercise({
                 
                 {/* Game Stats - moved from header */}
                 <div className="mt-6 flex gap-3">
-                  <div className="flex-1 flex items-center gap-3 bg-[#4ade80] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center">
+                  <div className="flex-1 flex items-center gap-3 bg-[#4ade80] border border-separator-border px-6 py-3 transition-all duration-300 hover:shadow-lg">
+                    <div className="w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
                       <span className="text-text-primary font-bold text-xl">✓</span>
                     </div>
                     <div>
@@ -606,8 +606,8 @@ export default function TarotMatchingExercise({
                       <div className="text-lg font-bold text-text-primary">{gameStats.correctMatches}</div>
                     </div>
                   </div>
-                  <div className="flex-1 flex items-center gap-3 bg-[var(--color-brand-yellow)] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center">
+                  <div className="flex-1 flex items-center gap-3 bg-[var(--color-brand-yellow)] border border-separator-border px-6 py-3 transition-all duration-300 hover:shadow-lg">
+                    <div className="w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
                       <span className="text-text-primary font-bold text-xl">✗</span>
                     </div>
                     <div>

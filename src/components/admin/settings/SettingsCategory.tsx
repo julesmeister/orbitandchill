@@ -39,7 +39,7 @@ export default function SettingsCategory({
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-8 h-8 bg-black flex items-center justify-center">
+            <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
               <span className="text-text-white text-sm">{categoryInfo.icon}</span>
             </div>
             <div>

@@ -32,7 +32,7 @@ export default function TimingMethodsFilter({
               onClick={() => handleTimingMethodClick(method.key)}
               className={`px-3 py-1 text-xs font-medium transition-all duration-200 rounded ${
                 isActive
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover border border-border-button-default'
               }`}
             >

@@ -71,7 +71,7 @@ export default function EventsEmptyState({
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <button
               onClick={() => setShowAddForm(true)}
-              className="group relative inline-flex items-center justify-center px-8 py-4 bg-accent-600 text-text-white font-semibold text-base border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 overflow-hidden"
+              className="group relative inline-flex items-center justify-center px-8 py-4 bg-accent-600 text-text-white font-semibold text-base border border-separator-border transition-all duration-300 overflow-hidden"
             >
               {/* Animated gradient effect */}
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -89,7 +89,7 @@ export default function EventsEmptyState({
             {isProfileComplete && (
               <button
                 onClick={() => setShowTimingOptions(true)}
-                className="group inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-text-white rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg hover:shadow-xl transform hover:scale-105"
+                className="group inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-purple-500 to-indigo-500 text-text-white rounded-xl font-semibold hover:from-purple-600 hover:to-indigo-600 transition-all duration-200 shadow-lg transform hover:scale-105"
               >
                 <div className="bg-white/20 rounded-lg p-1 mr-3 group-hover:bg-white/30 transition-colors">
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -48,7 +48,7 @@ export default function SocialShareButtons({
   };
 
   const buttonClass = variant === 'floating' 
-    ? "p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200"
+    ? "p-3 rounded-full shadow-lg transition-all duration-200"
     : "p-2 rounded-lg hover:bg-opacity-80 transition-all duration-200";
 
   const containerClass = variant === 'vertical' 
@@ -67,7 +67,7 @@ export default function SocialShareButtons({
       
       <button
         onClick={() => openShare('twitter')}
-        className={`${buttonClass} bg-black text-text-white hover:bg-gray-800`}
+        className={`${buttonClass} bg-accent-600 text-text-white hover:bg-accent-700`}
         aria-label="Share on Twitter"
         title="Share on Twitter"
       >

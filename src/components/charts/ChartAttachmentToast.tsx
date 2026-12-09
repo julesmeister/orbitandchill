@@ -278,7 +278,7 @@ export default function ChartAttachmentToast({
     <>
       {/* Backdrop overlay for mobile */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-30 z-40 md:hidden"
+        className="fixed inset-0 bg-text-primary bg-opacity-30 z-40 md:hidden"
         onClick={handleClose}
       />
 
@@ -293,12 +293,12 @@ export default function ChartAttachmentToast({
           }
         `}
       >
-        <div className="bg-background-primary-default border-2 border-separator-border shadow-lg">
+        <div className="bg-background-primary-default border border-separator-border shadow-lg">
           {/* Header */}
           <div className="p-4 border-b border-separator-border bg-background-secondary-default">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
-                <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                   <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-3 4h.01M12 12h.01M9 12h.01M6 20h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" />
                   </svg>
@@ -355,7 +355,7 @@ export default function ChartAttachmentToast({
                     disabled={!option.available}
                     className={`w-full p-3 border border-separator-border text-left transition-all duration-300 ${
                       selectedChartType === option.type
-                        ? 'bg-black text-text-white'
+                        ? 'bg-text-primary text-text-white'
                         : option.available 
                           ? 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                           : 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
@@ -387,7 +387,7 @@ export default function ChartAttachmentToast({
                         )}
                       </div>
                       {selectedChartType === option.type && (
-                        <div className="w-4 h-4 border-2 border-current rounded-full flex items-center justify-center">
+                        <div className="w-4 h-4 border border-current rounded-full flex items-center justify-center">
                           <div className="w-2 h-2 bg-current rounded-full"></div>
                         </div>
                       )}
@@ -466,7 +466,7 @@ export default function ChartAttachmentToast({
               >
                 {isGenerating ? (
                   <div className="flex items-center justify-center">
-                    <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin mr-1"></div>
+                    <div className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin mr-1"></div>
                     Attaching...
                   </div>
                 ) : (

@@ -15,7 +15,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
             <p className=" text-sm text-text-secondary">Total Features</p>
             <p className=" text-2xl font-bold text-text-primary">{features.length}</p>
           </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
+          <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
             <span className="text-text-white text-lg">⭐</span>
           </div>
         </div>
@@ -27,7 +27,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
             <p className=" text-sm text-text-secondary">Enabled</p>
             <p className=" text-2xl font-bold text-text-primary">{getEnabledCount()}</p>
           </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
+          <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
             <span className="text-text-white text-lg">✅</span>
           </div>
         </div>
@@ -39,7 +39,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
             <p className=" text-sm text-text-secondary">Premium</p>
             <p className=" text-2xl font-bold text-text-primary">{getPremiumCount()}</p>
           </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
+          <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
             <span className="text-text-white text-lg">💎</span>
           </div>
         </div>
@@ -51,7 +51,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
             <p className=" text-sm text-text-secondary">Free</p>
             <p className=" text-2xl font-bold text-text-primary">{features.length - getPremiumCount()}</p>
           </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
+          <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
             <span className="text-text-white text-lg">🆓</span>
           </div>
         </div>

@@ -152,7 +152,7 @@ export default function EventsHeader({
               className={`group relative overflow-hidden px-8 py-4 rounded-2xl text-sm font-bold transition-all duration-300 min-w-[220px] ${
                 showCalendar
                   ? 'bg-gradient-to-r from-emerald-500 to-teal-500 text-text-white shadow-xl shadow-emerald-500/25 hover:shadow-2xl hover:shadow-emerald-500/40 hover:from-emerald-400 hover:to-teal-400'
-                  : 'bg-white/15 backdrop-blur-md text-text-white border-2 border-white/30 shadow-xl hover:bg-white/25 hover:border-white/50 hover:shadow-2xl'
+                  : 'bg-white/15 backdrop-blur-md text-text-white border border-white/30 shadow-xl hover:bg-white/25 hover:border-white/50 hover:shadow-2xl'
               }`}
             >
               <div className="relative z-10 flex items-center justify-between w-full">
@@ -198,7 +198,7 @@ export default function EventsHeader({
                   isTimingGenerating ? 'animate-pulse' : ''
                 }`}>
                   {isTimingGenerating ? (
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
                   ) : (
                     <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -333,7 +333,7 @@ export default function EventsHeader({
               >
                 {isAnalyzingEvent ? (
                   <div className="flex items-center justify-center">
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                    <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
                     Analyzing...
                   </div>
                 ) : (
@@ -357,7 +357,7 @@ export default function EventsHeader({
                 <button
                   key={priority.id}
                   onClick={() => togglePriority(priority.id)}
-                  className={`relative p-4 rounded-xl border-2 transition-all duration-200 transform hover:scale-105 ${
+                  className={`relative p-4 rounded-xl border transition-all duration-200 transform hover:scale-105 ${
                     selectedPriorities.includes(priority.id)
                       ? 'bg-purple-500/30 border-purple-400 shadow-lg shadow-purple-500/20'
                       : 'bg-white/10 border-white/20 hover:bg-white/20'

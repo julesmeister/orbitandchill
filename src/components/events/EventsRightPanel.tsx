@@ -163,7 +163,7 @@ export default function EventsRightPanel({
             </p>
             <button
               onClick={() => setShowTimingOptions(true)}
-              className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5"
+              className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
             >
               Generate Recommendations
             </button>

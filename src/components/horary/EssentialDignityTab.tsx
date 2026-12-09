@@ -188,7 +188,7 @@ export default function EssentialDignityTab({
           {title}
         </h4>
         <div
-          className={`${size === "lg" ? "w-16" : "w-24"} h-0.5 bg-black mt-1`}
+          className={`${size === "lg" ? "w-16" : "w-24"} h-0.5 bg-text-primary mt-1`}
         ></div>
       </div>
     </div>
@@ -208,7 +208,7 @@ export default function EssentialDignityTab({
       <div
         className={`border border-separator-border p-4 cursor-pointer transition-all duration-200 ${
           selectedPlanet === dignity.planet
-            ? `${getAspectTypeStyle('neutral').badge.replace('border-separator-border', 'border-2')}`
+            ? `${getAspectTypeStyle('neutral').badge.replace('border-separator-border', 'border')}`
             : "bg-background-primary-default hover:bg-background-secondary-hover"
         }`}
         onClick={() => setSelectedPlanet(dignity.planet)}
@@ -654,7 +654,7 @@ export default function EssentialDignityTab({
             onClick={() => setActiveSection(tab.id as any)}
             className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id
-                ? "bg-black text-text-white"
+                ? "bg-text-primary text-text-white"
                 : "bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover"
             }`}
           >

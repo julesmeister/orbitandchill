@@ -7,12 +7,12 @@ export default function HoraryTimingJudgmentSection() {
       {/* Introduction */}
       <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">⚖️</span>
           </div>
           <div>
             <h3 className=" text-2xl font-bold text-text-primary mb-1">Final Judgment & Timing</h3>
-            <div className="w-24 h-1 bg-black"></div>
+            <div className="w-24 h-1 bg-text-primary"></div>
           </div>
         </div>
         <p className="text-text-primary text-lg leading-relaxed">
@@ -24,12 +24,12 @@ export default function HoraryTimingJudgmentSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">🎯</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Making the Final Judgment</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
           <p className="text-text-primary leading-relaxed mb-6">
@@ -41,7 +41,7 @@ export default function HoraryTimingJudgmentSection() {
           {/* Positive Indicators */}
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">✅</span>
               </div>
               <div>
@@ -96,7 +96,7 @@ export default function HoraryTimingJudgmentSection() {
           {/* Negative Indicators */}
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">❌</span>
               </div>
               <div>
@@ -151,7 +151,7 @@ export default function HoraryTimingJudgmentSection() {
           {/* Mixed Indicators */}
           <div className="border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">⚠️</span>
               </div>
               <div>
@@ -256,12 +256,12 @@ export default function HoraryTimingJudgmentSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: '#4ade80' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-2xl">⏰</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Timing Techniques</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -378,12 +378,12 @@ export default function HoraryTimingJudgmentSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">📚</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">William Lilly's Time Guidelines</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -418,12 +418,12 @@ export default function HoraryTimingJudgmentSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">💡</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Sample Final Judgment</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -485,12 +485,12 @@ export default function HoraryTimingJudgmentSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">⚖️</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Professional Considerations</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>

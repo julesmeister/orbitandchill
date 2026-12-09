@@ -42,7 +42,7 @@ export default function FilterToast({
     <div className="fixed bottom-6 right-6 z-[100]">
       <div 
         className={`
-          px-6 py-4 bg-background-primary-default border-2 border-separator-border shadow-lg max-w-sm
+          px-6 py-4 bg-background-primary-default border border-separator-border shadow-lg max-w-sm
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-y-0 opacity-100 scale-100' 

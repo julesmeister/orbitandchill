@@ -102,7 +102,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
   return (
     <div className="relative p-4 md:p-6 hover:bg-background-secondary-hover transition-all duration-300 group">
       {/* Category indicator */}
-      <div className="absolute left-0 top-4 md:top-6 w-1 h-6 md:h-8 bg-black" />
+      <div className="absolute left-0 top-4 md:top-6 w-1 h-6 md:h-8 bg-text-primary" />
       
       <div className="pl-4 md:pl-6">
         {/* Mobile/Tablet Layout */}

@@ -49,7 +49,7 @@ export default function ExistingReplies({
       
       {loadingReplies ? (
         <div className="flex items-center justify-center py-8">
-          <div className="w-8 h-8 border-2 border-blue-600 border-t-transparent rounded-full animate-spin"></div>
+          <div className="w-8 h-8 border border-blue-600 border-t-transparent rounded-full animate-spin"></div>
           <span className="ml-3 text-text-secondary">Loading replies...</span>
         </div>
       ) : replies.length === 0 ? (

@@ -45,7 +45,7 @@ export default function ContactPage() {
               {/* Contact Form */}
               <div className="p-10 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                 <div className="flex items-center space-x-3 mb-6">
-                  <div className="w-10 h-10 bg-black flex items-center justify-center">
+                  <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                     <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                     </svg>
@@ -66,7 +66,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                         placeholder="Your full name"
                       />
                     </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -97,7 +97,7 @@ export default function ContactPage() {
                       required
                       value={formData.subject}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring transition-colors"
+                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring transition-colors"
                     >
                       <option value="">Select a topic</option>
                       <option value="general">General Question</option>
@@ -120,14 +120,14 @@ export default function ContactPage() {
                       rows={6}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
+                      className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                       placeholder="Tell us how we can help you..."
                     />
                   </div>
 
                   <button
                     type="submit"
-                    className="w-full bg-accent-600 text-text-white py-4 px-8 border-2 border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 flex items-center justify-center space-x-2"
+                    className="w-full bg-accent-600 text-text-white py-4 px-8 border border-separator-border font-semibold transition-all duration-300 flex items-center justify-center space-x-2"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8" />
@@ -145,7 +145,7 @@ export default function ContactPage() {
                     <div className=" text-2xl font-bold text-text-primary mb-6">Quick Contact</div>
                     <div className="space-y-4">
                       <div className="flex items-start space-x-4">
-                        <div className="w-10 h-10 bg-black flex items-center justify-center">
+                        <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                           <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
                           </svg>
@@ -158,7 +158,7 @@ export default function ContactPage() {
                       </div>
 
                       <div className="flex items-start space-x-4">
-                        <div className="w-10 h-10 bg-black flex items-center justify-center">
+                        <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
                           <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
                           </svg>

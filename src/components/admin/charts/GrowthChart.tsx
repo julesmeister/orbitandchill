@@ -166,7 +166,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
         <div className="flex items-center space-x-6">
           <div className="flex items-center space-x-4">
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3 bg-black"></div>
+              <div className="w-3 h-3 bg-text-primary"></div>
               <span className=" text-sm text-text-primary">Users</span>
             </div>
             <div className="flex items-center space-x-2">
@@ -181,7 +181,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
                 key={period}
                 onClick={() => setTimePeriod(period)}
                 className={`px-4 py-2 text-sm font-medium transition-colors ${timePeriod === period
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                   }`}
               >

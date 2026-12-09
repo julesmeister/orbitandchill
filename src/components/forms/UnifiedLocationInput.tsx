@@ -115,7 +115,7 @@ export const UnifiedLocationInput: React.FC<UnifiedLocationInputProps> = ({
               alignItems: 'center',
               justifyContent: 'center'
             }}>
-              <div className="w-4 h-4 border-2 border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
+              <div className="w-4 h-4 border border-border-button-default border-t-separator-border rounded-full animate-spin mr-2"></div>
               Searching...
             </div>
           ) : locationOptions.length === 0 ? (

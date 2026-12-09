@@ -101,7 +101,7 @@ export default function CalendarDay({
           {day.date.getDate()}
         </div>
         {day.hasOptimalTiming && (
-          <div className="absolute top-2 right-2 w-3 h-3 bg-black animate-pulse"></div>
+          <div className="absolute top-2 right-2 w-3 h-3 bg-text-primary animate-pulse"></div>
         )}
         
         {/* Events */}

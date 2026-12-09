@@ -196,12 +196,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
               onClick={() => setSuitFilter(tab.key as any)}
               className={`relative group px-4 py-3 font-medium text-sm transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 suitFilter === tab.key
-                  ? 'bg-black text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  ? 'bg-text-primary text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
               } ${index < 5 ? 'border-r border-separator-border' : ''}`}
             >
               {suitFilter !== tab.key && (
-                <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+                <div className="absolute inset-0 bg-text-primary translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
               )}
               <span className="relative z-10">
                 {tab.label} ({tab.count})
@@ -229,12 +229,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
               onClick={() => setMasteryFilter(tab.key as any)}
               className={`relative group px-3 py-2 font-medium text-xs transition-all duration-300 whitespace-nowrap overflow-hidden ${
                 masteryFilter === tab.key
-                  ? 'bg-black text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  ? 'bg-text-primary text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
               } ${index < 6 ? 'border-r border-separator-border' : ''}`}
             >
               {masteryFilter !== tab.key && (
-                <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+                <div className="absolute inset-0 bg-text-primary translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
               )}
               <span className="relative z-10">
                 {tab.icon} {tab.label}
@@ -282,7 +282,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
             <button
               key={card.id}
               onClick={() => setSelectedCard(card)}
-              className={`relative flex flex-col p-2 border-2 transition-all duration-200 hover:scale-105 hover:shadow-lg ${masteryColor}`}
+              className={`relative flex flex-col p-2 border transition-all duration-200 hover:scale-105 hover:shadow-lg ${masteryColor}`}
               title={`${card.name} - ${progress ? `${Math.round(progress.masteryPercentage || 0)}% mastery (${progress.averageScore}% avg)` : 'Not started'}`}
               style={{ aspectRatio: '2/3' }}
             >
@@ -318,7 +318,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                     </div>
                     <div className="w-full bg-background-tertiary-default h-1 border border-separator-border">
                       <div 
-                        className="bg-black h-full transition-all duration-300"
+                        className="bg-text-primary h-full transition-all duration-300"
                         style={{ width: `${Math.min(progress.uprightAverage, 100)}%` }}
                       ></div>
                     </div>
@@ -332,7 +332,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                     </div>
                     <div className="w-full bg-background-tertiary-default h-1 border border-separator-border">
                       <div 
-                        className="bg-black h-full transition-all duration-300"
+                        className="bg-text-primary h-full transition-all duration-300"
                         style={{ width: `${Math.min(progress.reversedAverage, 100)}%` }}
                       ></div>
                     </div>

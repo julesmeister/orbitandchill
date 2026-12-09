@@ -21,7 +21,7 @@ const ScrollButton = ({ direction, onClick, visible }: { direction: 'left' | 'ri
   return (
     <button
       onClick={onClick}
-      className={`absolute ${direction}-0 top-0 z-10 h-10 w-8 bg-background-primary-default ${direction === 'right' ? 'border-l border-separator-border' : 'border-r border-separator-border'} flex items-center justify-center hover:bg-black hover:text-text-white transition-all duration-200`}
+      className={`absolute ${direction}-0 top-0 z-10 h-10 w-8 bg-background-primary-default ${direction === 'right' ? 'border-l border-separator-border' : 'border-r border-separator-border'} flex items-center justify-center hover:bg-accent-600 hover:text-text-white transition-all duration-200`}
     >
       <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
         <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={direction === 'left' ? "M15 19l-7-7 7-7" : "M9 5l7 7-7 7"} />
@@ -139,12 +139,12 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
   // Reusable components
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
-      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-black flex items-center justify-center mr-4`}>
+      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-text-primary flex items-center justify-center mr-4`}>
         <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
       </div>
       <div>
         <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
-        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-black mt-1`}></div>
+        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-text-primary mt-1`}></div>
       </div>
     </div>
   );
@@ -162,7 +162,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
   const MessageBox = ({ icon, title, message, color }: { icon: string; title: string; message: string; color: string }) => (
     <div className="border border-separator-border p-4" style={{ backgroundColor: color }}>
       <div className="flex items-start space-x-4">
-        <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
+        <div className="w-12 h-12 bg-text-primary flex items-center justify-center flex-shrink-0">
           <span className="text-text-white text-lg">{icon}</span>
         </div>
         <div>
@@ -311,7 +311,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                 {question?.interpretation && (
                   <div className="mb-6 p-6 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                     <div className="flex items-start space-x-4">
-                      <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
+                      <div className="w-12 h-12 bg-text-primary flex items-center justify-center flex-shrink-0">
                         <span className="text-text-white text-lg">🔮</span>
                       </div>
                       <div className="flex-1">
@@ -370,7 +370,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
 
                   <div className="border-t border-separator-border pt-6 mt-6">
                     <div className="flex items-center mb-4">
-                      <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                      <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                         <span className="text-text-white text-sm">⚹</span>
                       </div>
                       <div className=" font-bold text-text-primary text-sm">Aspect Significance</div>

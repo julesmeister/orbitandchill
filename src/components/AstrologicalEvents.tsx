@@ -120,7 +120,7 @@ export default function AstrologicalEvents() {
             <button
               onClick={() => setActiveTab('upcoming')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'upcoming'
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
@@ -129,7 +129,7 @@ export default function AstrologicalEvents() {
             <button
               onClick={() => setActiveTab('calendar')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'calendar'
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
@@ -138,7 +138,7 @@ export default function AstrologicalEvents() {
             <button
               onClick={() => setActiveTab('planetaryHours')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'planetaryHours'
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
@@ -152,14 +152,14 @@ export default function AstrologicalEvents() {
           <div className="mb-8">
             <div className="bg-background-primary-default border border-separator-border p-4">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-1.5 h-1.5 bg-black"></div>
+                <div className="w-1.5 h-1.5 bg-text-primary"></div>
                 <span className=" text-sm font-medium text-text-primary">Filter by Event Type</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 <button
                   onClick={() => setSelectedType(null)}
                   className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${selectedType === null
-                      ? 'bg-black text-text-white'
+                      ? 'bg-text-primary text-text-white'
                       : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                     }`}
                 >
@@ -170,7 +170,7 @@ export default function AstrologicalEvents() {
                     key={type}
                     onClick={() => setSelectedType(type)}
                     className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${selectedType === type
-                        ? 'bg-black text-text-white'
+                        ? 'bg-text-primary text-text-white'
                         : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                   >
@@ -200,9 +200,9 @@ export default function AstrologicalEvents() {
           {isLoading && (
             <div className="text-center py-20">
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce"></div>
               </div>
               <h2 className=" text-2xl font-bold text-text-primary mb-2">
                 Calculating Events

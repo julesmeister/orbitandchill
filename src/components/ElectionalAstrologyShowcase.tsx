@@ -23,7 +23,7 @@ interface FeatureCardProps {
 
 const FeatureCard = React.memo(({ icon, title, description, bgColor, borderRight = false }: FeatureCardProps) => (
   <div className={`group p-6 hover:bg-background-secondary-hover transition-all duration-300 relative ${borderRight ? 'md:border-r border-separator-border' : ''}`}>
-    <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
+    <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-text-primary"></div>
     <div className={`w-12 h-12 ${bgColor} flex items-center justify-center mb-4 mx-auto`}>
       <span className="text-xl">{icon}</span>
     </div>
@@ -138,14 +138,14 @@ const ElectionalAstrologyShowcase: React.FC = () => {
   };
 
   const getScoreColor = (score: number) => {
-    if (score >= 8) return 'bg-black';
+    if (score >= 8) return 'bg-text-primary';
     if (score >= 6) return 'bg-gray-600';
     return 'bg-gray-400';
   };
 
   const getCategoryColor = (categoryId: string, isSelected: boolean) => {
     return isSelected 
-      ? 'bg-black text-text-white border border-separator-border' 
+      ? 'bg-text-primary text-text-white border border-separator-border' 
       : 'bg-background-primary-default text-text-primary border border-separator-border hover:bg-background-secondary-hover';
   };
 
@@ -175,7 +175,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               <button
                 key={category.id}
                 onClick={() => setSelectedCategory(category.id)}
-                className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-all duration-300 hover:-translate-y-0.5 ${
+                className={`inline-flex items-center gap-2 px-4 py-2 text-xs font-semibold transition-all duration-300 ${
                   getCategoryColor(category.id, selectedCategory === category.id)
                 }`}
               >
@@ -197,7 +197,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               </div>
               <div className="flex items-center gap-4 text-xs text-text-secondary mt-3 sm:mt-0">
                 <div className="flex items-center gap-2">
-                  <div className="w-3 h-3 bg-black"></div>
+                  <div className="w-3 h-3 bg-text-primary"></div>
                   <span>Excellent (8-10)</span>
                 </div>
                 <div className="flex items-center gap-2">
@@ -243,7 +243,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
                   `}
                 >
                   {/* Hover accent */}
-                  <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-black"></div>
+                  <div className="absolute top-0 left-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-text-primary"></div>
                   
                   <div className="flex items-start gap-4">
                     {/* Date */}
@@ -283,7 +283,7 @@ const ElectionalAstrologyShowcase: React.FC = () => {
               </p>
               <Link
                 href="/electional"
-                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:-translate-y-1 hover:shadow-xl"
+                className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
               >
                 <span>📅</span>
                 Explore Electional Dashboard

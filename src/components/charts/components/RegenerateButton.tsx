@@ -14,7 +14,7 @@ const RegenerateButton = memo(function RegenerateButton({ onClick, isGenerating 
     >
       <div className="relative z-10 flex items-center justify-between p-6">
         <div className="flex items-center">
-          <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+          <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
             {isGenerating ? (
               <svg className="w-6 h-6 text-text-white animate-spin" fill="none" viewBox="0 0 24 24">
                 <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>

@@ -221,7 +221,7 @@ export default function SearchPageClient() {
               />
               <button
                 type="submit"
-                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
               >
                 Search
               </button>
@@ -236,9 +236,9 @@ export default function SearchPageClient() {
           {isLoading && (
             <div className="text-center py-16">
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-3 h-3 bg-black animate-bounce"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 bg-text-primary animate-bounce"></div>
               </div>
               <h2 className=" text-2xl font-bold text-text-primary mb-2">
                 Searching...
@@ -351,7 +351,7 @@ export default function SearchPageClient() {
 
               {results.length === 0 && (
                 <div className="text-center py-16">
-                  <div className="w-16 h-16 border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
+                  <div className="w-16 h-16 border border-separator-border flex items-center justify-center mx-auto mb-6">
                     <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                     </svg>
@@ -361,13 +361,13 @@ export default function SearchPageClient() {
                     Try different keywords or browse our main sections:
                   </p>
                   <div className="flex flex-wrap gap-3 justify-center">
-                    <Link href="/guides" className="px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+                    <Link href="/guides" className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300">
                       Astrology Guides
                     </Link>
-                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+                    <Link href="/discussions" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white">
                       Community Discussions
                     </Link>
-                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15">
+                    <Link href="/faq" className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white">
                       FAQ
                     </Link>
                   </div>
@@ -378,7 +378,7 @@ export default function SearchPageClient() {
 
           {!hasSearched && (
             <div className="text-center py-16">
-              <div className="w-16 h-16 border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
+              <div className="w-16 h-16 border border-separator-border flex items-center justify-center mx-auto mb-6">
                 <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
                 </svg>

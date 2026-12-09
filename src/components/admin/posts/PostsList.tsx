@@ -97,7 +97,7 @@ export default function PostsList({
                   type="checkbox"
                   checked={selectedPosts.size === currentPosts.length && currentPosts.length > 0}
                   onChange={() => onSelectAll(currentPosts)}
-                  className="w-4 h-4 text-text-primary bg-background-primary-default border-2 border-separator-border rounded focus:ring-black focus:ring-2"
+                  className="w-4 h-4 text-text-primary bg-background-primary-default border border-separator-border rounded focus:ring-black focus:ring-2"
                 />
                 <span className="text-sm text-text-secondary hidden sm:inline">
                   Select all on page

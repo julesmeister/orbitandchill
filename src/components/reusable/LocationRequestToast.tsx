@@ -204,7 +204,7 @@ export default function LocationRequestToast({
     <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
       <div 
         className={`
-          bg-background-primary-default border-2 border-separator-border shadow-lg max-w-sm pointer-events-auto
+          bg-background-primary-default border border-separator-border shadow-lg max-w-sm pointer-events-auto
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-y-0 opacity-100 scale-100' 

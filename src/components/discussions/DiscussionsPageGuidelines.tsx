@@ -52,13 +52,13 @@ export default function DiscussionsPageGuidelines() {
           <div className="flex items-center justify-center gap-4">
             <Link 
               href="/community/guidelines"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
             >
               Read Full Guidelines
             </Link>
             <Link 
               href="/contact"
-              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
             >
               Report an Issue
             </Link>

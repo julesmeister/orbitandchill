@@ -15,13 +15,13 @@ const ChartTabs: React.FC<ChartTabsProps> = ({ activeTab, onTabChange }) => {
           onClick={() => onTabChange('chart')}
           className={`group flex-1 flex items-center justify-center px-1 sm:px-4 md:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-all duration-300 border-r border-separator-border relative overflow-hidden ${
             activeTab === 'chart'
-              ? 'bg-black text-text-white'
-              : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              ? 'bg-text-primary text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
           }`}
         >
           {/* Animated background for inactive tab */}
           {activeTab !== 'chart' && (
-            <div className="absolute inset-0 bg-black translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg-text-primary translate-x-[-100%] group-hover:translate-x-0 transition-transform duration-300"></div>
           )}
           
           <div className="relative flex flex-col sm:flex-row items-center">
@@ -36,13 +36,13 @@ const ChartTabs: React.FC<ChartTabsProps> = ({ activeTab, onTabChange }) => {
           onClick={() => onTabChange('interpretation')}
           className={`group flex-1 flex items-center justify-center px-1 sm:px-4 md:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-all duration-300 border-r border-separator-border relative overflow-hidden ${
             activeTab === 'interpretation'
-              ? 'bg-black text-text-white'
-              : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              ? 'bg-text-primary text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
           }`}
         >
           {/* Animated background for inactive tab */}
           {activeTab !== 'interpretation' && (
-            <div className="absolute inset-0 bg-black translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg-text-primary translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
           )}
           
           <div className="relative flex flex-col sm:flex-row items-center">
@@ -57,13 +57,13 @@ const ChartTabs: React.FC<ChartTabsProps> = ({ activeTab, onTabChange }) => {
           onClick={() => onTabChange('transits')}
           className={`group flex-1 flex items-center justify-center px-1 sm:px-4 md:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-all duration-300 border-r border-separator-border relative overflow-hidden ${
             activeTab === 'transits'
-              ? 'bg-black text-text-white'
-              : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              ? 'bg-text-primary text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
           }`}
         >
           {/* Animated background for inactive tab */}
           {activeTab !== 'transits' && (
-            <div className="absolute inset-0 bg-black translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg-text-primary translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
           )}
           
           <div className="relative flex flex-col sm:flex-row items-center">
@@ -78,13 +78,13 @@ const ChartTabs: React.FC<ChartTabsProps> = ({ activeTab, onTabChange }) => {
           onClick={() => onTabChange('matrix-destiny')}
           className={`group flex-1 flex items-center justify-center px-1 sm:px-4 md:px-6 py-3 sm:py-4 text-xs sm:text-sm font-semibold transition-all duration-300 relative overflow-hidden ${
             activeTab === 'matrix-destiny'
-              ? 'bg-black text-text-white'
-              : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+              ? 'bg-text-primary text-text-white'
+              : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
           }`}
         >
           {/* Animated background for inactive tab */}
           {activeTab !== 'matrix-destiny' && (
-            <div className="absolute inset-0 bg-black translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
+            <div className="absolute inset-0 bg-text-primary translate-x-[100%] group-hover:translate-x-0 transition-transform duration-300"></div>
           )}
           
           <div className="relative flex flex-col sm:flex-row items-center">

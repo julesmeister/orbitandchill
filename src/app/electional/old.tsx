@@ -708,9 +708,9 @@ export default function EventsPage() {
                                             }
                                         }}
                                         disabled={isTimingGenerating}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed ${showTimingOptions
-                                            ? 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
-                                            : 'bg-black text-text-white border-separator-border hover:shadow-lg'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed ${showTimingOptions
+                                            ? 'bg-transparent text-text-primary hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover'
+                                            : 'bg-accent-600 text-text-white border-separator-border hover:shadow-lg'
                                             }`}
                                     >
                                         <span className="text-sm">✨</span>
@@ -729,9 +729,9 @@ export default function EventsPage() {
                                                 }, 100);
                                             }
                                         }}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 ${showAddForm
-                                            ? 'bg-black text-text-white border-separator-border hover:shadow-lg'
-                                            : 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 ${showAddForm
+                                            ? 'bg-accent-600 text-text-white border-separator-border hover:shadow-lg'
+                                            : 'bg-transparent text-text-primary hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover'
                                             }`}
                                     >
                                         <span className="text-sm">📅</span>
@@ -750,9 +750,9 @@ export default function EventsPage() {
                                                 }, 100);
                                             }
                                         }}
-                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 hover:-translate-y-0.5 ${showCalendar
-                                            ? 'bg-black text-text-white border-separator-border hover:shadow-lg'
-                                            : 'bg-transparent text-text-primary hover:bg-black hover:text-text-white hover:border-border-button-hover'
+                                        className={`inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-semibold border border-border-button-default transition-all duration-300 ${showCalendar
+                                            ? 'bg-accent-600 text-text-white border-separator-border hover:shadow-lg'
+                                            : 'bg-transparent text-text-primary hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover'
                                             }`}
                                     >
                                         {isLoading ? (
@@ -868,7 +868,7 @@ export default function EventsPage() {
                                                 key={priority.id}
                                                 onClick={() => togglePriority(priority.id)}
                                                 className={`inline-flex items-center gap-2 px-4 py-2 border border-separator-border transition-all duration-200 text-sm font-medium hover:shadow-sm ${selectedPriorities.includes(priority.id)
-                                                    ? 'bg-black text-text-white'
+                                                    ? 'bg-text-primary text-text-white'
                                                     : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                                                     }`}
                                             >
@@ -906,7 +906,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={handleGenerateOptimalTiming}
                                         disabled={selectedPriorities.length === 0 || isTimingGenerating}
-                                        className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         {isTimingGenerating ? (
                                             <>
@@ -924,7 +924,7 @@ export default function EventsPage() {
                                     <button
                                         onClick={() => setShowTimingOptions(false)}
                                         disabled={isTimingGenerating}
-                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
+                                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed"
                                     >
                                         Cancel
                                     </button>
@@ -1016,11 +1016,11 @@ export default function EventsPage() {
                                         <button
                                             type="submit"
                                             disabled={isAnalyzingEvent}
-                                            className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 disabled:opacity-50 disabled:cursor-not-allowed"
+                                            className="flex-1 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
                                         >
                                             {isAnalyzingEvent ? (
                                                 <>
-                                                    <div className="inline-block w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+                                                    <div className="inline-block w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
                                                     Analyzing...
                                                 </>
                                             ) : (
@@ -1030,7 +1030,7 @@ export default function EventsPage() {
                                         <button
                                             type="button"
                                             onClick={() => setShowAddForm(false)}
-                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
+                                            className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
                                         >
                                             Cancel
                                         </button>

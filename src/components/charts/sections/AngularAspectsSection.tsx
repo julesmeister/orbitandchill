@@ -119,7 +119,7 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
     <div className="angular-aspects-section">
       <div className="bg-background-primary-default border border-separator-border mb-4">
         <div className="flex items-center p-4 border-b border-separator-border">
-          <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+          <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
             <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
             </svg>

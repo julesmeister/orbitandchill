@@ -69,7 +69,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
   return (
     <div className="bg-background-primary-default sm:border sm:border-separator-border sm:border-b-0">
       <div className="flex items-center p-2 sm:p-6 sm:border-b sm:border-separator-border">
-        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center mr-2 sm:mr-3">
+        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
           <svg className="w-3 h-3 sm:w-4 sm:h-4 text-text-white" fill="currentColor" viewBox="0 0 24 24">
             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
           </svg>
@@ -89,7 +89,7 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
             <div key={point.name} className="border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors">
               <div className="flex items-start gap-3">
                 <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-black border border-separator-border flex items-center justify-center">
+                  <div className="w-10 h-10 bg-text-primary border border-separator-border flex items-center justify-center">
                     <span className="text-text-white text-lg font-bold">
                       {pointIcons[point.name] || '●'}
                     </span>

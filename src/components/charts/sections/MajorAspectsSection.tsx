@@ -140,7 +140,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
       <div className="p-2 sm:p-6 sm:border-separator-border">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 bg-black flex items-center justify-center">
+            <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center">
               <svg className="w-3 h-3 sm:w-4 sm:h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
               </svg>
@@ -159,7 +159,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               <button
                 onClick={toggleAspectFilters}
                 className={`flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${showFilters || hasActiveFilters
-                    ? 'bg-black text-text-white'
+                    ? 'bg-text-primary text-text-white'
                     : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                   }`}
               >
@@ -210,7 +210,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               {/* Life Areas */}
               <div>
                 <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                  <div className="w-1.5 h-1.5 bg-black"></div>
+                  <div className="w-1.5 h-1.5 bg-text-primary"></div>
                   <span className=" text-xs sm:text-sm font-medium text-text-primary">Life Areas</span>
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
@@ -219,7 +219,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                       key={option.value}
                       onClick={() => setAspectCategory(option.value)}
                       className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${selectedCategory === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         }`}
                     >
@@ -233,12 +233,12 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               </div>
 
               {/* Divider */}
-              <div className="h-px bg-black"></div>
+              <div className="h-px bg-text-primary"></div>
 
               {/* Aspect Types */}
               <div>
                 <div className="flex items-center gap-2 mb-2 sm:mb-3">
-                  <div className="w-1.5 h-1.5 bg-black"></div>
+                  <div className="w-1.5 h-1.5 bg-text-primary"></div>
                   <span className=" text-xs sm:text-sm font-medium text-text-primary">Energy Types</span>
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
@@ -247,7 +247,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                       key={option.value}
                       onClick={() => setAspectType(option.value)}
                       className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1 sm:gap-2 justify-center sm:justify-start border border-separator-border ${selectedType === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                         }`}
                     >
@@ -291,7 +291,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 <div key={index} className="py-3 px-2 sm:py-6 sm:px-10">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-black flex items-center justify-center flex-shrink-0">
+                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-text-primary flex items-center justify-center flex-shrink-0">
                         <FontAwesomeIcon icon={getIconComponent()} className="text-text-white text-xs sm:text-sm" />
                       </div>
                       <span className=" font-medium capitalize text-text-primary text-sm sm:text-base">
@@ -318,7 +318,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
         </div>
       ) : (
         <div className="text-center py-4 sm:py-8 sm:border-t sm:border-separator-border px-2 sm:px-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-black flex items-center justify-center mx-auto mb-3">
+          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
             <FontAwesomeIcon icon={faFilter} className="text-text-white text-sm sm:text-base" />
           </div>
           <p className=" text-text-primary font-medium mb-1 text-sm sm:text-base">No aspects match your filters</p>

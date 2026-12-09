@@ -131,7 +131,7 @@ export default function EventsLeftPanel({
               disabled={selectedPriorities.length === 0 || isTimingGenerating}
               isLoading={isTimingGenerating}
               variant="primary"
-              className="px-6 py-3 border-2"
+              className="px-6 py-3 border"
             >
               Generate Recommendations
             </ActionButton>
@@ -185,7 +185,7 @@ export default function EventsLeftPanel({
                   type="button"
                   onClick={() => setShowAddForm(false)}
                   variant="secondary"
-                  className="px-2 py-1.5 border-2 text-xs"
+                  className="px-2 py-1.5 border text-xs"
                 >
                   Cancel
                 </ActionButton>
@@ -202,7 +202,7 @@ export default function EventsLeftPanel({
                     });
                   }}
                   variant="secondary"
-                  className="px-2 py-1.5 border-2 text-xs"
+                  className="px-2 py-1.5 border text-xs"
                 >
                   Now
                 </ActionButton>
@@ -212,7 +212,7 @@ export default function EventsLeftPanel({
                 disabled={isAnalyzingEvent}
                 isLoading={isAnalyzingEvent}
                 variant="primary"
-                className="w-full px-3 py-1.5 border-2 text-xs font-medium"
+                className="w-full px-3 py-1.5 border text-xs font-medium"
               >
                 Add Event
               </ActionButton>
@@ -400,7 +400,7 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 ${
                       selectedTab === 'bookmarked' && viewMode === 'calendar'
-                        ? 'bg-black text-text-white border-separator-border'
+                        ? 'bg-text-primary text-text-white border-separator-border'
                         : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >
@@ -420,7 +420,7 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 ${
                       selectedTab === 'manual' && viewMode === 'calendar'
-                        ? 'bg-black text-text-white border-separator-border'
+                        ? 'bg-text-primary text-text-white border-separator-border'
                         : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >
@@ -444,7 +444,7 @@ export default function EventsLeftPanel({
                     onMouseEnter={playHoverSound}
                     className={`relative group border px-3 py-2 text-sm font-medium transition-all duration-200 col-span-1 sm:col-span-2 ${
                       viewMode === 'calendar'
-                        ? 'bg-black text-text-white border-separator-border'
+                        ? 'bg-text-primary text-text-white border-separator-border'
                         : 'bg-background-primary-default text-text-primary border-border-button-default hover:border-transparent'
                     }`}
                   >

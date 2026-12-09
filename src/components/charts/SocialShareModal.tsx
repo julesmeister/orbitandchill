@@ -39,8 +39,8 @@ export default function SocialShareModal({ isOpen, onClose, shareData, onCopyLin
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-background-primary-default border-2 border-separator-border max-w-md w-full">
+    <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center p-4 z-50">
+      <div className="bg-background-primary-default border border-separator-border max-w-md w-full">
         {/* Header */}
         <div className="border-b border-separator-border p-4">
           <div className="flex items-center justify-between">

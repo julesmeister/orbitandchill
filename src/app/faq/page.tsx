@@ -103,7 +103,7 @@ export default function FAQPage() {
                           onClick={() => setSelectedCategory(category.id)}
                           className={`w-full text-left px-4 py-3 transition-all duration-200 flex items-center justify-between group relative ${
                             selectedCategory === category.id
-                              ? 'bg-black text-text-white'
+                              ? 'bg-text-primary text-text-white'
                               : 'text-text-primary hover:pl-6'
                           }`}
                         >
@@ -118,7 +118,7 @@ export default function FAQPage() {
                           <span className={`text-sm px-2 py-1 font-semibold ${
                             selectedCategory === category.id
                               ? 'bg-background-primary-default text-text-primary'
-                              : 'bg-black text-text-white'
+                              : 'bg-text-primary text-text-white'
                           }`}>
                             {category.count}
                           </span>
@@ -132,7 +132,7 @@ export default function FAQPage() {
                 <div className="lg:col-span-3 lg:border-t lg:border-r lg:border-b border-separator-border">
                   {filteredFAQs.length === 0 ? (
                     <div className="p-12 text-center">
-                      <div className="w-20 h-20 border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
+                      <div className="w-20 h-20 border border-separator-border flex items-center justify-center mx-auto mb-6">
                         <svg className="w-10 h-10 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                         </svg>
@@ -196,7 +196,7 @@ export default function FAQPage() {
                 className="p-12 text-center"
                 style={{ backgroundColor: 'var(--color-brand-lavender)' }} // Light purple from Synapsas
               >
-                <div className="w-20 h-20 bg-black flex items-center justify-center mx-auto mb-6">
+                <div className="w-20 h-20 bg-text-primary flex items-center justify-center mx-auto mb-6">
                   <svg className="w-10 h-10 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
                   </svg>
@@ -209,7 +209,7 @@ export default function FAQPage() {
                 <div className="flex flex-col sm:flex-row gap-4 justify-center">
                   <Link 
                     href="/contact" 
-                    className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border-2 border-separator-border transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 8l7.89 4.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
@@ -218,7 +218,7 @@ export default function FAQPage() {
                   </Link>
                   <Link 
                     href="/discussions" 
-                    className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border-2 border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+                    className="inline-flex items-center gap-3 px-8 py-4 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
                   >
                     <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />

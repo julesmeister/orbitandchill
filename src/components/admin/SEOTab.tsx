@@ -338,7 +338,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="text"
           value={seoSettings.siteName}
           onChange={(e) => updateSettings('siteName', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="Your site name"
         />
       </div>
@@ -351,7 +351,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="text"
           value={seoSettings.defaultTitle}
           onChange={(e) => updateSettings('defaultTitle', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="Default page title"
         />
         <p className="mt-1 text-sm text-text-tertiary">Use %s as placeholder for page-specific titles</p>
@@ -365,7 +365,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           value={seoSettings.defaultDescription}
           onChange={(e) => updateSettings('defaultDescription', e.target.value)}
           rows={3}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="Default meta description for pages"
         />
         <p className="mt-1 text-sm text-text-tertiary">
@@ -381,7 +381,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="text"
           value={seoSettings.defaultKeywords.join(', ')}
           onChange={(e) => updateSettings('defaultKeywords', e.target.value.split(', ').filter(k => k.trim()))}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="keyword1, keyword2, keyword3"
         />
       </div>
@@ -395,7 +395,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.twitterHandle}
             onChange={(e) => updateSettings('twitterHandle', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="@yourusername"
           />
         </div>
@@ -408,7 +408,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.facebookAppId}
             onChange={(e) => updateSettings('facebookAppId', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="123456789"
           />
         </div>
@@ -427,7 +427,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.googleAnalyticsId}
             onChange={(e) => updateSettings('googleAnalyticsId', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="G-XXXXXXXXXX"
           />
         </div>
@@ -440,7 +440,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.googleTagManagerId}
             onChange={(e) => updateSettings('googleTagManagerId', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="GTM-XXXXXXX"
           />
         </div>
@@ -453,7 +453,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.googleSearchConsoleId}
             onChange={(e) => updateSettings('googleSearchConsoleId', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="Verification meta tag content"
           />
         </div>
@@ -466,7 +466,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.bingWebmasterToolsId}
             onChange={(e) => updateSettings('bingWebmasterToolsId', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="Verification meta tag content"
           />
         </div>
@@ -479,7 +479,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://analytics.google.com"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300"
           >
             <span>Google Analytics</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -490,7 +490,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://search.google.com/search-console"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
           >
             <span>Search Console</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -501,7 +501,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             href="https://www.bing.com/webmasters"
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15"
+            className="inline-flex items-center space-x-2 px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white"
           >
             <span>Bing Webmaster</span>
             <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -533,7 +533,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 type="text"
                 value={settings.title}
                 onChange={(e) => updateSettings(`pageSettings.${path}.title`, e.target.value)}
-                className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
                 placeholder="Page title"
               />
               <p className="mt-1 text-sm text-text-tertiary">
@@ -549,7 +549,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 value={settings.description}
                 onChange={(e) => updateSettings(`pageSettings.${path}.description`, e.target.value)}
                 rows={3}
-                className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
                 placeholder="Page meta description"
               />
               <p className="mt-1 text-sm text-text-tertiary">
@@ -565,7 +565,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 type="text"
                 value={settings.keywords.join(', ')}
                 onChange={(e) => updateSettings(`pageSettings.${path}.keywords`, e.target.value.split(', ').filter(k => k.trim()))}
-                className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
                 placeholder="keyword1, keyword2, keyword3"
               />
               <p className="mt-1 text-sm text-text-tertiary">
@@ -582,7 +582,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                   type="text"
                   value={settings.ogImage}
                   onChange={(e) => updateSettings(`pageSettings.${path}.ogImage`, e.target.value)}
-                  className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
                   placeholder="/images/og-page.jpg"
                 />
               </div>
@@ -593,7 +593,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                     type="checkbox"
                     checked={settings.noindex}
                     onChange={(e) => updateSettings(`pageSettings.${path}.noindex`, e.target.checked)}
-                    className="w-4 h-4 border-2 border-separator-border"
+                    className="w-4 h-4 border border-separator-border"
                   />
                   <span className=" text-sm text-text-primary">No Index</span>
                 </label>
@@ -605,7 +605,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                     type="checkbox"
                     checked={settings.nofollow}
                     onChange={(e) => updateSettings(`pageSettings.${path}.nofollow`, e.target.checked)}
-                    className="w-4 h-4 border-2 border-separator-border"
+                    className="w-4 h-4 border border-separator-border"
                   />
                   <span className=" text-sm text-text-primary">No Follow</span>
                 </label>
@@ -622,9 +622,9 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <input
             type="text"
             placeholder="/new-page-path"
-            className="flex-1 px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="flex-1 px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           />
-          <button className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25">
+          <button className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300">
             Add Page
           </button>
         </div>
@@ -643,7 +643,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <div className="space-y-3">
             <button
               onClick={generateSitemap}
-              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300"
             >
               Generate Sitemap
             </button>
@@ -665,7 +665,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <div className="space-y-3">
             <button
               onClick={testStructuredData}
-              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300"
             >
               Test Structured Data
             </button>
@@ -714,7 +714,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         <select
           value={seoSettings.organizationType}
           onChange={(e) => updateSettings('organizationType', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
         >
           <option value="Organization">Organization</option>
           <option value="Corporation">Corporation</option>
@@ -732,7 +732,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="text"
           value={seoSettings.organizationName}
           onChange={(e) => updateSettings('organizationName', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="Your organization name"
         />
       </div>
@@ -746,7 +746,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="text"
             value={seoSettings.organizationLogo}
             onChange={(e) => updateSettings('organizationLogo', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="/images/logo.png"
           />
         </div>
@@ -759,7 +759,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             type="email"
             value={seoSettings.organizationEmail}
             onChange={(e) => updateSettings('organizationEmail', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             placeholder="contact@example.com"
           />
         </div>
@@ -773,7 +773,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="tel"
           value={seoSettings.organizationPhone}
           onChange={(e) => updateSettings('organizationPhone', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="+1-555-123-4567"
         />
       </div>
@@ -790,7 +790,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               type="text"
               value={seoSettings.organizationAddress.streetAddress}
               onChange={(e) => updateSettings('organizationAddress.streetAddress', e.target.value)}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
               placeholder="123 Main Street"
             />
           </div>
@@ -803,7 +803,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               type="text"
               value={seoSettings.organizationAddress.addressLocality}
               onChange={(e) => updateSettings('organizationAddress.addressLocality', e.target.value)}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
               placeholder="New York"
             />
           </div>
@@ -816,7 +816,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               type="text"
               value={seoSettings.organizationAddress.addressRegion}
               onChange={(e) => updateSettings('organizationAddress.addressRegion', e.target.value)}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
               placeholder="NY"
             />
           </div>
@@ -829,7 +829,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               type="text"
               value={seoSettings.organizationAddress.postalCode}
               onChange={(e) => updateSettings('organizationAddress.postalCode', e.target.value)}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
               placeholder="10001"
             />
           </div>
@@ -842,7 +842,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           <select
             value={seoSettings.organizationAddress.addressCountry}
             onChange={(e) => updateSettings('organizationAddress.addressCountry', e.target.value)}
-            className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           >
             <option value="US">United States</option>
             <option value="CA">Canada</option>
@@ -892,7 +892,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           type="url"
           value={seoSettings.canonicalBaseURL}
           onChange={(e) => updateSettings('canonicalBaseURL', e.target.value)}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
           placeholder="https://your-domain.com"
         />
         <p className="mt-1 text-sm text-text-tertiary">
@@ -908,7 +908,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           value={seoSettings.robotsTxt}
           onChange={(e) => updateSettings('robotsTxt', e.target.value)}
           rows={8}
-          className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary font-mono text-sm focus:outline-none focus:border-border-focus-ring"
+          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary font-mono text-sm focus:outline-none focus:border-border-focus-ring"
           placeholder="User-agent: *&#10;Allow: /&#10;Disallow: /admin/"
         />
         <div className="flex items-center justify-between mt-2">
@@ -934,7 +934,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               type="checkbox"
               checked={seoSettings.sitemapSettings.enabled}
               onChange={(e) => updateSettings('sitemapSettings.enabled', e.target.checked)}
-              className="w-4 h-4 border-2 border-separator-border"
+              className="w-4 h-4 border border-separator-border"
             />
             <span className=" text-sm text-text-primary">Enable XML Sitemap</span>
           </label>
@@ -948,7 +948,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             <select
               value={seoSettings.sitemapSettings.priority}
               onChange={(e) => updateSettings('sitemapSettings.priority', parseFloat(e.target.value))}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             >
               <option value={1.0}>1.0 (Highest)</option>
               <option value={0.9}>0.9</option>
@@ -970,7 +970,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             <select
               value={seoSettings.sitemapSettings.changefreq}
               onChange={(e) => updateSettings('sitemapSettings.changefreq', e.target.value)}
-              className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring"
             >
               <option value="always">Always</option>
               <option value="hourly">Hourly</option>
@@ -991,7 +991,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 type="checkbox"
                 checked={seoSettings.sitemapSettings.includePosts}
                 onChange={(e) => updateSettings('sitemapSettings.includePosts', e.target.checked)}
-                className="w-4 h-4 border-2 border-separator-border"
+                className="w-4 h-4 border border-separator-border"
               />
               <span className=" text-sm text-text-primary">Blog Posts</span>
             </label>
@@ -1001,7 +1001,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 type="checkbox"
                 checked={seoSettings.sitemapSettings.includeGuides}
                 onChange={(e) => updateSettings('sitemapSettings.includeGuides', e.target.checked)}
-                className="w-4 h-4 border-2 border-separator-border"
+                className="w-4 h-4 border border-separator-border"
               />
               <span className=" text-sm text-text-primary">Guides</span>
             </label>
@@ -1011,7 +1011,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
                 type="checkbox"
                 checked={seoSettings.sitemapSettings.includeUserPages}
                 onChange={(e) => updateSettings('sitemapSettings.includeUserPages', e.target.checked)}
-                className="w-4 h-4 border-2 border-separator-border"
+                className="w-4 h-4 border border-separator-border"
               />
               <span className=" text-sm text-text-primary">User Pages</span>
             </label>
@@ -1024,7 +1024,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
             onClick={generateRobotsTxt}
-            className="w-full px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25"
+            className="w-full px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300"
           >
             Generate robots.txt
           </button>
@@ -1086,7 +1086,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             <button
               onClick={handleSave}
               disabled={isSaving}
-              className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50"
+              className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 disabled:opacity-50"
             >
               {isSaving ? 'Saving...' : 'Save Changes'}
             </button>
@@ -1103,8 +1103,8 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
               onClick={() => setActiveSection(section.id)}
               className={`flex items-center space-x-2 px-6 py-4 font-semibold text-sm transition-all duration-300 border-r border-separator-border last:border-r-0 whitespace-nowrap ${
                 activeSection === section.id
-                  ? 'bg-black text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                  ? 'bg-text-primary text-text-white'
+                  : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
               }`}
             >
               <span>{section.icon}</span>

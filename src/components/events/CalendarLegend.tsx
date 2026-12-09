@@ -19,7 +19,7 @@ export default function CalendarLegend({
   return (
     <div className="mt-8 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-0 border-t border-separator-border">
       <div className="p-4 bg-background-primary-default flex items-center space-x-3 border-separator-border lg:border-r">
-        <div className="w-3 h-3 bg-black animate-pulse border border-separator-border"></div>
+        <div className="w-3 h-3 bg-text-primary animate-pulse border border-separator-border"></div>
         <span className="text-text-primary font-medium text-sm">Favorable Election (8+ score)</span>
       </div>
       <div className="p-4 bg-background-primary-default flex items-center space-x-3 border-separator-border md:border-r lg:border-r">

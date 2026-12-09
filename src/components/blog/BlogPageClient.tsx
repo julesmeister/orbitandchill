@@ -51,9 +51,9 @@ export default function BlogPageClient() {
                       <button
                         key={index}
                         onClick={() => goToFeaturedPost(index)}
-                        className={`w-6 h-6 border-2 border-separator-border transition-all duration-300 font-semibold text-xs ${index === currentFeaturedIndex
-                            ? 'bg-black text-text-white'
-                            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                        className={`w-6 h-6 border border-separator-border transition-all duration-300 font-semibold text-xs ${index === currentFeaturedIndex
+                            ? 'bg-text-primary text-text-white'
+                            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
                           }`}
                         aria-label={`Go to featured article ${index + 1}`}
                       >
@@ -85,7 +85,7 @@ export default function BlogPageClient() {
               {featuredPosts.length > 1 && (
                 <div className="mt-6 w-full bg-background-tertiary-default border border-separator-border h-2 overflow-hidden">
                   <div
-                    className="h-full bg-black transition-all duration-300 ease-out"
+                    className="h-full bg-text-primary transition-all duration-300 ease-out"
                     style={{
                       width: `${((currentFeaturedIndex + 1) / featuredPosts.length) * 100}%`
                     }}
@@ -122,9 +122,9 @@ export default function BlogPageClient() {
                 {isLoading && (
                   <div className="text-center py-12 px-6">
                     <div className="flex items-center justify-center gap-3 mb-4">
-                      <div className="w-4 h-4 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-                      <div className="w-4 h-4 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-                      <div className="w-4 h-4 bg-black animate-bounce"></div>
+                      <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
+                      <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
+                      <div className="w-4 h-4 bg-text-primary animate-bounce"></div>
                     </div>
                     <p className="text-text-secondary">Loading articles...</p>
                   </div>

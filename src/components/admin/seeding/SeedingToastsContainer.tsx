@@ -70,7 +70,7 @@ export default function SeedingToastsContainer({
         <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
           <div 
             className={`
-              px-6 py-4 border-2 border-separator-border shadow-lg max-w-sm pointer-events-auto
+              px-6 py-4 border border-separator-border shadow-lg max-w-sm pointer-events-auto
               transform transition-all duration-300 ease-out
               ${mainToastVisible 
                 ? 'translate-y-0 opacity-100 scale-100' 

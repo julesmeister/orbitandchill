@@ -71,10 +71,10 @@ export default function TarotLeaderboard({
               {leaderboard.slice(0, 5).map((entry, index) => (
                 <div key={entry.id} className="group p-3 flex items-center gap-3 hover:bg-background-secondary-hover transition-colors duration-200 cursor-pointer">
                   <div className={`w-6 h-6 flex items-center justify-center font-bold text-xs transition-transform duration-200 group-hover:scale-110 ${
-                    index === 0 ? 'bg-[var(--color-brand-yellow)] text-text-primary border-2 border-separator-border' :
-                    index === 1 ? 'bg-[var(--color-brand-sky)] text-text-primary border-2 border-separator-border' :
-                    index === 2 ? 'bg-[#4ade80] text-text-primary border-2 border-separator-border' :
-                    'bg-background-primary-default text-text-primary border-2 border-separator-border'
+                    index === 0 ? 'bg-[var(--color-brand-yellow)] text-text-primary border border-separator-border' :
+                    index === 1 ? 'bg-[var(--color-brand-sky)] text-text-primary border border-separator-border' :
+                    index === 2 ? 'bg-[#4ade80] text-text-primary border border-separator-border' :
+                    'bg-background-primary-default text-text-primary border border-separator-border'
                   }`}>
                     {index + 1}
                   </div>
@@ -92,7 +92,7 @@ export default function TarotLeaderboard({
             </div>
           ) : (
             <div className="p-6 text-center text-text-tertiary">
-              <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-2">
+              <div className="w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-2">
                 🏆
               </div>
               <p className="text-sm text-text-secondary font-inter">Be the first to join!</p>

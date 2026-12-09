@@ -140,7 +140,7 @@ export default function AdvancedFilters({
                       }}
                       className={`px-2 py-1 text-xs font-medium transition-all duration-200 rounded ${
                         currentValue === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : filter.bgColor === 'bg-amber-50'
                             ? 'bg-background-primary-default text-text-primary hover:bg-amber-100 border border-border-button-default'
                             : filter.bgColor === 'bg-yellow-50'

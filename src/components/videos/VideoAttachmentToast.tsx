@@ -81,7 +81,7 @@ export default function VideoAttachmentToast({
     <>
       {/* Backdrop overlay for mobile */}
       <div 
-        className="fixed inset-0 bg-black bg-opacity-30 z-40 md:hidden"
+        className="fixed inset-0 bg-text-primary bg-opacity-30 z-40 md:hidden"
         onClick={handleClose}
       />
 
@@ -96,12 +96,12 @@ export default function VideoAttachmentToast({
           }
         `}
       >
-        <div className="bg-background-primary-default border-2 border-separator-border shadow-lg">
+        <div className="bg-background-primary-default border border-separator-border shadow-lg">
           {/* Header */}
           <div className="p-4 border-b border-separator-border bg-background-secondary-default">
             <div className="flex items-center justify-between">
               <div className="flex items-center">
-                <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
+                <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
                   <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10l4.553-2.276A1 1 0 0121 8.618v6.764a1 1 0 01-1.447.894L15 14M5 18h8a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v8a2 2 0 002 2z" />
                   </svg>
@@ -174,7 +174,7 @@ export default function VideoAttachmentToast({
                       }}
                     />
                     <div className="absolute inset-0 flex items-center justify-center">
-                      <div className="bg-black bg-opacity-70 rounded-full p-1">
+                      <div className="bg-text-primary bg-opacity-70 rounded-full p-1">
                         <svg className="w-3 h-3 text-text-white" fill="currentColor" viewBox="0 0 20 20">
                           <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
                         </svg>
@@ -229,7 +229,7 @@ export default function VideoAttachmentToast({
               >
                 {isLoading ? (
                   <div className="flex items-center justify-center">
-                    <div className="w-3 h-3 border-2 border-white border-t-transparent rounded-full animate-spin mr-1"></div>
+                    <div className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin mr-1"></div>
                     Attaching...
                   </div>
                 ) : (

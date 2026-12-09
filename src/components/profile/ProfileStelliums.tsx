@@ -149,7 +149,7 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
         <div className="space-y-2">
           {stelliumSigns && stelliumSigns.length > 0 && (
             <div className="border border-separator-border">
-              <div className="p-2 bg-black">
+              <div className="p-2 bg-text-primary">
                 <div className="flex items-center space-x-2">
                   <span className="w-4 h-4 bg-background-primary-default text-text-primary flex items-center justify-center">
                     <span className="text-xs font-bold">★</span>
@@ -171,7 +171,7 @@ const ProfileStelliums: React.FC<ProfileStelliumsProps> = ({ detailedStelliums, 
           
           {stelliumHouses && stelliumHouses.length > 0 && (
             <div className="border border-separator-border">
-              <div className="p-2 bg-black">
+              <div className="p-2 bg-text-primary">
                 <div className="flex items-center space-x-2">
                   <span className="w-4 h-4 bg-background-primary-default text-text-primary flex items-center justify-center">
                     <span className="text-xs font-bold">H</span>

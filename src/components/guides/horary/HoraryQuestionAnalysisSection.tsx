@@ -7,12 +7,12 @@ export default function HoraryQuestionAnalysisSection() {
       {/* Introduction */}
       <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">🔍</span>
           </div>
           <div>
             <h3 className=" text-2xl font-bold text-text-primary mb-1">Question Analysis Foundation</h3>
-            <div className="w-24 h-1 bg-black"></div>
+            <div className="w-24 h-1 bg-text-primary"></div>
           </div>
         </div>
         <p className="text-text-primary text-lg leading-relaxed">
@@ -24,12 +24,12 @@ export default function HoraryQuestionAnalysisSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">📋</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Question Categories & Significators</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -38,7 +38,7 @@ export default function HoraryQuestionAnalysisSection() {
           {/* Career Questions */}
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">💼</span>
               </div>
               <div>
@@ -61,7 +61,7 @@ export default function HoraryQuestionAnalysisSection() {
           {/* Relationship Questions */}
           <div className="border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">💕</span>
               </div>
               <div>
@@ -84,7 +84,7 @@ export default function HoraryQuestionAnalysisSection() {
           {/* Lost Objects */}
           <div className="border-r border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">🔑</span>
               </div>
               <div>
@@ -107,7 +107,7 @@ export default function HoraryQuestionAnalysisSection() {
           {/* Health Questions */}
           <div className="p-8">
             <div className="flex items-center mb-4">
-              <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
+              <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
                 <span className="text-text-white text-lg">🏥</span>
               </div>
               <div>
@@ -133,12 +133,12 @@ export default function HoraryQuestionAnalysisSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: '#4ade80' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-2xl">🎭</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Significator Identification Rules</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -152,11 +152,11 @@ export default function HoraryQuestionAnalysisSection() {
                 <div className=" font-bold text-text-primary mb-2">The Querent is ALWAYS:</div>
                 <div className="space-y-2 text-text-primary text-sm">
                   <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-black"></div>
+                    <div className="w-2 h-2 bg-text-primary"></div>
                     <span><span className="font-bold">1st house ruler</span> (primary)</span>
                   </div>
                   <div className="flex items-center space-x-2">
-                    <div className="w-2 h-2 bg-black"></div>
+                    <div className="w-2 h-2 bg-text-primary"></div>
                     <span><span className="font-bold">Moon</span> (co-significator)</span>
                   </div>
                 </div>
@@ -245,12 +245,12 @@ export default function HoraryQuestionAnalysisSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-2xl">🌙</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Moon's Special Role</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
           <p className="text-text-primary leading-relaxed mb-6">
@@ -264,15 +264,15 @@ export default function HoraryQuestionAnalysisSection() {
             <h4 className=" font-bold text-text-primary mb-4">As Co-significator of Querent</h4>
             <div className="space-y-3 text-text-primary text-sm">
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Always represents the querent's emotional state</span>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Shows how the querent truly feels about the matter</span>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Reveals subconscious knowledge about the outcome</span>
               </div>
             </div>
@@ -283,15 +283,15 @@ export default function HoraryQuestionAnalysisSection() {
             <h4 className=" font-bold text-text-primary mb-4">As the Flow of Events</h4>
             <div className="space-y-3 text-text-primary text-sm">
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Next major aspect shows next significant development</span>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Final aspect before sign change shows ultimate outcome</span>
               </div>
               <div className="flex items-start space-x-3">
-                <div className="w-2 h-2 bg-black rounded-full mt-2 flex-shrink-0"></div>
+                <div className="w-2 h-2 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
                 <span>Void of course Moon = "nothing will come of the matter"</span>
               </div>
             </div>
@@ -332,12 +332,12 @@ export default function HoraryQuestionAnalysisSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">✅</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Practical Analysis Steps</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>

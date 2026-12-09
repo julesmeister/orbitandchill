@@ -12,7 +12,7 @@ interface VertexButtonProps {
   
   // VertexCorners props
   cornerSize?: 'w-1 h-1' | 'w-2 h-2' | 'w-3 h-3' | 'w-4 h-4';
-  cornerThickness?: 'border' | 'border-2' | 'border-4';
+  cornerThickness?: 'border' | 'border' | 'border-4';
   cornerColor?: string;
   cornerDuration?: 'duration-200' | 'duration-300' | 'duration-500';
   showCorners?: boolean;
@@ -50,7 +50,7 @@ const VertexButton: React.FC<VertexButtonProps> = ({
   size = 'md',
   className = '',
   cornerSize = 'w-2 h-2',
-  cornerThickness = 'border-2',
+  cornerThickness = 'border',
   cornerColor = 'border-separator-border',
   cornerDuration = 'duration-300',
   showCorners = true
@@ -60,9 +60,9 @@ const VertexButton: React.FC<VertexButtonProps> = ({
   
   // Variant-specific classes
   const variantClasses = {
-    primary: 'bg-black text-text-white border-2 border-separator-border hover:bg-gray-800',
-    secondary: 'bg-background-primary-default text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white',
-    outline: 'bg-transparent text-text-primary border-2 border-separator-border hover:bg-black hover:text-text-white'
+    primary: 'bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700',
+    secondary: 'bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white',
+    outline: 'bg-transparent text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white'
   };
   
   // Size-specific classes

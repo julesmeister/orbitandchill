@@ -100,7 +100,7 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
     <div className="fixed bottom-6 right-6 z-[9999] pointer-events-none">
       {/* Toast Container */}
       <div 
-        className={`w-96 max-h-[500px] overflow-hidden bg-background-primary-default border-2 border-separator-border shadow-2xl pointer-events-auto transform transition-all duration-300 ease-out ${isVisible 
+        className={`w-96 max-h-[500px] overflow-hidden bg-background-primary-default border border-separator-border shadow-2xl pointer-events-auto transform transition-all duration-300 ease-out ${isVisible 
           ? 'translate-y-0 opacity-100 scale-100' 
           : 'translate-y-4 opacity-0 scale-95'
         }`}

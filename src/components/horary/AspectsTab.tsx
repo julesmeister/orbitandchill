@@ -130,7 +130,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
     <div 
       className={`border border-separator-border p-4 cursor-pointer transition-all duration-200 ${
         selectedAspect?.planet1 === aspect.planet1 && selectedAspect?.planet2 === aspect.planet2 
-          ? 'bg-accent-100 border-2' : 'bg-background-primary-default hover:bg-background-secondary-hover'
+          ? 'bg-accent-100 border' : 'bg-background-primary-default hover:bg-background-secondary-hover'
       }`}
       onClick={() => setSelectedAspect(aspect)}
     >
@@ -373,7 +373,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               onClick={() => setActiveSection(tab.id as any)}
               className={`px-4 py-2 font-bold text-sm transition-colors ${
                 activeSection === tab.id 
-                  ? 'bg-black text-text-white' 
+                  ? 'bg-text-primary text-text-white' 
                   : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
               }`}
             >
@@ -389,7 +389,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               onClick={() => setShowFilters(!showFilters)}
               className={`flex items-center gap-2 px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
                 showFilters || hasActiveFilters
-                  ? 'bg-black text-text-white'
+                  ? 'bg-text-primary text-text-white'
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
@@ -426,7 +426,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               {/* Relevance Filter */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 bg-black"></div>
+                  <div className="w-1.5 h-1.5 bg-text-primary"></div>
                   <span className=" text-sm font-medium text-text-primary">Relevance Level</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -441,7 +441,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                       onClick={() => setSelectedRelevance(option.value as any)}
                       className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
                         selectedRelevance === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                     >
@@ -452,12 +452,12 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               </div>
 
               {/* Divider */}
-              <div className="h-px bg-black"></div>
+              <div className="h-px bg-text-primary"></div>
 
               {/* Outcome Filter */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 bg-black"></div>
+                  <div className="w-1.5 h-1.5 bg-text-primary"></div>
                   <span className=" text-sm font-medium text-text-primary">Outcome Type</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -472,7 +472,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                       onClick={() => setSelectedOutcome(option.value as any)}
                       className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
                         selectedOutcome === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                     >
@@ -483,12 +483,12 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               </div>
 
               {/* Divider */}
-              <div className="h-px bg-black"></div>
+              <div className="h-px bg-text-primary"></div>
 
               {/* Aspect Type Filter */}
               <div>
                 <div className="flex items-center gap-2 mb-3">
-                  <div className="w-1.5 h-1.5 bg-black"></div>
+                  <div className="w-1.5 h-1.5 bg-text-primary"></div>
                   <span className=" text-sm font-medium text-text-primary">Aspect Type</span>
                 </div>
                 <div className="flex flex-wrap gap-2">
@@ -506,7 +506,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                       onClick={() => setSelectedAspectType(option.value as any)}
                       className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
                         selectedAspectType === option.value
-                          ? 'bg-black text-text-white'
+                          ? 'bg-text-primary text-text-white'
                           : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                       }`}
                     >
@@ -656,7 +656,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               </div>
             ) : (
               <div className="text-center py-8 border border-separator-border bg-background-secondary-default">
-                <div className="w-12 h-12 bg-black flex items-center justify-center mx-auto mb-3">
+                <div className="w-12 h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
                   <FontAwesomeIcon icon={faFilter} className="text-text-white" />
                 </div>
                 <p className=" text-text-primary font-medium mb-1">No aspects match your filters</p>

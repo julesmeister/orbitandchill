@@ -149,8 +149,8 @@ export const TimeInput: React.FC<TimeInputProps> = ({
             onClick={() => onTimeChange('period', 'AM')}
             className={`group relative px-3 py-3 text-sm font-semibold border border-separator-border transition-all duration-300 overflow-hidden ${
               timeInput.period === 'AM' 
-                ? 'bg-black text-text-white' 
-                : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                ? 'bg-text-primary text-text-white' 
+                : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
             }`}
             style={{ height: '56px' }}
           >
@@ -165,8 +165,8 @@ export const TimeInput: React.FC<TimeInputProps> = ({
             onClick={() => onTimeChange('period', 'PM')}
             className={`group relative px-3 py-3 text-sm font-semibold border-t border-r border-b border-separator-border transition-all duration-300 overflow-hidden ${
               timeInput.period === 'PM' 
-                ? 'bg-black text-text-white' 
-                : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+                ? 'bg-text-primary text-text-white' 
+                : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
             }`}
             style={{ height: '56px' }}
           >

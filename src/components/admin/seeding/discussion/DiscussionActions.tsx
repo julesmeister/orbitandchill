@@ -56,7 +56,7 @@ export default function DiscussionActions({
           >
             {randomizingTimes ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
                 Randomizing...
               </>
             ) : (
@@ -75,7 +75,7 @@ export default function DiscussionActions({
           >
             {fixingAvatars ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
                 Fixing Avatars...
               </>
             ) : (
@@ -110,7 +110,7 @@ export default function DiscussionActions({
               >
                 {isGenerating ? (
                   <>
-                    <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin"></div>
+                    <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin"></div>
                     Adding...
                   </>
                 ) : (

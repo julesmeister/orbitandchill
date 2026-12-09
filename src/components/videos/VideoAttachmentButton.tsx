@@ -45,7 +45,7 @@ export default function VideoAttachmentButton({ onVideoAttach, disabled = false 
         className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${
           disabled || isLoading
             ? 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
-            : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
+            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
         }`}
         title="Attach a YouTube or Vimeo video to your discussion"
       >
@@ -53,7 +53,7 @@ export default function VideoAttachmentButton({ onVideoAttach, disabled = false 
         <div className="relative flex items-center">
           {isLoading ? (
             <>
-              <div className="w-4 h-4 border-2 border-current border-t-transparent rounded-full animate-spin mr-2"></div>
+              <div className="w-4 h-4 border border-current border-t-transparent rounded-full animate-spin mr-2"></div>
               <span className="font-medium text-sm">Attaching...</span>
             </>
           ) : (

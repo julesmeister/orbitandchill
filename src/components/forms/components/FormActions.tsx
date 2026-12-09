@@ -22,7 +22,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
       <button
         type="button"
         onClick={onCancel}
-        className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-black transition-all duration-300 overflow-hidden"
+        className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-text-primary transition-all duration-300 overflow-hidden"
       >
         {/* Animated background gradient */}
         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -36,7 +36,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
         className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
           !isFormValid || isSaving
             ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
-            : 'bg-black text-text-white hover:bg-gray-800'
+            : 'bg-accent-600 text-text-white hover:bg-accent-700'
         }`}
       >
         {/* Animated background gradient for enabled state */}
@@ -47,7 +47,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
         <div className="relative">
           {isSaving ? (
             <div className="flex items-center justify-center">
-              <div className="w-4 h-4 border-2 border-white border-t-transparent rounded-full animate-spin mr-2"></div>
+              <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
               Saving...
             </div>
           ) : (

@@ -24,10 +24,10 @@ export default function ViewToggleButton({
     <button
       onClick={onClick}
       onMouseEnter={onMouseEnter}
-      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 hover:-translate-y-0.5 ${
+      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 ${
         isActive
-          ? 'bg-black text-text-white border-separator-border'
-          : 'bg-background-primary-default text-text-primary border-border-button-default hover:bg-black hover:text-text-white hover:border-border-button-hover'
+          ? 'bg-text-primary text-text-white border-separator-border'
+          : 'bg-background-primary-default text-text-primary border-border-button-default hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover'
       } ${className}`}
     >
       {icon && <span className="text-base">{icon}</span>}

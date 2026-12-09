@@ -114,7 +114,7 @@ export default function PersonaSelector({
               >
                 <div className="flex items-center gap-3">
                   <div
-                    className={`w-4 h-4 rounded border-2 flex items-center justify-center ${
+                    className={`w-4 h-4 rounded border flex items-center justify-center ${
                       isActive
                         ? 'border-green-500 bg-green-500'
                         : 'border-border-button-default'

@@ -7,12 +7,12 @@ export default function HoraryIntroSection() {
       {/* Hero Card */}
       <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
-          <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
+          <div className="w-16 h-16 bg-text-primary flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">🔮</span>
           </div>
           <div>
             <h3 className=" text-2xl font-bold text-text-primary mb-1">Ancient Wisdom for Modern Questions</h3>
-            <div className="w-24 h-1 bg-black"></div>
+            <div className="w-24 h-1 bg-text-primary"></div>
           </div>
         </div>
         <p className="text-text-primary text-lg leading-relaxed">Horary astrology is one of the oldest and most precise branches of astrology, designed to answer specific questions by examining the astrological chart cast for the exact moment when a question is sincerely asked.</p>
@@ -32,19 +32,19 @@ export default function HoraryIntroSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: '#4ade80' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">✨</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">What Makes Horary Unique</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t border-separator-border">
           <div className="border-r border-separator-border border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
                 <span className="text-text-white text-lg">⚡</span>
               </div>
               <span className=" font-bold text-text-primary text-lg">Question-specific</span>
@@ -55,7 +55,7 @@ export default function HoraryIntroSection() {
           </div>
           <div className="border-b border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
                 <span className="text-text-white text-lg">⏰</span>
               </div>
               <span className=" font-bold text-text-primary text-lg">Time-sensitive</span>
@@ -66,7 +66,7 @@ export default function HoraryIntroSection() {
           </div>
           <div className="border-r border-separator-border p-8">
             <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
                 <span className="text-text-white text-lg">✓</span>
               </div>
               <span className=" font-bold text-text-primary text-lg">Binary outcomes</span>
@@ -77,7 +77,7 @@ export default function HoraryIntroSection() {
           </div>
           <div className="p-8">
             <div className="flex items-center mb-4">
-              <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
+              <div className="w-12 h-12 bg-text-primary flex items-center justify-center mr-4">
                 <span className="text-text-white text-lg">📅</span>
               </div>
               <span className=" font-bold text-text-primary text-lg">Detailed timing</span>
@@ -93,12 +93,12 @@ export default function HoraryIntroSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">✓</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Perfect Questions for Horary</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -130,12 +130,12 @@ export default function HoraryIntroSection() {
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
-            <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
+            <div className="w-14 h-14 bg-text-primary flex items-center justify-center mr-4">
               <span className="text-text-white text-xl">⚠️</span>
             </div>
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-1">Questions to Avoid</h3>
-              <div className="w-24 h-1 bg-black"></div>
+              <div className="w-24 h-1 bg-text-primary"></div>
             </div>
           </div>
         </div>
@@ -166,7 +166,7 @@ export default function HoraryIntroSection() {
       {/* The Beauty of Horary Astrology */}
       <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-start p-8">
-          <div className="w-20 h-20 bg-black flex items-center justify-center flex-shrink-0 mr-6">
+          <div className="w-20 h-20 bg-text-primary flex items-center justify-center flex-shrink-0 mr-6">
             <span className="text-text-white text-3xl">✨</span>
           </div>
           <div className="flex-1">
@@ -176,7 +176,7 @@ export default function HoraryIntroSection() {
             </p>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
               <div className="border-r border-separator-border p-6">
-                <div className="w-10 h-10 bg-black flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-text-primary flex items-center justify-center mb-4">
                   <span className="text-text-white text-sm">🎯</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Precise</h4>
@@ -185,7 +185,7 @@ export default function HoraryIntroSection() {
                 </div>
               </div>
               <div className="border-r border-separator-border p-6">
-                <div className="w-10 h-10 bg-black flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-text-primary flex items-center justify-center mb-4">
                   <span className="text-text-white text-sm">🛠️</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Practical</h4>
@@ -194,7 +194,7 @@ export default function HoraryIntroSection() {
                 </div>
               </div>
               <div className="p-6">
-                <div className="w-10 h-10 bg-black flex items-center justify-center mb-4">
+                <div className="w-10 h-10 bg-text-primary flex items-center justify-center mb-4">
                   <span className="text-text-white text-sm">💡</span>
                 </div>
                 <h4 className=" font-bold text-text-primary mb-2">Clarifying</h4>
