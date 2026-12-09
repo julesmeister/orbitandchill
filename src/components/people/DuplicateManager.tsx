@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import React from 'react';
-import { toast } from 'sonner';
+import { toast } from "@/components/base/toast/toast";
 import { Person } from '@/types/people';
 import { useUserStore } from '@/store/userStore';
 
@@ -45,7 +45,7 @@ const DuplicateManager: React.FC<DuplicateManagerProps> = ({
 
       if (phantomEntries.length > 0) {
         console.log(`👻 Found ${phantomEntries.length} phantom entries that don't exist in database`);
-        toast.warning(`Found ${phantomEntries.length} phantom entries. Forcing cache refresh...`);
+        toast.info(`Found ${phantomEntries.length} phantom entries. Forcing cache refresh...`);
       }
 
       let deletedCount = 0;

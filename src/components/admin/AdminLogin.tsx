@@ -85,7 +85,7 @@ export default function AdminLogin() {
         <div className="max-w-2xl mx-auto">
           
           {error && (
-            <div className="mb-8 p-6 border border-separator-border" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="mb-8 rounded-xl border border-border-error-default bg-background-tertiary-error p-6">
               <p className=" font-semibold text-text-primary text-center">
                 {error}
               </p>

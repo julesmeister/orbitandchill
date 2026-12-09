@@ -100,13 +100,13 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
             
             <div className="flex items-center space-x-2 lg:space-x-3 flex-shrink-0">
               {/* Status Card - Responsive text */}
-              <div className="h-12 flex items-center space-x-2 px-3 lg:px-4 bg-background-primary-default border border-separator-border">
-                <div className={`w-3 h-3 ${getSystemStatus().color}`}></div>
+              <div className="flex h-12 items-center space-x-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 shadow-xs lg:px-4">
+                <div className={`w-3 h-3 rounded-full ${getSystemStatus().color}`}></div>
                 <span className=" text-xs md:text-sm font-medium text-text-primary hidden md:inline">{getSystemStatus().label}</span>
               </div>
 
               {/* Quick Stats - Google Analytics Link */}
-              <div className="hidden 2xl:flex items-center space-x-4 h-12 px-4 bg-background-primary-default border border-separator-border">
+              <div className="hidden h-12 items-center space-x-4 rounded-xl border border-border-button-default bg-background-primary-default px-4 shadow-xs 2xl:flex">
                 <div className="text-center">
                   <div className=" text-sm font-bold text-text-primary">Google</div>
                   <div className=" text-xs text-text-tertiary">Analytics</div>
@@ -119,7 +119,7 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
                   <button 
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="h-12 w-12 bg-black text-text-white border border-separator-border font-semibold transition-all duration-300 hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 disabled:opacity-50 flex items-center justify-center"
+                    className="flex size-12 items-center justify-center rounded-xl bg-accent-600 text-text-white transition-colors hover:bg-accent-700 disabled:opacity-50"
                     title="Refresh Data"
                   >
                     <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -128,14 +128,14 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
                   </button>
                 )}
 
-                <button className="h-12 w-12 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 flex items-center justify-center" title="Notifications">
+                <button className="flex size-12 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover" title="Notifications">
                   <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
                   </svg>
                 </button>
 
 
-                <button className="hidden lg:flex h-12 w-12 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-black hover:text-text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 items-center justify-center" title="Settings">
+                <button className="hidden size-12 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover lg:flex" title="Settings">
                   <svg className="w-4 h-4 lg:w-5 lg:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />

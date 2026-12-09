@@ -139,7 +139,7 @@ export default function OverviewTab({ siteMetrics, healthMetrics, notifications,
         isLoading={isLoading}
       />
 
-      <div className="bg-background-primary-default border border-separator-border p-4 sm:p-6 lg:p-8">
+      <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4 shadow-xs sm:p-6 lg:p-8">
         <GrowthChart isLoading={isLoading} />
       </div>
 
