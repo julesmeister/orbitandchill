@@ -16,9 +16,9 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
 }) => {
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
     rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: '#f0e3ff', icon: '⚡' },
+    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
     detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: '#ff91e9', icon: '📉' }
+    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
   const getFirstSentence = (text: string): string => {

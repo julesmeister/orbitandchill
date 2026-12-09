@@ -35,7 +35,7 @@ export const FormActions: React.FC<FormActionsProps> = ({
         onClick={onSubmit}
         className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
           !isFormValid || isSaving
-            ? 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+            ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
             : 'bg-black text-text-white hover:bg-gray-800'
         }`}
       >

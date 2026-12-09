@@ -95,7 +95,7 @@ export default function BigThreeGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Three Pillars of Self</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -169,7 +169,7 @@ export default function BigThreeGuidePage() {
                 <p className="leading-relaxed">
                   The Sun represents your conscious mind, your will, and your sense of purpose. It shows how you want to be recognized and what gives you a sense of identity and self-worth.
                 </p>
-                <div className="bg-black/5 p-4 rounded-lg border border-black/10">
+                <div className="bg-black/5 p-4 rounded-lg border border-separator-border">
                   <p className="text-sm font-medium text-text-primary">
                     <strong>Key Questions for Your Sun Sign:</strong> What makes me feel alive and authentic? What do I want to be known for? How do I express my unique gifts?
                   </p>
@@ -221,7 +221,7 @@ export default function BigThreeGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Moon Sign Elements</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -311,7 +311,7 @@ export default function BigThreeGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Rising Sign Qualities</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -393,7 +393,7 @@ export default function BigThreeGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Big Three Combinations</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -419,7 +419,7 @@ export default function BigThreeGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Integration Strategies</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -494,14 +494,14 @@ export default function BigThreeGuidePage() {
       description: "Generate your natal chart to find your Sun, Moon, and Rising signs and begin understanding your cosmic trinity.",
       href: "/chart",
       linkText: "Generate Chart",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore Advanced Concepts",
       description: "Ready to dive deeper? Explore our advanced astrology guides and expand your cosmic knowledge.",
       href: "/guides",
       linkText: "More Guides",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

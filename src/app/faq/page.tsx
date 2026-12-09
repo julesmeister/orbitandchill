@@ -80,7 +80,7 @@ export default function FAQPage() {
                     type="text"
                     value={searchQuery}
                     onChange={(e) => setSearchQuery(e.target.value)}
-                    className="w-full pl-12 pr-4 py-4 text-text-primary placeholder-black/50 focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
+                    className="w-full pl-12 pr-4 py-4 text-text-primary placeholder:text-text-placeholder focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
                     placeholder="Search for answers..."
                   />
                 </div>
@@ -173,7 +173,7 @@ export default function FAQPage() {
                           </button>
                           {expandedItems.has(faq.id) && (
                             <div className="px-8 pb-6">
-                              <div className="border-t border-black/20 pt-4">
+                              <div className="border-t border-separator-border pt-4">
                                 <p className=" text-text-secondary leading-relaxed">
                                   {faq.answer}
                                 </p>
@@ -194,7 +194,7 @@ export default function FAQPage() {
             <section className="px-6 md:px-12 lg:px-20 py-16 border-t border-separator-border">
               <div 
                 className="p-12 text-center"
-                style={{ backgroundColor: '#f0e3ff' }} // Light purple from Synapsas
+                style={{ backgroundColor: 'var(--color-brand-lavender)' }} // Light purple from Synapsas
               >
                 <div className="w-20 h-20 bg-black flex items-center justify-center mx-auto mb-6">
                   <svg className="w-10 h-10 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">

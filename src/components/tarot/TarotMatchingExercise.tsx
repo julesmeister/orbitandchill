@@ -479,7 +479,7 @@ export default function TarotMatchingExercise({
             
             <button
               onClick={initializeGame}
-              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
+              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border-2 border-separator-border hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-background-primary-disabled disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
               disabled={filteredCards.length === 0}
             >
               {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
@@ -606,7 +606,7 @@ export default function TarotMatchingExercise({
                       <div className="text-lg font-bold text-text-primary">{gameStats.correctMatches}</div>
                     </div>
                   </div>
-                  <div className="flex-1 flex items-center gap-3 bg-[#f2e356] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
+                  <div className="flex-1 flex items-center gap-3 bg-[var(--color-brand-yellow)] border-2 border-separator-border px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
                     <div className="w-12 h-12 bg-background-primary-default border-2 border-separator-border flex items-center justify-center">
                       <span className="text-text-primary font-bold text-xl">✗</span>
                     </div>

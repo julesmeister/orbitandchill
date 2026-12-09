@@ -41,7 +41,7 @@ export default function MobileSearchFilters({
             placeholder="Search discussions..."
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder-black/50 focus:outline-none border-2 border-separator-border bg-transparent text-base"
+            className="w-full pl-10 pr-4 py-3 text-text-primary placeholder:text-text-placeholder focus:outline-none border-2 border-separator-border bg-transparent text-base"
           />
         </div>
 

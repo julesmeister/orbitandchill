@@ -63,7 +63,7 @@ export const renderHoraryContent = (currentSection: number) => {
           />
 
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Perfect Questions for Horary</h3>
               <div className="space-y-3">
                 {[
@@ -84,7 +84,7 @@ export const renderHoraryContent = (currentSection: number) => {
               </div>
             </div>
 
-            <div className="p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Questions That Don't Work</h3>
               <div className="space-y-3">
                 {[
@@ -106,7 +106,7 @@ export const renderHoraryContent = (currentSection: number) => {
             </div>
           </div>
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Key Differences from Other Astrology</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-background-primary-default border border-separator-border p-4">
@@ -171,7 +171,7 @@ export const renderHoraryContent = (currentSection: number) => {
             />
           </div>
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Traditional House Meanings in Horary</h3>
             <div className="grid md:grid-cols-3 gap-4">
               {[
@@ -252,7 +252,7 @@ export const renderHoraryContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Question Categories & Their Houses</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
@@ -338,7 +338,7 @@ export const renderHoraryContent = (currentSection: number) => {
           />
 
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4">Positive Indicators</h4>
               <div className="space-y-3">
                 {[
@@ -356,7 +356,7 @@ export const renderHoraryContent = (currentSection: number) => {
               </div>
             </div>
 
-            <div className="p-6" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="p-6" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4">Negative Indicators</h4>
               <div className="space-y-3">
                 {[
@@ -375,7 +375,7 @@ export const renderHoraryContent = (currentSection: number) => {
             </div>
           </div>
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Timing Guidelines</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-background-primary-default border border-separator-border p-4">
@@ -436,7 +436,7 @@ export const renderHoraryContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Ethical Considerations</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">

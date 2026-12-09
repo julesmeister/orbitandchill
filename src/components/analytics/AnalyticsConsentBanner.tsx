@@ -48,7 +48,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
         <div className="flex gap-0 border-b border-separator-border">
           
           {/* Main Content Section - Blue */}
-          <div className="flex-1 p-4 border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="flex-1 p-4 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="flex items-center justify-between">
               <div className="flex items-center gap-4">
                 <div className="w-6 h-6 bg-black flex items-center justify-center flex-shrink-0">
@@ -95,7 +95,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           </div>
 
           {/* Expandable Data Info Section - Yellow */}
-          <div className="w-64 border-r border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+          <div className="w-64 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <details className="group">
               <summary className="group relative cursor-pointer text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 list-none overflow-hidden h-16 flex items-center">
                 <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -113,7 +113,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
               </summary>
               <div className="border-t border-separator-border bg-background-primary-default">
                 {/* We Collect Section - Green */}
-                <div className="p-3 border-b border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+                <div className="p-3 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-4 h-4 bg-black flex items-center justify-center">
                       <span className="text-text-white text-xs">✓</span>
@@ -130,7 +130,7 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
                 </div>
                 
                 {/* We Do NOT Collect Section - Purple */}
-                <div className="p-3" style={{ backgroundColor: '#ff91e9' }}>
+                <div className="p-3" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
                   <div className="flex items-center gap-2 mb-2">
                     <div className="w-4 h-4 bg-black flex items-center justify-center">
                       <span className="text-text-white text-xs">✗</span>

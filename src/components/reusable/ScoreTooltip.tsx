@@ -184,7 +184,7 @@ export default function ScoreTooltip({
                   </div>
 
                   {/* Divider */}
-                  <div className="border-t border-gray-100 my-3"></div>
+                  <div className="border-t border-separator-border my-3"></div>
                   
                   {/* Title Section */}
                   <div className="mb-3">

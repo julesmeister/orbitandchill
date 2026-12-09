@@ -374,7 +374,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               className={`px-4 py-2 font-bold text-sm transition-colors ${
                 activeSection === tab.id 
                   ? 'bg-black text-text-white' 
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
+                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
               }`}
             >
               {tab.icon} {tab.label}

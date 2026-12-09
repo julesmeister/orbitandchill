@@ -68,7 +68,7 @@ export default function PrivacyPage() {
         </section>
 
         {/* Quick Overview */}
-        <FullWidthSection className="py-12" style={{ backgroundColor: '#f0e3ff' }}>
+        <FullWidthSection className="py-12" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
           <div>
             <h2 className=" text-3xl font-bold text-text-primary mb-8 text-center">Privacy at a Glance</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-separator-border">
@@ -184,7 +184,7 @@ export default function PrivacyPage() {
             <div>
               <h3 className=" text-2xl font-bold text-text-primary mb-4">Where Your Data Lives</h3>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+                <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
                   <h4 className=" text-xl font-semibold text-text-primary mb-3">Local Storage (Your Browser)</h4>
                   <ul className="space-y-2">
                     <ListItem>Birth data for anonymous users</ListItem>
@@ -192,7 +192,7 @@ export default function PrivacyPage() {
                     <ListItem>Temporary chart calculations</ListItem>
                   </ul>
                 </div>
-                <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+                <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
                   <h4 className=" text-xl font-semibold text-text-primary mb-3">Our Secure Servers</h4>
                   <ul className="space-y-2">
                     <ListItem>Account information for registered users</ListItem>
@@ -263,19 +263,19 @@ export default function PrivacyPage() {
             We use select third-party services to enhance your experience:
           </p>
           <div className="space-y-4">
-            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
               <h4 className=" text-xl font-semibold text-text-primary mb-2">Google Analytics</h4>
               <p className=" text-text-secondary">
                 For understanding usage patterns and improving our service. You can opt out using browser extensions.
               </p>
             </div>
-            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
               <h4 className=" text-xl font-semibold text-text-primary mb-2">Google OAuth</h4>
               <p className=" text-text-secondary">
                 Optional sign-in method. We only access basic profile information (name, email, profile picture).
               </p>
             </div>
-            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+            <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
               <h4 className=" text-xl font-semibold text-text-primary mb-2">Vercel</h4>
               <p className=" text-text-secondary">
                 Our hosting provider. They process data according to their privacy policy and security standards.
@@ -303,7 +303,7 @@ export default function PrivacyPage() {
               <p className=" text-lg text-text-secondary mb-4">
                 If you have questions about this privacy policy or your data:
               </p>
-              <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-black/10">
+              <div className="bg-background-primary-default p-6 rounded-lg shadow-sm border border-separator-border">
                 <p className=" text-text-secondary">
                   Email: <a href={`mailto:${BRAND.email}`} className="text-indigo-600 hover:text-indigo-700 underline">
                     {BRAND.email}

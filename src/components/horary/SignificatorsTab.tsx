@@ -440,7 +440,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
             className={`px-4 py-2 font-bold text-sm transition-colors ${
               activeSection === tab.id 
                 ? 'bg-black text-text-white' 
-                : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
+                : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
             }`}
           >
             {tab.icon} {tab.label}
@@ -571,7 +571,7 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
         </p>
         <div className="grid md:grid-cols-3 gap-3 text-xs">
           {Object.entries(OUTER_PLANET_ASSOCIATIONS).map(([planet, data]) => (
-            <div key={planet} className="bg-background-primary-default p-2 border border-red-300">
+            <div key={planet} className="bg-background-primary-default p-2 border border-border-error-default">
               <div className="font-bold">{planet}</div>
               <div>{data.keywords.slice(0, 2).join(', ')}</div>
             </div>

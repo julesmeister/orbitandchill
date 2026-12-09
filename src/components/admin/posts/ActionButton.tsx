@@ -47,7 +47,7 @@ export default function ActionButton({
 
   const finalClassName = `${baseStyles} ${
     isActive 
-      ? 'bg-[#ff91e9] text-text-primary hover:bg-black hover:text-text-white' 
+      ? 'bg-[var(--color-brand-pink)] text-text-primary hover:bg-black hover:text-text-white' 
       : 'bg-background-primary-default text-text-primary'
   } ${className}`;
 

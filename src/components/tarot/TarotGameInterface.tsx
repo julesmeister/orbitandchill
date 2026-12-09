@@ -190,7 +190,7 @@ export default function TarotGameInterface({
                         });
                       }}
                       disabled={gameState.isLoading}
-                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-gray-400 disabled:cursor-not-allowed transition-all duration-300 font-inter"
+                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border-2 border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-all duration-300 font-inter"
                     >
                       {gameState.isLoading ? 'Evaluating...' : 'Submit Interpretation'}
                     </button>

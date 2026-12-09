@@ -20,9 +20,9 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
 }) => {
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
     rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: '#f0e3ff', icon: '⚡' },
+    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
     detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: '#ff91e9', icon: '📉' }
+    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
   const getFirstSentence = (text: string): string => {
@@ -58,7 +58,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[sunDignity];
 
           return (
-            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#f2e356' }}>
+            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className="flex items-center mb-3">
                 <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">☉</span>
@@ -120,7 +120,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[moonDignity];
 
           return (
-            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center mb-3">
                 <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">☽</span>
@@ -175,7 +175,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
 
         {/* Rising Sign */}
         {ascendantSign && (
-          <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: '#ff91e9' }}>
+          <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className="flex items-center mb-3">
               <div className="w-7 h-7 bg-black flex items-center justify-center mr-3">
                 <span className="text-text-white text-sm">↗</span>

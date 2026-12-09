@@ -7,11 +7,11 @@ interface StatusBadgeProps {
 }
 
 const badgeStyles = {
-  featured: 'bg-[#ff91e9] text-text-primary border border-separator-border',
-  blog: 'bg-[#6bdbff] text-text-primary border border-separator-border',
-  forum: 'bg-[#51bd94] text-text-primary border border-separator-border',
-  published: 'bg-[#51bd94] text-text-primary border border-separator-border',
-  draft: 'bg-[#f2e356] text-text-primary border border-separator-border'
+  featured: 'bg-[var(--color-brand-pink)] text-text-primary border border-separator-border',
+  blog: 'bg-[var(--color-brand-sky)] text-text-primary border border-separator-border',
+  forum: 'bg-[var(--color-brand-green)] text-text-primary border border-separator-border',
+  published: 'bg-[var(--color-brand-green)] text-text-primary border border-separator-border',
+  draft: 'bg-[var(--color-brand-yellow)] text-text-primary border border-separator-border'
 };
 
 export default function StatusBadge({ type, children }: StatusBadgeProps) {

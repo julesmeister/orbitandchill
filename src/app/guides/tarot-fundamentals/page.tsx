@@ -95,7 +95,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Choosing Your First Deck</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -119,7 +119,7 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Tarot Myths Debunked</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -221,7 +221,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Reading Process</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -328,7 +328,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Celtic Cross Spread</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -354,7 +354,7 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Creating Your Own Spreads</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -442,7 +442,7 @@ export default function TarotFundamentalsGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Developing Your Intuitive Abilities</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -480,7 +480,7 @@ export default function TarotFundamentalsGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Overcoming Intuitive Blocks</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -556,7 +556,7 @@ export default function TarotFundamentalsGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Ethics and Boundaries</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -580,7 +580,7 @@ export default function TarotFundamentalsGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Tarot Reading Checklist</h3>
               <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
@@ -675,14 +675,14 @@ export default function TarotFundamentalsGuidePage() {
       description: "Test your skills with our interactive tarot learning game and practice interpreting cards in different scenarios.",
       href: "/guides/tarot-learning",
       linkText: "Start Practicing",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore Tarot & Astrology",
       description: "Deepen your understanding by learning how tarot cards connect to astrological symbols and meanings.",
       href: "/guides/tarot-astrology",
       linkText: "Learn Integration",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

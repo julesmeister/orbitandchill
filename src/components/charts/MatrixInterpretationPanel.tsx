@@ -129,7 +129,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
           {/* Header Section with Synapsas Colors */}
           <div
             className="px-8 py-6 border-b-2 border-separator-border"
-            style={{ backgroundColor: '#f0e3ff' }} // Synapsas light purple
+            style={{ backgroundColor: 'var(--color-brand-lavender)' }} // Synapsas light purple
           >
             <div className="flex items-center space-x-6">
               <div
@@ -210,7 +210,7 @@ const MatrixInterpretationPanel: React.FC<MatrixInterpretationPanelProps> = ({
                     <div
                       className="p-6 border-2 border-separator-border"
                       style={{
-                        backgroundColor: '#f2e356' // Synapsas yellow
+                        backgroundColor: 'var(--color-brand-yellow)' // Synapsas yellow
                       }}
                     >
                       <h5 className=" font-bold text-text-primary margin-small">Challenges</h5>

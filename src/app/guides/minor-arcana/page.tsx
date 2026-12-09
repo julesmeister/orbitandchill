@@ -95,7 +95,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Four Suits and Their Domains</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -130,7 +130,7 @@ export default function MinorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Numerical Meanings Across All Suits</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -250,7 +250,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Fire & Water Dynamics</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -354,7 +354,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Air & Earth Dynamics</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -390,7 +390,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f0e3ff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Four Court Card Ranks</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -438,7 +438,7 @@ export default function MinorArcanaGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Reading Court Cards</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -508,7 +508,7 @@ export default function MinorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Combinations in Readings</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -532,7 +532,7 @@ export default function MinorArcanaGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Minor Arcana Reading Practice</h3>
               <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
@@ -602,14 +602,14 @@ export default function MinorArcanaGuidePage() {
       description: "Test your Minor Arcana knowledge with our interactive tarot learning game and improve your reading skills.",
       href: "/guides/tarot-learning",
       linkText: "Practice Now",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     },
     secondary: {
       title: "Learn Tarot Fundamentals",
       description: "Master the basics of tarot reading with our comprehensive guide to cards, spreads, and intuition.",
       href: "/guides/tarot-fundamentals",
       linkText: "Learn Basics",
-      backgroundColor: "#f2e356"
+      backgroundColor: "var(--color-brand-yellow)"
     }
   };
 

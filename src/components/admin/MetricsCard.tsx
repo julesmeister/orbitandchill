@@ -63,7 +63,7 @@ export default function MetricsCard({
               </div>
             </div>
             {trend && (
-              <div className="flex items-center justify-center mt-4 pt-4 border-t border-black/10">
+              <div className="flex items-center justify-center mt-4 pt-4 border-t border-separator-border">
                 <div className={`flex items-center text-xs font-medium ${
                   trend.isPositive ? 'text-text-primary' : 'text-text-tertiary'
                 }`}>

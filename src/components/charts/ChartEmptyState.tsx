@@ -84,7 +84,7 @@ export default function ChartEmptyState({
         {/* Feature Cards - Only show when not loading */}
         {content.showFeatureCards && (
         <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border mb-12">
-          <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
@@ -94,7 +94,7 @@ export default function ChartEmptyState({
             <p className=" text-sm text-text-secondary">Discover where the planets were at your exact moment of birth</p>
           </div>
 
-          <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="p-8 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
@@ -104,7 +104,7 @@ export default function ChartEmptyState({
             <p className=" text-sm text-text-secondary">Explore the 12 houses that shape different areas of your life</p>
           </div>
 
-          <div className="p-8" style={{ backgroundColor: '#f2e356' }}>
+          <div className="p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="w-12 h-12 bg-black flex items-center justify-center mb-6 mx-auto">
               <svg className="w-6 h-6 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />

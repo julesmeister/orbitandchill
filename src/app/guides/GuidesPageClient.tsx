@@ -383,7 +383,7 @@ export default function GuidesPageClient() {
                   placeholder="Search guides, topics, or concepts..."
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  className="w-full pl-12 pr-4 py-4 text-text-primary placeholder-black/50 focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
+                  className="w-full pl-12 pr-4 py-4 text-text-primary placeholder:text-text-placeholder focus:outline-none border-b-2 border-separator-border bg-transparent text-lg"
                 />
               </div>
               
@@ -505,7 +505,7 @@ export default function GuidesPageClient() {
             </h2>
 
             {filteredGuides.length === 0 ? (
-              <div className="bg-background-primary-default rounded-2xl shadow-sm border border-gray-100 p-16 text-center">
+              <div className="bg-background-primary-default rounded-2xl shadow-sm border border-separator-border p-16 text-center">
                 <div className="w-20 h-20 bg-background-secondary-default rounded-2xl flex items-center justify-center mx-auto mb-6">
                   <svg className="w-10 h-10 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.746 0 3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />

@@ -317,10 +317,10 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
     return (
       <div className="bg-background-primary-default border border-separator-border p-8">
         <div className="animate-pulse">
-          <div className="h-6 bg-gray-300 w-1/4 mb-6"></div>
+          <div className="h-6 bg-background-tertiary-default w-1/4 mb-6"></div>
           <div className="space-y-4">
             {[...Array(6)].map((_, i) => (
-              <div key={i} className="h-4 bg-gray-300 w-full"></div>
+              <div key={i} className="h-4 bg-background-tertiary-default w-full"></div>
             ))}
           </div>
         </div>
@@ -472,7 +472,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#f0e3ff' }}>
+      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Quick Links</h4>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           <a
@@ -616,7 +616,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
       ))}
 
       {/* Add New Page Button */}
-      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#f0e3ff' }}>
+      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Add New Page SEO</h4>
         <div className="flex gap-4">
           <input
@@ -635,7 +635,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
   const renderSEOToolsSection = () => (
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-        <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
+        <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <h4 className=" text-lg font-bold text-text-primary mb-4">Sitemap Management</h4>
           <p className=" text-text-secondary mb-4">
             Generate and manage your XML sitemap for better search engine crawling.
@@ -657,7 +657,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           </div>
         </div>
 
-        <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#f2e356' }}>
+        <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
           <h4 className=" text-lg font-bold text-text-primary mb-4">Schema Testing</h4>
           <p className=" text-text-secondary mb-4">
             Test your structured data with Google's Rich Results Test.
@@ -684,19 +684,19 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
       <div className="bg-background-primary-default border border-separator-border p-6">
         <h4 className=" text-lg font-bold text-text-primary mb-4">SEO Analysis</h4>
         <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
-          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
             <div className=" text-2xl font-bold text-text-primary">85</div>
             <div className=" text-sm text-text-primary">SEO Score</div>
           </div>
-          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: '#ff91e9' }}>
+          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className=" text-2xl font-bold text-text-primary">24</div>
             <div className=" text-sm text-text-primary">Indexed Pages</div>
           </div>
-          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className=" text-2xl font-bold text-text-primary">156</div>
             <div className=" text-sm text-text-primary">Backlinks</div>
           </div>
-          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+          <div className="text-center p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className=" text-2xl font-bold text-text-primary">3.2s</div>
             <div className=" text-sm text-text-primary">Page Speed</div>
           </div>
@@ -858,7 +858,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#f0e3ff' }}>
+      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Schema.org Preview</h4>
         <pre className="font-mono text-xs text-text-primary bg-background-secondary-default p-4 border border-border-button-default overflow-x-auto">
 {`{
@@ -1019,7 +1019,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         </div>
       </div>
 
-      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="bg-background-primary-default border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Generate Files</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <button
@@ -1067,7 +1067,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
   return (
     <div className="space-y-6">
       {/* Header */}
-      <div className="bg-background-primary-default border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="bg-background-primary-default border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center justify-between">
           <div>
             <h2 className=" text-2xl font-bold text-text-primary">SEO Settings</h2>

@@ -127,7 +127,7 @@ export default function ChartLoadingAnimation({
 
       {/* Stats footer skeleton */}
       {showFooter && (
-        <div className="mt-4 pt-4 border-t border-black/20">
+        <div className="mt-4 pt-4 border-t border-separator-border">
           <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
             {Array.from({ length: 4 }, (_, i) => (
               <div key={i}>

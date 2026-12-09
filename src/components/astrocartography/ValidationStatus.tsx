@@ -29,7 +29,7 @@ export default function ValidationStatus({
     switch (level) {
       case 'high': return 'text-state-success-text bg-green-100 border-green-200';
       case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
-      case 'low': return 'text-red-700 bg-red-100 border-border-error-default';
+      case 'low': return 'text-text-error-primary bg-background-tertiary-error border-border-error-default';
     }
   };
 
@@ -81,7 +81,7 @@ export default function ValidationStatus({
         </div>
         <button
           onClick={() => setShowDetails(!showDetails)}
-          className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-background-secondary-hover rounded-lg transition-colors"
           aria-label={showDetails ? "Hide validation details" : "Show validation details"}
         >
           <svg 
@@ -122,7 +122,7 @@ export default function ValidationStatus({
         <div className="space-y-4">
           {/* Accuracy Metrics */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+            <div className="p-3 bg-background-secondary-default border border-separator-border rounded-lg">
               <h6 className="font-medium text-text-primary mb-2">Validation Status</h6>
               <div className="space-y-1 text-sm">
                 <div className="flex justify-between">
@@ -142,7 +142,7 @@ export default function ValidationStatus({
               </div>
             </div>
 
-            <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+            <div className="p-3 bg-background-secondary-default border border-separator-border rounded-lg">
               <h6 className="font-medium text-text-primary mb-2">Technical Standards</h6>
               <ul className="text-sm text-text-secondary space-y-1">
                 <li>• Professional astronomy-engine calculations</li>
@@ -184,7 +184,7 @@ export default function ValidationStatus({
           )}
 
           {/* Professional Comparison */}
-          <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+          <div className="p-3 bg-background-secondary-default border border-separator-border rounded-lg">
             <h6 className="font-medium text-text-primary mb-2">Professional Software Comparison</h6>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-sm">
               <div>

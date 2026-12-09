@@ -95,7 +95,7 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">The Sacred Geometry of Astrology</div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -225,7 +225,7 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Characteristics</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -330,7 +330,7 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Modality Patterns in Life</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -392,7 +392,7 @@ export default function ElementsAndModalitiesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Complete Zodiac Matrix</h3>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse">
@@ -405,7 +405,7 @@ export default function ElementsAndModalitiesGuidePage() {
                     </tr>
                   </thead>
                   <tbody>
-                    <tr className="bg-red-100">
+                    <tr className="bg-background-tertiary-error">
                       <td className="border border-separator-border p-2 font-semibold">Fire</td>
                       <td className="border border-separator-border p-2 text-center">♈ Aries</td>
                       <td className="border border-separator-border p-2 text-center">♌ Leo</td>
@@ -466,7 +466,7 @@ export default function ElementsAndModalitiesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Understanding Sign Combinations</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -555,7 +555,7 @@ export default function ElementsAndModalitiesGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Elemental Balancing Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -579,7 +579,7 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Modal Balancing Strategies</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -612,7 +612,7 @@ export default function ElementsAndModalitiesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Common Elemental Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -687,14 +687,14 @@ export default function ElementsAndModalitiesGuidePage() {
       description: "Generate your natal chart to see how elements and modalities are distributed in your cosmic blueprint.",
       href: "/chart",
       linkText: "Analyze Chart",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore Sign Combinations",
       description: "Dive deeper into how your specific zodiac sign combinations express these elemental energies.",
       href: "/guides/big-three",
       linkText: "Learn More",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

@@ -30,7 +30,7 @@ export default function UsersHeader({
   onClearSelection
 }: UsersHeaderProps) {
   return (
-    <div className="px-8 py-6 border-b border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+    <div className="px-8 py-6 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
       <div className="flex items-center justify-between">
         <div>
           <h3 className=" text-lg font-bold text-text-primary">User Analytics</h3>

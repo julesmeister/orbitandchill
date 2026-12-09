@@ -39,7 +39,7 @@ export default function DiscussionsPageContent({
     return (
       <div className="lg:col-span-3 lg:border-t lg:border-r lg:border-b border-separator-border">
         <div className="p-12 text-center">
-          <div className="w-16 h-16 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-4">
+          <div className="w-16 h-16 bg-background-tertiary-error rounded-full flex items-center justify-center mx-auto mb-4">
             <svg className="w-8 h-8 text-text-error-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
             </svg>

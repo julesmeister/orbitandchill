@@ -9,7 +9,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
 
   return (
     <div className="grid grid-cols-1 md:grid-cols-4 gap-0 border border-separator-border">
-      <div className="p-6 border-separator-border md:border-r" style={{ backgroundColor: '#f0e3ff' }}>
+      <div className="p-6 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-secondary">Total Features</p>
@@ -33,7 +33,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
         </div>
       </div>
       
-      <div className="p-6 border-separator-border md:border-r" style={{ backgroundColor: '#f2e356' }}>
+      <div className="p-6 border-separator-border md:border-r" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-secondary">Premium</p>
@@ -45,7 +45,7 @@ export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) 
         </div>
       </div>
       
-      <div className="p-6" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center justify-between">
           <div>
             <p className=" text-sm text-text-secondary">Free</p>

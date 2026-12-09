@@ -192,7 +192,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
       className="bg-background-primary-default overflow-hidden"
     >
       {/* Header */}
-      <div className="relative p-8 overflow-hidden" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="relative p-8 overflow-hidden" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         {/* Content */}
         <div className="relative z-10">
           <div className="flex items-center mb-4">
@@ -391,7 +391,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
         </div>
 
         {/* Chart Info */}
-        <div className="px-6 py-4 border-t border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+        <div className="px-6 py-4 border-t border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
           <div className="flex items-center text-sm text-text-primary">
             <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

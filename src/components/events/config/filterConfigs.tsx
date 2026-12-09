@@ -157,7 +157,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🌙 VOID OF COURSE MOON: When Moon makes no aspects before changing signs, projects tend to 'go nowhere'. 'Avoid' excludes these periods for important launches. 'Allow w/ Declination' includes void periods where Moon has declination aspects (less problematic). Essential for business timing!",
-    bgColor: 'bg-slate-50'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'ingressFilter',

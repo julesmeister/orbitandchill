@@ -40,7 +40,7 @@ export default function TermsPage() {
 
         {/* Quick Summary */}
         <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-          <section className="px-6 md:px-12 lg:px-20 py-12" style={{ backgroundColor: '#f0e3ff' }}>
+          <section className="px-6 md:px-12 lg:px-20 py-12" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div>
               <h2 className=" text-3xl font-bold text-text-primary mb-6 text-center">Terms Summary</h2>
               <p className=" text-text-secondary mb-8 text-center">
@@ -313,7 +313,7 @@ export default function TermsPage() {
         </div>
         
         <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-          <section className="px-6 md:px-12 lg:px-20 py-16" style={{ backgroundColor: '#f0e3ff' }}>
+          <section className="px-6 md:px-12 lg:px-20 py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="bg-background-primary-default border border-separator-border p-8">
               <h2 className=" text-2xl font-bold text-text-primary mb-6">8. Contact Us</h2>
               <p className=" text-text-secondary mb-6">

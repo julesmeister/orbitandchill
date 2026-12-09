@@ -31,7 +31,7 @@ const SharedChartsSection: React.FC<SharedChartsSectionProps> = ({
           <div
             key={chart.shareToken || `chart-${index}`}
             onClick={() => onSharedChartSelect(chart)}
-            className="flex items-center space-x-3 p-3 border-b border-gray-100 last:border-b-0 hover:bg-purple-50 cursor-pointer transition-colors"
+            className="flex items-center space-x-3 p-3 border-b border-separator-border last:border-b-0 hover:bg-purple-50 cursor-pointer transition-colors"
           >
             <div className="flex-shrink-0 w-8 h-8 bg-purple-100 rounded-full flex items-center justify-center text-purple-600">
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

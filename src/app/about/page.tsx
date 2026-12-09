@@ -27,7 +27,7 @@ export default function AboutPage() {
         {/* Mission Section */}
         <FullWidthSection className="py-12">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-10 border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="p-10 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center space-x-3 mb-6">
                 <IconBox>
                   <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -48,7 +48,7 @@ export default function AboutPage() {
               </p>
             </div>
             
-            <div className="p-10" style={{ backgroundColor: '#f2e356' }}>
+            <div className="p-10" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-2xl font-bold text-text-primary mb-6">What Sets Us Apart</h3>
               <div className="space-y-4">
                 <FeatureItem 
@@ -117,7 +117,7 @@ export default function AboutPage() {
         </FullWidthSection>
 
         {/* Technology Section */}
-        <FullWidthSection className="py-16" style={{ backgroundColor: '#f0e3ff' }}>
+        <FullWidthSection className="py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
             <div className="bg-background-primary-default border border-separator-border p-8">
               <h2 className=" text-2xl font-bold text-text-primary mb-6">Powered by Astronomy-Engine</h2>

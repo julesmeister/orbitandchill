@@ -162,7 +162,7 @@ export default function EventsTestPage() {
                     result.includes('✅') 
                       ? 'bg-green-100 text-state-success-text' 
                       : result.includes('❌')
-                      ? 'bg-red-100 text-text-error-primary'
+                      ? 'bg-background-tertiary-error text-text-error-primary'
                       : 'bg-accent-100 text-accent-800'
                   }`}
                 >

@@ -28,7 +28,7 @@ export default function EventTypesBreakdown({ analytics }: EventTypesBreakdownPr
         <h3 className=" text-lg font-bold text-text-primary mb-6">Event Types</h3>
         {analytics ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <span className=" text-sm font-medium text-text-primary">Benefic Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.benefic}</span>
             </div>
@@ -36,7 +36,7 @@ export default function EventTypesBreakdown({ analytics }: EventTypesBreakdownPr
               <span className=" text-sm font-medium text-text-primary">Challenging Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.challenging}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <span className=" text-sm font-medium text-text-primary">Neutral Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.neutral}</span>
             </div>
@@ -52,19 +52,19 @@ export default function EventTypesBreakdown({ analytics }: EventTypesBreakdownPr
         <h3 className=" text-lg font-bold text-text-primary mb-6">Generation & Engagement</h3>
         {analytics ? (
           <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <span className=" text-sm font-medium text-text-primary">Generated Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.generated}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <span className=" text-sm font-medium text-text-primary">Manual Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.manual}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <span className=" text-sm font-medium text-text-primary">Bookmarked Events</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.engagementStats.bookmarked}</span>
             </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="flex items-center justify-between p-4 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <span className=" text-sm font-medium text-text-primary">Events per User</span>
               <span className=" text-sm font-bold text-text-primary">{analytics.usageStats.eventsPerUser}</span>
             </div>

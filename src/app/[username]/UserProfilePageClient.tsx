@@ -409,7 +409,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
       <section className="px-[5%] py-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-separator-border">
             {/* Profile Info Section */}
-            <div className="lg:col-span-3 p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="lg:col-span-3 p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center space-x-4 mb-4">
                 <div className="relative">
                   <div className="w-16 h-16 border-2 border-separator-border bg-background-primary-default p-1">
@@ -693,7 +693,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
                           {/* Show privacy message for other users */}
                           {!isOwnProfile && !profileUser.privacy?.showBirthInfoPublicly && (
-                            <div className="text-center py-4" style={{ backgroundColor: '#f0e3ff' }}>
+                            <div className="text-center py-4" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
                               <div className="w-8 h-8 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-2">
                                 <svg className="w-4 h-4 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />

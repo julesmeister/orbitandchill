@@ -85,7 +85,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
               itemKeys: Object.keys(item)
             });
             return (
-              <div key={index} className="border border-red-300 bg-background-tertiary-error p-4">
+              <div key={index} className="border border-border-error-default bg-background-tertiary-error p-4">
                 <p className="text-text-error-primary">Error: Discussion {index + 1} is missing required data.</p>
                 <p className="text-sm text-text-error-primary">Missing: {!item.transformedTitle ? 'title' : ''} {!item.transformedContent ? 'content' : ''}</p>
               </div>
@@ -148,7 +148,7 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
                   <button
                     onClick={() => onAddReply(index)}
                     disabled={generatingReplyForIndex === index || !aiApiKey.trim()}
-                    className="bg-accent-600 hover:bg-accent-700 disabled:bg-gray-400 text-text-white text-sm px-4 py-2 rounded font-semibold transition-colors duration-200 flex items-center gap-2"
+                    className="bg-accent-600 hover:bg-accent-700 disabled:bg-background-primary-disabled text-text-white text-sm px-4 py-2 rounded font-semibold transition-colors duration-200 flex items-center gap-2"
                   >
                     {generatingReplyForIndex === index ? (
                       <>

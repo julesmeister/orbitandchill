@@ -52,7 +52,7 @@ export default function DiscussionActions({
           <button
             onClick={handleRandomizeTimes}
             disabled={randomizingTimes}
-            className="px-4 py-2 bg-orange-600 text-text-white font-medium hover:bg-orange-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 bg-orange-600 text-text-white font-medium hover:bg-orange-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed flex items-center gap-2"
           >
             {randomizingTimes ? (
               <>
@@ -71,7 +71,7 @@ export default function DiscussionActions({
           <button
             onClick={handleFixAvatars}
             disabled={fixingAvatars}
-            className="px-4 py-2 bg-purple-600 text-text-white font-medium hover:bg-purple-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+            className="px-4 py-2 bg-purple-600 text-text-white font-medium hover:bg-purple-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed flex items-center gap-2"
           >
             {fixingAvatars ? (
               <>
@@ -106,7 +106,7 @@ export default function DiscussionActions({
               <button
                 onClick={handleAddCustomComment}
                 disabled={isGenerating || !commentText.trim()}
-                className="px-4 py-2 bg-green-600 text-text-white font-medium hover:bg-green-700 disabled:bg-gray-400 disabled:cursor-not-allowed flex items-center gap-2"
+                className="px-4 py-2 bg-green-600 text-text-white font-medium hover:bg-green-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed flex items-center gap-2"
               >
                 {isGenerating ? (
                   <>
@@ -125,7 +125,7 @@ export default function DiscussionActions({
               <button
                 onClick={() => setCommentText('')}
                 disabled={isGenerating || !commentText.trim()}
-                className="px-4 py-2 bg-gray-300 text-text-secondary font-medium hover:bg-gray-400 disabled:opacity-50"
+                className="px-4 py-2 bg-background-tertiary-default text-text-secondary font-medium hover:bg-gray-400 disabled:opacity-50"
               >
                 Clear
               </button>

@@ -46,7 +46,7 @@ export default function SeedingActionButtons({
   className = ""
 }: SeedingActionButtonsProps) {
   
-  const baseButtonClass = "px-6 py-3 text-text-white font-semibold disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors";
+  const baseButtonClass = "px-6 py-3 text-text-white font-semibold disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors";
   
   const buttons: ActionButton[] = [
     {

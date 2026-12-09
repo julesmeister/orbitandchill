@@ -95,7 +95,7 @@ export default function TransitsAndTimingGuidePage() {
               backgroundColor="#f2e356"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Types of Transit Aspects</div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -203,7 +203,7 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Working with Personal Planet Transits</div>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -277,7 +277,7 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Major Life Cycle Transits</div>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -381,7 +381,7 @@ export default function TransitsAndTimingGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Timing Guidelines for Life Events</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -466,7 +466,7 @@ export default function TransitsAndTimingGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" text-xl font-bold text-text-primary mb-4">Transit Tracking Priorities</div>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -499,7 +499,7 @@ export default function TransitsAndTimingGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Transit Journal Template</h3>
               <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
@@ -568,14 +568,14 @@ export default function TransitsAndTimingGuidePage() {
       description: "Generate your natal chart and explore current planetary transits affecting your life right now.",
       href: "/chart",
       linkText: "View Transits",
-      backgroundColor: "#51bd94"
+      backgroundColor: "var(--color-brand-green)"
     },
     secondary: {
       title: "Join Transit Discussions",
       description: "Connect with other astrology enthusiasts to discuss current planetary movements and their effects.",
       href: "/discussions",
       linkText: "Join Community",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

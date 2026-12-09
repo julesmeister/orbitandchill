@@ -56,7 +56,7 @@ export default function NotFound() {
       </section>
 
       {/* Help Section */}
-      <section className="px-[5%] py-16" style={{ backgroundColor: '#f0e3ff' }}>
+      <section className="px-[5%] py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <div className="max-w-4xl mx-auto text-center">
           <h3 className=" text-2xl font-bold text-text-primary mb-6">
             Looking for Something Specific?

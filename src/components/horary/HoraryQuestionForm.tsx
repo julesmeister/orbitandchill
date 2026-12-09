@@ -68,7 +68,7 @@ export default function HoraryQuestionForm({
       <div className="mb-6 border border-separator-border">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
           {/* Oracle Header & Time Selection */}
-          <div className="lg:border-r border-separator-border flex flex-col" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="lg:border-r border-separator-border flex flex-col" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="p-4 flex-1">
               <div className="flex items-center gap-3 mb-3">
                 <div className="w-10 h-10 bg-black flex items-center justify-center">
@@ -96,7 +96,7 @@ export default function HoraryQuestionForm({
             </div>
 
             {/* Time Selection - Anchored to bottom */}
-            <div className="p-4 border-t border-black/20">
+            <div className="p-4 border-t border-separator-border">
               <h4 className=" text-xs font-bold text-text-secondary mb-2">Time Selection</h4>
 
               <div className="grid grid-cols-2 gap-1">
@@ -134,7 +134,7 @@ export default function HoraryQuestionForm({
               <div className="space-y-2">
                 <div className="flex items-center gap-2 mb-2">
                   <h3 className=" text-sm font-bold text-text-primary">Chart Cast Time</h3>
-                  <div className="flex-1 h-px bg-gray-300"></div>
+                  <div className="flex-1 h-px bg-background-tertiary-default"></div>
                 </div>
 
                 <LiveClock />
@@ -184,7 +184,7 @@ export default function HoraryQuestionForm({
               </div>
             </div>
           ) : (
-            <div className="p-4" style={{ backgroundColor: '#f2e356' }}>
+            <div className="p-4" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className="space-y-3">
                 <div className="flex items-center gap-2 mb-3">
                   <h3 className=" text-sm font-bold text-text-primary">Custom Chart Time</h3>

@@ -42,7 +42,7 @@ export default function CalculationMethodInfo({
         </div>
         <button
           onClick={() => setIsExpanded(!isExpanded)}
-          className="p-2 hover:bg-slate-100 rounded-lg transition-colors"
+          className="p-2 hover:bg-background-secondary-hover rounded-lg transition-colors"
           aria-label={isExpanded ? "Hide details" : "Show details"}
         >
           <svg 
@@ -108,7 +108,7 @@ export default function CalculationMethodInfo({
           </div>
 
           {/* Method Comparison */}
-          <div className="p-3 bg-slate-50 border border-separator-border rounded-lg">
+          <div className="p-3 bg-background-secondary-default border border-separator-border rounded-lg">
             <h5 className="font-medium text-text-primary mb-2">Method Comparison</h5>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
               <div>

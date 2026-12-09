@@ -61,7 +61,7 @@ export default function QuickStats({
       </div>
       
       {(totalPageViews > 0 || conversionRate) && (
-        <div className="mt-4 pt-3 border-t border-black/20">
+        <div className="mt-4 pt-3 border-t border-separator-border">
           <div className={conversionRate ? "grid grid-cols-2 gap-3 text-center" : "text-center"}>
             {totalPageViews > 0 && (
               <div>

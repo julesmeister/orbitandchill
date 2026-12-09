@@ -92,7 +92,7 @@ function ReplyCard({ reply }: { reply: Reply }) {
             }}
           />
         ) : null}
-        <div className={`w-8 h-8 bg-gray-300 flex items-center justify-center text-text-secondary font-semibold text-sm ${showAvatar ? 'hidden' : ''}`}>
+        <div className={`w-8 h-8 bg-background-tertiary-default flex items-center justify-center text-text-secondary font-semibold text-sm ${showAvatar ? 'hidden' : ''}`}>
           {reply.avatar && !showAvatar ? reply.avatar : (reply.authorName ? reply.authorName.charAt(0) : 'A')}
         </div>
         <div className="flex-1">

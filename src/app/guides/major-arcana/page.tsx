@@ -95,7 +95,7 @@ export default function MajorArcanaGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Three Acts of The Fool's Journey</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -216,7 +216,7 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Key Themes of the Early Journey</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -313,7 +313,7 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Great Transformation Cards</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -422,7 +422,7 @@ export default function MajorArcanaGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Path to Enlightenment</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -494,7 +494,7 @@ export default function MajorArcanaGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Personal Journey Mapping</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -523,7 +523,7 @@ export default function MajorArcanaGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Major Arcana Reflection Exercise</h3>
               <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
@@ -593,14 +593,14 @@ export default function MajorArcanaGuidePage() {
       description: "Test your Major Arcana knowledge with our interactive tarot learning game and climb the leaderboard.",
       href: "/guides/tarot-learning",
       linkText: "Play Game",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore Minor Arcana",
       description: "Continue your tarot journey by learning about the four suits and their elemental wisdom.",
       href: "/guides/minor-arcana",
       linkText: "Learn More",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

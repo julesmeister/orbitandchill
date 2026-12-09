@@ -282,7 +282,7 @@ export default function DiscussionForm({
               value={formData.title}
               onChange={handleInputChange}
               placeholder={`What would you like to ${showBlogPostToggle ? 'write about' : 'discuss'}?`}
-              className="w-full px-4 py-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-lg placeholder-black/50 border-b-0"
+              className="w-full px-4 py-4 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring text-lg placeholder:text-text-placeholder border-b-0"
               required
             />
             
@@ -370,7 +370,7 @@ export default function DiscussionForm({
                           type="button"
                           onClick={() => handleAdminOptionChange({ isBlogPost: true })}
                           className={`group relative px-3 py-2 border-r border-separator-border transition-all duration-300 overflow-hidden ${formData.isBlogPost
-                            ? 'bg-[#6bdbff] text-text-primary'
+                            ? 'bg-[var(--color-brand-sky)] text-text-primary'
                             : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                             }`}
                         >
@@ -381,7 +381,7 @@ export default function DiscussionForm({
                           type="button"
                           onClick={() => handleAdminOptionChange({ isBlogPost: false })}
                           className={`group relative px-3 py-2 transition-all duration-300 overflow-hidden ${!formData.isBlogPost
-                            ? 'bg-[#51bd94] text-text-primary'
+                            ? 'bg-[var(--color-brand-green)] text-text-primary'
                             : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                             }`}
                         >
@@ -397,7 +397,7 @@ export default function DiscussionForm({
                         type="button"
                         onClick={() => handleAdminOptionChange({ isPublished: !formData.isPublished })}
                         className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPublished
-                          ? 'bg-[#51bd94] text-text-primary'
+                          ? 'bg-[var(--color-brand-green)] text-text-primary'
                           : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                           }`}
                       >
@@ -422,7 +422,7 @@ export default function DiscussionForm({
                         type="button"
                         onClick={() => handleAdminOptionChange({ isPinned: !formData.isPinned })}
                         className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${formData.isPinned
-                          ? 'bg-[#ff91e9] text-text-primary'
+                          ? 'bg-[var(--color-brand-pink)] text-text-primary'
                           : 'bg-background-primary-default text-text-primary hover:bg-black hover:text-text-white'
                           }`}
                       >
@@ -717,7 +717,7 @@ export default function DiscussionForm({
                   onChange={handleInputChange}
                   rows={3}
                   placeholder="Brief description of the post..."
-                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-vertical placeholder-black/50"
+                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring resize-vertical placeholder:text-text-placeholder"
                 />
               </div>
             )}
@@ -768,7 +768,7 @@ export default function DiscussionForm({
               onChange={(e) => setTagInput(e.target.value)}
               onKeyDown={handleTagInputKeyDown}
               placeholder="Type a tag and press Enter..."
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring placeholder-black/50 mb-4"
+              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default focus:outline-none focus:ring-2 focus:ring-border-focus-ring placeholder:text-text-placeholder mb-4"
             />
 
             {/* Tag Display */}
@@ -860,7 +860,7 @@ export default function DiscussionForm({
                 disabled={isLoading}
                 className={`group relative p-6 text-center font-semibold transition-all duration-300 overflow-hidden ${!isLoading
                   ? 'bg-black text-text-white hover:bg-gray-800 hover:shadow-lg hover:shadow-black/25 hover:-translate-y-0.5'
-                  : 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+                  : 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
                   }`}
               >
                 {/* Success gradient animation on hover */}

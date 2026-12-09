@@ -718,7 +718,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
   };
 
   const getActivationColor = (level: string) => {
-    if (level.includes('extremely')) return 'bg-red-100 text-text-error-primary border-border-error-default';
+    if (level.includes('extremely')) return 'bg-background-tertiary-error text-text-error-primary border-border-error-default';
     if (level.includes('strongly')) return 'bg-orange-100 text-orange-800 border-orange-200';
     if (level.includes('moderately')) return 'bg-yellow-100 text-yellow-800 border-yellow-200';
     if (level.includes('lightly')) return 'bg-accent-100 text-accent-800 border-accent-200';
@@ -761,7 +761,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
       </div>
 
       {/* Introduction */}
-      <div className="py-6 border-t border-black/10">
+      <div className="py-6 border-t border-separator-border">
         <div className="bg-background-primary-default border border-separator-border p-4">
           <h3 className=" text-lg font-bold text-text-primary mb-3">
             Understanding Natal Aspect Activation
@@ -1019,7 +1019,7 @@ const TransitAspectsTab: React.FC<TransitAspectsTabProps> = ({ className = "", c
       </div>
 
       {/* Key Insights */}
-      <div className="py-6 border-t border-black/10">
+      <div className="py-6 border-t border-separator-border">
         <h3 className=" text-lg font-bold text-text-primary mb-3">Working with Activated Natal Aspects</h3>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div className="space-y-3 text-sm">

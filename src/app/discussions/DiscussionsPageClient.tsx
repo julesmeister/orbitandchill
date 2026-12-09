@@ -275,7 +275,7 @@ export default function DiscussionsPageClient() {
 
       {/* Community Guidelines Section */}
       <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-        <section className="px-6 md:px-12 lg:px-20 py-10" style={{ backgroundColor: '#f0e3ff' }}>
+        <section className="px-6 md:px-12 lg:px-20 py-10" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
           <div className="text-center">
             <h2 className=" text-3xl font-bold text-text-primary mb-4">
               Community Guidelines

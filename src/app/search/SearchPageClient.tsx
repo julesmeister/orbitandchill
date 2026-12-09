@@ -216,7 +216,7 @@ export default function SearchPageClient() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-full pl-12 pr-4 py-4 text-text-primary placeholder-black/50 focus:outline-none border-b-2 border-separator-border bg-transparent font-inter text-lg"
+                className="w-full pl-12 pr-4 py-4 text-text-primary placeholder:text-text-placeholder focus:outline-none border-b-2 border-separator-border bg-transparent font-inter text-lg"
                 placeholder="Search for guides, discussions, FAQ..."
               />
               <button
@@ -391,7 +391,7 @@ export default function SearchPageClient() {
                 <div className="p-6 text-center border-r border-separator-border">
                   <div 
                     className="w-12 h-12 flex items-center justify-center text-xl mx-auto mb-4 border border-separator-border"
-                    style={{ backgroundColor: '#6bdbff' }}
+                    style={{ backgroundColor: 'var(--color-brand-sky)' }}
                   >
                     📖
                   </div>
@@ -401,7 +401,7 @@ export default function SearchPageClient() {
                 <div className="p-6 text-center border-r border-separator-border">
                   <div 
                     className="w-12 h-12 flex items-center justify-center text-xl mx-auto mb-4 border border-separator-border"
-                    style={{ backgroundColor: '#ff91e9' }}
+                    style={{ backgroundColor: 'var(--color-brand-pink)' }}
                   >
                     💬
                   </div>
@@ -411,7 +411,7 @@ export default function SearchPageClient() {
                 <div className="p-6 text-center border-r border-separator-border">
                   <div 
                     className="w-12 h-12 flex items-center justify-center text-xl mx-auto mb-4 border border-separator-border"
-                    style={{ backgroundColor: '#51bd94' }}
+                    style={{ backgroundColor: 'var(--color-brand-green)' }}
                   >
                     📝
                   </div>
@@ -421,7 +421,7 @@ export default function SearchPageClient() {
                 <div className="p-6 text-center">
                   <div 
                     className="w-12 h-12 flex items-center justify-center text-xl mx-auto mb-4 border border-separator-border"
-                    style={{ backgroundColor: '#f2e356' }}
+                    style={{ backgroundColor: 'var(--color-brand-yellow)' }}
                   >
                     ❓
                   </div>

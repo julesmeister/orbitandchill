@@ -95,19 +95,19 @@ const HousesSection: React.FC<HousesSectionProps> = ({ chartData }) => {
         <h6 className=" text-sm font-semibold text-text-primary mb-3">Understanding the Houses</h6>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
           <div className="flex items-center gap-3">
-            <div className="w-4 h-4" style={{ backgroundColor: '#ff91e9' }}></div>
+            <div className="w-4 h-4" style={{ backgroundColor: 'var(--color-brand-pink)' }}></div>
             <p className=" text-text-primary">
               <span className="font-medium">Angular Houses (1, 4, 7, 10):</span> Action-oriented, initiating energy
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-4 h-4" style={{ backgroundColor: '#6bdbff' }}></div>
+            <div className="w-4 h-4" style={{ backgroundColor: 'var(--color-brand-sky)' }}></div>
             <p className=" text-text-primary">
               <span className="font-medium">Succedent Houses (2, 5, 8, 11):</span> Stabilizing, sustaining energy
             </p>
           </div>
           <div className="flex items-center gap-3">
-            <div className="w-4 h-4" style={{ backgroundColor: '#f2e356' }}></div>
+            <div className="w-4 h-4" style={{ backgroundColor: 'var(--color-brand-yellow)' }}></div>
             <p className=" text-text-primary">
               <span className="font-medium">Cadent Houses (3, 6, 9, 12):</span> Adaptable, learning energy
             </p>

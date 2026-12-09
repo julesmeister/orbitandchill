@@ -155,7 +155,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   ) : loadingLocation ? (
                     <div className="space-y-3">
                       <div className="flex items-center gap-3">
-                        <div className="w-1 h-8 bg-gray-300"></div>
+                        <div className="w-1 h-8 bg-background-tertiary-default"></div>
                         <div className="flex items-center gap-3">
                           <h3 className="text-xl font-bold text-slate-900">
                             {countryInfo?.countryName || 'Analyzing...'}
@@ -178,7 +178,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   )}
 
                   {/* Coordinate Information */}
-                  <div className="bg-slate-50 border-l-2 border-slate-300 pl-3 py-2">
+                  <div className="bg-background-secondary-default border-l-2 border-slate-300 pl-3 py-2">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
                         <span className="text-xs font-mono text-text-tertiary uppercase tracking-widest">Coordinates</span>
@@ -255,7 +255,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   {nearbyLines.map((proximityResult, index) => {
                     const distance = proximityResult.distanceKm;
                     const getInfluenceStrength = (km: number) => {
-                      if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-red-700' };
+                      if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-text-error-primary' };
                       if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-yellow-700' };
                       return { label: 'WEAK', color: 'bg-gray-400', textColor: 'text-text-secondary' };
                     };
@@ -264,7 +264,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                     return (
                       <div 
                         key={index}
-                        className="flex items-center justify-between p-3 bg-slate-50 border-l-2 hover:bg-slate-100 transition-colors"
+                        className="flex items-center justify-between p-3 bg-background-secondary-default border-l-2 hover:bg-background-secondary-hover transition-colors"
                         style={{ borderLeftColor: proximityResult.line.color }}
                       >
                         <div className="flex items-center space-x-4">
@@ -316,7 +316,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   {parans.map((paranProximity, index) => (
                     <div 
                       key={index}
-                      className="bg-slate-50 border-l-4 p-3"
+                      className="bg-background-secondary-default border-l-4 p-3"
                       style={{ borderLeftColor: paranProximity.paran.color }}
                     >
                       <div className="flex items-center justify-between mb-3">
@@ -372,7 +372,7 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   {crossings.map((crossing, index) => (
                     <div 
                       key={index}
-                      className="flex items-center justify-between p-3 bg-slate-50 border-l-2 border-orange-300"
+                      className="flex items-center justify-between p-3 bg-background-secondary-default border-l-2 border-orange-300"
                     >
                       <div>
                         <span className="font-bold uppercase tracking-wide text-sm text-text-primary">
@@ -411,14 +411,14 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                   {nearbyLines.slice(0, 2).map((proximityResult, index) => {
                     const distance = proximityResult.distanceKm;
                     const getInfluenceStrength = (km: number) => {
-                      if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-red-700' };
+                      if (km <= 50) return { label: 'STRONG', color: 'bg-red-500', textColor: 'text-text-error-primary' };
                       if (km <= 150) return { label: 'MODERATE', color: 'bg-yellow-500', textColor: 'text-yellow-700' };
                       return { label: 'WEAK', color: 'bg-gray-400', textColor: 'text-text-secondary' };
                     };
                     const influence = getInfluenceStrength(distance);
                     
                     return (
-                      <div key={index} className="bg-slate-50 border-l-4 p-3" style={{ borderLeftColor: proximityResult.line.color }}>
+                      <div key={index} className="bg-background-secondary-default border-l-4 p-3" style={{ borderLeftColor: proximityResult.line.color }}>
                         <div className="flex items-center justify-between mb-3">
                           <div className="flex flex-col">
                             <h4 className="font-bold uppercase tracking-wide text-text-primary">

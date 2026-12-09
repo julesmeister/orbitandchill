@@ -164,7 +164,7 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
               max="60"
               value={batchDelay}
               onChange={(e) => setBatchDelay(parseInt(e.target.value) || 5)}
-              className="w-full px-3 py-1 text-sm border border-border-button-default rounded focus:ring-border-focus-ring focus:border-blue-500"
+              className="w-full px-3 py-1 text-sm border border-border-button-default rounded focus:ring-border-focus-ring focus:border-border-focus-ring"
             />
           </div>
           
@@ -178,7 +178,7 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
               max="50"
               value={maxBatchSize}
               onChange={(e) => setMaxBatchSize(parseInt(e.target.value) || 10)}
-              className="w-full px-3 py-1 text-sm border border-border-button-default rounded focus:ring-border-focus-ring focus:border-blue-500"
+              className="w-full px-3 py-1 text-sm border border-border-button-default rounded focus:ring-border-focus-ring focus:border-border-focus-ring"
             />
           </div>
         </div>

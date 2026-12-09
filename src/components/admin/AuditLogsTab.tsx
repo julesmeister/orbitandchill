@@ -187,7 +187,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
       case 'low': return 'bg-green-100 text-state-success-text';
       case 'medium': return 'bg-yellow-100 text-yellow-800';
       case 'high': return 'bg-orange-100 text-orange-800';
-      case 'critical': return 'bg-red-100 text-text-error-primary';
+      case 'critical': return 'bg-background-tertiary-error text-text-error-primary';
       default: return 'bg-background-secondary-default text-text-primary';
     }
   };
@@ -197,7 +197,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
     switch (action) {
       case 'create': return 'bg-green-100 text-state-success-text';
       case 'update': return 'bg-accent-100 text-accent-800';
-      case 'delete': return 'bg-red-100 text-text-error-primary';
+      case 'delete': return 'bg-background-tertiary-error text-text-error-primary';
       case 'login': case 'logout': return 'bg-purple-100 text-purple-800';
       case 'view': return 'bg-background-secondary-default text-text-primary';
       default: return 'bg-indigo-100 text-indigo-800';
@@ -408,7 +408,7 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
         <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <div className="px-6 py-4">
             <div className="max-w-none mx-auto">
-            <div className="bg-red-100 border-2 border-separator-border p-6">
+            <div className="bg-background-tertiary-error border-2 border-separator-border p-6">
               <div className="flex">
                 <svg className="w-5 h-5 text-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />

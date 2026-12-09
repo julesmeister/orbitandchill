@@ -3,7 +3,8 @@ import { Open_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "@/styles/synapsas-forms.css";
-import "@/styles/boardui-forms.css"; // Import form styles
+import "@/styles/boardui-forms.css";
+import "@/styles/boardui-brand.css"; // Import form styles
 import Layout from "@/components/Layout"; // Import the Layout component
 import StructuredData from "@/components/SEO/StructuredData";
 import GoogleAnalytics from "@/components/analytics/GoogleAnalytics";

@@ -18,7 +18,7 @@ export const homepageSections: SectionConfig[] = [
     sectionId: 'natal-chart-section',
     title: 'Natal Chart',
     description: 'Discover your cosmic blueprint',
-    backgroundColor: '#6bdbff',
+    backgroundColor: 'var(--color-brand-sky)',
     hoverColor: '#5bc8ec',
     borderClasses: 'border-r border-separator-border border-b',
     icon: (
@@ -81,7 +81,7 @@ export const natalChartSectionConfig: NatalChartSectionConfig = {
       '🎯 Ready for detailed analysis',
       '💫 Join discussions to learn more'
     ],
-    backgroundColor: '#f0e3ff'
+    backgroundColor: 'var(--color-brand-lavender)'
   },
   features: [
     {

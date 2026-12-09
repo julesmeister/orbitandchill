@@ -259,13 +259,13 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
             value={searchTerm}
             onChange={(e) => setSearchTerm(e.target.value)}
             placeholder="Search notifications..."
-            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
           />
           
           <select
             value={selectedCategory}
             onChange={(e) => setSelectedCategory(e.target.value)}
-            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
           >
             <option value="all">All Categories</option>
             <option value="social">Social</option>
@@ -278,7 +278,7 @@ export const NotificationHistory: React.FC<NotificationHistoryProps> = ({
           <select
             value={selectedPriority}
             onChange={(e) => setSelectedPriority(e.target.value)}
-            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+            className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
           >
             <option value="all">All Priorities</option>
             <option value="urgent">Urgent</option>

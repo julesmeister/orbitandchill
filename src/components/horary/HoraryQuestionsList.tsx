@@ -45,7 +45,7 @@ export default function HoraryQuestionsList({
     <div className="lg:col-span-1">
       <div className="bg-background-primary-default">
         {/* Header */}
-        <div className="p-6 border-b border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+        <div className="p-6 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
           <div className="flex items-center justify-between">
             <div className="flex items-center space-x-3">
               <div className="w-12 h-12 bg-black flex items-center justify-center">
@@ -171,7 +171,7 @@ export default function HoraryQuestionsList({
                       {/* Timing row - full width for better readability */}
                       {q.timing && (
                         <div className="w-full">
-                          <span className="inline-block px-2 py-1 text-xs text-text-primary border border-separator-border w-full truncate" style={{ backgroundColor: '#6bdbff' }}>
+                          <span className="inline-block px-2 py-1 text-xs text-text-primary border border-separator-border w-full truncate" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                             ⏰ {q.timing}
                           </span>
                         </div>
@@ -186,7 +186,7 @@ export default function HoraryQuestionsList({
 
         {/* Pagination Controls */}
         {totalPages > 1 && (
-          <div className="border-t border-separator-border p-4" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border-t border-separator-border p-4" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="flex items-center justify-between">
               <button
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}

@@ -313,7 +313,7 @@ export default function UserPreferences() {
                     Schedule deletion in 30 days. You can cancel anytime before then.
                   </p>
                 </div>
-                <div className="p-3 bg-background-tertiary-error border border-red-300">
+                <div className="p-3 bg-background-tertiary-error border border-border-error-default">
                   <h4 className=" text-sm font-medium text-text-primary">Immediate Deletion</h4>
                   <p className=" text-xs text-text-secondary mt-1">
                     Request immediate deletion. Requires email confirmation.
@@ -363,7 +363,7 @@ export default function UserPreferences() {
         {preferenceSections.map((section, sectionIndex) => (
           <div key={sectionIndex} className="border border-separator-border rounded-lg bg-background-primary-default">
             {/* Section Header */}
-            <div className="p-6 border-b border-black/20">
+            <div className="p-6 border-b border-separator-border">
               <h2 className=" text-xl font-bold text-text-primary mb-2">
                 {section.title}
               </h2>
@@ -390,7 +390,7 @@ export default function UserPreferences() {
                       <button
                         onClick={() => handlePreferenceChange(pref.key, !preferences[pref.key])}
                         className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          preferences[pref.key] ? 'bg-black' : 'bg-gray-300'
+                          preferences[pref.key] ? 'bg-black' : 'bg-background-tertiary-default'
                         }`}
                       >
                         <span
@@ -422,7 +422,7 @@ export default function UserPreferences() {
         {/* Account Management Section */}
         <div className="border border-separator-border rounded-lg bg-background-primary-default">
           {/* Section Header */}
-          <div className="p-6 border-b border-black/20">
+          <div className="p-6 border-b border-separator-border">
             <h2 className=" text-xl font-bold text-text-primary mb-2">
               Account Management
             </h2>

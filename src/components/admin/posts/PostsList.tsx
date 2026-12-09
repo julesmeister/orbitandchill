@@ -260,7 +260,7 @@ export default function PostsList({
                       key={pageNumber}
                       onClick={() => onPageChange(pageNumber)}
                       className={`relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium border transition-colors ${currentPage === pageNumber
-                          ? 'bg-[#6bdbff] text-text-primary border-separator-border hover:bg-[#5ac8ec]'
+                          ? 'bg-[var(--color-brand-sky)] text-text-primary border-separator-border hover:bg-[#5ac8ec]'
                           : 'text-text-primary bg-background-primary-default border-separator-border hover:bg-background-secondary-hover'
                         }`}
                     >

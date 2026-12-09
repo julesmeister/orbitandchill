@@ -153,7 +153,7 @@ export const renderNatalChartContent = (currentSection: number) => {
             exampleText="I am essentially practical and perfectionistic (Virgo Sun), but emotionally I need security and nurturing (Cancer Moon), and I present myself as confident and dramatic (Leo Rising). This creates an interesting contrast between my organized nature, emotional sensitivity, and bold exterior."
           >
             <div className="grid md:grid-cols-3 gap-0 border border-separator-border mb-6">
-              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: '#ff91e9' }}>
+              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
                 <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
                   <span className="text-text-white text-2xl">🚪</span>
                 </div>
@@ -161,7 +161,7 @@ export const renderNatalChartContent = (currentSection: number) => {
                 <div className="text-text-primary text-sm font-medium mb-2">The Front Door</div>
                 <div className="text-text-primary text-xs leading-relaxed">What people see first when they meet you.</div>
               </div>
-              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: '#f2e356' }}>
+              <div className="border-r border-separator-border p-6 text-center" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
                 <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-4">
                   <span className="text-text-white text-2xl">🏠</span>
                 </div>
@@ -213,7 +213,7 @@ export const renderNatalChartContent = (currentSection: number) => {
       return (
         <div className="space-y-8">
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4 flex items-center">
                 <span className="w-8 h-8 bg-black flex items-center justify-center mr-3">
                   <span className="text-text-white text-sm">🧭</span>
@@ -368,7 +368,7 @@ export const renderNatalChartContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Sample Mini-Reading</h3>
             <div className="bg-background-primary-default border border-separator-border p-6">
               <div className="text-text-primary text-sm leading-relaxed italic">

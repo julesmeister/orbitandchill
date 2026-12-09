@@ -56,14 +56,14 @@ export default function ElectionalAstrologyGuidePage() {
       description: "Use our tools to find the best timing for your important events and decisions.",
       href: "/events",
       linkText: "Explore Events",
-      backgroundColor: "#f2e356"
+      backgroundColor: "var(--color-brand-yellow)"
     },
     secondary: {
       title: "Discuss Timing",
       description: "Share your electional experiences and learn from other practitioners.",
       href: "/discussions",
       linkText: "Join Community",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

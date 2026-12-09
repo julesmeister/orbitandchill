@@ -95,7 +95,7 @@ export default function AstrologicalHousesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The House Wheel: A Natural Progression</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -409,7 +409,7 @@ export default function AstrologicalHousesGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f0e3ff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">House Emphasis Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -500,14 +500,14 @@ export default function AstrologicalHousesGuidePage() {
       description: "Create your personal birth chart and discover your unique house placements and planetary positions.",
       href: "/chart",
       linkText: "Create Chart",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore More Guides",
       description: "Continue your astrological journey with our comprehensive guide collection.",
       href: "/guides",
       linkText: "Browse Guides",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

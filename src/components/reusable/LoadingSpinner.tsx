@@ -66,7 +66,7 @@ const LoadingSpinner: React.FC<LoadingSpinnerProps> = ({
   const renderPulse = () => (
     <div className="mb-4">
       <div 
-        className={`${sizeClasses[size].pulse} bg-gray-300 animate-pulse rounded-full mx-auto`}
+        className={`${sizeClasses[size].pulse} bg-background-tertiary-default animate-pulse rounded-full mx-auto`}
       ></div>
     </div>
   );

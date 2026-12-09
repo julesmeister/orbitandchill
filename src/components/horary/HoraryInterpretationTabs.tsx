@@ -236,7 +236,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
 
               {/* Lunar Conditions */}
               {analysisData.moon && (
-                <div className="border-r border-b border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
+                <div className="border-r border-b border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                   <SectionHeader icon="☽" title="Lunar Conditions" />
                   <div className="space-y-4">
                     <DataBox label="Phase" value={analysisData.moon.phase} description="Current lunar energy" />
@@ -263,7 +263,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
               )}
 
               {/* Timing Factors */}
-              <div className="border-b border-separator-border p-6" style={{ backgroundColor: '#f2e356' }}>
+              <div className="border-b border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
                 <SectionHeader icon="⏰" title="Timing Factors" />
                 <div className="space-y-4">
                   {analysisData.planetaryHour && (
@@ -282,7 +282,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
               </div>
 
               {/* Planetary Aspects */}
-              <div className="border-separator-border p-6 lg:col-span-3" style={{ backgroundColor: '#ff91e9' }}>
+              <div className="border-separator-border p-6 lg:col-span-3" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
                 <SectionHeader icon="⚹" title="Planetary Aspects" />
                 <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
                   <DataBox label="Total Aspects" value={analysisData.aspects.length.toString()} description="Active planetary connections" />
@@ -309,7 +309,7 @@ export default function HoraryInterpretationTabs({ chartData, question }: Horary
                 <SectionHeader icon="📖" title="Astrological Interpretation" size="sm" />
 
                 {question?.interpretation && (
-                  <div className="mb-6 p-6 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+                  <div className="mb-6 p-6 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                     <div className="flex items-start space-x-4">
                       <div className="w-12 h-12 bg-black flex items-center justify-center flex-shrink-0">
                         <span className="text-text-white text-lg">🔮</span>

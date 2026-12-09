@@ -119,7 +119,7 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
                   type="button"
                   onClick={() => handleMinuteSelect(minute)}
                   className={`
-                    w-full h-10 text-sm font-medium border-b border-r border-gray-100 transition-all duration-200 ease-in-out
+                    w-full h-10 text-sm font-medium border-b border-r border-separator-border transition-all duration-200 ease-in-out
                     ${timeInput.minutes === minute 
                       ? 'bg-gray-900 text-text-white font-semibold' 
                       : 'text-text-primary bg-transparent hover:bg-background-secondary-hover'

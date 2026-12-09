@@ -38,7 +38,7 @@ export default function PostsFilters({ threads, currentFilter, onFilterChange }:
             onClick={() => onFilterChange(key)}
             className={`px-4 py-2 text-sm font-medium transition-colors duration-200 border ${
               currentFilter === key
-                ? 'bg-[#f2e356] text-text-primary border-separator-border'
+                ? 'bg-[var(--color-brand-yellow)] text-text-primary border-separator-border'
                 : 'bg-background-primary-default text-text-secondary hover:bg-background-secondary-hover border-separator-border'
             }`}
           >

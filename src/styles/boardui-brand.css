@@ -1,0 +1,13 @@
+/* Brand accents as soft tints. The -strong values are the original saturated colors. */
+:root {
+  --color-brand-sky: #d6f5ff;
+  --color-brand-sky-strong: #6bdbff;
+  --color-brand-yellow: #fbf7d0;
+  --color-brand-yellow-strong: #f2e356;
+  --color-brand-green: #ceede1;
+  --color-brand-green-strong: #51bd94;
+  --color-brand-pink: #ffe0f9;
+  --color-brand-pink-strong: #ff91e9;
+  --color-brand-lavender: #f0e3ff;
+  --color-brand-lavender-strong: #f0e3ff;
+}

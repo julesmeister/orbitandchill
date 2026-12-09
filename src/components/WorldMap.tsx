@@ -885,7 +885,7 @@ export default function WorldMap({
                       )}
 
                     {/* Line type info */}
-                    <div className="text-text-tertiary text-xs border-t border-gray-100 pt-2">
+                    <div className="text-text-tertiary text-xs border-t border-separator-border pt-2">
                       <span className="font-medium">
                         {tooltip.planetInfo?.lineType} Line:
                       </span>{" "}

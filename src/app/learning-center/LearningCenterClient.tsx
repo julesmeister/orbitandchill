@@ -167,7 +167,7 @@ export default function LearningCenterClient() {
       </section>
 
       {/* Quick Start Guide Section */}
-      <section className="px-[5%] py-12" style={{ backgroundColor: '#f0e3ff' }}>
+      <section className="px-[5%] py-12" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <div className="max-w-7xl mx-auto">
           <div className="bg-background-primary-default border border-separator-border p-8">
             <h3 className=" text-2xl font-bold text-text-primary mb-8 text-center">Quick Start Guide</h3>

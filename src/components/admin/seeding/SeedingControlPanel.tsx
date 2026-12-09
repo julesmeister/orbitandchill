@@ -151,7 +151,7 @@ export default function SeedingControlPanel({
                     <h3 className=" font-semibold text-text-error-primary mb-2">
                       ❌ Process Failed
                     </h3>
-                    <p className="text-sm text-red-700">{seedingResults.error}</p>
+                    <p className="text-sm text-text-error-primary">{seedingResults.error}</p>
                   </div>
                 )}
               </div>

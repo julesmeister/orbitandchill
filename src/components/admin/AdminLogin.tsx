@@ -96,7 +96,7 @@ export default function AdminLogin() {
             // Current user is admin - show ONLY the button as requested
             <div className="text-center">
               {/* User Info */}
-              <div className="mb-8 p-8 border border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+              <div className="mb-8 p-8 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
                 <p className=" text-lg font-semibold text-text-primary mb-2">
                   Signed in as {user.username}
                 </p>
@@ -122,7 +122,7 @@ export default function AdminLogin() {
             <div className="text-center">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-separator-border">
                 {/* Left panel - Instructions */}
-                <div className="p-8" style={{ backgroundColor: '#6bdbff' }}>
+                <div className="p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                   <h3 className=" text-xl font-bold text-text-primary mb-4">
                     For Admin Users
                   </h3>

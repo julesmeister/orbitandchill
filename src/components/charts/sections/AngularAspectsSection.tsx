@@ -141,7 +141,7 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
             angularAspects.map((item, index) => (
               <div
                 key={index}
-                className="border border-black/20 hover:border-border-button-hover transition-colors cursor-pointer"
+                className="border border-separator-border hover:border-border-button-hover transition-colors cursor-pointer"
                 onClick={() => openModal?.(
                   `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
                   `Orb: ${item.orb}°`,

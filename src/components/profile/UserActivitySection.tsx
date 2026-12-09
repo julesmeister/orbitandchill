@@ -173,10 +173,10 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
             <div className="space-y-4">
               {[...Array(3)].map((_, i) => (
                 <div key={i} className="flex items-center space-x-4 p-4 bg-background-secondary-default rounded">
-                  <div className="w-8 h-8 bg-gray-300 rounded"></div>
+                  <div className="w-8 h-8 bg-background-tertiary-default rounded"></div>
                   <div className="flex-1 space-y-2">
-                    <div className="h-4 bg-gray-300 rounded w-3/4"></div>
-                    <div className="h-3 bg-gray-300 rounded w-1/2"></div>
+                    <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
+                    <div className="h-3 bg-background-tertiary-default rounded w-1/2"></div>
                   </div>
                 </div>
               ))}
@@ -211,15 +211,15 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
         <div className="p-6 border-b border-separator-border">
           <h3 className=" text-lg font-bold text-text-primary mb-4">Activity Summary</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
-            <div className="p-6 text-center border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="p-6 text-center border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" text-3xl font-bold text-text-primary">{summary.chartActivities}</div>
               <div className=" text-sm font-semibold text-text-primary">CHART ACTIONS</div>
             </div>
-            <div className="p-6 text-center border-r border-separator-border md:border-r-0 lg:border-r" style={{ backgroundColor: '#51bd94' }}>
+            <div className="p-6 text-center border-r border-separator-border md:border-r-0 lg:border-r" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <div className=" text-3xl font-bold text-text-primary">{summary.discussionActivities}</div>
               <div className=" text-sm font-semibold text-text-primary">DISCUSSION ACTIONS</div>
             </div>
-            <div className="p-6 text-center" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="p-6 text-center" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <div className=" text-3xl font-bold text-text-primary">{summary.eventActivities}</div>
               <div className=" text-sm font-semibold text-text-primary">EVENT ACTIONS</div>
             </div>
@@ -230,7 +230,7 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
       {/* Activity List */}
       <div className="p-6">
         {recentActivities.length === 0 ? (
-          <div className="text-center py-16" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="text-center py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="w-16 h-16 bg-background-primary-default border-2 border-separator-border flex items-center justify-center mx-auto mb-6">
               <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />

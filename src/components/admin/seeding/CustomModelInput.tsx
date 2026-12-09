@@ -27,7 +27,7 @@ export default function CustomModelInput({
       <button
         onClick={onAddModel}
         disabled={!customModel.trim()}
-        className="px-3 py-2 bg-accent-600 text-text-white text-sm font-semibold hover:bg-accent-700 disabled:bg-gray-400 disabled:cursor-not-allowed"
+        className="px-3 py-2 bg-accent-600 text-text-white text-sm font-semibold hover:bg-accent-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed"
       >
         Add
       </button>

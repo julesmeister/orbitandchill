@@ -129,7 +129,7 @@ Can confirm - lost my job, ended a toxic relationship, and moved cities all duri
               <button
                 onClick={handleProcessComments}
                 disabled={!commentsText.trim() || processingComments}
-                className="bg-green-600 hover:bg-green-700 disabled:bg-gray-400 text-text-white px-4 py-2 font-semibold transition-colors flex items-center gap-2"
+                className="bg-green-600 hover:bg-green-700 disabled:bg-background-primary-disabled text-text-white px-4 py-2 font-semibold transition-colors flex items-center gap-2"
               >
                 {processingComments ? (
                   <>

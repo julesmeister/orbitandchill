@@ -135,7 +135,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
     const score = progress.averageScore;
     if (score >= 90) return 'bg-green-500 border-separator-border text-text-white';
     if (score >= 80) return 'bg-[#4ade80] border-separator-border text-text-primary';
-    if (score >= 70) return 'bg-[#f2e356] border-separator-border text-text-primary';
+    if (score >= 70) return 'bg-[var(--color-brand-yellow)] border-separator-border text-text-primary';
     if (score >= 60) return 'bg-orange-400 border-separator-border text-text-primary';
     if (score >= 50) return 'bg-red-400 border-separator-border text-text-white';
     return 'bg-red-300 border-separator-border text-text-white';
@@ -506,7 +506,7 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
               </div>
               
               <div>
-                <h4 className="font-semibold text-red-700 mb-2">Reversed Meaning</h4>
+                <h4 className="font-semibold text-text-error-primary mb-2">Reversed Meaning</h4>
                 <p className="text-text-secondary">{selectedCard.reversedMeaning}</p>
                 <div className="mt-2">
                   <span className="font-medium">Keywords: </span>

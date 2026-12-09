@@ -51,7 +51,7 @@ export default function UserDeletionModal({
                 Marks account as deleted and removes sensitive data. Preserves content for recovery.
               </p>
             </div>
-            <div className="p-3 bg-background-tertiary-error border border-red-300">
+            <div className="p-3 bg-background-tertiary-error border border-border-error-default">
               <h4 className=" text-sm font-medium text-text-primary">Hard Delete (Permanent)</h4>
               <p className=" text-xs text-text-secondary mt-1">
                 Permanently removes all user data. Anonymizes forum posts. Cannot be undone.

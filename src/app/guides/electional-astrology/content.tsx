@@ -53,7 +53,7 @@ export const renderElectionalContent = (currentSection: number) => {
           />
 
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="p-8 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">When to Use Electional Astrology</h3>
               <div className="space-y-3">
                 {[
@@ -74,7 +74,7 @@ export const renderElectionalContent = (currentSection: number) => {
               </div>
             </div>
 
-            <div className="p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">What Electional Cannot Do</h3>
               <div className="space-y-3">
                 {[
@@ -142,7 +142,7 @@ export const renderElectionalContent = (currentSection: number) => {
             />
           </div>
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Moon Phase Timing Guide</h3>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
@@ -229,7 +229,7 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Timing Examples by Activity</h3>
             <div className="grid md:grid-cols-3 gap-6">
               <div className="bg-background-primary-default border border-separator-border p-4">
@@ -290,7 +290,7 @@ export const renderElectionalContent = (currentSection: number) => {
             backgroundColor="#ff91e9"
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-6">Daily Planetary Rulers</h3>
             <div className="grid md:grid-cols-7 gap-2">
               {[
@@ -313,7 +313,7 @@ export const renderElectionalContent = (currentSection: number) => {
           </div>
 
           <div className="grid md:grid-cols-2 gap-0 border border-separator-border">
-            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: '#51bd94' }}>
+            <div className="p-6 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4">Planetary Hour Basics</h4>
               <div className="space-y-3 text-text-primary text-sm">
                 <div className="flex items-start space-x-3">
@@ -335,7 +335,7 @@ export const renderElectionalContent = (currentSection: number) => {
               </div>
             </div>
 
-            <div className="p-6" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h4 className=" text-lg font-bold text-text-primary mb-4">Practical Applications</h4>
               <div className="space-y-3">
                 {[
@@ -398,7 +398,7 @@ export const renderElectionalContent = (currentSection: number) => {
             ]}
           />
 
-          <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+          <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
             <div className="space-y-4">
               <div className="flex items-start space-x-3">

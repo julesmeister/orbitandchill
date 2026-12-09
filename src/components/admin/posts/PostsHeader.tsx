@@ -52,7 +52,7 @@ export default function PostsHeader({
   const actionButtons = [
     {
       onClick: onCategoryManagerToggle,
-      bgColor: 'bg-[#f2e356]',
+      bgColor: 'bg-[var(--color-brand-yellow)]',
       hoverColor: 'hover:bg-[#e8d650]',
       gradientColor: 'via-yellow-200/30',
       title: 'Manage Categories',
@@ -62,7 +62,7 @@ export default function PostsHeader({
     },
     {
       onClick: onUncategorizedManagerToggle,
-      bgColor: 'bg-[#51bd94]',
+      bgColor: 'bg-[var(--color-brand-green)]',
       hoverColor: 'hover:bg-[#4aa384]',
       gradientColor: 'via-green-200/30',
       title: 'Manage Uncategorized Posts',
@@ -82,7 +82,7 @@ export default function PostsHeader({
     },
     {
       onClick: onCreatePost,
-      bgColor: 'bg-[#6bdbff]',
+      bgColor: 'bg-[var(--color-brand-sky)]',
       hoverColor: 'hover:bg-[#5ac8ec]',
       gradientColor: 'via-blue-200/30',
       title: 'Create New Post',
@@ -100,7 +100,7 @@ export default function PostsHeader({
       label: 'Blog Posts',
       bgGradient: 'from-[#6bdbff]/20 to-[#6bdbff]/10',
       borderColor: 'border-[#6bdbff]/30',
-      indicatorColor: 'bg-[#6bdbff]',
+      indicatorColor: 'bg-[var(--color-brand-sky)]',
       iconColor: 'text-[#6bdbff]',
       icon: 'M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z'
     },
@@ -109,7 +109,7 @@ export default function PostsHeader({
       label: 'Forum Threads',
       bgGradient: 'from-[#51bd94]/20 to-[#51bd94]/10',
       borderColor: 'border-[#51bd94]/30',
-      indicatorColor: 'bg-[#51bd94]',
+      indicatorColor: 'bg-[var(--color-brand-green)]',
       iconColor: 'text-[#51bd94]',
       icon: 'M17 8h2a2 2 0 012 2v6a2 2 0 01-2 2h-2v4l-4-4H9a1.994 1.994 0 01-1.414-.586m0 0L11 14h4a2 2 0 002-2V6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2v4l.586-.586z'
     },
@@ -118,7 +118,7 @@ export default function PostsHeader({
       label: 'Published',
       bgGradient: 'from-[#ff91e9]/20 to-[#ff91e9]/10',
       borderColor: 'border-[#ff91e9]/30',
-      indicatorColor: 'bg-[#ff91e9]',
+      indicatorColor: 'bg-[var(--color-brand-pink)]',
       iconColor: 'text-[#ff91e9]',
       icon: 'M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z'
     },

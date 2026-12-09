@@ -92,13 +92,13 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
               <div className="flex space-x-4">
                 {/* Avatar skeleton */}
                 <div className="w-12 h-12 border border-separator-border bg-background-tertiary-default flex items-center justify-center">
-                  <div className="w-6 h-6 bg-gray-300"></div>
+                  <div className="w-6 h-6 bg-background-tertiary-default"></div>
                 </div>
                 
                 <div className="flex-1 space-y-3">
                   {/* Header skeleton */}
                   <div className="flex items-center space-x-3">
-                    <div className="h-4 bg-gray-300 w-24"></div>
+                    <div className="h-4 bg-background-tertiary-default w-24"></div>
                     <div className="h-3 bg-background-tertiary-default w-16"></div>
                   </div>
                   
@@ -113,7 +113,7 @@ export default function RepliesSection({ discussionId, onReplyToComment, onReply
                   <div className="flex items-center space-x-4 mt-4">
                     <div className="flex items-center space-x-2">
                       <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
-                      <div className="h-3 bg-gray-300 w-8"></div>
+                      <div className="h-3 bg-background-tertiary-default w-8"></div>
                       <div className="w-8 h-8 border border-separator-border bg-background-tertiary-default"></div>
                     </div>
                     <div className="h-8 bg-background-tertiary-default w-20 border border-separator-border"></div>

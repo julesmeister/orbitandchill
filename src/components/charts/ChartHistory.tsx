@@ -22,7 +22,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
           <h3 className=" text-lg font-bold text-text-primary">Chart History</h3>
           <span
             className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border"
-            style={{ backgroundColor: '#f2e356' }}
+            style={{ backgroundColor: 'var(--color-brand-yellow)' }}
           >
             {charts.length} chart{charts.length !== 1 ? 's' : ''}
           </span>

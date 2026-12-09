@@ -14,19 +14,19 @@ const featureCards: FeatureCard[] = [
     icon: "M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z",
     title: "Planetary Positions",
     description: "Discover where the planets were at your exact moment of birth",
-    backgroundColor: "#f0e3ff"
+    backgroundColor: "var(--color-brand-lavender)"
   },
   {
     icon: "M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6",
     title: "House System",
     description: "Explore the 12 houses that shape different areas of your life",
-    backgroundColor: "#6bdbff"
+    backgroundColor: "var(--color-brand-sky)"
   },
   {
     icon: "M13 10V3L4 14h7v7l9-11h-7z",
     title: "Aspects & Energy",
     description: "Understand the unique energy patterns in your cosmic design",
-    backgroundColor: "#f2e356"
+    backgroundColor: "var(--color-brand-yellow)"
   }
 ];
 

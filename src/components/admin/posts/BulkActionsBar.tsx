@@ -63,7 +63,7 @@ export default function BulkActionsBar({
   const showUnfeatureButton = featuredCount > 0;
 
   return (
-    <div className="bg-[#6bdbff] border border-separator-border p-4">
+    <div className="bg-[var(--color-brand-sky)] border border-separator-border p-4">
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-4">
           <span className="font-medium text-text-primary">
@@ -80,13 +80,13 @@ export default function BulkActionsBar({
         <div className="flex gap-2">
           <button
             onClick={onBulkPublish}
-            className="bg-[#51bd94] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
           >
             Publish Selected
           </button>
           <button
             onClick={onBulkUnpublish}
-            className="bg-[#f2e356] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-yellow)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
           >
             Move to Drafts
           </button>

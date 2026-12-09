@@ -34,7 +34,7 @@ export default function TimeZoneWarnings({
     switch (level) {
       case 'high': return 'text-state-success-text bg-green-100 border-green-200';
       case 'medium': return 'text-yellow-700 bg-yellow-100 border-yellow-200';
-      case 'low': return 'text-red-700 bg-red-100 border-border-error-default';
+      case 'low': return 'text-text-error-primary bg-background-tertiary-error border-border-error-default';
     }
   };
 
@@ -122,7 +122,7 @@ export default function TimeZoneWarnings({
                   {getWarningIcon(level)}
                 </div>
                 <div className={`text-sm ${
-                  level === 'error' ? 'text-red-700' :
+                  level === 'error' ? 'text-text-error-primary' :
                   level === 'warning' ? 'text-yellow-700' :
                   'text-accent-700'
                 }`}>
@@ -136,7 +136,7 @@ export default function TimeZoneWarnings({
 
       {/* Professional Accuracy Note */}
       {confidence === 'low' && (
-        <div className="mt-4 p-3 bg-slate-50 border border-separator-border rounded-lg">
+        <div className="mt-4 p-3 bg-background-secondary-default border border-separator-border rounded-lg">
           <h5 className="font-medium text-text-primary mb-2">Professional Accuracy Requirements</h5>
           <ul className="text-sm text-text-secondary space-y-1">
             <li>• Birth time accurate to the minute (Ascendant changes ~1° every 4 minutes)</li>

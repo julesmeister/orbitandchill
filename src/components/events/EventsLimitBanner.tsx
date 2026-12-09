@@ -33,7 +33,7 @@ export default function EventsLimitBanner() {
     <div className="mb-6">
       {/* Limit Reached Banner - Synapsas Style */}
       {(!limits.canGenerateEvents || !limits.canAddMoreEvents) && (
-        <div className="bg-background-primary-default border-2 border-separator-border mb-4" style={{ backgroundColor: '#f2e356' }}>
+        <div className="bg-background-primary-default border-2 border-separator-border mb-4" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
           <div className="flex items-start gap-4 p-6">
             <div className="w-10 h-10 bg-black flex items-center justify-center">
               <span className="text-text-white text-lg">⚠</span>
@@ -67,7 +67,7 @@ export default function EventsLimitBanner() {
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t-2 border-separator-border">
           {/* Daily Generation Limit */}
-          <div className="p-6 border-separator-border md:border-r-2" style={{ backgroundColor: '#f0e3ff' }}>
+          <div className="p-6 border-separator-border md:border-r-2" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-black flex items-center justify-center">
@@ -129,7 +129,7 @@ export default function EventsLimitBanner() {
           </div>
           
           {/* Storage Limit */}
-          <div className="p-6 border-separator-border md:border-r-2 border-b-2" style={{ backgroundColor: '#f2e356' }}>
+          <div className="p-6 border-separator-border md:border-r-2 border-b-2" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-black flex items-center justify-center">
@@ -160,7 +160,7 @@ export default function EventsLimitBanner() {
           </div>
           
           {/* Bookmark Limit */}
-          <div className="p-6 border-b-2 border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="p-6 border-b-2 border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="flex items-center justify-between mb-4">
               <div className="flex items-center gap-3">
                 <div className="w-8 h-8 bg-black flex items-center justify-center">

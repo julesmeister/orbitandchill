@@ -18,9 +18,9 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
 
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
     rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: '#f0e3ff', icon: '⚡' },
+    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
     detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: '#ff91e9', icon: '📉' }
+    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
   const planetSymbols: Record<string, string> = {
@@ -220,7 +220,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           <div className="flex items-start gap-2">
             <span
               className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
-              style={{ backgroundColor: '#f0e3ff' }}
+              style={{ backgroundColor: 'var(--color-brand-lavender)' }}
             >
               <span>⚡</span>
               <span>Exalted</span>
@@ -240,7 +240,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           <div className="flex items-start gap-2">
             <span
               className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0"
-              style={{ backgroundColor: '#ff91e9' }}
+              style={{ backgroundColor: 'var(--color-brand-pink)' }}
             >
               <span>📉</span>
               <span>Fall</span>

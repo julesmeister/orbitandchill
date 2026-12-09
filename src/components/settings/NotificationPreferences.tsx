@@ -109,7 +109,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
               className={`px-4 py-2 rounded-md text-sm font-medium transition-colors ${
                 isConnected
                   ? 'bg-accent-600 text-text-white hover:bg-accent-700'
-                  : 'bg-background-tertiary-default text-text-secondary hover:bg-gray-300'
+                  : 'bg-background-tertiary-default text-text-secondary hover:bg-background-tertiary-hover'
               }`}
             >
               {isConnected ? 'Connected' : 'Connect'}
@@ -255,7 +255,7 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
                   handlePreferenceChange('dailyDigest', e.target.value === 'daily');
                   handlePreferenceChange('weeklyDigest', e.target.value === 'weekly');
                 }}
-                className="block w-full px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+                className="block w-full px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
               >
                 <option value="daily">Daily</option>
                 <option value="weekly">Weekly</option>
@@ -270,14 +270,14 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
                   type="time"
                   value={localPreferences.quietHoursStart || '22:00'}
                   onChange={(e) => handlePreferenceChange('quietHoursStart', e.target.value)}
-                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
                 />
                 <span className="text-text-tertiary">to</span>
                 <input
                   type="time"
                   value={localPreferences.quietHoursEnd || '08:00'}
                   onChange={(e) => handlePreferenceChange('quietHoursEnd', e.target.value)}
-                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-blue-500"
+                  className="px-3 py-2 border border-border-button-default rounded-md focus:ring-border-focus-ring focus:border-border-focus-ring"
                 />
               </div>
             </div>

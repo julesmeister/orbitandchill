@@ -811,7 +811,7 @@ export default function EventsPage() {
 
                         {/* Error Display - Subtle */}
                         {error && (
-                            <div className="mt-2 p-2 bg-background-tertiary-error border border-red-300">
+                            <div className="mt-2 p-2 bg-background-tertiary-error border border-border-error-default">
                                 <p className="text-text-error-primary text-xs">{error}</p>
                                 <button
                                     onClick={() => setError(null)}
@@ -836,7 +836,7 @@ export default function EventsPage() {
                 {showTimingOptions && (
                     <section
                         className="px-6 md:px-12 lg:px-20 py-8"
-                        style={{ backgroundColor: '#6bdbff' }}
+                        style={{ backgroundColor: 'var(--color-brand-sky)' }}
                         data-timing-options
                     >
                         <div>
@@ -938,7 +938,7 @@ export default function EventsPage() {
                 {showAddForm && (
                     <section
                         className="px-6 md:px-12 lg:px-20 py-8"
-                        style={{ backgroundColor: '#f2e356' }}
+                        style={{ backgroundColor: 'var(--color-brand-yellow)' }}
                         data-add-form
                     >
                         <div>

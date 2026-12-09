@@ -25,7 +25,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
           <div className="grid grid-cols-1 md:grid-cols-3 gap-0 bg-background-primary-default border border-separator-border mb-12">
             {/* Missing Data Indicator */}
             <div
-              style={{ backgroundColor: '#ff91e9' }}
+              style={{ backgroundColor: 'var(--color-brand-pink)' }}
               className="p-8 text-center relative"
             >
               <div className="flex justify-center mb-4">
@@ -43,7 +43,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
 
             {/* Configuration Indicator */}
             <div
-              style={{ backgroundColor: '#f2e356' }}
+              style={{ backgroundColor: 'var(--color-brand-yellow)' }}
               className="p-8 text-center relative border-l border-r border-separator-border"
             >
               <div className="flex justify-center mb-4">
@@ -61,7 +61,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
 
             {/* Action Needed Indicator */}
             <div
-              style={{ backgroundColor: '#6bdbff' }}
+              style={{ backgroundColor: 'var(--color-brand-sky)' }}
               className="p-8 text-center relative"
             >
               <div className="flex justify-center mb-4">
@@ -106,7 +106,7 @@ export default function ErrorStateDisplay({ errorMessage }: ErrorStateDisplayPro
       {/* Help Section */}
       <section
         className="px-[5%] py-16"
-        style={{ backgroundColor: '#f0e3ff' }}
+        style={{ backgroundColor: 'var(--color-brand-lavender)' }}
       >
         <div className="max-w-4xl mx-auto">
           <h2 className=" text-3xl font-bold text-text-primary text-center mb-12">

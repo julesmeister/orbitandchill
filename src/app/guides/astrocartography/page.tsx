@@ -286,7 +286,7 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Location Considerations</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -356,7 +356,7 @@ export default function AstrocartographyGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Important Reminders</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -393,14 +393,14 @@ export default function AstrocartographyGuidePage() {
       description: "Generate your personal astrocartography map and discover your power places around the world.",
       href: "/astrocartography",
       linkText: "Create Your Map",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     },
     secondary: {
       title: "Plan Your Journey",
       description: "Discuss your astrocartography insights and travel plans with fellow explorers.",
       href: "/discussions",
       linkText: "Join Community",
-      backgroundColor: "#f2e356"
+      backgroundColor: "var(--color-brand-yellow)"
     }
   };
 

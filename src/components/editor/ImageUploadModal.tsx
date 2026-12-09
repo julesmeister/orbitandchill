@@ -118,7 +118,7 @@ export default function ImageUploadModal({
 
           {/* Error Message */}
           {error && (
-            <div className="mb-4 p-3 bg-background-tertiary-error border border-red-300 text-red-700 text-sm">
+            <div className="mb-4 p-3 bg-background-tertiary-error border border-border-error-default text-text-error-primary text-sm">
               {error}
             </div>
           )}

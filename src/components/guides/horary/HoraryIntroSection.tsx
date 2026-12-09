@@ -5,7 +5,7 @@ export default function HoraryIntroSection() {
   return (
     <div className="space-y-8">
       {/* Hero Card */}
-      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">🔮</span>
@@ -23,7 +23,7 @@ export default function HoraryIntroSection() {
       </div>
 
       {/* Foundation Principle */}
-      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border p-8 mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <h3 className=" text-2xl font-bold text-text-primary mb-4">The Foundation Principle</h3>
         <p className="text-text-primary leading-relaxed">Every genuine question arises at a cosmically significant moment. The planetary positions at that instant reflect not just the question itself, but also contain the information needed to answer it. This is why horary astrology can be remarkably accurate when applied correctly.</p>
       </div>
@@ -90,7 +90,7 @@ export default function HoraryIntroSection() {
       </div>
 
       {/* Perfect Questions for Horary */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -127,7 +127,7 @@ export default function HoraryIntroSection() {
       </div>
 
       {/* Questions to Avoid */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -164,7 +164,7 @@ export default function HoraryIntroSection() {
       </div>
 
       {/* The Beauty of Horary Astrology */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-start p-8">
           <div className="w-20 h-20 bg-black flex items-center justify-center flex-shrink-0 mr-6">
             <span className="text-text-white text-3xl">✨</span>

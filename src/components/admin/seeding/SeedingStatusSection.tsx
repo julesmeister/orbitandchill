@@ -32,7 +32,7 @@ export default function SeedingStatusSection({
             <button
               onClick={onInitializeSeedUsers}
               disabled={seedingInProgress}
-              className="px-6 py-3 bg-yellow-600 text-text-white font-semibold hover:bg-yellow-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-3 bg-yellow-600 text-text-white font-semibold hover:bg-yellow-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
             >
               Initialize Seed Users
             </button>
@@ -104,7 +104,7 @@ export default function SeedingStatusSection({
             <button
               onClick={onFixAvatarPaths}
               disabled={avatarStatusLoading}
-              className="px-6 py-3 bg-orange-600 text-text-white font-semibold hover:bg-orange-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors"
+              className="px-6 py-3 bg-orange-600 text-text-white font-semibold hover:bg-orange-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
             >
               {avatarStatusLoading 
                 ? 'Checking...' 

@@ -170,7 +170,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
               <span className=" text-sm text-text-primary">Users</span>
             </div>
             <div className="flex items-center space-x-2">
-              <div className="w-3 h-3" style={{ backgroundColor: '#51bd94' }}></div>
+              <div className="w-3 h-3" style={{ backgroundColor: 'var(--color-brand-green)' }}></div>
               <span className=" text-sm text-text-primary">Charts</span>
             </div>
           </div>
@@ -276,7 +276,7 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
       </div>
 
       {/* Chart stats footer */}
-      <div className="mt-4 pt-4 border-t border-black/20">
+      <div className="mt-4 pt-4 border-t border-separator-border">
         <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
           <div>
             <div className=" text-lg font-bold text-text-primary">

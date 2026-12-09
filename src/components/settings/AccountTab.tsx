@@ -173,7 +173,7 @@ export default function AccountTab() {
               <p className=" text-sm text-text-secondary mb-4">
                 Permanently delete your account and all associated data. This action cannot be undone.
               </p>
-              <div className="p-4 border border-red-300 bg-background-primary-default">
+              <div className="p-4 border border-border-error-default bg-background-primary-default">
                 <p className=" text-xs text-text-error-primary">
                   <strong>What gets deleted:</strong> Your profile, birth data, generated charts, forum posts, votes, and all personal information. Some content may be anonymized rather than deleted to preserve forum discussions.
                 </p>

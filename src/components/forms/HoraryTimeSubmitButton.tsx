@@ -24,7 +24,7 @@ const HoraryTimeSubmitButton = React.memo(({
       disabled={!isFormValid}
       className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
         !isFormValid
-          ? 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+          ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
           : 'bg-black text-text-white hover:bg-gray-800'
       }`}
     >

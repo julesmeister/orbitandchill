@@ -104,14 +104,14 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
       description: "Create your personalized natal chart to start exploring your astrological blueprint.",
       href: "/chart",
       linkText: "Create Natal Chart",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     },
     secondary: {
       title: "Join the Discussion",
       description: "Share your insights and learn from the astrology community.",
       href: "/discussions",
       linkText: "Community Forum",
-      backgroundColor: "#f2e356"
+      backgroundColor: "var(--color-brand-yellow)"
     }
   };
 

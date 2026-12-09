@@ -48,7 +48,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
   return (
     <div
       key={person.id}
-      className={`flex items-center space-x-3 p-3 border-b border-gray-100 last:border-b-0 transition-colors ${
+      className={`flex items-center space-x-3 p-3 border-b border-separator-border last:border-b-0 transition-colors ${
         isSelected ? 'bg-accent-50 border-accent-200' : 'hover:bg-background-secondary-hover'
       }`}
     >
@@ -109,7 +109,7 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
                   e.preventDefault();
                   onCancelEdit();
                 }}
-                className="text-text-error-primary hover:text-red-700 p-1"
+                className="text-text-error-primary hover:text-text-error-primary p-1"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />

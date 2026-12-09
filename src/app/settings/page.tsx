@@ -32,7 +32,7 @@ export default function SettingsPage() {
       <section className="px-[5%] py-8">
         <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-separator-border">
           {/* Settings Info Section */}
-          <div className="lg:col-span-3 p-8" style={{ backgroundColor: '#f2e356' }}>
+          <div className="lg:col-span-3 p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="flex items-center space-x-4 mb-4">
               <div className="w-16 h-16 border-2 border-separator-border bg-background-primary-default p-3 flex items-center justify-center">
                 <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">

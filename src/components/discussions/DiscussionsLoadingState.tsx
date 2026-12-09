@@ -79,7 +79,7 @@ export default function DiscussionsLoadingState() {
                 {[...Array(6)].map((_, i) => (
                   <div key={i} className="relative p-6 animate-pulse">
                     {/* Category color indicator */}
-                    <div className="absolute left-0 top-6 w-1 h-8 bg-gray-300"></div>
+                    <div className="absolute left-0 top-6 w-1 h-8 bg-background-tertiary-default"></div>
                     
                     <div className="pl-6">
                       {/* Header with badges */}
@@ -93,9 +93,9 @@ export default function DiscussionsLoadingState() {
                           {/* Meta Info */}
                           <div className="flex items-center gap-3 mb-3">
                             <div className="h-4 bg-background-tertiary-default w-20 animate-pulse"></div>
-                            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                            <div className="w-1 h-1 bg-background-tertiary-default rounded-full"></div>
                             <div className="h-5 bg-background-tertiary-default w-24 animate-pulse"></div>
-                            <div className="w-1 h-1 bg-gray-300 rounded-full"></div>
+                            <div className="w-1 h-1 bg-background-tertiary-default rounded-full"></div>
                             <div className="h-4 bg-background-tertiary-default w-16 animate-pulse"></div>
                           </div>
 

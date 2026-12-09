@@ -30,7 +30,7 @@ export const ASPECT_TYPE_COLORS = {
     text: '#15803d'        // green-700 - excellent contrast
   },
   challenging: {
-    badge: 'bg-red-100 text-red-700 border-separator-border', 
+    badge: 'bg-background-tertiary-error text-text-error-primary border-separator-border', 
     dot: 'bg-red-400',
     background: '#fee2e2', // red-100 - perfect for challenging outcomes
     text: '#dc2626'        // red-700 - excellent contrast
@@ -80,10 +80,10 @@ export const ASPECT_COLORS_DARK = {
 
 // Strength indicators (Synapsas-style)
 export const STRENGTH_STYLES = {
-  green: { backgroundColor: '#51bd94', color: 'white' },
+  green: { backgroundColor: 'var(--color-brand-green)', color: 'white' },
   lightgreen: { backgroundColor: '#34ccff', color: 'black' },
-  yellow: { backgroundColor: '#f2e356', color: 'black' },
-  orange: { backgroundColor: '#ff91e9', color: 'white' },
+  yellow: { backgroundColor: 'var(--color-brand-yellow)', color: 'black' },
+  orange: { backgroundColor: 'var(--color-brand-pink)', color: 'white' },
   red: { backgroundColor: '#e74c3c', color: 'white' },
   gray: { backgroundColor: '#19181a', color: 'white' }
 } as const;

@@ -77,7 +77,7 @@ export default function PostFormModal({
   return (
     <section 
       className="px-[2%] py-8" 
-      style={{ backgroundColor: '#f0e3ff' }}
+      style={{ backgroundColor: 'var(--color-brand-lavender)' }}
       onClick={(e) => e.stopPropagation()}
     >
       <div className="max-w-none mx-auto">

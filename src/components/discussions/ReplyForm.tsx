@@ -54,7 +54,7 @@ export default function ReplyForm({
       </div>
 
       {replyingTo && (
-        <div className="mb-4 p-3 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+        <div className="mb-4 p-3 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <div className="flex items-center space-x-3">
             <div className="w-6 h-6 bg-black flex items-center justify-center">
               <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -119,7 +119,7 @@ export default function ReplyForm({
                   disabled={!newReply.trim() || isSubmitting}
                   className={`px-8 py-3 font-medium transition-all duration-300 border border-separator-border ${
                     !newReply.trim() || isSubmitting
-                      ? 'bg-gray-300 text-text-tertiary cursor-not-allowed'
+                      ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
                       : 'bg-black text-text-white hover:bg-gray-800'
                   } ${replyingTo ? 'border-l-0' : ''}`}
                 >

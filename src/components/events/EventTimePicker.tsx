@@ -35,7 +35,7 @@ export default function EventTimePicker({
   return (
     <div className="bg-background-primary-default border border-separator-border overflow-hidden">
       {/* Header */}
-      <div style={{ backgroundColor: '#6bdbff' }} className="px-6 py-4 border-b border-separator-border">
+      <div style={{ backgroundColor: 'var(--color-brand-sky)' }} className="px-6 py-4 border-b border-separator-border">
         <div className="flex items-center justify-between">
           <h3 className=" text-lg font-bold text-text-primary">Select Event Time</h3>
           <div className="flex items-center space-x-3">

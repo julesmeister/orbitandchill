@@ -77,7 +77,7 @@ export default function FullscreenMapModal({
                 onClick={onToggleParans}
                 className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showParans
                   ? 'bg-purple-500 text-text-white shadow-sm'
-                  : 'text-text-secondary hover:bg-slate-100'
+                  : 'text-text-secondary hover:bg-background-secondary-hover'
                   }`}
               >
                 <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -91,7 +91,7 @@ export default function FullscreenMapModal({
                 onClick={onToggleReferencePoints}
                 className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showReferencePoints
                   ? 'bg-emerald-500 text-text-white shadow-sm'
-                  : 'text-text-secondary hover:bg-slate-100'
+                  : 'text-text-secondary hover:bg-background-secondary-hover'
                   }`}
               >
                 <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

@@ -178,7 +178,7 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
               <div className=" font-bold text-lg text-text-primary">{summary.totalActivities}</div>
               <div className=" text-xs text-text-secondary">Total</div>
             </div>
-            <div className="p-2 text-center border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="p-2 text-center border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className=" font-bold text-lg text-text-primary">{summary.chartActivities}</div>
               <div className=" text-xs text-text-secondary">Charts</div>
             </div>
@@ -212,14 +212,14 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
         {isLoading ? (
           <div className="p-4 text-center">
             <div className="animate-pulse">
-              <div className="h-3 bg-gray-300 w-1/2 mx-auto mb-3"></div>
+              <div className="h-3 bg-background-tertiary-default w-1/2 mx-auto mb-3"></div>
               <div className="space-y-2">
                 {[...Array(3)].map((_, i) => (
                   <div key={i} className="flex items-center space-x-2 px-2">
-                    <div className="w-6 h-6 bg-gray-300 border border-separator-border"></div>
+                    <div className="w-6 h-6 bg-background-tertiary-default border border-separator-border"></div>
                     <div className="flex-1 space-y-1">
-                      <div className="h-3 bg-gray-300 w-3/4"></div>
-                      <div className="h-2 bg-gray-300 w-1/2"></div>
+                      <div className="h-3 bg-background-tertiary-default w-3/4"></div>
+                      <div className="h-2 bg-background-tertiary-default w-1/2"></div>
                     </div>
                   </div>
                 ))}

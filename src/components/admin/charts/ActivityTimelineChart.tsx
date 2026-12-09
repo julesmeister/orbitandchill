@@ -248,7 +248,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
         </div>
 
         {/* Footer with stats */}
-        <div className="mt-8 pt-6 border-t border-black/20">
+        <div className="mt-8 pt-6 border-t border-separator-border">
           <div className="flex items-center justify-between">
             <div className=" text-sm text-text-tertiary">
               Showing {filteredActivities.length} activities in the last {timePeriod === 'daily' ? '24 hours' : timePeriod === 'monthly' ? '30 days' : 'year'}

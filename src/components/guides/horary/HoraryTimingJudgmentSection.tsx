@@ -5,7 +5,7 @@ export default function HoraryTimingJudgmentSection() {
   return (
     <div className="space-y-8">
       {/* Introduction */}
-      <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">⚖️</span>
@@ -21,7 +21,7 @@ export default function HoraryTimingJudgmentSection() {
       </div>
 
       {/* Making the Final Judgment */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -375,7 +375,7 @@ export default function HoraryTimingJudgmentSection() {
       </div>
 
       {/* William Lilly's Time Guidelines */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -415,7 +415,7 @@ export default function HoraryTimingJudgmentSection() {
       </div>
 
       {/* Sample Final Judgment */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -482,7 +482,7 @@ export default function HoraryTimingJudgmentSection() {
       </div>
 
       {/* Professional Considerations */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">

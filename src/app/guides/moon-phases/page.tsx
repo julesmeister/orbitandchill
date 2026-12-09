@@ -95,7 +95,7 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#6bdbff"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#51bd94' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-green)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">The Science Behind Moon Influence</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -300,7 +300,7 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#51bd94"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Universal Emotional Patterns</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -348,7 +348,7 @@ export default function MoonPhasesGuidePage() {
               backgroundColor="#ff91e9"
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Tracking Your Personal Patterns</h3>
               <div className="space-y-4">
                 <div className="flex items-start space-x-3">
@@ -436,7 +436,7 @@ export default function MoonPhasesGuidePage() {
               />
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#f2e356' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Return Through the Houses</h3>
               <div className="grid md:grid-cols-3 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -542,7 +542,7 @@ export default function MoonPhasesGuidePage() {
               ]}
             />
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Phase Practices</h3>
               <div className="grid md:grid-cols-2 gap-6">
                 <div className="bg-background-primary-default border border-separator-border p-4">
@@ -588,7 +588,7 @@ export default function MoonPhasesGuidePage() {
               </div>
             </div>
 
-            <div className="border border-separator-border p-8" style={{ backgroundColor: '#ff91e9' }}>
+            <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
               <h3 className=" text-xl font-bold text-text-primary mb-4">Lunar Journal Template</h3>
               <div className="bg-background-primary-default border border-separator-border p-6">
                 <div className="space-y-4">
@@ -661,14 +661,14 @@ export default function MoonPhasesGuidePage() {
       description: "See tonight's Moon phase and discover how it connects to your emotional patterns and personal growth opportunities.",
       href: "/moon-tracker",
       linkText: "View Moon Phase",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     },
     secondary: {
       title: "Explore Lunar Discussions",
       description: "Connect with others who work with lunar energy and share your Moon phase experiences.",
       href: "/discussions",
       linkText: "Join Community",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     }
   };
 

@@ -50,14 +50,14 @@ export default function HoraryAstrologyGuidePage() {
       description: "Cast a horary chart for your sincere question using traditional astrological techniques.",
       href: "/horary",
       linkText: "Create Horary Chart",
-      backgroundColor: "#6bdbff"
+      backgroundColor: "var(--color-brand-sky)"
     },
     secondary: {
       title: "Study with Others",
       description: "Discuss horary techniques and share chart interpretations with fellow practitioners.",
       href: "/discussions",
       linkText: "Join Community",
-      backgroundColor: "#f0e3ff"
+      backgroundColor: "var(--color-brand-lavender)"
     }
   };
 

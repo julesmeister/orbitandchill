@@ -235,14 +235,14 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           </button>
           <button
             onClick={handleRecalculateUsage}
-            className="bg-[#51bd94] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-green)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border"
             title="Recalculate usage counts based on actual posts"
           >
             Fix Usage Counts
           </button>
           <button
             onClick={handleCleanupCategoryNames}
-            className="bg-[#f2e356] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
+            className="bg-[var(--color-brand-yellow)] text-text-primary px-3 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border"
             title="Remove trailing numbers from category names"
           >
             Clean Names
@@ -269,7 +269,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
           <button
             onClick={handleAddCategory}
             disabled={!newCategory.trim()}
-            className="bg-[#51bd94] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
+            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
           >
             Add
           </button>
@@ -294,7 +294,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
             {categoriesError && (
               <button
                 onClick={refreshCategories}
-                className="text-xs bg-red-100 text-text-error-primary px-2 py-1 rounded border border-red-300 hover:bg-red-200 transition-colors"
+                className="text-xs bg-background-tertiary-error text-text-error-primary px-2 py-1 rounded border border-border-error-default hover:bg-red-200 transition-colors"
                 title="Retry loading categories"
               >
                 Retry

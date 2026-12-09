@@ -121,7 +121,7 @@ export default function AstrologicalEvents() {
               onClick={() => setActiveTab('upcoming')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'upcoming'
                   ? 'bg-black text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
+                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
               📅 Upcoming Events
@@ -130,7 +130,7 @@ export default function AstrologicalEvents() {
               onClick={() => setActiveTab('calendar')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'calendar'
                   ? 'bg-black text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
+                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
               🗓️ Calendar View
@@ -139,7 +139,7 @@ export default function AstrologicalEvents() {
               onClick={() => setActiveTab('planetaryHours')}
               className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'planetaryHours'
                   ? 'bg-black text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-gray-300'
+                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
                 }`}
             >
               ⏰ Planetary Hours

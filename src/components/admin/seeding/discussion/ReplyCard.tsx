@@ -82,7 +82,7 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
       {/* Delete Button */}
       <button
         onClick={() => onDeleteReply(index, reply.id)}
-        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-background-tertiary-error hover:bg-red-100 text-text-error-primary hover:text-red-700 border border-border-error-default hover:border-red-300 px-2 py-1 text-xs font-medium flex items-center gap-1 transition-all duration-200 hover:shadow-sm"
+        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-background-tertiary-error hover:bg-background-tertiary-error text-text-error-primary hover:text-text-error-primary border border-border-error-default hover:border-border-error-default px-2 py-1 text-xs font-medium flex items-center gap-1 transition-all duration-200 hover:shadow-sm"
         title="Delete this reply"
       >
         <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">

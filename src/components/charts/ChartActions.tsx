@@ -56,7 +56,7 @@ const ChartActions: React.FC<ChartActionsProps> = ({
         <button
           onClick={onDownloadSVG}
           className="group relative p-6 hover:bg-black transition-all duration-300 border-separator-border sm:border-r lg:border-r"
-          style={{ backgroundColor: '#6bdbff' }}
+          style={{ backgroundColor: 'var(--color-brand-sky)' }}
         >
           <div className="flex items-center">
             <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
@@ -75,7 +75,7 @@ const ChartActions: React.FC<ChartActionsProps> = ({
         <button
           onClick={onDownloadPNG}
           className="group relative p-6 hover:bg-black transition-all duration-300 border-separator-border lg:border-r"
-          style={{ backgroundColor: '#f2e356' }}
+          style={{ backgroundColor: 'var(--color-brand-yellow)' }}
         >
           <div className="flex items-center">
             <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
@@ -96,7 +96,7 @@ const ChartActions: React.FC<ChartActionsProps> = ({
             onClick={onDownloadPDF}
             disabled={isPDFGenerating}
             className="group relative p-6 hover:bg-black transition-all duration-300 border-separator-border lg:border-r disabled:opacity-50 disabled:cursor-not-allowed"
-            style={{ backgroundColor: '#f0e3ff' }}
+            style={{ backgroundColor: 'var(--color-brand-lavender)' }}
           >
             <div className="flex items-center">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">
@@ -125,7 +125,7 @@ const ChartActions: React.FC<ChartActionsProps> = ({
           <button
             onClick={handleShareClick}
             className="group relative p-6 hover:bg-black transition-all duration-300 border-separator-border"
-            style={{ backgroundColor: '#ff91e9' }}
+            style={{ backgroundColor: 'var(--color-brand-pink)' }}
           >
             <div className="flex items-center">
               <div className="w-10 h-10 bg-black flex items-center justify-center mr-3">

@@ -71,8 +71,8 @@ export default function TarotLeaderboard({
               {leaderboard.slice(0, 5).map((entry, index) => (
                 <div key={entry.id} className="group p-3 flex items-center gap-3 hover:bg-background-secondary-hover transition-colors duration-200 cursor-pointer">
                   <div className={`w-6 h-6 flex items-center justify-center font-bold text-xs transition-transform duration-200 group-hover:scale-110 ${
-                    index === 0 ? 'bg-[#f2e356] text-text-primary border-2 border-separator-border' :
-                    index === 1 ? 'bg-[#6bdbff] text-text-primary border-2 border-separator-border' :
+                    index === 0 ? 'bg-[var(--color-brand-yellow)] text-text-primary border-2 border-separator-border' :
+                    index === 1 ? 'bg-[var(--color-brand-sky)] text-text-primary border-2 border-separator-border' :
                     index === 2 ? 'bg-[#4ade80] text-text-primary border-2 border-separator-border' :
                     'bg-background-primary-default text-text-primary border-2 border-separator-border'
                   }`}>

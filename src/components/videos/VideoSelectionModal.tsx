@@ -202,7 +202,7 @@ export default function VideoSelectionModal({
             <button
               type="submit"
               disabled={!validation.isValid || isLoading}
-              className="px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 disabled:bg-gray-400 disabled:cursor-not-allowed transition-colors font-bold"
+              className="px-6 py-3 bg-accent-600 text-text-white hover:bg-accent-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors font-bold"
             >
               {isLoading ? (
                 <div className="flex items-center">

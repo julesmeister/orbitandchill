@@ -262,7 +262,7 @@ function NewDiscussionContent() {
           {/* Sidebar - Right Column */}
           <div className="lg:border-t lg:border-r lg:border-b border-separator-border">
             {/* Community Guidelines */}
-            <div className="border-b border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+            <div className="border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="p-8">
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">
@@ -305,7 +305,7 @@ function NewDiscussionContent() {
             </div>
 
             {/* Categories */}
-            <div className="" style={{ backgroundColor: '#f2e356' }}>
+            <div className="" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className="p-8">
                 <div className="flex items-center mb-6">
                   <div className="w-12 h-12 bg-black flex items-center justify-center mr-4">

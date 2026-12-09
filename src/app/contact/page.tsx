@@ -43,7 +43,7 @@ export default function ContactPage() {
           <section className="px-6 md:px-12 lg:px-20 py-12">
             <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 border border-separator-border">
               {/* Contact Form */}
-              <div className="p-10 border-r border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+              <div className="p-10 border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
                 <div className="flex items-center space-x-3 mb-6">
                   <div className="w-10 h-10 bg-black flex items-center justify-center">
                     <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -66,7 +66,7 @@ export default function ContactPage() {
                         required
                         value={formData.name}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder-black/50 focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                         placeholder="Your full name"
                       />
                     </div>
@@ -81,7 +81,7 @@ export default function ContactPage() {
                         required
                         value={formData.email}
                         onChange={handleChange}
-                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder-black/50 focus:outline-none focus:border-border-focus-ring transition-colors"
+                        className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                         placeholder="your@email.com"
                       />
                     </div>
@@ -120,7 +120,7 @@ export default function ContactPage() {
                       rows={6}
                       value={formData.message}
                       onChange={handleChange}
-                      className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder-black/50 focus:outline-none focus:border-border-focus-ring transition-colors"
+                      className="w-full px-4 py-3 border-2 border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:border-border-focus-ring transition-colors"
                       placeholder="Tell us how we can help you..."
                     />
                   </div>
@@ -138,7 +138,7 @@ export default function ContactPage() {
               </div>
 
               {/* Contact Information */}
-              <div className="p-10" style={{ backgroundColor: '#f2e356' }}>
+              <div className="p-10" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
                 <div className="space-y-8">
                   {/* Quick Contact */}
                   <div>

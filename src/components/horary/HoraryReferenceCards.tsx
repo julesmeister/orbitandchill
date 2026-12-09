@@ -38,7 +38,7 @@ export default function HoraryReferenceCards() {
           </div>
 
           {/* Moon Conditions */}
-          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
+          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">☽</span>
@@ -66,7 +66,7 @@ export default function HoraryReferenceCards() {
           </div>
 
           {/* Aspects */}
-          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: '#f2e356' }}>
+          <div className="border-r border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">⚹</span>
@@ -94,7 +94,7 @@ export default function HoraryReferenceCards() {
           </div>
 
           {/* Timing */}
-          <div className="border-b border-separator-border p-6" style={{ backgroundColor: '#ff91e9' }}>
+          <div className="border-b border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className="text-center mb-4">
               <div className="w-16 h-16 bg-black flex items-center justify-center mx-auto mb-3">
                 <span className="text-text-white text-xl">⏰</span>

@@ -83,7 +83,7 @@ export default function TarotLeaderboardPage() {
 
   const getRankStyle = (index: number) => {
     if (index === 0) return 'bg-yellow-400 text-text-primary border-2 border-separator-border';
-    if (index === 1) return 'bg-gray-300 text-text-primary border-2 border-separator-border';
+    if (index === 1) return 'bg-background-tertiary-default text-text-primary border-2 border-separator-border';
     if (index === 2) return 'bg-orange-400 text-text-primary border-2 border-separator-border';
     return 'bg-background-primary-default text-text-primary border border-separator-border';
   };

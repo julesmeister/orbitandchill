@@ -5,7 +5,7 @@ export default function HoraryTraditionalMethodsSection() {
   return (
     <div className="space-y-8">
       {/* Introduction */}
-      <div className="border border-separator-border p-8" style={{ backgroundColor: '#6bdbff' }}>
+      <div className="border border-separator-border p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <div className="flex items-center mb-6">
           <div className="w-16 h-16 bg-black flex items-center justify-center mr-6">
             <span className="text-text-white text-3xl">📚</span>
@@ -21,7 +21,7 @@ export default function HoraryTraditionalMethodsSection() {
       </div>
 
       {/* The House System */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#f2e356' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -252,7 +252,7 @@ export default function HoraryTraditionalMethodsSection() {
       </div>
 
       {/* The Three Essential Judgments */}
-      <div className="border border-separator-border mb-8" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="border border-separator-border mb-8" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
         <div className="p-8 pb-0">
           <div className="flex items-center mb-6">
             <div className="w-14 h-14 bg-black flex items-center justify-center mr-4">
@@ -425,7 +425,7 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-3">
                   <div className="flex justify-between items-center">
                     <span className="font-bold">Cadent</span>
-                    <span className="text-xs bg-red-100 px-2 py-1 border border-red-400">Weakest</span>
+                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400">Weakest</span>
                   </div>
                   <div className="text-xs mt-1">Houses 3, 6, 9, 12</div>
                 </div>
@@ -518,7 +518,7 @@ export default function HoraryTraditionalMethodsSection() {
                 <div className="bg-background-primary-default border border-separator-border p-4">
                   <div className="flex justify-between items-center mb-2">
                     <span className=" font-bold text-text-primary">Opposition (180°)</span>
-                    <span className="text-xs bg-red-100 px-2 py-1 border border-red-400">Separation</span>
+                    <span className="text-xs bg-background-tertiary-error px-2 py-1 border border-red-400">Separation</span>
                   </div>
                   <div className="text-xs text-text-primary">Balance through contrast</div>
                 </div>

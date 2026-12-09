@@ -136,7 +136,7 @@ export function IntegrationCard({ title, description, children, exampleText }: I
       {children}
       
       {exampleText && (
-        <div className="border border-separator-border p-6" style={{ backgroundColor: '#6bdbff' }}>
+        <div className="border border-separator-border p-6" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
           <div className="flex items-center mb-4">
             <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
               <span className="text-text-white text-sm">📝</span>
@@ -217,7 +217,7 @@ interface VisualChartProps {
 
 export function VisualChart({ title, description, points, centerContent }: VisualChartProps) {
   return (
-    <div className="mt-6 p-6 border border-separator-border" style={{ backgroundColor: '#6bdbff' }}>
+    <div className="mt-6 p-6 border border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
       <div className="text-center">
         <div className="text-text-primary font-medium text-sm mb-6">{title}</div>
         <div className="py-8 px-10">

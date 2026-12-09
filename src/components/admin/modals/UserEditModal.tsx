@@ -68,7 +68,7 @@ export default function UserEditModal({
               type="text"
               value={formData.username}
               onChange={(e) => onFormChange({ username: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-blue-500"
+              className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-border-focus-ring"
             />
           </div>
           {user.email && (
@@ -80,7 +80,7 @@ export default function UserEditModal({
                 type="email"
                 value={formData.email}
                 onChange={(e) => onFormChange({ email: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-blue-500"
+                className="w-full px-3 py-2 text-sm bg-background-primary-default border-2 border-separator-border focus:outline-none focus:border-border-focus-ring"
               />
             </div>
           )}

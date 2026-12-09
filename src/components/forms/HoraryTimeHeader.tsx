@@ -2,7 +2,7 @@
 import React from 'react';
 
 const HoraryTimeHeader = React.memo(() => (
-  <div className="p-6 border-b border-separator-border" style={{ backgroundColor: '#f2e356' }}>
+  <div className="p-6 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
     <div className="flex items-center space-x-3">
       <div className="w-12 h-12 bg-black flex items-center justify-center">
         <span className="text-text-white text-lg">⏰</span>

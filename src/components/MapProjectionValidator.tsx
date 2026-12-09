@@ -136,7 +136,7 @@ export default function MapProjectionValidator({
                 const isPrecise = result.error.distance <= 5;
                 
                 return (
-                  <tr key={index} className="border-b border-gray-100 hover:bg-background-secondary-hover">
+                  <tr key={index} className="border-b border-separator-border hover:bg-background-secondary-hover">
                     <td className="p-2 font-medium text-text-primary">{result.referencePoint}</td>
                     <td className="p-2 text-text-secondary capitalize">{result.zone.replace('_', ' ')}</td>
                     <td className="p-2 text-right font-mono">
@@ -160,7 +160,7 @@ export default function MapProjectionValidator({
                           Accurate
                         </span>
                       ) : (
-                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-red-100 text-text-error-primary">
+                        <span className="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-background-tertiary-error text-text-error-primary">
                           Needs Fix
                         </span>
                       )}
