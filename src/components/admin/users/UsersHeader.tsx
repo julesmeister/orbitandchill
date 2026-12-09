@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 
 interface AdminUserData {
   id: string;
@@ -27,27 +27,29 @@ export default function UsersHeader({
   selectedUsers,
   displayUsers,
   onSelectAll,
-  onClearSelection
+  onClearSelection,
 }: UsersHeaderProps) {
+  const allSelected = selectedUsers.length === displayUsers.length;
+
   return (
-    <div className="px-8 py-6 border-b border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-      <div className="flex items-center justify-between">
+    <div
+      className="border-b border-separator-border px-4 py-4 md:px-8 md:py-6"
+      style={{ backgroundColor: "var(--color-brand-sky)" }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className=" text-lg font-bold text-text-primary">User Analytics</h3>
-          <p className=" text-sm text-text-secondary mt-1">
+          <h3 className="text-title-3-semibold text-text-primary">User Analytics</h3>
+          <p className="mt-1 text-body-2-regular text-text-secondary">
             Manage and monitor user activity across the platform
           </p>
         </div>
-        <div className="flex items-center space-x-3">
-          <button 
-            onClick={selectedUsers.length === displayUsers.length ? onClearSelection : onSelectAll}
-            className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
-          >
-            {selectedUsers.length === displayUsers.length ? 'Deselect All' : 'Select All'}
-          </button>
-          <button className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl">
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" size="small" onClick={allSelected ? onClearSelection : onSelectAll}>
+            {allSelected ? "Deselect All" : "Select All"}
+          </Button>
+          <Button variant="secondary" size="small">
             Export
-          </button>
+          </Button>
         </div>
       </div>
     </div>

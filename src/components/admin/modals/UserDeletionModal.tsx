@@ -33,15 +33,15 @@ export default function UserDeletionModal({
 
   return (
     <div className="fixed inset-0 bg-text-primary bg-opacity-50 flex items-center justify-center z-50">
-      <div className="bg-background-primary-default border-4 border-separator-border p-6 max-w-md w-full mx-4">
-        <h3 className=" text-lg font-bold text-text-primary mb-4">
+      <div className="mx-4 w-full max-w-md rounded-2xl border border-border-button-default bg-background-primary-default p-6 shadow-dropdown">
+        <h3 className="text-body-semibold text-text-primary mb-4">
           Delete User Account
         </h3>
         <div className="mb-6">
-          <p className=" text-sm text-text-primary mb-2">
+          <p className="text-body-regular text-text-primary mb-2">
             Are you sure you want to delete the account for <strong>{user.username}</strong>?
           </p>
-          <p className=" text-xs text-text-secondary mb-4">
+          <p className="text-caption-1-regular text-text-secondary mb-4">
             This action cannot be undone. Choose deletion type:
           </p>
           <div className="space-y-3">

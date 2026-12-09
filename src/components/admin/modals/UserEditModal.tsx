@@ -44,14 +44,14 @@ export default function UserEditModal({
   if (!user) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 w-96 max-h-[80vh] bg-background-primary-default border-4 border-separator-border shadow-xl">
-      <div className="flex items-center justify-between p-4 border-b border-separator-border bg-green-100">
-        <h3 className=" text-lg font-bold text-text-primary">
+    <div className="fixed bottom-4 right-4 z-50 max-h-[80vh] w-96 overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default shadow-dropdown">
+      <div className="flex items-center justify-between border-b border-separator-border bg-[var(--color-brand-green)] p-4">
+        <h3 className="text-body-semibold text-text-primary">
           Edit User: {user.username}
         </h3>
         <button
           onClick={onClose}
-          className="p-1 text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors"
+          className="rounded-lg p-1 text-text-primary transition-colors hover:bg-background-secondary-hover"
         >
           <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
             <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
@@ -61,31 +61,31 @@ export default function UserEditModal({
       <div className="p-6 overflow-y-auto max-h-[calc(80vh-64px)]">
         <div className="space-y-4">
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">
+            <label className="mb-1 block text-body-medium text-text-primary">
               Username
             </label>
             <input
               type="text"
               value={formData.username}
               onChange={(e) => onFormChange({ username: e.target.value })}
-              className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring rounded-xl"
+              className="h-10 w-full rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-regular text-text-primary shadow-xs outline-none focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring"
             />
           </div>
           {user.email && (
             <div>
-              <label className="block text-sm font-medium text-text-primary mb-1">
+              <label className="mb-1 block text-body-medium text-text-primary">
                 Email
               </label>
               <input
                 type="email"
                 value={formData.email}
                 onChange={(e) => onFormChange({ email: e.target.value })}
-                className="w-full px-3 py-2 text-sm bg-background-primary-default border border-separator-border focus:outline-none focus:border-border-focus-ring rounded-xl"
+                className="h-10 w-full rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-regular text-text-primary shadow-xs outline-none focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring"
               />
             </div>
           )}
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">
+            <label className="mb-1 block text-body-medium text-text-primary">
               Role
             </label>
             <SynapsasDropdown
@@ -101,7 +101,7 @@ export default function UserEditModal({
             />
           </div>
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-1">
+            <label className="mb-1 block text-body-medium text-text-primary">
               Account Status
             </label>
             <SynapsasDropdown

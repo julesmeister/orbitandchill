@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 
 interface BulkActionsProps {
   selectedCount: number;
@@ -13,37 +13,29 @@ export default function BulkActions({
   isLoading,
   onDeactivate,
   onDelete,
-  onClear
+  onClear,
 }: BulkActionsProps) {
   if (selectedCount === 0) return null;
 
   return (
-    <div className="px-8 py-4 bg-yellow-50 border-b border-separator-border">
-      <div className="flex items-center justify-between">
-        <span className=" text-sm text-text-primary">
-          {selectedCount} user{selectedCount > 1 ? 's' : ''} selected
+    <div
+      className="border-b border-separator-border px-4 py-3 md:px-8 md:py-4"
+      style={{ backgroundColor: "var(--color-brand-yellow)" }}
+    >
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <span className="text-body-medium text-text-primary">
+          {selectedCount} user{selectedCount > 1 ? "s" : ""} selected
         </span>
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={onDeactivate}
-            disabled={isLoading}
-            className="px-3 py-1 text-sm bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 rounded-xl"
-          >
+        <div className="flex items-center gap-2">
+          <Button variant="secondary" size="small" disabled={isLoading} onClick={onDeactivate}>
             Deactivate
-          </button>
-          <button
-            onClick={onDelete}
-            disabled={isLoading}
-            className="px-3 py-1 text-sm bg-red-600 text-text-white border border-red-600 hover:bg-red-700 disabled:opacity-50 rounded-xl"
-          >
+          </Button>
+          <Button variant="danger" size="small" disabled={isLoading} onClick={onDelete}>
             Delete
-          </button>
-          <button
-            onClick={onClear}
-            className="px-3 py-1 text-sm bg-background-secondary-default border border-separator-border hover:bg-background-tertiary-hover rounded-xl"
-          >
+          </Button>
+          <Button variant="ghost" size="small" onClick={onClear}>
             Clear
-          </button>
+          </Button>
         </div>
       </div>
     </div>
