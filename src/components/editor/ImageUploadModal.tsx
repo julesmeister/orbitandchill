@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiCloseLine, RiExternalLinkLine } from "@remixicon/react";
-import React, { useState, useRef, useCallback } from 'react';
-
-
+import React, { useState, useCallback } from "react";
+import { RiExternalLinkLine, RiImageLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 
 interface ImageUploadModalProps {
   isOpen: boolean;
@@ -12,52 +13,40 @@ interface ImageUploadModalProps {
   onImageSelect: (src: string, alt: string) => void;
 }
 
-export default function ImageUploadModal({ 
-  isOpen, 
-  onClose, 
-  onImageSelect 
-}: ImageUploadModalProps) {
-  const [imageUrl, setImageUrl] = useState('');
-  const [imageAlt, setImageAlt] = useState('');
+export default function ImageUploadModal({ isOpen, onClose, onImageSelect }: ImageUploadModalProps) {
+  const [imageUrl, setImageUrl] = useState("");
+  const [imageAlt, setImageAlt] = useState("");
   const [error, setError] = useState<string | null>(null);
-
 
   const handleUrlSubmit = useCallback(() => {
     if (!imageUrl.trim()) {
-      setError('Please enter an image URL');
+      setError("Please enter an image URL");
       return;
     }
-
     try {
       const url = new URL(imageUrl);
-      if (url.protocol !== 'http:' && url.protocol !== 'https:') {
-        setError('Please enter a valid HTTP or HTTPS URL');
+      if (url.protocol !== "http:" && url.protocol !== "https:") {
+        setError("Please enter a valid HTTP or HTTPS URL");
         return;
       }
-
-      // Check if URL looks like an image
-      const imageExtensions = ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.svg', '.bmp'];
-      const hasImageExtension = imageExtensions.some(ext => url.pathname.toLowerCase().endsWith(ext));
-      
-      // Also accept URLs from known image hosting services
-      const knownImageHosts = ['imgur.com', 'cloudinary.com', 'unsplash.com', 'pexels.com', 'imgbb.com', 'i.ibb.co', 'cdn.discordapp.com'];
-      const isKnownHost = knownImageHosts.some(host => url.hostname.includes(host));
-
+      const imageExtensions = [".jpg", ".jpeg", ".png", ".gif", ".webp", ".svg", ".bmp"];
+      const hasImageExtension = imageExtensions.some((ext) => url.pathname.toLowerCase().endsWith(ext));
+      const knownImageHosts = ["imgur.com", "cloudinary.com", "unsplash.com", "pexels.com", "imgbb.com", "i.ibb.co", "cdn.discordapp.com"];
+      const isKnownHost = knownImageHosts.some((host) => url.hostname.includes(host));
       if (!hasImageExtension && !isKnownHost) {
-        setError('URL does not appear to be an image. Common formats: .jpg, .png, .gif');
+        setError("URL does not appear to be an image. Common formats: .jpg, .png, .gif");
         return;
       }
-
-      onImageSelect(imageUrl, imageAlt || 'Image');
+      onImageSelect(imageUrl, imageAlt || "Image");
       onClose();
     } catch {
-      setError('Please enter a valid URL');
+      setError("Please enter a valid URL");
     }
   }, [imageUrl, imageAlt, onImageSelect, onClose]);
 
   const handleClose = useCallback(() => {
-    setImageUrl('');
-    setImageAlt('');
+    setImageUrl("");
+    setImageAlt("");
     setError(null);
     onClose();
   }, [onClose]);
@@ -65,117 +54,79 @@ export default function ImageUploadModal({
   if (!isOpen) return null;
 
   return (
-    <>
-      {/* Backdrop */}
-      <div 
-        className="fixed inset-0 bg-black/20 z-[90]"
-        onClick={handleClose}
-      />
-      
-      {/* Modal */}
-      <div className="fixed bottom-4 right-4 z-[100] w-[480px] max-w-[calc(100vw-2rem)] bg-background-primary-default border border-separator-border shadow-2xl">
-        {/* Header */}
-        <div className="flex items-center justify-between p-4 border-b border-separator-border">
-          <h3 className=" text-lg font-bold text-text-primary">
-            Add Image
-          </h3>
-          <button
-            onClick={handleClose}
-            className="p-1 hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
-            aria-label="Close"
-          >
-            <RiCloseLine className="w-4 h-4" />
-          </button>
-        </div>
-
-
-        {/* Content */}
-        <div className="p-6">
-          {/* ImgBB Recommendation - Synapsas Style */}
-          <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:shadow-lg transition-all duration-300 rounded-2xl">
-            <div className="flex items-start space-x-4">
-              <div className="flex-shrink-0 w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
-                <RiExternalLinkLine className="w-5 h-5 text-accent-600" />
-              </div>
-              <div className="flex-1">
-                <h4 className=" text-lg font-bold text-text-primary mb-2">
-                  Need to upload an image?
-                </h4>
-                <p className="text-sm text-text-secondary mb-4 leading-relaxed">
-                  Upload your image to ImgBB first to get a permanent URL that works everywhere
-                </p>
-                <a
-                  href="https://imgbb.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 hover:shadow-md transition-all duration-300"
-                >
-                  Go to ImgBB.com
-                  <RiExternalLinkLine className="w-4 h-4 ml-2" />
-                </a>
-              </div>
-            </div>
-          </div>
-
-          {/* Error Message */}
-          {error && (
-            <div className="mb-4 p-3 bg-background-tertiary-error border border-border-error-default text-text-error-primary text-sm rounded-xl">
-              {error}
-            </div>
-          )}
-
-          {/* URL Form */}
-          <div className="space-y-4">
-            <div>
-              <label htmlFor="imageUrl" className="block text-sm font-medium text-text-primary mb-2">
-                Image URL <span className="text-text-error-primary">*</span>
-              </label>
-              <input
-                id="imageUrl"
-                type="url"
-                value={imageUrl}
-                onChange={(e) => {
-                  setImageUrl(e.target.value);
-                  setError(null);
-                }}
-                placeholder="https://i.ibb.co/example/image.jpg"
-                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleUrlSubmit();
-                  }
-                }}
-              />
-            </div>
-            <div>
-              <label htmlFor="imageAlt" className="block text-sm font-medium text-text-primary mb-2">
-                Alt Text (optional)
-              </label>
-              <input
-                id="imageAlt"
-                type="text"
-                value={imageAlt}
-                onChange={(e) => setImageAlt(e.target.value)}
-                placeholder="Describe the image"
-                className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    handleUrlSubmit();
-                  }
-                }}
-              />
-            </div>
-            <div className="pt-2">
-              <button
-                onClick={handleUrlSubmit}
-                className="w-full px-4 py-3 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-medium"
-              >
-                Add Image
-              </button>
-            </div>
+    <Modal
+      isOpen
+      isDismissable
+      size="md"
+      onOpenChange={(open) => {
+        if (!open) handleClose();
+      }}
+    >
+      <ModalHeader title="Add Image" description="Paste a link to an image that is hosted online." icon={RiImageLine} />
+      <ModalBody>
+        <div className="mb-4 flex items-start gap-3 rounded-2xl border border-border-button-default p-4" style={{ backgroundColor: "var(--color-brand-sky)" }}>
+          <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-primary-default">
+            <RiExternalLinkLine aria-hidden="true" className="size-5 text-accent-600" />
+          </span>
+          <div className="min-w-0">
+            <h4 className="text-body-semibold text-text-primary">Need to upload an image?</h4>
+            <p className="mb-3 text-body-2-regular text-text-secondary">
+              Upload your image to ImgBB first to get a permanent URL that works everywhere.
+            </p>
+            <a
+              href="https://imgbb.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-9 items-center gap-2 rounded-xl bg-accent-600 px-4 text-body-medium text-text-white transition-colors hover:bg-accent-700"
+            >
+              Go to ImgBB.com
+              <RiExternalLinkLine aria-hidden="true" className="size-4" />
+            </a>
           </div>
         </div>
-      </div>
-    </>
+
+        {error && (
+          <div role="alert" className="mb-4 rounded-xl border border-border-error-default bg-background-tertiary-error p-3 text-body-2-regular text-text-error-primary">
+            {error}
+          </div>
+        )}
+
+        <div className="space-y-4">
+          <Input
+            id="imageUrl"
+            label="Image URL"
+            type="url"
+            isRequired
+            placeholder="https://i.ibb.co/example/image.jpg"
+            value={imageUrl}
+            onChange={(v: string) => {
+              setImageUrl(v);
+              setError(null);
+            }}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleUrlSubmit();
+            }}
+          />
+          <Input
+            id="imageAlt"
+            label="Alt Text (optional)"
+            placeholder="Describe the image"
+            value={imageAlt}
+            onChange={(v: string) => setImageAlt(v)}
+            onKeyDown={(e) => {
+              if (e.key === "Enter") handleUrlSubmit();
+            }}
+          />
+        </div>
+      </ModalBody>
+      <ModalFooter>
+        <Button variant="secondary" onClick={handleClose}>
+          Cancel
+        </Button>
+        <Button variant="primary" onClick={handleUrlSubmit}>
+          Add Image
+        </Button>
+      </ModalFooter>
+    </Modal>
   );
 }
