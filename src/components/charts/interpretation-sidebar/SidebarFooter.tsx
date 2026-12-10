@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import React from "react";
+import { RiArrowRightLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 
 interface SidebarFooterProps {
   visibleCount: number;
@@ -16,24 +20,19 @@ export const SidebarFooter: React.FC<SidebarFooterProps> = ({
   lockedCount,
   userIsPremium,
   features,
-  onCustomize
+  onCustomize,
 }) => {
   return (
-    <div className="p-4 border-t border-separator-border">
-      <p className="text-xs text-text-tertiary mb-2">
+    <div className="border-t border-separator-border p-4">
+      <p className="mb-2 text-caption-1-regular text-text-tertiary">
         {visibleCount} of {totalCount} sections visible
         {!userIsPremium && features.length > 0 && lockedCount > 0 && (
-          <span className="text-text-primary">
-            {' '}({lockedCount} premium)
-          </span>
+          <span className="text-text-primary"> ({lockedCount} premium)</span>
         )}
       </p>
-      <button
-        onClick={onCustomize}
-        className="text-xs text-text-primary hover:text-text-secondary font-medium"
-      >
-        Customize section order →
-      </button>
+      <Button variant="ghost" size="xs" trailingIcon={RiArrowRightLine} onClick={onCustomize}>
+        Customize section order
+      </Button>
     </div>
   );
 };

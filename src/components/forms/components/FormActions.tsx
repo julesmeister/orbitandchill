@@ -1,6 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
-import React from 'react';
+import React from "react";
+import { RiLoader4Line } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
 
 interface FormActionsProps {
   isFormValid: boolean;
@@ -10,51 +13,26 @@ interface FormActionsProps {
   onSubmit: (e: React.FormEvent) => void;
 }
 
-export const FormActions: React.FC<FormActionsProps> = ({
-  isFormValid,
-  isSaving,
-  isEditing,
-  onCancel,
-  onSubmit
-}) => {
+const SpinIcon = ({ className }: { className?: string }) => (
+  <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />
+);
+
+export const FormActions: React.FC<FormActionsProps> = ({ isFormValid, isSaving, isEditing, onCancel, onSubmit }) => {
   return (
-    <div className="grid grid-cols-2 gap-0">
-      <button
-        type="button"
-        onClick={onCancel}
-        className="group relative p-4 text-center font-semibold text-text-primary border-r border-separator-border hover:bg-text-primary transition-all duration-300 overflow-hidden"
-      >
-        {/* Animated background gradient */}
-        <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-        
-        <span className="relative group-hover:text-text-white transition-colors duration-300">Cancel</span>
-      </button>
-      <button
+    <div className="grid grid-cols-2 gap-3 p-4">
+      <Button type="button" variant="secondary" className="w-full" onClick={onCancel}>
+        Cancel
+      </Button>
+      <Button
         type="submit"
+        variant="primary"
+        className="w-full"
         disabled={!isFormValid || isSaving}
+        leadingIcon={isSaving ? SpinIcon : undefined}
         onClick={onSubmit}
-        className={`group relative p-4 text-center font-semibold transition-all duration-300 overflow-hidden ${
-          !isFormValid || isSaving
-            ? 'bg-background-tertiary-default text-text-tertiary cursor-not-allowed'
-            : 'bg-accent-600 text-text-white hover:bg-accent-700'
-        }`}
       >
-        {/* Animated background gradient for enabled state */}
-        {(isFormValid && !isSaving) && (
-          <div className="absolute inset-0 bg-gradient-to-l from-transparent via-green-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
-        )}
-        
-        <div className="relative">
-          {isSaving ? (
-            <div className="flex items-center justify-center">
-              <div className="w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-              Saving...
-            </div>
-          ) : (
-            isEditing ? 'Update Person' : 'Add Person'
-          )}
-        </div>
-      </button>
+        {isSaving ? "Saving..." : isEditing ? "Update Person" : "Add Person"}
+      </Button>
     </div>
   );
 };

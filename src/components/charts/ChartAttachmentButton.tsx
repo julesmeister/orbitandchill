@@ -1,18 +1,25 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useState } from 'react';
-import { EmbeddedChart } from '../../types/threads';
-import { createEmbeddedChart, ChartShareData } from '../../utils/chartSharing';
-import { useUserStore } from '../../store/userStore';
-import { useNatalChart } from '../../hooks/useNatalChart';
-import ChartAttachmentToast from './ChartAttachmentToast';
-import ChartSuccessToast from './ChartSuccessToast';
+import { useState } from "react";
+import { RiBarChartBoxLine, RiLoader4Line } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { StatusDot } from "@/components/base/badges/status-dot";
+import { cx } from "@/utils/cx";
+import { EmbeddedChart } from "../../types/threads";
+import { useUserStore } from "../../store/userStore";
+import { useNatalChart } from "../../hooks/useNatalChart";
+import ChartAttachmentToast from "./ChartAttachmentToast";
+import ChartSuccessToast from "./ChartSuccessToast";
 
 interface ChartAttachmentButtonProps {
   onChartAttach: (chart: EmbeddedChart) => void;
   disabled?: boolean;
 }
+
+const SpinIcon = ({ className }: { className?: string }) => (
+  <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />
+);
 
 export default function ChartAttachmentButton({ onChartAttach, disabled = false }: ChartAttachmentButtonProps) {
   const [showToast, setShowToast] = useState(false);
@@ -27,12 +34,10 @@ export default function ChartAttachmentButton({ onChartAttach, disabled = false 
     try {
       onChartAttach(chart);
       setShowToast(false);
-      
-      // Show success toast
       setAttachedChart(chart);
       setShowSuccessToast(true);
     } catch (error) {
-      console.error('Error attaching chart:', error);
+      console.error("Error attaching chart:", error);
     } finally {
       setIsLoading(false);
     }
@@ -43,38 +48,21 @@ export default function ChartAttachmentButton({ onChartAttach, disabled = false 
   return (
     <>
       <div className="relative">
-        <button
+        <Button
           type="button"
-          onClick={() => setShowToast(true)}
-          disabled={disabled || isLoading}
-          className={`group relative px-3 py-2 border border-separator-border transition-all duration-300 overflow-hidden ${
-            disabled || isLoading
-              ? 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
-              : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-          }`}
+          variant="secondary"
+          size="small"
           title="Attach a chart to your discussion"
+          leadingIcon={isLoading ? SpinIcon : RiBarChartBoxLine}
+          disabled={disabled || isLoading}
+          onClick={() => setShowToast(true)}
         >
-          <div className="absolute inset-0 bg-gradient-to-r from-transparent via-purple-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-          <div className="relative flex items-center">
-            {isLoading ? (
-              <>
-                <div className="w-4 h-4 border border-current border-t-transparent rounded-full animate-spin mr-2"></div>
-                <span className="font-medium text-sm">Attaching...</span>
-              </>
-            ) : (
-              <>
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-3 4h.01M12 12h.01M9 12h.01M6 20h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                </svg>
-                <span className="font-medium text-sm">Add Chart</span>
-              </>
-            )}
-          </div>
-        </button>
-
-        {/* Quick Attach Indicator */}
+          {isLoading ? "Attaching..." : "Add Chart"}
+        </Button>
         {hasCurrentChart && (
-          <div className="absolute -top-1 -right-1 w-3 h-3 bg-green-500 border border-white rounded-full" title="Current chart available"></div>
+          <span className="absolute -end-1 -top-1" title="Current chart available">
+            <StatusDot color="green" halo={false} />
+          </span>
         )}
       </div>
 
@@ -85,7 +73,6 @@ export default function ChartAttachmentButton({ onChartAttach, disabled = false 
         isLoading={isLoading}
       />
 
-      {/* Success Toast */}
       {attachedChart && (
         <ChartSuccessToast
           isVisible={showSuccessToast}
