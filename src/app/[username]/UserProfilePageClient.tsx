@@ -386,7 +386,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
   if (error || !profileUser) {
     return (
       <div className="bg-background-primary-default">
-        <section className="py-16">
+        <section className="px-4 py-16 sm:px-6">
           <div className="mx-auto max-w-7xl text-center">
             <h1 className="mb-4 text-title-1-semibold text-text-primary">
               {error === 'User not found' ? 'User Not Found' : 'Profile Error'}
@@ -407,7 +407,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
   return (
     <DirectionProvider locale="en-US">
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 py-6 sm:py-8">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Compact Hero Section */}
       <section>
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
@@ -775,7 +775,7 @@ export default function UserProfilePageClient({ params }: PageProps) {
         >
           <ModalHeader title="Choose Avatar" description="Select an avatar for your profile" />
           <ModalBody>
-            <div className="grid grid-cols-6 gap-3 md:grid-cols-8 lg:grid-cols-12">
+            <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12">
               {avatarPaths.map((avatarPath, index) => (
                 <button
                   type="button"

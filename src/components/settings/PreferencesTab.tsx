@@ -34,7 +34,7 @@ export default function PreferencesTab() {
               ]}
               value="default"
               onChange={(value) => {/* Chart theme change handler */}}
-              className="min-w-[150px]"
+              className="w-full sm:w-auto sm:min-w-[150px]"
             />
           </SettingsItem>
 
@@ -54,7 +54,7 @@ export default function PreferencesTab() {
               ]}
               value="UTC"
               onChange={(value) => {/* Timezone change handler */}}
-              className="min-w-[250px]"
+              className="w-full sm:w-auto sm:min-w-[250px]"
             />
           </SettingsItem>
 
@@ -73,7 +73,7 @@ export default function PreferencesTab() {
               ]}
               value="en"
               onChange={(value) => {/* Language change handler */}}
-              className="min-w-[120px]"
+              className="w-full sm:w-auto sm:min-w-[120px]"
             />
           </SettingsItem>
         </div>
@@ -100,7 +100,7 @@ export default function PreferencesTab() {
               ]}
               value="normal"
               onChange={(value) => {/* Animation speed change handler */}}
-              className="min-w-[140px]"
+              className="w-full sm:w-auto sm:min-w-[140px]"
             />
           </SettingsItem>
 
@@ -118,7 +118,7 @@ export default function PreferencesTab() {
               ]}
               value="wheel"
               onChange={(value) => {/* View mode change handler */}}
-              className="min-w-[140px]"
+              className="w-full sm:w-auto sm:min-w-[140px]"
             />
           </SettingsItem>
         </div>

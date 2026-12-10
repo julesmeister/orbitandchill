@@ -60,9 +60,9 @@ export default function EventsLeftPanel({
   };
 
   return (
-    <div className="flex flex-col gap-4 xl:col-span-1">
+    <div className="grid min-w-0 grid-cols-1 gap-4 md:grid-cols-2 xl:col-span-1 xl:grid-cols-1">
       {showTimingOptions ? (
-        <section className={panel} data-timing-options>
+        <section className={cx(panel, "md:col-span-2 xl:col-span-1")} data-timing-options>
           <div className="flex items-start justify-between gap-3">
             <div><h1 className="text-title-3-semibold text-text-primary">Generate optimal times</h1><p className="mt-1 text-body-2-regular text-text-secondary">Choose what matters most for your timing.</p></div>
             <Button variant="ghost" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Close timing options" onClick={() => setShowTimingOptions(false)} />
@@ -73,7 +73,9 @@ export default function EventsLeftPanel({
           <Button className="mt-4 w-full" disabled={selectedPriorities.length === 0 || isTimingGenerating} leadingIcon={isTimingGenerating ? SpinIcon : RiSparklingLine} onClick={handleGenerateOptimalTiming}>{isTimingGenerating ? "Generating..." : "Generate recommendations"}</Button>
         </section>
       ) : showAddForm ? (
-        <AddEventForm newEvent={newEvent} setNewEvent={setNewEvent} onSubmit={handleAddEvent} onClose={() => setShowAddForm(false)} isAnalyzing={isAnalyzingEvent} onFillNow={fillNow} />
+        <div className="min-w-0 md:col-span-2 xl:col-span-1">
+          <AddEventForm newEvent={newEvent} setNewEvent={setNewEvent} onSubmit={handleAddEvent} onClose={() => setShowAddForm(false)} isAnalyzing={isAnalyzingEvent} onFillNow={fillNow} />
+        </div>
       ) : (
         <>
           <section className={panel}>
@@ -108,7 +110,7 @@ export default function EventsLeftPanel({
           </section>
         </>
       )}
-      {error && <div className="rounded-3xl border border-border-error-default bg-background-tertiary-error p-4" role="alert"><p className="text-body-2-regular text-text-error-primary">{error}</p><Button variant="ghost" size="small" className="mt-2" onClick={() => setError(null)}>Dismiss</Button></div>}
+      {error && <div className="rounded-3xl border border-border-error-default bg-background-tertiary-error p-4 md:col-span-2 xl:col-span-1" role="alert"><p className="text-body-2-regular text-text-error-primary">{error}</p><Button variant="ghost" size="small" className="mt-2" onClick={() => setError(null)}>Dismiss</Button></div>}
     </div>
   );
 }
