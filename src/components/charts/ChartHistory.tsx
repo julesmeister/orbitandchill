@@ -23,8 +23,7 @@ export default function ChartHistory({ charts, onDeleteChart, onViewChart }: Cha
         <div className="mb-6 flex items-center justify-between">
           <h3 className="text-title-3-semibold text-text-primary">Chart History</h3>
           <span
-            className="rounded-full border border-border-button-default px-3 py-1 text-caption-1-medium text-text-primary"
-            style={{ backgroundColor: "var(--color-brand-yellow)" }}
+            className="rounded-full border border-border-button-default bg-background-secondary-default px-3 py-1 text-caption-1-medium text-text-secondary"
           >
             {charts.length} chart{charts.length !== 1 ? "s" : ""}
           </span>

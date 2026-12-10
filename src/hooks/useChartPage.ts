@@ -14,7 +14,7 @@ export const useChartPage = () => {
   const searchParams = useSearchParams();
   const { user, isProfileComplete, isLoading: isUserLoading, loadProfile } = useUserStore();
   const { activeTab, setActiveTab } = useChartTab();
-  const { defaultPerson, selectedPerson: peopleSelectedPerson, setSelectedPerson: setApiSelectedPerson, loadPeople } = usePeopleAPI();
+  const { defaultPerson, selectedPerson: peopleSelectedPerson, setSelectedPerson: setApiSelectedPerson } = usePeopleAPI();
   
   // Local state
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
@@ -29,48 +29,19 @@ export const useChartPage = () => {
     isGenerating,
     cachedChart,
     shareChart,
-    getUserCharts,
     hasExistingChart,
-    isLoadingCache,
     clearCache,
   } = useNatalChart(activeSelectedPerson);
   
-  
-  // Create refs for stable function references
-  const generateChartRef = useRef(generateChart);
-  const getUserChartsRef = useRef(getUserCharts);
-  
-  // Update refs when functions change
-  useEffect(() => {
-    generateChartRef.current = generateChart;
-    getUserChartsRef.current = getUserCharts;
-  }, [generateChart, getUserCharts]);
-  
-  // OPTIMIZED: Load user profile and people in parallel for faster initial load
   useEffect(() => {
     const initializeData = async () => {
-      // Start loading user profile immediately
       if (!user && !isUserLoading) {
         await loadProfile();
-      }
-      
-      // Load people as soon as we have a user ID
-      if (user?.id) {
-        // Don't await - let this run in parallel with chart operations
-        loadPeople();
-        
-        // OPTIMIZATION: Preemptively try to load charts in parallel
-        // This reduces the delay before chart generation starts
-        if (!cachedChart && !isGenerating) {
-          getUserChartsRef.current().catch(() => {
-            // Ignore errors - this is just a preemptive load
-          });
-        }
       }
     };
     
     initializeData();
-  }, [user, isUserLoading, loadProfile, loadPeople]);
+  }, [user, isUserLoading, loadProfile]);
   
   // Track what charts we've already generated to prevent loops
   const generatedChartsRef = useRef<Set<string>>(new Set());
@@ -93,8 +64,6 @@ export const useChartPage = () => {
 
     const loadChartsOnce = async () => {
       try {
-        const existingCharts = await getUserCharts();
-
         // ALWAYS CLEAR CACHE AND GENERATE FRESH FROM API (no cache usage)
         if (cachedChart) {
           clearCache();

@@ -2,7 +2,6 @@
 "use client";
 
 import React, { memo, Suspense, useState } from "react";
-import { useNatalChart } from "@/hooks/useNatalChart";
 import ChartSkeleton from "@/components/charts/components/ChartSkeleton";
 import { useInterpretationSections } from "@/store/chartStore";
 import { usePremiumFeatures } from "@/hooks/usePremiumFeatures";
@@ -43,10 +42,7 @@ const ChartInterpretation = memo(function ChartInterpretation({ chartData: propC
   // Only treat as event chart if explicitly passed AND it has different structure
   const isEventChart = propChartData !== undefined && propChartData !== null &&
                       (propChartData as any)?.isEventChart === true;
-  const { cachedChart } = useNatalChart();
-
-  // Use prop chart data if provided, otherwise use FRESH API-generated chart data
-  const chartData = propChartData || (cachedChart?.metadata?.chartData || null);
+  const chartData = propChartData;
 
   // Modal state and functions
   const [modalData, setModalData] = useState<{

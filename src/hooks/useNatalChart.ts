@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useState, useCallback, useEffect } from 'react';
+import { useState, useCallback } from 'react';
 import { useUserStore } from '@/store/userStore';
 import { usePeopleAPI } from '@/hooks/usePeopleAPI';
 import { Person } from '@/types/people';
@@ -157,33 +157,14 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
     setIsLoadingChart(true);
     try {
       const charts = await ChartApiService.getUserCharts(user.id);
-      const userCharts = charts.filter(chart => chart.userId === user.id);
-
-      // Load existing charts and check if they have celestial points
-      if (userCharts.length > 0 && !currentChart) {
-        // Try to find a matching chart if we have person data
-        let chartToDisplay = null;
-
-        if (activePersonData) {
-          chartToDisplay = ChartApiService.findMatchingChart(userCharts, activePersonData);
-        }
-
-        // If no matching chart found, use the most recent chart
-        if (!chartToDisplay) {
-          chartToDisplay = userCharts[0]; // Charts are ordered by createdAt desc
-        }
-
-        // SKIP CACHED CHARTS - Always generate fresh from API as requested
-      }
-
-      return userCharts;
+      return charts.filter(chart => chart.userId === user.id);
     } catch (error) {
       console.error('Error fetching user charts:', error);
       return [];
     } finally {
       setIsLoadingChart(false);
     }
-  }, [user?.id, currentChart, activePersonData]);
+  }, [user?.id]);
 
   /**
    * Delete a chart
@@ -234,13 +215,6 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
   const clearChart = useCallback(() => {
     setCurrentChart(null);
   }, []);
-
-  // Load chart when user or person data changes
-  useEffect(() => {
-    if (user?.id && activePersonData?.dateOfBirth) {
-      getUserCharts();
-    }
-  }, [user?.id, activePersonData?.dateOfBirth, getUserCharts]);
 
   return {
     // Chart data

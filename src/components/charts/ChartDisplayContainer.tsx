@@ -58,9 +58,9 @@ export default function ChartDisplayContainer({
   onShare
 }: ChartDisplayContainerProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-separator-border bg-background-primary-default">
+    <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default lg:grid-cols-6">
       {/* Main Chart */}
-      <div className="lg:col-span-4 border-separator-border lg:border-r">
+      <div className="min-w-0 border-separator-border lg:col-span-4 lg:border-e">
         <NatalChartDisplay
           svgContent={cachedChart.svg}
           chartName={

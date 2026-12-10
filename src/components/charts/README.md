@@ -2,6 +2,19 @@
 
 A highly optimized, modular chart component system with comprehensive performance monitoring, accessibility features, and error handling.
 
+```text
+Chart display
+├── BoardUI surfaces and controls
+│   ├── Natal chart header, view controls and chart information
+│   ├── House and stellium interpretation cards
+│   └── Matrix interpretation and scroll-faded section navigation
+├── Chart artwork
+│   └── Existing visual encoding and interactions remain unchanged
+└── Loading
+    ├── Chart generation starts without waiting for an unused chart-list response
+    └── Chart lists are fetched explicitly when needed, such as for sharing
+```
+
 ## 🏗️ Architecture
 
 ### Main Component

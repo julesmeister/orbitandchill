@@ -11,7 +11,7 @@ interface ChartTabsProps {
 
 const ChartTabs: React.FC<ChartTabsProps> = ({ activeTab, onTabChange }) => {
   return (
-    <div className="mt-6">
+    <div className="mt-6 overflow-x-auto">
       <Tabs selectedKey={activeTab} onSelectionChange={(key) => onTabChange(String(key) as ChartTab)}>
         <TabList aria-label="Chart views">
           <Tab id="chart" icon={RiBarChartBoxLine}>

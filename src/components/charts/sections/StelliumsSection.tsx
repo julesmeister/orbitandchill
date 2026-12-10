@@ -84,12 +84,6 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
     jupiter: '♃', saturn: '♄', uranus: '♅', neptune: '♆', pluto: '♇'
   };
 
-  const stelliumColors: Record<string, string> = {
-    aries: '#ffc4c9', taurus: '#9ffdc6', gemini: '#ffa502', cancer: 'rgb(203, 206, 255)',
-    leo: '#ffc2b7', virgo: '#b7ffce', libra: '#ff9ff3', scorpio: '#d2d3d4',
-    sagittarius: '#d2d2ff', capricorn: '#d1d1d1', aquarius: '#66f5f5', pisces: '#ff9ff3'
-  };
-
   const houseNames: Record<number, string> = {
     1: 'Self & Identity', 2: 'Values & Possessions', 3: 'Communication & Learning',
     4: 'Home & Family', 5: 'Creativity & Romance', 6: 'Work & Health',
@@ -98,36 +92,16 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
     11: 'Friendships & Hopes', 12: 'Spirituality & Subconscious'
   };
 
-  // Vibrant color scheme for different house types
-  const getHouseColor = (num: number) => {
-    if ([1, 4, 7, 10].includes(num)) {
-      // Angular houses - Bright Red/Pink variations
-      const colors = ['#ffb2cb', '#ff9ff3', '#ffa8cc', '#ffb3ba'];
-      return colors[(num === 1 ? 0 : num === 4 ? 1 : num === 7 ? 2 : 3)];
-    }
-    if ([2, 5, 8, 11].includes(num)) {
-      // Succedent houses - Bright Green/Cyan/Light Blue variations
-      const colors = ['#beffd9', '#a3ffff', '#b6d0ff', '#7bed9f'];
-      return colors[(num === 2 ? 0 : num === 5 ? 1 : num === 8 ? 2 : 3)];
-    }
-    // Cadent houses - Orange/Yellow variations
-    const colors = ['#ffa502', '#ffeedf', '#ff917d', '#ffb142'];
-    return colors[(num === 3 ? 0 : num === 6 ? 1 : num === 9 ? 2 : 3)];
-  };
-
   return (
     <div className="pb-6">
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-text-primary flex items-center justify-center">
-              <span className="text-text-white text-sm sm:text-lg">🌟</span>
-            </div>
             <div className="min-w-0 flex-1">
-              <h5 className=" text-lg sm:text-xl font-bold text-text-primary">
+              <h5 className="text-title-3-semibold text-text-primary">
                 Stelliums
               </h5>
-              <p className=" text-xs sm:text-sm text-text-tertiary">Concentrated planetary energy patterns</p>
+              <p className="text-body-regular text-text-tertiary">Concentrated planetary energy patterns</p>
             </div>
           </div>
         </div>
@@ -136,17 +110,13 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
       <div className="space-y-4">
         {/* Sign Stelliums */}
         {stelliums?.signStelliums?.map((stellium) => (
-          <div key={`sign-${stellium.sign}`} className="bg-background-primary-default sm:border sm:border-separator-border p-2 sm:p-5" 
-               style={{ backgroundColor: stelliumColors[stellium.sign] || '#f8f9fa' }}>
+          <div key={`sign-${stellium.sign}`} className="rounded-3xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
             <div className="flex items-center mb-4">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
-                <span className="text-text-white text-sm sm:text-lg">🔥</span>
-              </div>
               <div className="flex-1 min-w-0">
-                <h6 className=" text-base sm:text-lg font-bold text-text-primary">
+                <h6 className="text-headline-medium text-text-primary">
                   {stellium.sign ? stellium.sign.charAt(0).toUpperCase() + stellium.sign.slice(1) : 'Unknown'} Stellium
                 </h6>
-                <p className=" text-xs sm:text-sm text-text-secondary">
+                <p className="text-body-regular text-text-secondary">
                   {stellium.planets.length} planets concentrated in {stellium.sign}
                 </p>
               </div>
@@ -154,14 +124,14 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
 
             {/* Planet Icons */}
             <div className="mb-4">
-              <span className=" text-sm text-text-secondary block mb-2">Planets:</span>
+              <span className="mb-2 block text-body-medium text-text-secondary">Planets:</span>
               <div className="flex flex-wrap items-center gap-2">
                 {stellium.planets.map(planet => (
-                  <div key={planet.name} className="flex items-center">
-                    <span className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mr-1">
+                  <div key={planet.name} className="flex items-center gap-1 rounded-full bg-background-primary-default px-2 py-1">
+                    <span className="text-caption-1-medium text-text-primary">
                       {planetIcons[planet.name] || '●'}
                     </span>
-                    <span className=" text-xs text-text-secondary capitalize mr-2">
+                    <span className="text-caption-1-medium capitalize text-text-secondary">
                       {planet.name}
                     </span>
                   </div>
@@ -169,7 +139,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
               </div>
             </div>
 
-            <p className=" text-sm text-text-primary leading-relaxed">
+            <p className="text-body-regular text-text-secondary">
               {getStelliumInterpretation(stellium)}
             </p>
           </div>
@@ -177,17 +147,13 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
 
         {/* House Stelliums */}
         {stelliums?.houseStelliums?.map((stellium) => (
-          <div key={`house-${stellium.house}`} className="bg-background-primary-default sm:border sm:border-separator-border p-2 sm:p-5" 
-               style={{ backgroundColor: getHouseColor(stellium.house) }}>
+          <div key={`house-${stellium.house}`} className="rounded-3xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
             <div className="flex items-center mb-4">
-              <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
-                <span className="text-text-white text-sm sm:text-lg">🏠</span>
-              </div>
               <div className="flex-1 min-w-0">
-                <h6 className=" text-base sm:text-lg font-bold text-text-primary">
+                <h6 className="text-headline-medium text-text-primary">
                   {stellium.house}th House Stellium
                 </h6>
-                <p className=" text-xs sm:text-sm text-text-secondary">
+                <p className="text-body-regular text-text-secondary">
                   {stellium.planets.length} planets in {houseNames[stellium.house]}
                 </p>
               </div>
@@ -195,14 +161,14 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
 
             {/* Planet Icons */}
             <div className="mb-4">
-              <span className=" text-sm text-text-secondary block mb-2">Planets:</span>
+              <span className="mb-2 block text-body-medium text-text-secondary">Planets:</span>
               <div className="flex flex-wrap items-center gap-2">
                 {stellium.planets.map(planet => (
-                  <div key={planet.name} className="flex items-center">
-                    <span className="w-6 h-6 bg-text-primary text-text-white flex items-center justify-center text-xs mr-1">
+                  <div key={planet.name} className="flex items-center gap-1 rounded-full bg-background-primary-default px-2 py-1">
+                    <span className="text-caption-1-medium text-text-primary">
                       {planetIcons[planet.name] || '●'}
                     </span>
-                    <span className=" text-xs text-text-secondary capitalize mr-2">
+                    <span className="text-caption-1-medium capitalize text-text-secondary">
                       {planet.name}
                     </span>
                   </div>
@@ -210,7 +176,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
               </div>
             </div>
 
-            <p className=" text-sm text-text-primary leading-relaxed">
+            <p className="text-body-regular text-text-secondary">
               {getStelliumInterpretation(stellium)}
             </p>
           </div>
