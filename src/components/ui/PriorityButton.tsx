@@ -21,7 +21,7 @@ export default function PriorityButton({ priority, isSelected, onToggle, classNa
       onClick={() => onToggle(priority.id)}
     >
       <span className="flex items-center gap-3 text-start">
-        <span className="text-title-3-regular">{priority.icon}</span>
+        <span className="text-xl">{priority.icon}</span>
         <span className="flex flex-col items-start">
           <span className="text-body-semibold">{priority.label}</span>
           <span className="text-caption-1-regular opacity-75">{priority.description}</span>

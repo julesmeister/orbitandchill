@@ -1,60 +1,61 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-
-import React from 'react';
+import React from "react";
+import { RiLoader4Line } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
 
 interface ActionButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
   onMouseEnter?: () => void;
   disabled?: boolean;
-  variant?: 'primary' | 'secondary' | 'outline';
-  type?: 'button' | 'submit';
+  variant?: "primary" | "secondary" | "outline";
+  type?: "button" | "submit";
   icon?: string;
   isLoading?: boolean;
   className?: string;
 }
+
+const SpinIcon = ({ className }: { className?: string }) => (
+  <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />
+);
+
+/** Old callers pass full styling classes. Only layout classes are kept now. */
+const layoutOnly = (value: string) =>
+  value
+    .split(" ")
+    .filter((c) => /^(?:(?:sm|md|lg|xl):)?(?:w-|flex-|ms-|me-|mx-|mt-|mb-|col-span-)/.test(c) || c === "hidden" || c === "block")
+    .join(" ");
 
 export default function ActionButton({
   children,
   onClick,
   onMouseEnter,
   disabled = false,
-  variant = 'primary',
-  type = 'button',
+  variant = "primary",
+  type = "button",
   icon,
   isLoading = false,
-  className = ""
+  className = "",
 }: ActionButtonProps) {
-  const baseClasses = "w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed";
-  
-  const variantClasses = {
-    primary: "bg-accent-600 text-text-white border-separator-border hover:shadow-lg",
-    secondary: "bg-transparent text-text-primary border-border-button-default hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover",
-    outline: "bg-background-primary-default text-text-primary border-separator-border hover:bg-background-secondary-hover"
-  };
-
   return (
-    <button
-      type={type}
-      onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      disabled={disabled || isLoading}
-      className={`${baseClasses} ${variantClasses[variant]} ${className}`}
-    >
-      {icon && <span className="text-base">{icon}</span>}
-      {isLoading ? (
-        <>
-          <div className="flex items-center space-x-1 mr-2">
-            <div className="w-1 h-1 bg-current animate-bounce [animation-delay:-0.3s]"></div>
-            <div className="w-1 h-1 bg-current animate-bounce [animation-delay:-0.15s]"></div>
-            <div className="w-1 h-1 bg-current animate-bounce"></div>
-          </div>
-          Loading...
-        </>
-      ) : (
-        children
-      )}
-    </button>
+    <span className="block w-full" onMouseEnter={onMouseEnter}>
+      <Button
+        type={type}
+        variant={variant === "primary" ? "primary" : "secondary"}
+        className={cx("w-full", layoutOnly(className))}
+        disabled={disabled || isLoading}
+        leadingIcon={isLoading ? SpinIcon : undefined}
+        onClick={onClick}
+      >
+        {isLoading ? ("Loading...") : (
+          <>
+            {icon && <span className="text-body-regular">{icon}</span>}
+            {children}
+          </>
+        )}
+      </Button>
+    </span>
   );
 }

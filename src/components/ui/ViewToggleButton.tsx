@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-
-import React from 'react';
+import React from "react";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
 
 interface ViewToggleButtonProps {
   children: React.ReactNode;
@@ -12,26 +13,19 @@ interface ViewToggleButtonProps {
   className?: string;
 }
 
-export default function ViewToggleButton({
-  children,
-  onClick,
-  onMouseEnter,
-  isActive,
-  icon,
-  className = ""
-}: ViewToggleButtonProps) {
+const layoutOnly = (value: string) =>
+  value
+    .split(" ")
+    .filter((c) => /^(?:(?:sm|md|lg|xl):)?(?:w-|flex-|ms-|me-|mx-|mt-|mb-|col-span-)/.test(c) || c === "hidden" || c === "block")
+    .join(" ");
+
+export default function ViewToggleButton({ children, onClick, onMouseEnter, isActive, icon, className = "" }: ViewToggleButtonProps) {
   return (
-    <button
-      onClick={onClick}
-      onMouseEnter={onMouseEnter}
-      className={`w-full inline-flex items-center justify-center gap-2 px-4 py-3 text-sm font-semibold border transition-all duration-300 ${
-        isActive
-          ? 'bg-text-primary text-text-white border-separator-border'
-          : 'bg-background-primary-default text-text-primary border-border-button-default hover:bg-accent-600 hover:text-text-white hover:border-border-button-hover'
-      } ${className}`}
-    >
-      {icon && <span className="text-base">{icon}</span>}
-      {children}
-    </button>
+    <span className="block w-full" onMouseEnter={onMouseEnter}>
+      <Button type="button" variant={isActive ? "primary" : "secondary"} className={cx("w-full", layoutOnly(className))} onClick={onClick}>
+        {icon && <span className="text-body-regular">{icon}</span>}
+        {children}
+      </Button>
+    </span>
   );
 }
