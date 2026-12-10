@@ -363,7 +363,8 @@ export class ChartService {
             eq(natalCharts.chartType, chartType)
           )
         )
-        .orderBy(desc(natalCharts.createdAt));
+        .orderBy(desc(natalCharts.createdAt))
+        .limit(1);
 
       if (!chart) return null;
 

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useCallback } from 'react';
 import { toast } from "@/components/base/toast/toast";
+import { ChartApiService } from "@/services/chartApiService";
 
 interface ChartGenerationRequest {
   userId: string;
@@ -63,6 +64,7 @@ export function useChartAPI() {
    */
   const generateChart = useCallback(async (request: ChartGenerationRequest): Promise<ChartData | null> => {
     setIsGenerating(true);
+    if (request.forceRegenerate) ChartApiService.invalidateUserCharts(request.userId);
     
     try {
       const response = await fetch('/api/charts/generate', {
@@ -81,6 +83,7 @@ export function useChartAPI() {
       const data: ChartAPIResponse = await response.json();
       
       if (data.success) {
+        if (request.forceRegenerate) ChartApiService.invalidateUserCharts(request.userId);
         setCurrentChart(data.chart);
         
         if (data.cached) {
@@ -193,6 +196,7 @@ export function useChartAPI() {
       
       if (data.success) {
         setCurrentChart(data.chart);
+        ChartApiService.invalidateUserCharts(userId);
         toast.success('Chart updated successfully');
         return data.chart;
       } else {
@@ -226,6 +230,7 @@ export function useChartAPI() {
       const data = await response.json();
       
       if (data.success) {
+        ChartApiService.invalidateUserCharts(userId);
         toast.success('Chart deleted successfully');
         
         // Clear current chart if it was the deleted one

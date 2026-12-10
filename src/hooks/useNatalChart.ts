@@ -9,8 +9,7 @@ import { ChartApiService } from '@/services/chartApiService';
 import { getValidCoordinates, areCoordinatesValid } from '@/utils/geocoding';
 
 /**
- * Simplified chart hook that works directly with Supabase API
- * No caching - always fresh data from the source of truth
+ * Chart hook with a bounded in-memory cache backed by the chart API.
  */
 export const useNatalChart = (selectedPerson?: Person | null) => {
   const { user } = useUserStore();
@@ -115,22 +114,28 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
     }
 
     if (requestId !== latestRequest.current) return null;
+    const requestData: GenerateChartRequest = {
+      userId: currentUser.id,
+      subjectName: dataToUse.name,
+      dateOfBirth: dataToUse.dateOfBirth,
+      timeOfBirth: dataToUse.timeOfBirth,
+      locationOfBirth: dataToUse.locationOfBirth,
+      coordinates: dataToUse.coordinates,
+      chartType: 'natal',
+      forceRegenerate
+    };
+
+    const cached = !forceRegenerate ? ChartApiService.getCachedChart(requestData) : null;
+    if (cached) {
+      const chartData = ChartApiService.transformApiChartToLocal(cached);
+      setCurrentChart(chartData);
+      return chartData;
+    }
+
     pendingRequests.current += 1;
     setIsGenerating(true);
 
     try {
-      // Prepare API request
-      const requestData: GenerateChartRequest = {
-        userId: currentUser.id,
-        subjectName: dataToUse.name,
-        dateOfBirth: dataToUse.dateOfBirth,
-        timeOfBirth: dataToUse.timeOfBirth,
-        locationOfBirth: dataToUse.locationOfBirth,
-        coordinates: dataToUse.coordinates,
-        chartType: 'natal',
-        forceRegenerate
-      };
-
       const result = await ChartApiService.generateChart(requestData);
 
       if (!result.chart) {

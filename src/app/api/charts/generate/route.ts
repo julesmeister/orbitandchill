@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { NextRequest, NextResponse } from 'next/server';
+import { after, NextRequest, NextResponse } from 'next/server';
 import { ChartService } from '@/db/services/chartService';
 import { UserService } from '@/db/services/userService';
 
@@ -149,26 +149,29 @@ export async function POST(request: NextRequest) {
       if (existingChart) {
         // Track cached chart analytics (only if not in loop)
         if (!isLikelyLoop) {
-          try {
-            await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
-              method: 'POST',
-              headers: { 'Content-Type': 'application/json' },
-              body: JSON.stringify({
-                event: 'chart_generated',
-                data: {
-                  chartType: body.chartType || 'natal',
-                  userId: body.userId,
-                  chartId: existingChart.id,
-                  title: body.title || 'Natal Chart',
-                  theme: body.theme || 'default',
-                  cached: true,
-                  source: 'api_cache'
-                }
-              })
-            });
-          } catch (analyticsError) {
-            console.debug('Analytics tracking failed (non-critical):', analyticsError);
-          }
+          after(async () => {
+            try {
+              const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({
+                  event: 'chart_generated',
+                  data: {
+                    chartType: body.chartType || 'natal',
+                    userId: body.userId,
+                    chartId: existingChart.id,
+                    title: body.title || 'Natal Chart',
+                    theme: body.theme || 'default',
+                    cached: true,
+                    source: 'api_cache'
+                  }
+                })
+              });
+              if (!response.ok) console.warn('Chart analytics tracking failed:', response.status);
+            } catch (analyticsError) {
+              console.debug('Analytics tracking failed (non-critical):', analyticsError);
+            }
+          });
         }
 
         return NextResponse.json({
@@ -220,27 +223,30 @@ export async function POST(request: NextRequest) {
 
     // Track chart generation analytics (only if not in loop)
     if (savedChart && !isLikelyLoop) {
-      try {
-        await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            event: 'chart_generated',
-            data: {
-              chartType: body.chartType || 'natal',
-              userId: body.userId,
-              chartId: savedChart.id,
-              title: body.title || 'Natal Chart',
-              theme: body.theme || 'default',
-              isPublic: body.isPublic || false,
-              hasCoordinates: !!(latitude && longitude),
-              source: 'api_endpoint'
-            }
-          })
-        });
-      } catch (analyticsError) {
-        console.debug('Analytics tracking failed (non-critical):', analyticsError);
-      }
+      after(async () => {
+        try {
+          const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              event: 'chart_generated',
+              data: {
+                chartType: body.chartType || 'natal',
+                userId: body.userId,
+                chartId: savedChart.id,
+                title: body.title || 'Natal Chart',
+                theme: body.theme || 'default',
+                isPublic: body.isPublic || false,
+                hasCoordinates: !!(latitude && longitude),
+                source: 'api_endpoint'
+              }
+            })
+          });
+          if (!response.ok) console.warn('Chart analytics tracking failed:', response.status);
+        } catch (analyticsError) {
+          console.debug('Analytics tracking failed (non-critical):', analyticsError);
+        }
+      });
     }
 
     // Update user stellium data if this is their own chart and we have chart data

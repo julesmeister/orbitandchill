@@ -60,7 +60,7 @@ export default function HomePageClient() {
     setPendingChartGeneration({
       userId: user.id,
       birthData: formData,
-      result: generateChart({ ...formData, name: formData.name.trim() || user.username || 'Natal Chart' }, true),
+      result: generateChart({ ...formData, name: formData.name.trim() || user.username || 'Natal Chart' }),
     });
     router.push('/chart');
   }, [user, generateChart, showLoading, showError, router]);

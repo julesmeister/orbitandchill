@@ -7,14 +7,83 @@ import {
   GenerateChartResponse 
 } from '@/types/chart';
 
+const CHART_CACHE_TTL_MS = 10 * 60 * 1000;
+const MAX_CACHED_CHARTS = 20;
+const chartCache = new Map<string, { chart: ChartData; expiresAt: number }>();
+const inFlightCharts = new Map<string, { userId: string; result: Promise<GenerateChartResponse> }>();
+
+function chartCacheKey(request: GenerateChartRequest): string {
+  return JSON.stringify([
+    request.userId, request.chartType, request.subjectName, request.dateOfBirth,
+    request.timeOfBirth, request.locationOfBirth,
+    parseFloat(request.coordinates.lat), parseFloat(request.coordinates.lon),
+  ]);
+}
+
 /**
  * API service for chart operations
  */
 export class ChartApiService {
+  static getCachedChart(request: GenerateChartRequest): ChartData | null {
+    const key = chartCacheKey(request);
+    const entry = chartCache.get(key);
+    if (!entry) return null;
+    if (entry.expiresAt <= Date.now()) {
+      chartCache.delete(key);
+      return null;
+    }
+    chartCache.delete(key);
+    chartCache.set(key, entry);
+    return entry.chart;
+  }
+
+  static invalidateUserCharts(userId: string): void {
+    for (const [key, entry] of chartCache) {
+      if (entry.chart.userId === userId) chartCache.delete(key);
+    }
+    for (const [key, pending] of inFlightCharts) {
+      if (pending.userId === userId) inFlightCharts.delete(key);
+    }
+  }
+
   /**
    * Generate a new chart via API
    */
   static async generateChart(request: GenerateChartRequest): Promise<GenerateChartResponse> {
+    const key = chartCacheKey(request);
+    if (request.forceRegenerate) {
+      chartCache.delete(key);
+      inFlightCharts.delete(key);
+    } else {
+      const cached = this.getCachedChart(request);
+      if (cached) return { success: true, chart: cached, cached: true };
+      const pending = inFlightCharts.get(key);
+      if (pending) return pending.result;
+    }
+
+    const pending = this.requestChart(request).then((result) => {
+      if (result.chart && result.chart.userId !== request.userId) {
+        throw new Error('Chart owner does not match the requested user');
+      }
+      if (result.chart && !result.temporary && inFlightCharts.get(key)?.result === pending) {
+        chartCache.delete(key);
+        chartCache.set(key, { chart: result.chart, expiresAt: Date.now() + CHART_CACHE_TTL_MS });
+        if (chartCache.size > MAX_CACHED_CHARTS) {
+          const oldest = chartCache.keys().next().value;
+          if (oldest !== undefined) chartCache.delete(oldest);
+        }
+      }
+      return result;
+    });
+    inFlightCharts.set(key, { userId: request.userId, result: pending });
+    try {
+      return await pending;
+    } finally {
+      if (inFlightCharts.get(key)?.result === pending) inFlightCharts.delete(key);
+    }
+  }
+
+  private static async requestChart(request: GenerateChartRequest): Promise<GenerateChartResponse> {
     try {
       
       const response = await fetch('/api/charts/generate', {
@@ -108,6 +177,7 @@ export class ChartApiService {
         throw new Error('Chart deletion failed');
       }
 
+      this.invalidateUserCharts(userId);
       return true;
     } catch (error) {
       console.error('Error deleting chart:', error);

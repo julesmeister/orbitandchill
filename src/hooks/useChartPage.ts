@@ -81,7 +81,7 @@ export const useChartPage = () => {
       setChartError(null);
       let handoffPending = false;
       try {
-        // ALWAYS CLEAR CACHE AND GENERATE FRESH FROM API (no cache usage)
+        // Clear the displayed chart before loading a different set of birth details.
         if (cachedChart) {
           clearCache();
         }

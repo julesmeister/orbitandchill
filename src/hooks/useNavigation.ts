@@ -14,16 +14,15 @@ export const useNavigation = (): UseNavigationReturn => {
   const [progressWidth, setProgressWidth] = useState(0);
   const progressIntervalRef = useRef<NodeJS.Timeout | null>(null);
   const completeTimeoutRef = useRef<NodeJS.Timeout | null>(null);
-  const navigationTimeoutRef = useRef<NodeJS.Timeout | null>(null);
   const router = useRouter();
   const pathname = usePathname();
   const previousPathnameRef = useRef<string | null>(null);
 
   const handleNavigation = useCallback((href: string) => {
+    if (pathname === href) return;
     // Clear any existing timers
     if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
     if (completeTimeoutRef.current) clearTimeout(completeTimeoutRef.current);
-    if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
     
     setLoadingLink(href);
     setProgressWidth(0);
@@ -56,13 +55,9 @@ export const useNavigation = (): UseNavigationReturn => {
       setProgressWidth(Math.min(progress, 85));
     }, 16);
 
-    // Navigate after a brief delay to show initial progress
-    navigationTimeoutRef.current = setTimeout(() => {
-      router.push(href);
-    }, 100);
-    
     // Store the current pathname to detect when navigation completes
     previousPathnameRef.current = pathname;
+    router.push(href);
   }, [router, pathname]);
 
   const isActiveLink = useCallback((href: string) => {
@@ -87,7 +82,7 @@ export const useNavigation = (): UseNavigationReturn => {
       setProgressWidth(100);
       
       // Hide loading state after showing completion
-      setTimeout(() => {
+      completeTimeoutRef.current = setTimeout(() => {
         setLoadingLink(null);
         setProgressWidth(0);
       }, 300);
@@ -102,7 +97,6 @@ export const useNavigation = (): UseNavigationReturn => {
     return () => {
       if (progressIntervalRef.current) clearInterval(progressIntervalRef.current);
       if (completeTimeoutRef.current) clearTimeout(completeTimeoutRef.current);
-      if (navigationTimeoutRef.current) clearTimeout(navigationTimeoutRef.current);
     };
   }, []);
 
