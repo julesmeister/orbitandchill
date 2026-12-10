@@ -3,7 +3,7 @@
 import { Button } from "@/components/base/buttons/button";
 import { Counter } from "@/components/base/badges/counter";
 import CommunityStats from "@/components/discussions/CommunityStats";
-import { getCategoryColor } from "@/utils/categories";
+import { RiApps2Line, RiChat3Line } from "@remixicon/react";
 
 interface DiscussionsCategorySidebarProps {
   categories: string[];
@@ -21,12 +21,13 @@ export default function DiscussionsCategorySidebar({
   return (
     <aside
       aria-label="Discussion categories"
-      className="hidden self-start overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default shadow-xs lg:col-span-1 lg:block"
+      className="hidden self-start overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs lg:col-span-1 lg:block"
     >
-      <div className="border-b border-separator-border px-4 py-3">
-        <h3 className="text-body-semibold text-text-primary">Categories</h3>
+      <div className="border-b border-separator-border px-5 py-5">
+        <h2 className="text-title-3-semibold text-text-primary">Explore topics</h2>
+        <p className="mt-1 text-body-2-regular text-text-secondary">Find conversations that interest you.</p>
       </div>
-      <div className="flex flex-col gap-1 p-2">
+      <div className="flex flex-col gap-1 p-3">
         {categories.map((category) => {
           const active = selectedCategory === category;
           const count = categoryCounts[category] || 0;
@@ -35,16 +36,14 @@ export default function DiscussionsCategorySidebar({
               key={category}
               variant={active ? "secondary" : "ghost"}
               size="medium"
+              aria-pressed={active}
+              className="h-auto min-h-11 w-full justify-start py-2 [&>span]:w-full"
               onClick={() => onCategoryChange(category)}
             >
               <span className="flex w-full min-w-0 items-center justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2">
-                  <span
-                    aria-hidden="true"
-                    className="size-2 shrink-0 rounded-full"
-                    style={{ backgroundColor: getCategoryColor(category) }}
-                  />
-                  <span className="truncate">{category}</span>
+                  {category === "All Categories" ? <RiApps2Line aria-hidden="true" className="size-4 shrink-0" /> : <RiChat3Line aria-hidden="true" className="size-4 shrink-0" />}
+                  <span className="whitespace-normal text-start">{category}</span>
                 </span>
                 <Counter color={active ? "primary" : "neutral"}>{count}</Counter>
               </span>

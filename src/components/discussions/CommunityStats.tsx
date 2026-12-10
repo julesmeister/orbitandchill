@@ -15,11 +15,11 @@ interface CommunityStatsProps {
 }
 
 const COLORS = {
-  members: "var(--color-brand-sky-strong)",
-  discussions: "var(--color-brand-green-strong)",
-  replies: "var(--color-brand-pink-strong)",
-  views: "var(--color-brand-yellow-strong)",
-  week: "var(--color-text-primary)",
+  members: "bg-status-cyan-text",
+  discussions: "bg-status-lime-text",
+  replies: "bg-status-rose-text",
+  views: "bg-status-yellow-text",
+  week: "bg-text-secondary",
 };
 
 function buildStats(members: string, discussions: string, replies: string, views: string, week: string): StatItem[] {
@@ -107,7 +107,7 @@ export default function CommunityStats({ className = "" }: CommunityStatsProps) 
               )}
             >
               <div className="flex items-center gap-2">
-                <span aria-hidden="true" className="size-2 shrink-0 rounded-full" style={{ backgroundColor: stat.color }} />
+                <span aria-hidden="true" className={cx("size-2 shrink-0 rounded-full", stat.color)} />
                 <span className="text-caption-1-regular text-text-secondary">{stat.label}</span>
               </div>
               <div

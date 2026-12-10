@@ -21,6 +21,7 @@ import StatusToast from '@/components/reusable/StatusToast';
 import { useCategories } from '@/hooks/useCategories';
 import { useCategoryCounts } from '@/hooks/useCategoryCounts';
 import { getCategoryColor } from '@/utils/categories';
+import { RiTimeLine } from "@remixicon/react";
 
 export default function DiscussionsPageClient() {
 
@@ -121,7 +122,7 @@ export default function DiscussionsPageClient() {
   }
 
   return (
-    <div className="bg-background-primary-default">
+    <div className="bg-background-full">
 
       {/* Mobile Search Filters */}
       <MobileSearchFilters
@@ -166,15 +167,17 @@ export default function DiscussionsPageClient() {
           <div className="grid grid-cols-1 gap-4 lg:grid-cols-4 lg:gap-6">
               <DiscussionsCategorySidebar categories={categories} selectedCategory={selectedCategory} categoryCounts={categoryCounts} onCategoryChange={handleCategoryChange} />
             {/* Content - Full width on mobile, 3/4 width on desktop */}
-            <div className="col-span-1 overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default shadow-xs lg:col-span-3">
+            <div className="col-span-1 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs lg:col-span-3">
+              <div className="border-b border-separator-border px-5 py-5 sm:px-6">
+                <h2 className="text-title-3-semibold text-text-primary">{selectedCategory === "All Categories" ? "All discussions" : selectedCategory}</h2>
+                <p className="mt-1 text-body-2-regular text-text-secondary">Browse the latest conversations.</p>
+              </div>
 
               {/* Cache indicator - show when displaying cached data */}
               {isFromCache && !isFetchingFresh && (
                 <div className="flex items-center justify-between border-b border-separator-border bg-background-secondary-default px-4 py-2 text-caption-1-regular text-text-secondary">
                   <div className="flex items-center gap-2">
-                    <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
+                    <RiTimeLine aria-hidden="true" className="size-4" />
                     <span>Showing cached discussions ({cacheAge})</span>
                   </div>
                   <Button

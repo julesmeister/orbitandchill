@@ -9,13 +9,13 @@ interface DiscussionsErrorStateProps {
 
 export default function DiscussionsErrorState({ error, onRetry }: DiscussionsErrorStateProps) {
   return (
-    <div className="bg-background-primary-default min-h-screen">
-      <section className="px-[5%] py-16">
-        <div className="max-w-7xl mx-auto text-center">
-          <h1 className=" text-5xl md:text-6xl font-bold text-text-primary mb-6">
-            Astrology Discussions
+    <div className="min-h-screen bg-background-full p-4">
+      <section className="mx-auto max-w-3xl py-16">
+        <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-8 text-center shadow-xs">
+          <h1 className="mb-4 text-title-1-semibold text-text-primary">
+            Explore discussions
           </h1>
-          <p className=" text-xl text-text-error-primary leading-relaxed max-w-3xl mx-auto">
+          <p className="text-body-regular text-text-error-primary">
             Error loading discussions: {error}
           </p>
           {onRetry && (

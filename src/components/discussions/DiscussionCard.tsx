@@ -11,6 +11,8 @@ import {
   RiTimeLine,
 } from "@remixicon/react";
 import VoteButtons from "@/components/reusable/VoteButtons";
+import { Chip } from "@/components/base/badges/chip";
+import { cx } from "@/utils/cx";
 import { createCleanExcerpt } from "@/utils/textUtils";
 import { trackDiscussionView } from "@/utils/discussionSEOTracking";
 
@@ -71,7 +73,7 @@ const getContentFreshnessIndicator = (lastActivity: Date, replies: number) => {
     return { status: "recent", color: "bg-accent-500", text: "Recent" };
   }
   if (replies >= 15) {
-    return { status: "popular", color: "bg-[var(--color-brand-pink-strong)]", text: "Popular" };
+    return { status: "popular", color: "bg-accent-500", text: "Popular" };
   }
   return { status: "older", color: "bg-text-tertiary", text: "Archive" };
 };
@@ -99,11 +101,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
 
   return (
     <article className="group relative p-4 transition-colors hover:bg-background-secondary-hover md:p-6">
-      <span
-        aria-hidden="true"
-        className="absolute start-0 top-4 h-6 w-1 rounded-full bg-accent-500 md:top-6 md:h-8"
-      />
-      <div className="ps-3 md:ps-4">
+      <div>
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:gap-4">
           {thumbnailImage && (
             <Link href={href} className="shrink-0 md:order-2">
@@ -138,12 +136,12 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
               <span className="text-caption-1-medium">{discussion.author}</span>
               <span className="flex items-center gap-1.5">
                 <span
-                  className={"size-2 rounded-full " + freshness.color}
+                  className={cx("size-2 rounded-full", freshness.color)}
                   title={"Content " + freshness.text}
                 />
-                <span className="max-w-40 truncate rounded-full border border-border-button-default bg-background-primary-default px-2 py-0.5 text-caption-1-medium text-text-primary">
+                <Chip color="purple" variant="caption" className="max-w-40 truncate">
                   {discussion.category}
-                </span>
+                </Chip>
               </span>
               <span className="hidden md:inline">{formatTimeAgo(discussion.createdAt)}</span>
             </div>
@@ -155,17 +153,18 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             {discussion.tags.length > 0 && (
               <div className="mt-3 hidden flex-wrap gap-1.5 md:flex">
                 {discussion.tags.slice(0, 3).map((tag) => (
-                  <span
+                  <Chip
                     key={tag}
-                    className="rounded-full bg-background-secondary-default px-2 py-0.5 text-caption-1-medium text-text-secondary"
+                    color="soft"
+                    variant="caption"
                   >
                     #{tag}
-                  </span>
+                  </Chip>
                 ))}
                 {extraTags > 0 && (
-                  <span className="rounded-full border border-border-button-default px-2 py-0.5 text-caption-1-medium text-text-secondary">
+                  <Chip color="soft" variant="caption">
                     +{extraTags}
-                  </span>
+                  </Chip>
                 )}
               </div>
             )}

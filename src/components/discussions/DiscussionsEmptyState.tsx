@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ButtonLink } from "@/components/base/buttons/button";
 import { RiChat3Line } from "@remixicon/react";
 
 interface DiscussionsEmptyStateProps {
@@ -20,12 +21,7 @@ export default function DiscussionsEmptyState({ searchQuery, selectedCategory }:
             ? "Try adjusting your search or category filter."
             : "Nothing here yet. Be the first to start a conversation."}
         </p>
-        <Link
-          href="/discussions/new"
-          className="inline-flex h-11 items-center rounded-xl bg-accent-600 px-6 text-body-semibold text-text-white transition-colors hover:bg-accent-700"
-        >
-          Start the First Discussion
-        </Link>
+        <Link href="/discussions/new" legacyBehavior passHref><ButtonLink>Start the First Discussion</ButtonLink></Link>
       </div>
     </div>
   );

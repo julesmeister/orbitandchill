@@ -33,7 +33,7 @@ export default function MobileCategoryFilter({
             const selected = selectedCategory === category;
             return (
               <div key={category} className="shrink-0">
-                <Button variant={selected ? "primary" : "secondary"} size="small" onClick={() => onCategoryChange(category)}>
+                <Button variant={selected ? "primary" : "secondary"} size="small" aria-pressed={selected} onClick={() => onCategoryChange(category)}>
                   <span className="flex items-center gap-2 whitespace-nowrap">
                     {category}
                     <Counter color={selected ? "primary" : "neutral"}>{count}</Counter>

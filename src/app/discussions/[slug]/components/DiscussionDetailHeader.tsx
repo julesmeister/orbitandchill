@@ -10,18 +10,16 @@ import {
   RiLockLine,
   RiPushpinFill,
 } from "@remixicon/react";
-import { Button } from "@/components/base/buttons/button";
-import { getCategoryColor, getCategoryTextColor } from "../utils";
+import { Button, ButtonLink } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import type { DiscussionTemp } from "@/types/threads";
 
 interface DiscussionDetailHeaderProps {
-  discussion: any;
-  user: any;
+  discussion: DiscussionTemp;
+  user: { id: string } | null;
   isDeleting: boolean;
   onDeleteClick: () => void;
 }
-
-const secondaryLink =
-  "inline-flex h-9 items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-medium whitespace-nowrap text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover";
 
 export default function DiscussionDetailHeader({
   discussion,
@@ -32,20 +30,13 @@ export default function DiscussionDetailHeader({
   const isAuthor = Boolean(user && discussion && user.id === discussion.authorId);
 
   return (
-    <section className="px-4 py-4 md:px-8 lg:px-12">
-      <div className="mb-4 flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
+    <section className="px-4 py-6 md:px-8 lg:px-12 lg:py-8">
+      <div className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center gap-2">
-          <Link href="/discussions" className={secondaryLink}>
-            <RiArrowLeftSLine aria-hidden="true" className="size-4 shrink-0" />
-            <span className="hidden sm:inline">Back to Discussions</span>
-            <span className="sm:hidden">Back</span>
-          </Link>
+          <Link href="/discussions" legacyBehavior passHref><ButtonLink variant="secondary" leadingIcon={RiArrowLeftSLine}>All discussions</ButtonLink></Link>
           {isAuthor && (
             <>
-              <Link href={"/discussions/new?edit=" + discussion.id} className={secondaryLink}>
-                <RiEdit2Line aria-hidden="true" className="size-4 shrink-0" />
-                <span className="hidden sm:inline">Edit</span>
-              </Link>
+              <Link href={"/discussions/new?edit=" + discussion.id} legacyBehavior passHref><ButtonLink variant="secondary" leadingIcon={RiEdit2Line}>Edit</ButtonLink></Link>
               <Button variant="danger" size="small" leadingIcon={RiDeleteBinLine} disabled={isDeleting} onClick={onDeleteClick}>
                 {isDeleting ? "Deleting..." : "Delete"}
               </Button>
@@ -53,25 +44,17 @@ export default function DiscussionDetailHeader({
           )}
         </div>
 
-        <div className="w-full md:text-right">
-          <div className="mb-2 flex items-center gap-2 md:justify-end">
+        <div className="w-full">
+          <div className="mb-3 flex flex-wrap items-center gap-2">
             {Boolean(discussion.isPinned) && (
               <RiPushpinFill aria-label="Pinned" className="size-4 text-text-primary" />
             )}
             {Boolean(discussion.isLocked) && (
               <RiLockLine aria-label="Locked" className="size-4 text-text-primary" />
             )}
-            <span
-              className="rounded-full border border-border-button-default px-3 py-1 text-caption-1-medium"
-              style={{
-                backgroundColor: getCategoryColor(discussion.category),
-                color: getCategoryTextColor(discussion.category),
-              }}
-            >
-              {discussion.category}
-            </span>
+            <Chip color="purple" variant="caption">{discussion.category}</Chip>
           </div>
-          <h1 className="mb-2 text-title-1-semibold text-text-primary sm:text-display-4-semibold md:ml-auto md:max-w-md md:text-right">
+          <h1 className="max-w-4xl text-title-1-semibold text-text-primary sm:text-display-4-semibold">
             {discussion.title}
           </h1>
         </div>

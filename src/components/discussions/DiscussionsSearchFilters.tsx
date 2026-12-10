@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
+import { Button, ButtonLink } from "@/components/base/buttons/button";
 import Link from "next/link";
 import { useState } from "react";
 import { RiAddLine, RiInboxArchiveLine, RiRefreshLine } from "@remixicon/react";
@@ -26,11 +26,6 @@ const sortOptions = [
   { value: "views", label: "Most Views" },
 ];
 
-const secondaryButton =
-  "inline-flex h-10 items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-medium whitespace-nowrap text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover";
-const primaryButton =
-  "inline-flex h-10 items-center gap-2 rounded-xl bg-accent-600 px-4 text-body-medium whitespace-nowrap text-text-white transition-colors hover:bg-accent-700";
-
 export default function DiscussionsSearchFilters({
   searchQuery,
   sortBy,
@@ -44,6 +39,11 @@ export default function DiscussionsSearchFilters({
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
       <section className="px-6 py-8 md:px-12 lg:px-20">
+        <div className="mb-6">
+          <p className="text-caption-1-semibold text-text-tertiary">THE COMMUNITY</p>
+          <h1 className="mt-2 text-display-4-semibold text-text-primary">Explore discussions</h1>
+          <p className="mt-2 text-body-regular text-text-secondary">Share perspectives, ask questions, and learn together.</p>
+        </div>
         <div className="flex flex-col items-stretch gap-4 lg:flex-row lg:items-end">
           <div className="w-full flex-1">
             <SearchField
@@ -59,20 +59,13 @@ export default function DiscussionsSearchFilters({
               options={sortOptions}
               value={sortBy}
               onChange={onSortChange}
+              placeholder="Sort discussions"
               className="w-full sm:w-64"
             />
             <div className="flex flex-wrap items-center gap-2">
-              <Link href="/discussions/new" className={primaryButton}>
-                <RiAddLine aria-hidden="true" className="size-4" />
-                Start Discussion
-              </Link>
-              <button type="button" onClick={() => setShowDraftsToast(true)} className={secondaryButton}>
-                <RiInboxArchiveLine aria-hidden="true" className="size-4" />
-                My Drafts
-              </button>
-              <Link href="/guides" className={secondaryButton}>
-                Browse Guides
-              </Link>
+              <Link href="/discussions/new" legacyBehavior passHref><ButtonLink leadingIcon={RiAddLine}>Start Discussion</ButtonLink></Link>
+              <Button variant="secondary" leadingIcon={RiInboxArchiveLine} onClick={() => setShowDraftsToast(true)}>My Drafts</Button>
+              <Link href="/guides" legacyBehavior passHref><ButtonLink variant="secondary">Browse Guides</ButtonLink></Link>
               <Button
                 variant="secondary"
                 iconOnly

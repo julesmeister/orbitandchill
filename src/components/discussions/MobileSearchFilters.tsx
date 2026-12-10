@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { ButtonLink } from "@/components/base/buttons/button";
 import Link from "next/link";
 import { SearchField } from "@/components/base/search-field/search-field";
 import AdminDropdown from "@/components/reusable/AdminDropdown";
@@ -32,6 +33,11 @@ export default function MobileSearchFilters({
   return (
     <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] lg:hidden">
       <section className="px-4 py-4">
+        <div className="mb-5">
+          <p className="text-caption-1-semibold text-text-tertiary">THE COMMUNITY</p>
+          <h1 className="mt-2 text-title-1-semibold text-text-primary">Explore discussions</h1>
+          <p className="mt-2 text-body-2-regular text-text-secondary">Share perspectives, ask questions, and learn together.</p>
+        </div>
         <div className="mb-3">
           <SearchField
             aria-label="Search discussions"
@@ -43,14 +49,9 @@ export default function MobileSearchFilters({
         </div>
         <div className="flex items-center gap-2">
           <div className="flex-1">
-            <AdminDropdown options={sortOptions} value={sortBy} onChange={onSortChange} className="w-full" />
+            <AdminDropdown options={sortOptions} value={sortBy} onChange={onSortChange} className="w-full" placeholder="Sort discussions" />
           </div>
-          <Link
-            href="/discussions/new"
-            className="inline-flex h-10 shrink-0 items-center rounded-xl bg-accent-600 px-4 text-body-medium text-text-white transition-colors hover:bg-accent-700"
-          >
-            New
-          </Link>
+          <Link href="/discussions/new" legacyBehavior passHref><ButtonLink>New</ButtonLink></Link>
         </div>
       </section>
     </div>
