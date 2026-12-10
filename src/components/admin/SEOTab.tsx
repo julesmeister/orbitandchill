@@ -2,6 +2,11 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
+import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Input } from "@/components/base/input/input";
 import { useState, useEffect } from 'react';
 import { BRAND } from '@/config/brand';
 
@@ -331,86 +336,38 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
   const renderGlobalMetaSection = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Site Name
-        </label>
-        <input
-          type="text"
-          value={seoSettings.siteName}
-          onChange={(e) => updateSettings('siteName', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="Your site name"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Site Name</span>
+<Input aria-label="Site Name" value={seoSettings.siteName} onChange={(v: string) => updateSettings('siteName', v)} placeholder="Your site name" />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Default Title Template
-        </label>
-        <input
-          type="text"
-          value={seoSettings.defaultTitle}
-          onChange={(e) => updateSettings('defaultTitle', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="Default page title"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Default Title Template</span>
+<Input aria-label="Default Title Template" value={seoSettings.defaultTitle} onChange={(v: string) => updateSettings('defaultTitle', v)} placeholder="Default page title" />
         <p className="mt-1 text-sm text-text-tertiary">Use %s as placeholder for page-specific titles</p>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Default Meta Description
-        </label>
-        <textarea
-          value={seoSettings.defaultDescription}
-          onChange={(e) => updateSettings('defaultDescription', e.target.value)}
-          rows={3}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="Default meta description for pages"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Default Meta Description</span>
+<Textarea aria-label="Default Meta Description" value={seoSettings.defaultDescription} onChange={(v: string) => updateSettings('defaultDescription', v)} rows={3} placeholder="Default meta description for pages" />
         <p className="mt-1 text-sm text-text-tertiary">
           {seoSettings.defaultDescription.length}/160 characters
         </p>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Default Keywords
-        </label>
-        <input
-          type="text"
-          value={seoSettings.defaultKeywords.join(', ')}
-          onChange={(e) => updateSettings('defaultKeywords', e.target.value.split(', ').filter(k => k.trim()))}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="keyword1, keyword2, keyword3"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Default Keywords</span>
+<Input aria-label="Default Keywords" value={seoSettings.defaultKeywords.join(', ')} onChange={(v: string) => updateSettings('defaultKeywords', v.split(', ').filter(k => k.trim()))} placeholder="keyword1, keyword2, keyword3" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Twitter Handle
-          </label>
-          <input
-            type="text"
-            value={seoSettings.twitterHandle}
-            onChange={(e) => updateSettings('twitterHandle', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="@yourusername"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Twitter Handle</span>
+<Input aria-label="Twitter Handle" value={seoSettings.twitterHandle} onChange={(v: string) => updateSettings('twitterHandle', v)} placeholder="@yourusername" />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Facebook App ID
-          </label>
-          <input
-            type="text"
-            value={seoSettings.facebookAppId}
-            onChange={(e) => updateSettings('facebookAppId', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="123456789"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Facebook App ID</span>
+<Input aria-label="Facebook App ID" value={seoSettings.facebookAppId} onChange={(v: string) => updateSettings('facebookAppId', v)} placeholder="123456789" />
         </div>
       </div>
     </div>
@@ -420,55 +377,23 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
     <div className="space-y-6">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Google Analytics 4 ID
-          </label>
-          <input
-            type="text"
-            value={seoSettings.googleAnalyticsId}
-            onChange={(e) => updateSettings('googleAnalyticsId', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="G-XXXXXXXXXX"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Google Analytics 4 ID</span>
+<Input aria-label="Google Analytics 4 ID" value={seoSettings.googleAnalyticsId} onChange={(v: string) => updateSettings('googleAnalyticsId', v)} placeholder="G-XXXXXXXXXX" />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Google Tag Manager ID
-          </label>
-          <input
-            type="text"
-            value={seoSettings.googleTagManagerId}
-            onChange={(e) => updateSettings('googleTagManagerId', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="GTM-XXXXXXX"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Google Tag Manager ID</span>
+<Input aria-label="Google Tag Manager ID" value={seoSettings.googleTagManagerId} onChange={(v: string) => updateSettings('googleTagManagerId', v)} placeholder="GTM-XXXXXXX" />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Google Search Console
-          </label>
-          <input
-            type="text"
-            value={seoSettings.googleSearchConsoleId}
-            onChange={(e) => updateSettings('googleSearchConsoleId', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="Verification meta tag content"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Google Search Console</span>
+<Input aria-label="Google Search Console" value={seoSettings.googleSearchConsoleId} onChange={(v: string) => updateSettings('googleSearchConsoleId', v)} placeholder="Verification meta tag content" />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Bing Webmaster Tools
-          </label>
-          <input
-            type="text"
-            value={seoSettings.bingWebmasterToolsId}
-            onChange={(e) => updateSettings('bingWebmasterToolsId', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="Verification meta tag content"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Bing Webmaster Tools</span>
+<Input aria-label="Bing Webmaster Tools" value={seoSettings.bingWebmasterToolsId} onChange={(v: string) => updateSettings('bingWebmasterToolsId', v)} placeholder="Verification meta tag content" />
         </div>
       </div>
 
@@ -526,48 +451,24 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           
           <div className="grid grid-cols-1 gap-6">
             <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Page Title
-              </label>
-              <input
-                type="text"
-                value={settings.title}
-                onChange={(e) => updateSettings(`pageSettings.${path}.title`, e.target.value)}
-                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-                placeholder="Page title"
-              />
+              <span className="mb-2 block text-body-medium text-text-primary">Page Title</span>
+<Input aria-label="Page Title" value={settings.title} onChange={(v: string) => updateSettings(`pageSettings.${path}.title`, v)} placeholder="Page title" />
               <p className="mt-1 text-sm text-text-tertiary">
                 {settings.title.length}/60 characters
               </p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Meta Description
-              </label>
-              <textarea
-                value={settings.description}
-                onChange={(e) => updateSettings(`pageSettings.${path}.description`, e.target.value)}
-                rows={3}
-                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-                placeholder="Page meta description"
-              />
+              <span className="mb-2 block text-body-medium text-text-primary">Meta Description</span>
+<Textarea aria-label="Meta Description" value={settings.description} onChange={(v: string) => updateSettings(`pageSettings.${path}.description`, v)} rows={3} placeholder="Page meta description" />
               <p className="mt-1 text-sm text-text-tertiary">
                 {settings.description.length}/160 characters
               </p>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-text-primary mb-2">
-                Keywords
-              </label>
-              <input
-                type="text"
-                value={settings.keywords.join(', ')}
-                onChange={(e) => updateSettings(`pageSettings.${path}.keywords`, e.target.value.split(', ').filter(k => k.trim()))}
-                className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-                placeholder="keyword1, keyword2, keyword3"
-              />
+              <span className="mb-2 block text-body-medium text-text-primary">Keywords</span>
+<Input aria-label="Keywords" value={settings.keywords.join(', ')} onChange={(v: string) => updateSettings(`pageSettings.${path}.keywords`, v.split(', ').filter(k => k.trim()))} placeholder="keyword1, keyword2, keyword3" />
               <p className="mt-1 text-sm text-text-tertiary">
                 {settings.keywords.length} keywords
               </p>
@@ -575,40 +476,16 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
               <div>
-                <label className="block text-sm font-medium text-text-primary mb-2">
-                  Open Graph Image
-                </label>
-                <input
-                  type="text"
-                  value={settings.ogImage}
-                  onChange={(e) => updateSettings(`pageSettings.${path}.ogImage`, e.target.value)}
-                  className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-                  placeholder="/images/og-page.jpg"
-                />
+                <span className="mb-2 block text-body-medium text-text-primary">Open Graph Image</span>
+<Input aria-label="Open Graph Image" value={settings.ogImage} onChange={(v: string) => updateSettings(`pageSettings.${path}.ogImage`, v)} placeholder="/images/og-page.jpg" />
               </div>
 
               <div className="flex items-center space-x-4 pt-6">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={settings.noindex}
-                    onChange={(e) => updateSettings(`pageSettings.${path}.noindex`, e.target.checked)}
-                    className="w-4 h-4 border border-separator-border"
-                  />
-                  <span className=" text-sm text-text-primary">No Index</span>
-                </label>
+                <Checkbox isSelected={settings.noindex} onChange={(selected: boolean) => updateSettings(`pageSettings.${path}.noindex`, selected)}>No Index</Checkbox>
               </div>
 
               <div className="flex items-center space-x-4 pt-6">
-                <label className="flex items-center space-x-2">
-                  <input
-                    type="checkbox"
-                    checked={settings.nofollow}
-                    onChange={(e) => updateSettings(`pageSettings.${path}.nofollow`, e.target.checked)}
-                    className="w-4 h-4 border border-separator-border"
-                  />
-                  <span className=" text-sm text-text-primary">No Follow</span>
-                </label>
+                <Checkbox isSelected={settings.nofollow} onChange={(selected: boolean) => updateSettings(`pageSettings.${path}.nofollow`, selected)}>No Follow</Checkbox>
               </div>
             </div>
           </div>
@@ -619,14 +496,8 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
       <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Add New Page SEO</h4>
         <div className="flex gap-4">
-          <input
-            type="text"
-            placeholder="/new-page-path"
-            className="flex-1 px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          />
-          <button className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 rounded-xl">
-            Add Page
-          </button>
+          <div className="flex-1"><Input aria-label="/new-page-path" placeholder="/new-page-path" /></div>
+          <Button variant="primary">Add Page</Button>
         </div>
       </div>
     </div>
@@ -641,12 +512,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             Generate and manage your XML sitemap for better search engine crawling.
           </p>
           <div className="space-y-3">
-            <button
-              onClick={generateSitemap}
-              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 rounded-xl"
-            >
-              Generate Sitemap
-            </button>
+            <Button variant="primary" className="w-full" onClick={generateSitemap}>Generate Sitemap</Button>
             <a
               href="/sitemap.xml"
               target="_blank"
@@ -663,12 +529,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             Test your structured data with Google's Rich Results Test.
           </p>
           <div className="space-y-3">
-            <button
-              onClick={testStructuredData}
-              className="w-full px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 rounded-xl"
-            >
-              Test Structured Data
-            </button>
+            <Button variant="primary" className="w-full" onClick={testStructuredData}>Test Structured Data</Button>
             <a
               href="https://search.google.com/test/rich-results"
               target="_blank"
@@ -708,74 +569,30 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
   const renderSchemaSection = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Organization Type
-        </label>
-        <select
-          value={seoSettings.organizationType}
-          onChange={(e) => updateSettings('organizationType', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-        >
-          <option value="Organization">Organization</option>
-          <option value="Corporation">Corporation</option>
-          <option value="LocalBusiness">Local Business</option>
-          <option value="ProfessionalService">Professional Service</option>
-          <option value="WebSite">Website</option>
-        </select>
+        <span className="mb-2 block text-body-medium text-text-primary">Organization Type</span>
+<AdminDropdown options={[{ value: "Organization", label: "Organization" }, { value: "Corporation", label: "Corporation" }, { value: "LocalBusiness", label: "Local Business" }, { value: "ProfessionalService", label: "Professional Service" }, { value: "WebSite", label: "Website" }]} value={seoSettings.organizationType} onChange={(v: string) => updateSettings('organizationType', v)} className="w-full" />
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Organization Name
-        </label>
-        <input
-          type="text"
-          value={seoSettings.organizationName}
-          onChange={(e) => updateSettings('organizationName', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="Your organization name"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Organization Name</span>
+<Input aria-label="Organization Name" value={seoSettings.organizationName} onChange={(v: string) => updateSettings('organizationName', v)} placeholder="Your organization name" />
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Organization Logo URL
-          </label>
-          <input
-            type="text"
-            value={seoSettings.organizationLogo}
-            onChange={(e) => updateSettings('organizationLogo', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="/images/logo.png"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Organization Logo URL</span>
+<Input aria-label="Organization Logo URL" value={seoSettings.organizationLogo} onChange={(v: string) => updateSettings('organizationLogo', v)} placeholder="/images/logo.png" />
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Organization Email
-          </label>
-          <input
-            type="email"
-            value={seoSettings.organizationEmail}
-            onChange={(e) => updateSettings('organizationEmail', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            placeholder="contact@example.com"
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Organization Email</span>
+<Input aria-label="Organization Email" type="email" value={seoSettings.organizationEmail} onChange={(v: string) => updateSettings('organizationEmail', v)} placeholder="contact@example.com" />
         </div>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Organization Phone
-        </label>
-        <input
-          type="tel"
-          value={seoSettings.organizationPhone}
-          onChange={(e) => updateSettings('organizationPhone', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="+1-555-123-4567"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Organization Phone</span>
+<Input aria-label="Organization Phone" type="tel" value={seoSettings.organizationPhone} onChange={(v: string) => updateSettings('organizationPhone', v)} placeholder="+1-555-123-4567" />
       </div>
 
       <div className="space-y-4">
@@ -783,78 +600,29 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              Street Address
-            </label>
-            <input
-              type="text"
-              value={seoSettings.organizationAddress.streetAddress}
-              onChange={(e) => updateSettings('organizationAddress.streetAddress', e.target.value)}
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-              placeholder="123 Main Street"
-            />
+            <span className="mb-2 block text-body-medium text-text-primary">Street Address</span>
+<Input aria-label="Street Address" value={seoSettings.organizationAddress.streetAddress} onChange={(v: string) => updateSettings('organizationAddress.streetAddress', v)} placeholder="123 Main Street" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              City
-            </label>
-            <input
-              type="text"
-              value={seoSettings.organizationAddress.addressLocality}
-              onChange={(e) => updateSettings('organizationAddress.addressLocality', e.target.value)}
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-              placeholder="New York"
-            />
+            <span className="mb-2 block text-body-medium text-text-primary">City</span>
+<Input aria-label="City" value={seoSettings.organizationAddress.addressLocality} onChange={(v: string) => updateSettings('organizationAddress.addressLocality', v)} placeholder="New York" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              State/Region
-            </label>
-            <input
-              type="text"
-              value={seoSettings.organizationAddress.addressRegion}
-              onChange={(e) => updateSettings('organizationAddress.addressRegion', e.target.value)}
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-              placeholder="NY"
-            />
+            <span className="mb-2 block text-body-medium text-text-primary">State/Region</span>
+<Input aria-label="State/Region" value={seoSettings.organizationAddress.addressRegion} onChange={(v: string) => updateSettings('organizationAddress.addressRegion', v)} placeholder="NY" />
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              Postal Code
-            </label>
-            <input
-              type="text"
-              value={seoSettings.organizationAddress.postalCode}
-              onChange={(e) => updateSettings('organizationAddress.postalCode', e.target.value)}
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-              placeholder="10001"
-            />
+            <span className="mb-2 block text-body-medium text-text-primary">Postal Code</span>
+<Input aria-label="Postal Code" value={seoSettings.organizationAddress.postalCode} onChange={(v: string) => updateSettings('organizationAddress.postalCode', v)} placeholder="10001" />
           </div>
         </div>
 
         <div>
-          <label className="block text-sm font-medium text-text-primary mb-2">
-            Country
-          </label>
-          <select
-            value={seoSettings.organizationAddress.addressCountry}
-            onChange={(e) => updateSettings('organizationAddress.addressCountry', e.target.value)}
-            className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          >
-            <option value="US">United States</option>
-            <option value="CA">Canada</option>
-            <option value="GB">United Kingdom</option>
-            <option value="AU">Australia</option>
-            <option value="DE">Germany</option>
-            <option value="FR">France</option>
-            <option value="ES">Spain</option>
-            <option value="IT">Italy</option>
-            <option value="JP">Japan</option>
-            <option value="CN">China</option>
-          </select>
+          <span className="mb-2 block text-body-medium text-text-primary">Country</span>
+<AdminDropdown options={[{ value: "US", label: "United States" }, { value: "CA", label: "Canada" }, { value: "GB", label: "United Kingdom" }, { value: "AU", label: "Australia" }, { value: "DE", label: "Germany" }, { value: "FR", label: "France" }, { value: "ES", label: "Spain" }, { value: "IT", label: "Italy" }, { value: "JP", label: "Japan" }, { value: "CN", label: "China" }]} value={seoSettings.organizationAddress.addressCountry} onChange={(v: string) => updateSettings('organizationAddress.addressCountry', v)} className="w-full" />
         </div>
       </div>
 
@@ -885,32 +653,16 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
   const renderTechnicalSEOSection = () => (
     <div className="space-y-6">
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Canonical Base URL
-        </label>
-        <input
-          type="url"
-          value={seoSettings.canonicalBaseURL}
-          onChange={(e) => updateSettings('canonicalBaseURL', e.target.value)}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="https://your-domain.com"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Canonical Base URL</span>
+<Input aria-label="Canonical Base URL" type="url" value={seoSettings.canonicalBaseURL} onChange={(v: string) => updateSettings('canonicalBaseURL', v)} placeholder="https://your-domain.com" />
         <p className="mt-1 text-sm text-text-tertiary">
           Used for canonical URLs and absolute links
         </p>
       </div>
 
       <div>
-        <label className="block text-sm font-medium text-text-primary mb-2">
-          Robots.txt Content
-        </label>
-        <textarea
-          value={seoSettings.robotsTxt}
-          onChange={(e) => updateSettings('robotsTxt', e.target.value)}
-          rows={8}
-          className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary font-mono text-sm focus:outline-none focus:border-border-focus-ring rounded-xl"
-          placeholder="User-agent: *&#10;Allow: /&#10;Disallow: /admin/"
-        />
+        <span className="mb-2 block text-body-medium text-text-primary">Robots.txt Content</span>
+<Textarea aria-label="Robots.txt Content" value={seoSettings.robotsTxt} onChange={(v: string) => updateSettings('robotsTxt', v)} rows={8} placeholder="User-agent: *&#10;Allow: /&#10;Disallow: /admin/" />
         <div className="flex items-center justify-between mt-2">
           <p className="text-sm text-text-tertiary">
             Configure search engine crawler behavior
@@ -929,15 +681,7 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
         <h4 className=" text-lg font-bold text-text-primary">Sitemap Configuration</h4>
         
         <div className="flex items-center space-x-4">
-          <label className="flex items-center space-x-2">
-            <input
-              type="checkbox"
-              checked={seoSettings.sitemapSettings.enabled}
-              onChange={(e) => updateSettings('sitemapSettings.enabled', e.target.checked)}
-              className="w-4 h-4 border border-separator-border"
-            />
-            <span className=" text-sm text-text-primary">Enable XML Sitemap</span>
-          </label>
+          <Checkbox isSelected={seoSettings.sitemapSettings.enabled} onChange={(selected: boolean) => updateSettings('sitemapSettings.enabled', selected)}>Enable XML Sitemap</Checkbox>
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -964,57 +708,19 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              Change Frequency
-            </label>
-            <select
-              value={seoSettings.sitemapSettings.changefreq}
-              onChange={(e) => updateSettings('sitemapSettings.changefreq', e.target.value)}
-              className="w-full px-4 py-3 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:border-border-focus-ring rounded-xl"
-            >
-              <option value="always">Always</option>
-              <option value="hourly">Hourly</option>
-              <option value="daily">Daily</option>
-              <option value="weekly">Weekly</option>
-              <option value="monthly">Monthly</option>
-              <option value="yearly">Yearly</option>
-              <option value="never">Never</option>
-            </select>
+            <span className="mb-2 block text-body-medium text-text-primary">Change Frequency</span>
+<AdminDropdown options={[{ value: "always", label: "Always" }, { value: "hourly", label: "Hourly" }, { value: "daily", label: "Daily" }, { value: "weekly", label: "Weekly" }, { value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly" }, { value: "never", label: "Never" }]} value={seoSettings.sitemapSettings.changefreq} onChange={(v: string) => updateSettings('sitemapSettings.changefreq', v)} className="w-full" />
           </div>
         </div>
 
         <div className="space-y-3">
           <h5 className=" font-semibold text-text-primary">Include in Sitemap:</h5>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={seoSettings.sitemapSettings.includePosts}
-                onChange={(e) => updateSettings('sitemapSettings.includePosts', e.target.checked)}
-                className="w-4 h-4 border border-separator-border"
-              />
-              <span className=" text-sm text-text-primary">Blog Posts</span>
-            </label>
+            <Checkbox isSelected={seoSettings.sitemapSettings.includePosts} onChange={(selected: boolean) => updateSettings('sitemapSettings.includePosts', selected)}>Blog Posts</Checkbox>
             
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={seoSettings.sitemapSettings.includeGuides}
-                onChange={(e) => updateSettings('sitemapSettings.includeGuides', e.target.checked)}
-                className="w-4 h-4 border border-separator-border"
-              />
-              <span className=" text-sm text-text-primary">Guides</span>
-            </label>
+            <Checkbox isSelected={seoSettings.sitemapSettings.includeGuides} onChange={(selected: boolean) => updateSettings('sitemapSettings.includeGuides', selected)}>Guides</Checkbox>
             
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={seoSettings.sitemapSettings.includeUserPages}
-                onChange={(e) => updateSettings('sitemapSettings.includeUserPages', e.target.checked)}
-                className="w-4 h-4 border border-separator-border"
-              />
-              <span className=" text-sm text-text-primary">User Pages</span>
-            </label>
+            <Checkbox isSelected={seoSettings.sitemapSettings.includeUserPages} onChange={(selected: boolean) => updateSettings('sitemapSettings.includeUserPages', selected)}>User Pages</Checkbox>
           </div>
         </div>
       </div>
@@ -1022,18 +728,8 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
       <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
         <h4 className=" text-lg font-bold text-text-primary mb-4">Generate Files</h4>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <button
-            onClick={generateRobotsTxt}
-            className="w-full px-4 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 rounded-xl"
-          >
-            Generate robots.txt
-          </button>
-          <button
-            onClick={generateSitemap}
-            className="w-full px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
-          >
-            Generate sitemap.xml
-          </button>
+          <Button variant="primary" className="w-full" onClick={generateRobotsTxt}>Generate robots.txt</Button>
+          <Button variant="secondary" className="w-full" onClick={generateSitemap}>Generate sitemap.xml</Button>
         </div>
       </div>
     </div>
@@ -1076,20 +772,8 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
             </p>
           </div>
           <div className="flex gap-3">
-            <button
-              onClick={handleReset}
-              disabled={isSaving}
-              className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border font-medium transition-all duration-300 hover:bg-background-tertiary-error hover:border-red-600 hover:text-text-error-primary disabled:opacity-50 rounded-xl"
-            >
-              Reset to Defaults
-            </button>
-            <button
-              onClick={handleSave}
-              disabled={isSaving}
-              className="px-6 py-3 bg-accent-600 text-text-white border border-separator-border font-medium transition-all duration-300 disabled:opacity-50 rounded-xl"
-            >
-              {isSaving ? 'Saving...' : 'Save Changes'}
-            </button>
+            <Button variant="secondary" onClick={handleReset} disabled={isSaving}>Reset to Defaults</Button>
+            <Button variant="primary" onClick={handleSave} disabled={isSaving}>{isSaving ? 'Saving...' : 'Save Changes'}</Button>
           </div>
         </div>
       </div>
