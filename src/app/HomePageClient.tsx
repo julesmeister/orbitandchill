@@ -175,7 +175,7 @@ export default function HomePageClient() {
       </section>
 
       {/* Form and Chart Section - Synapsas Style */}
-      <div ref={natalChartRef}>
+      <div id="natal-chart-section" ref={natalChartRef}>
         {shouldLoadNatalChart ? (
           <NatalChartSection
             config={natalChartSectionConfig}

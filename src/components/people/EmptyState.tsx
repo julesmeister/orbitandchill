@@ -19,10 +19,10 @@ const EmptyState: React.FC<EmptyStateProps> = ({ showAddNew, onAddNew, onClose }
 
   return (
     <div className="p-4 text-center">
-      <div className="text-text-tertiary text-sm mb-2">No people added yet</div>
+      <div className="mb-2 text-body-2-regular text-text-secondary">No people added yet</div>
       {showAddNew && onAddNew && (
         <Button
-          variant="ghost"
+          variant="secondary"
           size="small"
           onClick={handleAddNew}
         >

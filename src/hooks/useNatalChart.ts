@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useRef } from 'react';
 import { useUserStore } from '@/store/userStore';
 import { usePeopleAPI } from '@/hooks/usePeopleAPI';
 import { Person } from '@/types/people';
@@ -20,6 +20,8 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
   const [currentChart, setCurrentChart] = useState<NatalChartData | null>(null);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingChart, setIsLoadingChart] = useState(false);
+  const latestRequest = useRef(0);
+  const pendingRequests = useRef(0);
 
   // Determine which person's data to use
   const activePerson = selectedPerson || defaultPerson;
@@ -57,6 +59,7 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       console.log('generateChart: Already generating, skipping duplicate request');
       return null;
     }
+    const requestId = ++latestRequest.current;
 
     // Ensure we have a user
     let currentUser = user;
@@ -111,6 +114,8 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       return null;
     }
 
+    if (requestId !== latestRequest.current) return null;
+    pendingRequests.current += 1;
     setIsGenerating(true);
 
     try {
@@ -136,6 +141,7 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       const chartData = ChartApiService.transformApiChartToLocal(result.chart);
 
       // Immediately set the current chart
+      if (requestId !== latestRequest.current) return null;
       setCurrentChart(chartData);
 
       return chartData;
@@ -144,7 +150,8 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       console.error('Chart generation failed:', error);
       return null;
     } finally {
-      setIsGenerating(false);
+      pendingRequests.current -= 1;
+      if (pendingRequests.current === 0) setIsGenerating(false);
     }
   }, [user?.id, activePerson?.name, user?.username, activePersonData, isGenerating]);
 
@@ -213,6 +220,7 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
    * Clear current chart (for person switching)
    */
   const clearChart = useCallback(() => {
+    latestRequest.current += 1;
     setCurrentChart(null);
   }, []);
 

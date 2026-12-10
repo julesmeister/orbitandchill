@@ -1,11 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { RiCheckLine, RiCloseLine, RiUserLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
-import { Person } from '@/types/people';
-import { getRelationshipDisplay, getRelationshipIconPath } from '@/utils/formatters/relationshipFormatters';
-import PersonDropdown from '../ui/PersonDropdown';
+import { Chip } from "@/components/base/badges/chip";
+import { Input } from "@/components/base/input/input";
+import type { Person } from "@/types/people";
+import { getRelationshipDisplay } from "@/utils/formatters/relationshipFormatters";
+import { cx } from "@/utils/cx";
+import PersonDropdown from "../ui/PersonDropdown";
 
 interface PersonListItemProps {
   person: Person;
@@ -13,6 +14,7 @@ interface PersonListItemProps {
   editingPersonId: string | null;
   editingName: string;
   isDeleting: boolean;
+  canManage: boolean;
   onPersonSelect: (person: Person) => void;
   onStartEdit: (person: Person) => void;
   onSaveEdit: (personId: string) => void;
@@ -22,136 +24,52 @@ interface PersonListItemProps {
   onEditNameChange: (name: string) => void;
 }
 
-const PersonListItem: React.FC<PersonListItemProps> = ({
-  person,
-  isSelected,
-  editingPersonId,
-  editingName,
-  isDeleting,
-  onPersonSelect,
-  onStartEdit,
-  onSaveEdit,
-  onCancelEdit,
-  onSetDefault,
-  onDelete,
-  onEditNameChange
-}) => {
-  const renderRelationshipIcon = (relationship: string) => {
-    const pathData = getRelationshipIconPath(relationship);
-    return (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={pathData} />
-      </svg>
-    );
-  };
-
+export default function PersonListItem({
+  person, isSelected, editingPersonId, editingName, isDeleting, canManage,
+  onPersonSelect, onStartEdit, onSaveEdit, onCancelEdit, onSetDefault, onDelete, onEditNameChange,
+}: PersonListItemProps) {
   const isEditing = editingPersonId === person.id;
 
   return (
-    <div
-      key={person.id}
-      className={`flex items-center space-x-3 p-3 border-b border-separator-border last:border-b-0 transition-colors ${
-        isSelected ? 'bg-accent-50 border-accent-200' : 'hover:bg-background-secondary-hover'
-      }`}
-    >
-      <div
-        onClick={() => {
-          if (!isEditing) {
-            onPersonSelect(person);
-          }
-        }}
-        className={`flex-1 flex items-center space-x-3 text-left min-w-0 ${
-          isEditing ? 'cursor-default' : 'cursor-pointer'
-        }`}
-      >
-        <div className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
-          isSelected 
-            ? 'bg-accent-100 text-accent-600' 
-            : 'bg-gradient-to-br from-blue-100 to-blue-200 text-accent-600'
-        }`}>
-          {renderRelationshipIcon(person.relationship)}
+    <div className={cx("flex items-center gap-2 border-b border-separator-border p-2 last:border-b-0", isSelected && "bg-background-secondary-default")}>
+      {isEditing ? (
+        <div className="flex min-w-0 flex-1 items-center gap-2">
+          <Input aria-label={`Name for ${person.name}`} value={editingName} onChange={onEditNameChange} autoFocus onKeyDown={(event) => {
+            if (event.key === "Enter") onSaveEdit(person.id);
+            if (event.key === "Escape") onCancelEdit();
+          }} />
+          <Button variant="secondary" size="small" iconOnly leadingIcon={RiCheckLine} aria-label="Save name" onClick={() => onSaveEdit(person.id)} />
+          <Button variant="secondary" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Cancel editing" onClick={onCancelEdit} />
         </div>
-        <div className="flex-1 min-w-0">
-          {isEditing ? (
-            <div className="flex items-center space-x-2">
-              <input
-                type="text"
-                value={editingName}
-                onChange={(e) => onEditNameChange(e.target.value)}
-                onClick={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                }}
-                onFocus={(e) => {
-                  e.stopPropagation();
-                }}
-                className="flex-1 text-sm border border-border-button-default rounded px-2 py-1 focus:outline-none focus:ring-1 focus:ring-border-focus-ring"
-                onKeyDown={(e) => {
-                  e.stopPropagation();
-                  if (e.key === 'Enter') onSaveEdit(person.id);
-                  if (e.key === 'Escape') onCancelEdit();
-                }}
-                autoFocus
-              />
-              <Button
-                variant="ghost"
-                size="small"
-                iconOnly
-                leadingIcon={RiCheckLine}
-                aria-label="Confirm"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  onSaveEdit(person.id);
-                }}
-              />
-              <Button
-                variant="ghost"
-                size="small"
-                iconOnly
-                leadingIcon={RiCloseLine}
-                aria-label="Close"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  e.preventDefault();
-                  onCancelEdit();
-                }}
-              />
-            </div>
-          ) : (
-            <>
-              <div className="font-medium text-text-primary truncate">{person.name}</div>
-              <div className="text-sm text-text-tertiary flex items-center">
+      ) : (
+        <Button
+          variant="ghost"
+          aria-pressed={isSelected}
+          className="h-auto min-w-0 flex-1 justify-start whitespace-normal bg-transparent p-2 text-start hover:bg-background-secondary-hover active:bg-background-tertiary-default [&>span]:min-w-0 [&>span]:w-full"
+          onClick={() => onPersonSelect(person)}
+        >
+          <span className="flex min-w-0 items-center gap-3">
+            <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default text-foreground-icon-secondary">
+              <RiUserLine aria-hidden="true" className="size-5" />
+            </span>
+            <span className="flex min-w-0 flex-1 flex-col items-start gap-1">
+              <span className="max-w-full truncate text-body-medium text-text-primary">{person.name}</span>
+              <span className="flex flex-wrap items-center gap-2 text-caption-1-regular text-text-secondary">
                 {getRelationshipDisplay(person.relationship)}
-                {person.isDefault && (
-                  <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-brand-green)] text-state-success-text">
-                    Default
-                  </span>
-                )}
-              </div>
-            </>
-          )}
-        </div>
-        {isSelected && !isEditing && (
-          <svg className="w-5 h-5 text-accent-600 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-        )}
-      </div>
-      
-      {/* Only show dropdown when not in edit mode */}
-      {!isEditing && (
-        <PersonDropdown
-          person={person}
-          isDefault={person.isDefault || false}
-          isDeleting={isDeleting}
-          onSetDefault={onSetDefault}
-          onEdit={onStartEdit}
-          onDelete={onDelete}
-        />
+                {person.isDefault && <Chip color="soft" variant="caption">Default</Chip>}
+                {!canManage && <Chip color="soft" variant="caption">Not owned</Chip>}
+              </span>
+              <span className="max-w-full truncate text-caption-1-regular text-text-tertiary" dir="auto">
+                {person.birthData ? `${person.birthData.dateOfBirth} · ${person.birthData.timeOfBirth} · ${person.birthData.locationOfBirth}` : "Birth details unavailable"}
+              </span>
+            </span>
+            {isSelected && <RiCheckLine aria-hidden="true" className="size-4 shrink-0 text-foreground-icon-primary" />}
+          </span>
+        </Button>
+      )}
+      {!isEditing && canManage && (
+        <PersonDropdown person={person} isDefault={Boolean(person.isDefault)} isDeleting={isDeleting} onSetDefault={onSetDefault} onEdit={onStartEdit} onDelete={onDelete} />
       )}
     </div>
   );
-};
-
-export default PersonListItem;
+}

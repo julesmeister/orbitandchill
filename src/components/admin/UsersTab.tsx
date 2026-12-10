@@ -9,6 +9,7 @@ import { useUserActions } from "@/hooks/useUserActions";
 import { useUserEdit } from "@/hooks/useUserEdit";
 import { useUsersData } from "@/hooks/useUsersData";
 import { useUsersFilters } from "@/hooks/useUsersFilters";
+import type { UserAnalytics } from "@/store/admin/types";
 import UserActivityModal from "./modals/UserActivityModal";
 import UserDeletionModal from "./modals/UserDeletionModal";
 import UserEditModal from "./modals/UserEditModal";
@@ -19,17 +20,6 @@ import UsersEmptyState from "./users/UsersEmptyState";
 import UsersFilters from "./users/UsersFilters";
 import UsersHeader from "./users/UsersHeader";
 import UsersLoading, { UserRowsSkeleton } from "./users/UsersLoading";
-
-interface UserAnalytics {
-  id: string;
-  name: string;
-  email: string;
-  joinDate: string;
-  lastActive: string;
-  chartsGenerated: number;
-  forumPosts: number;
-  isAnonymous: boolean;
-}
 
 interface UsersTabProps {
   userAnalytics?: UserAnalytics[];

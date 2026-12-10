@@ -15,6 +15,7 @@ interface DateParts {
 interface DateInputProps {
   value: string;
   onChange: (value: string) => void;
+  fieldClassName?: string;
 }
 
 const months = [
@@ -46,7 +47,7 @@ function partsFromDate(value: string): DateParts {
     : { month: "", day: "", year: "" };
 }
 
-export default function DateInput({ value, onChange }: DateInputProps) {
+export default function DateInput({ value, onChange, fieldClassName }: DateInputProps) {
   const [parts, setParts] = useState(() => partsFromDate(value));
   const lastEmitted = useRef(value);
 
@@ -74,13 +75,14 @@ export default function DateInput({ value, onChange }: DateInputProps) {
           placeholder="Month"
           isRequired
           className="col-span-2 min-w-0"
+          triggerClassName="h-9 border-transparent bg-background-secondary-default shadow-none hover:bg-background-secondary-default [&_[data-placeholder]]:text-text-tertiary"
           selectedKey={parts.month || null}
           onSelectionChange={(key) => update("month", key == null ? "" : String(key))}
         >
           {months.map((month, index) => <SelectItem key={month} id={String(index + 1)}>{month}</SelectItem>)}
         </Select>
-        <Input label="Day" placeholder="DD" isRequired inputMode="numeric" maxLength={2} value={parts.day} onChange={(v) => update("day", v.replace(/\D/g, "").slice(0, 2))} />
-        <Input label="Year" placeholder="YYYY" isRequired inputMode="numeric" maxLength={4} className="col-span-2" value={parts.year} onChange={(v) => update("year", v.replace(/\D/g, "").slice(0, 4))} />
+        <Input label="Day" placeholder="DD" isRequired inputMode="numeric" maxLength={2} fieldClassName={fieldClassName} value={parts.day} onChange={(v) => update("day", v.replace(/\D/g, "").slice(0, 2))} />
+        <Input label="Year" placeholder="YYYY" isRequired inputMode="numeric" maxLength={4} className="col-span-2" fieldClassName={fieldClassName} value={parts.year} onChange={(v) => update("year", v.replace(/\D/g, "").slice(0, 4))} />
       </div>
       {invalid && <p role="alert" className="text-body-2-regular text-text-error-primary">Enter a valid birth date between 1900 and 2030.</p>}
     </div>

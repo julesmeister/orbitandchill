@@ -6,6 +6,7 @@ import { Button } from "@/components/base/buttons/button";
 import { NatalChartData, formatAstrologicalDegree } from "../../../utils/natalChart";
 import { getSignInterpretation, getComprehensivePlanetaryInterpretation, getPlanetaryDignity } from "../../../utils/astrologicalInterpretations";
 import { dignityBadges } from "./dignityPresentation";
+import { InterpretationCard, InterpretationDescription } from "./InterpretationCard";
 
 interface PlanetaryInfluencesSectionProps {
   chartData: NatalChartData;
@@ -31,12 +32,12 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
   if (!chartData?.planets) return null;
 
   return (
-    <section className="flex flex-col gap-5 pb-6">
-      <div className="flex flex-col gap-1">
+    <section className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+      <div className="flex flex-col gap-1 border-b border-separator-border p-4 sm:p-6">
         <h5 className="text-title-3-semibold text-text-primary">Planetary Influences</h5>
         <p className="text-body-regular text-text-secondary">How different areas of life are expressed</p>
       </div>
-      <div className="grid gap-3">
+      <div className="grid gap-3 p-4 sm:p-6">
         {chartData.planets.filter((planet) => !["sun", "moon"].includes(planet.name)).map((planet) => {
           const dignity = getPlanetaryDignity(planet.name, planet.sign);
           const badge = dignityBadges[dignity];
@@ -46,7 +47,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
           const firstSentence = interpretation.match(/^[^.!?]*[.!?]/)?.[0].trim() || interpretation.substring(0, 80) + "...";
 
           return (
-            <article key={planet.name} className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-4 sm:p-5">
+            <InterpretationCard key={planet.name}>
               <div className="flex flex-wrap items-start gap-3">
                 <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-status-blue-background text-headline-medium text-status-blue-text">
                   {planetIcons[planet.name] || "●"}
@@ -63,6 +64,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                   variant="secondary"
                   size="small"
                   leadingIcon={RiEyeLine}
+                  aria-label={`View more about ${name} in ${sign}`}
                   onClick={() => openModal(
                     `${name} in ${sign}`,
                     `${planet.house}th House • ${formatAstrologicalDegree(planet.longitude)}${planet.retrograde ? " (Retrograde)" : ""}${badge ? ` • ${badge.icon} ${badge.label}` : ""}`,
@@ -74,8 +76,8 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                   View more
                 </Button>
               </div>
-              <p className="text-body-regular text-text-primary">{firstSentence}</p>
-            </article>
+              <InterpretationDescription>{firstSentence}</InterpretationDescription>
+            </InterpretationCard>
           );
         })}
       </div>

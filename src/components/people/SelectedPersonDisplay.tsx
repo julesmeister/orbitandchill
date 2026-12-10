@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from 'react';
-import { Person } from '@/types/people';
-import { getRelationshipDisplay, getRelationshipIconPath } from '@/utils/formatters/relationshipFormatters';
+import { RiUserLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import type { Person } from "@/types/people";
+import { getRelationshipDisplay } from "@/utils/formatters/relationshipFormatters";
 
 interface SelectedPersonDisplayProps {
   selectedPerson: Person | null;
@@ -10,54 +10,19 @@ interface SelectedPersonDisplayProps {
   isOpen: boolean;
 }
 
-const SelectedPersonDisplay: React.FC<SelectedPersonDisplayProps> = ({
-  selectedPerson,
-  onToggleDropdown,
-  isOpen
-}) => {
-  const renderRelationshipIcon = (relationship: string) => {
-    const pathData = getRelationshipIconPath(relationship);
-    return (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={pathData} />
-      </svg>
-    );
-  };
-
+export default function SelectedPersonDisplay({ selectedPerson }: SelectedPersonDisplayProps) {
   return (
-    <div className="flex items-center space-x-3">
-      {selectedPerson ? (
-        <>
-          <div className="flex-shrink-0 w-8 h-8 bg-gradient-to-br from-blue-100 to-blue-200 rounded-full flex items-center justify-center text-accent-600">
-            {renderRelationshipIcon(selectedPerson.relationship)}
-          </div>
-          <div className="text-left">
-            <div className="font-medium text-text-primary">{selectedPerson.name}</div>
-            <div className="text-sm text-text-tertiary">
-              {getRelationshipDisplay(selectedPerson.relationship)}
-              {selectedPerson.isDefault && (
-                <span className="ml-2 inline-flex items-center px-1.5 py-0.5 rounded-full text-xs font-medium bg-[var(--color-brand-green)] text-state-success-text">
-                  Default
-                </span>
-              )}
-            </div>
-          </div>
-        </>
-      ) : (
-        <>
-          <div className="flex-shrink-0 w-8 h-8 bg-background-secondary-default rounded-full flex items-center justify-center text-text-tertiary">
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-            </svg>
-          </div>
-          <div className="text-left">
-            <div className="font-medium text-text-tertiary">Select a person</div>
-            <div className="text-sm text-text-tertiary">Choose who to generate chart for</div>
-          </div>
-        </>
-      )}
-    </div>
+    <span className="flex min-w-0 items-center gap-3">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default text-foreground-icon-secondary">
+        <RiUserLine aria-hidden="true" className="size-5" />
+      </span>
+      <span className="flex min-w-0 flex-col items-start gap-1 text-start">
+        <span className="max-w-full truncate text-body-medium text-text-primary">{selectedPerson?.name || "Select a person"}</span>
+        <span className="flex flex-wrap items-center gap-2 text-caption-1-regular text-text-secondary">
+          {selectedPerson ? getRelationshipDisplay(selectedPerson.relationship) : "Choose who to generate a chart for"}
+          {selectedPerson?.isDefault && <Chip color="soft" variant="caption">Default</Chip>}
+        </span>
+      </span>
+    </span>
   );
-};
-
-export default SelectedPersonDisplay;
+}

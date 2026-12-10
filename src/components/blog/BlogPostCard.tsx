@@ -1,137 +1,42 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
-import { RiCalendarLine, RiEyeLine, RiPriceTag3Line, RiTimeLine } from "@remixicon/react";
-import React from 'react';
-import Link from 'next/link';
-import { BlogPost } from '@/types/blog';
+import Link from "next/link";
+import { RiArrowRightUpLine, RiEyeLine, RiTimeLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import { trackBlogPost } from "@/lib/analytics";
+import type { BlogPost } from "@/types/blog";
+import AnimatedZodiacCard from "./AnimatedZodiacCard";
+import BlogByline from "./BlogByline";
+import SafeImage from "./SafeImage";
 
-import SafeImage from './SafeImage';
-import AnimatedZodiacCard from './AnimatedZodiacCard';
-import { trackBlogPost } from '@/lib/analytics';
-
-interface BlogPostCardProps {
-  post: BlogPost;
-}
-
-const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
-
-  const formattedDate = new Date(post.publishedAt).toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric'
-  });
-
+export default function BlogPostCard({ post }: { post: BlogPost }) {
+  const href = `/discussions/${post.slug}`;
+  const track = () => trackBlogPost(post.title, post.category);
   return (
-    <article className="bg-background-primary-default border border-separator-border rounded-none overflow-hidden hover:shadow-lg transition-shadow duration-300">
-      {/* Image Section */}
-      <Link 
-        href={`/discussions/${post.slug}`} 
-        className="block relative h-48 overflow-hidden"
-        onClick={() => trackBlogPost(post.title, post.category)}
-      >
-        {post.imageUrl ? (
-          <SafeImage
-            src={post.imageUrl}
-            alt={post.title}
-            fallbackCategory={post.category}
-            fill
-            className="object-cover hover:scale-105 transition-transform duration-300"
-          />
-        ) : (
-          <AnimatedZodiacCard 
-            category={post.category}
-            className="w-full h-full"
-            showParticles={true}
-          />
-        )}
+    <article className="group flex h-full flex-col overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs transition-shadow hover:shadow-card">
+      <Link href={href} onClick={track} aria-label={`Read ${post.title}`} className="relative block h-48 overflow-hidden outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring">
+        {post.imageUrl
+          ? <SafeImage src={post.imageUrl} alt="" fallbackCategory={post.category} fill />
+          : <AnimatedZodiacCard category={post.category} />}
       </Link>
-
-      {/* Content Section */}
-      <div className="p-6">
-        {/* Category */}
-        <div className="mb-3">
-          <span className="text-xs uppercase tracking-wider text-text-secondary font-medium">
-            {post.category}
-          </span>
+      <div className="flex flex-1 flex-col gap-4 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <Chip color="purple" variant="caption">{post.category}</Chip>
+          <span className="flex items-center gap-1 text-caption-1-regular text-text-tertiary"><RiTimeLine aria-hidden="true" className="size-4" />{post.readTime} min read</span>
         </div>
-
-        {/* Title */}
-        <h3 className="mb-3">
-          <Link 
-            href={`/discussions/${post.slug}`}
-            className="text-xl font-semibold text-text-primary hover:text-accent-600 transition-colors duration-200 line-clamp-2"
-          >
-            {post.title}
-          </Link>
-        </h3>
-
-        {/* Excerpt */}
-        <p className="text-text-secondary mb-4 line-clamp-3">
-          {post.excerpt}
-        </p>
-
-        {/* Meta Information */}
-        <div className="flex items-center justify-between text-sm text-text-tertiary mb-4">
-          <div className="flex items-center space-x-4">
-            <span className="flex items-center">
-              <RiCalendarLine className="w-4 h-4 mr-1" />
-              {formattedDate}
-            </span>
-            <span className="flex items-center">
-              <RiTimeLine className="w-4 h-4 mr-1" />
-              {post.readTime} min read
-            </span>
-          </div>
-          <span className="flex items-center">
-            <RiEyeLine className="w-4 h-4 mr-1" />
-            {post.viewCount.toLocaleString()}
-          </span>
+        <div className="flex flex-1 flex-col gap-2">
+          <h3 className="text-title-3-semibold text-text-primary">
+            <Link href={href} onClick={track} className="line-clamp-2 rounded-md outline-none transition-colors hover:text-accent-600 focus-visible:ring-2 focus-visible:ring-border-focus-ring">{post.title}</Link>
+          </h3>
+          <p className="line-clamp-3 text-body-2-regular text-text-secondary">{post.excerpt}</p>
         </div>
-
-        {/* Author */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <img
-              src={post.authorAvatar}
-              alt={post.author}
-              width={32}
-              height={32}
-              className="mr-3 object-cover"
-              onError={(e) => {
-                e.currentTarget.src = '/images/default-avatar.svg';
-              }}
-            />
-            <span className="text-sm font-medium text-text-secondary">
-              {post.author}
-            </span>
-          </div>
-
-          {/* Read More Link */}
-          <Link
-            href={`/discussions/${post.slug}`}
-            className="text-sm font-medium text-accent-600 hover:text-accent-700 transition-colors duration-200"
-          >
-            Read More →
-          </Link>
+        {post.tags.length > 0 && <div className="flex flex-wrap gap-1.5">{post.tags.slice(0, 3).map((tag) => <Chip key={tag} color="soft" variant="caption">{tag}</Chip>)}</div>}
+        <div className="flex items-center justify-between gap-3 border-t border-separator-border pt-4">
+          <BlogByline author={post.author} avatar={post.authorAvatar} date={post.publishedAt} />
+          <span className="flex shrink-0 items-center gap-1 text-caption-1-regular text-text-tertiary"><RiEyeLine aria-hidden="true" className="size-4" />{post.viewCount.toLocaleString()}<RiArrowRightUpLine aria-hidden="true" className="ms-1 size-4 text-foreground-icon-secondary rtl:-scale-x-100" /></span>
         </div>
-
-        {/* Tags */}
-        {post.tags.length > 0 && (
-          <div className="mt-4 flex flex-wrap gap-2">
-            {post.tags.slice(0, 3).map((tag) => (
-              <span
-                key={tag}
-                className="inline-flex items-center px-2 py-1 text-xs font-medium text-text-secondary bg-background-secondary-default border border-border-button-default rounded-sm hover:bg-background-tertiary-hover transition-colors duration-200"
-              >
-                <RiPriceTag3Line className="w-3 h-3 mr-1" />
-                {tag}
-              </span>
-            ))}
-          </div>
-        )}
       </div>
     </article>
   );
-};
-
-export default BlogPostCard;
+}

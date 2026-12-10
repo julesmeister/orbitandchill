@@ -2,14 +2,14 @@
 "use client";
 
 import { memo } from "react";
-import { RiDeleteBinLine, RiEditLine, RiTimeLine, RiUserLine } from "@remixicon/react";
-import { Avatar } from "@/components/base/avatar/avatar";
+import { RiDeleteBinLine, RiEditLine, RiTimeLine } from "@remixicon/react";
 import { Chip } from "@/components/base/badges/chip";
 import type { ChipColor } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { Checkbox } from "@/components/base/checkbox/checkbox";
 import { TableCell, TableRow } from "@/components/base/table/table";
-import { formatDate, getInitials } from "@/utils/userHelpers";
+import DiscussionAvatar from "@/components/discussions/DiscussionAvatar";
+import { formatDate } from "@/utils/userHelpers";
 import type { ActivityLevel, AdminUserData } from "./types";
 
 interface UserRowProps {
@@ -55,13 +55,9 @@ function UserRow({
               onChange={() => onToggleSelection(user.id)}
             />
           )}
-          {isAnonymous ? (
-            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background-tertiary-default">
-              <RiUserLine aria-hidden className="size-4 text-foreground-icon-secondary" />
-            </span>
-          ) : (
-            <Avatar size="md" initials={getInitials(user.username)} />
-          )}
+          <span aria-hidden="true">
+            <DiscussionAvatar author={user.username} preferredAvatar={user.preferredAvatar} profilePictureUrl={user.profilePictureUrl} className="size-8" />
+          </span>
           <div className="flex min-w-0 flex-col gap-0.5">
             <div className="flex flex-wrap items-center gap-1.5">
               <span className="truncate text-body-medium text-text-primary">{displayName}</span>

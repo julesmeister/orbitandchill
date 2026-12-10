@@ -1,153 +1,38 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState, useCallback, useEffect } from 'react';
-import { useVoting } from '@/hooks/useVoting';
+"use client";
 
-// Configuration objects for better maintainability
-const SIZE_CONFIG = {
-  sm: {
-    elementPadding: 'px-2 py-1',
-    iconSize: 'w-3 h-3',
-    textSize: 'text-xs',
-    minWidth: 'min-w-[40px]'
-  },
-  md: {
-    elementPadding: 'px-3 py-2',
-    iconSize: 'w-4 h-4',
-    textSize: 'text-sm',
-    minWidth: 'min-w-[50px]'
-  },
-  lg: {
-    elementPadding: 'px-4 py-3',
-    iconSize: 'w-5 h-5',
-    textSize: 'text-base',
-    minWidth: 'min-w-[60px]'
-  }
-} as const;
-
-const LAYOUT_CONFIG = {
-  horizontal: 'flex items-stretch overflow-hidden rounded-xl border border-border-button-default bg-background-primary-default',
-  vertical: 'flex flex-col gap-2',
-  compact: 'flex items-center gap-2'
-} as const;
+import { useCallback, useEffect, useState } from "react";
+import { RiArrowDownSFill, RiArrowDownSLine, RiArrowUpSFill, RiArrowUpSLine } from "@remixicon/react";
+import { ButtonGroup, ButtonGroupItem } from "@/components/base/buttons/button-group";
+import { SpinnerGlyph } from "@/components/base/spinner/spinner";
+import { useVoting } from "@/hooks/useVoting";
+import { cx } from "@/utils/cx";
 
 interface VoteButtonsProps {
-  type?: 'discussion' | 'reply';
+  type?: "discussion" | "reply";
   id?: string;
   upvotes: number;
   downvotes?: number;
-  userVote?: 'up' | 'down' | null;
-
-  // Handlers
+  userVote?: "up" | "down" | null;
   onUpvote?: () => void;
   onDownvote?: () => void;
   onAuthRequired?: () => void;
   onVoteSuccess?: (upvotes: number, downvotes: number) => void;
-
-  // Display options
-  size?: keyof typeof SIZE_CONFIG;
-  layout?: keyof typeof LAYOUT_CONFIG;
+  size?: "sm" | "md" | "lg";
+  layout?: "horizontal" | "vertical" | "compact";
   showDownvote?: boolean;
   showCount?: boolean;
-  countPosition?: 'center' | 'right' | 'below';
-
-  // Behavior
+  countPosition?: "center" | "right" | "below";
   useHook?: boolean;
   className?: string;
 }
 
-const VoteButton = React.memo(({
-  type,
-  isUpvote,
-  onClick,
-  disabled,
-  isActive,
-  isLoading,
-  layout,
-  sizeConfig
-}: {
-  type: 'up' | 'down';
-  isUpvote: boolean;
-  onClick: () => void;
-  disabled: boolean;
-  isActive: boolean;
-  isLoading: boolean;
-  layout: keyof typeof LAYOUT_CONFIG;
-  sizeConfig: typeof SIZE_CONFIG[keyof typeof SIZE_CONFIG];
-}) => {
-  const getButtonClasses = () => {
-    const baseClasses = `relative flex items-center justify-center ${sizeConfig.elementPadding} transition-colors duration-200 group active:scale-95`;
-    const stateClasses = isActive ? 'bg-accent-600 text-text-white' : 'text-text-primary hover:bg-background-secondary-hover';
-    const disabledClasses = disabled ? 'cursor-not-allowed opacity-50' : '';
-
-    if (layout === 'horizontal') {
-      const borderClass = isUpvote ? 'border-r border-separator-border' : 'border-l border-separator-border';
-      return `${baseClasses} ${stateClasses} ${borderClass} ${disabledClasses}`;
-    }
-
-    return `${baseClasses} ${stateClasses} rounded-xl border border-border-button-default ${disabledClasses}`;
-  };
-
-  const icon = isUpvote
-    ? <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-    : <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />;
-
-  return (
-    <button
-      onClick={onClick}
-      disabled={disabled}
-      className={getButtonClasses()}
-      aria-label={isUpvote ? "Upvote" : "Downvote"}
-      aria-pressed={isActive}
-      aria-describedby={isLoading ? "vote-loading" : undefined}
-      title={isUpvote ? "Upvote" : "Downvote"}
-    >
-      {isLoading ? (
-        <div className="flex items-center justify-center space-x-1">
-          <div className="w-1 h-1 bg-current animate-bounce [animation-delay:-0.3s]"></div>
-          <div className="w-1 h-1 bg-current animate-bounce [animation-delay:-0.15s]"></div>
-          <div className="w-1 h-1 bg-current animate-bounce"></div>
-        </div>
-      ) : (
-        <svg
-          className={`${sizeConfig.iconSize} transition-transform group-hover:scale-110`}
-          fill="none"
-          stroke="currentColor"
-          viewBox="0 0 24 24"
-          aria-hidden="true"
-        >
-          {icon}
-        </svg>
-      )}
-      {isLoading && (
-        <span id="vote-loading" className="sr-only">
-          Processing vote...
-        </span>
-      )}
-    </button>
-  );
-});
-
-VoteButton.displayName = 'VoteButton';
-
-const VoteCount = React.memo(({
-  count,
-  sizeConfig,
-  layout
-}: {
-  count: number;
-  sizeConfig: typeof SIZE_CONFIG[keyof typeof SIZE_CONFIG];
-  layout: keyof typeof LAYOUT_CONFIG;
-}) => (
-  <div className={`flex items-center justify-center ${sizeConfig.elementPadding} ${sizeConfig.textSize} font-semibold text-text-white bg-text-primary ${sizeConfig.minWidth}`}>
-    {count}
-    {layout === 'compact' && <span className="ml-1">votes</span>}
-  </div>
-));
-
-VoteCount.displayName = 'VoteCount';
+function LoadingIcon() {
+  return <SpinnerGlyph size="sm" className="text-current" />;
+}
 
 export default function VoteButtons({
-  type = 'discussion',
+  type = "discussion",
   id,
   upvotes: initialUpvotes,
   downvotes: initialDownvotes,
@@ -156,140 +41,89 @@ export default function VoteButtons({
   onDownvote: manualOnDownvote,
   onAuthRequired,
   onVoteSuccess,
-  size = 'md',
-  layout = 'horizontal',
+  size = "md",
+  layout = "horizontal",
   showDownvote = true,
   showCount = true,
-  countPosition = 'center',
+  countPosition = "center",
   useHook = false,
-  className = ''
+  className,
 }: VoteButtonsProps) {
-  const [clickedButton, setClickedButton] = useState<'up' | 'down' | null>(null);
+  const [clickedButton, setClickedButton] = useState<"up" | "down" | null>(null);
+  const votingHook = useVoting(type, id || "", initialUpvotes, initialDownvotes || 0, initialUserVote, {
+    onVoteSuccess,
+    onVoteError: (error) => {
+      console.error("Vote error:", error);
+      if (error.includes("logged in") && onAuthRequired) onAuthRequired();
+    },
+  });
 
-  // Get configuration objects
-  const sizeConfig = SIZE_CONFIG[size];
-  const containerClasses = LAYOUT_CONFIG[layout];
-
-  // Use voting hook if enabled
-  const votingHook = useVoting(
-    type,
-    id || '',
-    initialUpvotes,
-    initialDownvotes || 0,
-    initialUserVote,
-    {
-      onVoteSuccess,
-      onVoteError: (error) => {
-        console.error('Vote error:', error);
-        if (error.includes('logged in') && onAuthRequired) {
-          onAuthRequired();
-        }
-      }
-    }
-  );
-
-  // Determine values to use
   const upvotes = useHook && id ? votingHook.upvotes : initialUpvotes;
   const userVote = useHook && id ? votingHook.userVote : initialUserVote;
   const isVoting = useHook && id ? votingHook.isVoting : false;
+  const buttonSize = size === "sm" ? "small" : "medium";
 
-  // Handle vote actions
   const handleUpvote = useCallback(() => {
-    setClickedButton('up');
-    if (useHook && id) {
-      votingHook.handleUpvote();
-    } else if (manualOnUpvote) {
-      manualOnUpvote();
-    }
+    setClickedButton("up");
+    if (useHook && id) votingHook.handleUpvote();
+    else manualOnUpvote?.();
   }, [useHook, id, votingHook, manualOnUpvote]);
 
   const handleDownvote = useCallback(() => {
-    setClickedButton('down');
-    if (useHook && id) {
-      votingHook.handleDownvote();
-    } else if (manualOnDownvote) {
-      manualOnDownvote();
-    }
+    setClickedButton("down");
+    if (useHook && id) votingHook.handleDownvote();
+    else manualOnDownvote?.();
   }, [useHook, id, votingHook, manualOnDownvote]);
 
-  // Clear clicked state when voting completes
   useEffect(() => {
-    if (!isVoting) {
-      setClickedButton(null);
-    }
+    if (!isVoting) setClickedButton(null);
   }, [isVoting]);
 
-  // Render components
   const upvoteButton = (
-    <VoteButton
-      type="up"
-      isUpvote={true}
+    <ButtonGroupItem
+      size={buttonSize}
+      iconOnly
+      leadingIcon={isVoting && clickedButton === "up" ? LoadingIcon : userVote === "up" ? RiArrowUpSFill : RiArrowUpSLine}
+      aria-label="Upvote"
+      aria-pressed={userVote === "up"}
+      aria-busy={isVoting && clickedButton === "up"}
+      selected={userVote === "up"}
+      disabled={isVoting}
       onClick={handleUpvote}
-      disabled={!handleUpvote || isVoting}
-      isActive={userVote === 'up'}
-      isLoading={isVoting && clickedButton === 'up'}
-      layout={layout}
-      sizeConfig={sizeConfig}
+      title="Upvote"
     />
   );
-
   const downvoteButton = showDownvote ? (
-    <VoteButton
-      type="down"
-      isUpvote={false}
+    <ButtonGroupItem
+      size={buttonSize}
+      iconOnly
+      leadingIcon={isVoting && clickedButton === "down" ? LoadingIcon : userVote === "down" ? RiArrowDownSFill : RiArrowDownSLine}
+      aria-label="Downvote"
+      aria-pressed={userVote === "down"}
+      aria-busy={isVoting && clickedButton === "down"}
+      selected={userVote === "down"}
+      disabled={isVoting}
       onClick={handleDownvote}
-      disabled={!handleDownvote || isVoting}
-      isActive={userVote === 'down'}
-      isLoading={isVoting && clickedButton === 'down'}
-      layout={layout}
-      sizeConfig={sizeConfig}
+      title="Downvote"
     />
   ) : null;
-
   const voteCount = showCount ? (
-    <VoteCount
-      count={upvotes}
-      sizeConfig={sizeConfig}
-      layout={layout}
-    />
+    <span aria-live="polite" className="flex min-w-10 items-center justify-center bg-background-primary-default px-2 text-body-2-semibold tabular-nums text-text-secondary">
+      {upvotes}{layout === "compact" ? <span className="ms-1">votes</span> : <span className="sr-only"> upvotes</span>}
+    </span>
   ) : null;
-
-  // Layout-specific rendering
-  const renderContent = () => {
-    switch (layout) {
-      case 'vertical':
-        return (
-          <>
-            {upvoteButton}
-            {showCount && countPosition === 'center' && voteCount}
-            {downvoteButton}
-            {showCount && countPosition === 'below' && voteCount}
-          </>
-        );
-
-      case 'compact':
-        return (
-          <>
-            {upvoteButton}
-            {voteCount}
-          </>
-        );
-
-      default: // horizontal
-        return (
-          <>
-            {upvoteButton}
-            {showCount && countPosition === 'center' && voteCount}
-            {downvoteButton}
-            {showCount && countPosition === 'right' && voteCount}
-          </>
-        );
-    }
-  };
 
   return (
-    <div className={`${containerClasses} ${className} ${isVoting ? 'animate-pulse' : ''}`}>
-      {renderContent()}
-    </div>
+    <ButtonGroup
+      size={buttonSize}
+      aria-label={type === "reply" ? "Rate this reply" : "Rate this discussion"}
+      className={cx("w-fit", layout === "vertical" && "flex-col divide-x-0 divide-y", className)}
+    >
+      {upvoteButton}
+      {(layout === "compact" || countPosition === "center") && voteCount}
+      {layout !== "compact" && downvoteButton}
+      {layout === "vertical" && countPosition === "below" && voteCount}
+      {layout === "horizontal" && countPosition === "right" && voteCount}
+    </ButtonGroup>
   );
 }

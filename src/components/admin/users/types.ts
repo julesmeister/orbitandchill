@@ -3,6 +3,8 @@ export interface AdminUserData {
   id: string;
   username: string;
   email?: string;
+  profilePictureUrl?: string;
+  preferredAvatar?: string;
   authProvider: string;
   createdAt: string;
   updatedAt: string;

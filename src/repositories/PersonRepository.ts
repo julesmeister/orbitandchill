@@ -80,9 +80,10 @@ export class PersonRepository {
   static async findDuplicate(
     userId: string,
     relationship: string,
+    name: string,
     birthData: any
   ): Promise<Person | null> {
-    const query = SQLQueryBuilder.PersonQueries.findDuplicate(userId, relationship, birthData);
+    const query = SQLQueryBuilder.PersonQueries.findDuplicate(userId, relationship, name, birthData);
     const result = await DatabaseConnectionService.executeQuery(query.sql, query.args);
 
     if (result.rows.length === 0) {

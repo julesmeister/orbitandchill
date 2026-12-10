@@ -2,15 +2,18 @@
 "use client";
 
 import React, { useState, useMemo } from 'react';
+import { RiArrowDownSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { AlertDialog } from "@/components/base/modal/modal";
+import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
+import { cx } from "@/utils/cx";
 import { toast } from "@/components/base/toast/toast";
 import { Person, SharedChart } from '../../types/people';
-import { usePeopleAPI } from '../../hooks/usePeopleAPI';
+import type { UsePeopleAPIReturn } from '../../hooks/usePeopleAPI';
 import { useUserStore } from '../../store/userStore';
 import { useSharedCharts } from '../../hooks/useSharedCharts';
-import { usePersonActions } from '../../hooks/usePersonActions';
 import { useDropdownState } from '../../hooks/useDropdownState';
 import { useAutoSelection } from '../../hooks/useAutoSelection';
-import { getRelationshipDisplay, getRelationshipIconPath } from '../../utils/formatters/relationshipFormatters';
 import { DuplicateDetectionService } from '../../services/duplicateDetectionService';
 import PersonListItem from './PersonListItem';
 import DuplicateManager from './DuplicateManager';
@@ -27,8 +30,7 @@ interface PeopleSelectorProps {
   showAddNew?: boolean;
   onAddNew?: () => void;
   onDropdownToggle?: (isOpen: boolean) => void;
-  people?: Person[];  // Optional external people data
-  defaultPerson?: Person | null;  // Optional external default person
+  peopleApi: UsePeopleAPIReturn;
 }
 
 const PeopleSelector: React.FC<PeopleSelectorProps> = ({
@@ -39,11 +41,10 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
   showAddNew = true,
   onAddNew,
   onDropdownToggle,
-  people: externalPeople,
-  defaultPerson: externalDefaultPerson
+  peopleApi
 }) => {
   const {
-    people: apiPeople,
+    people,
     loadPeople,
     addPerson,
     deletePerson,
@@ -51,21 +52,20 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
     setDefaultPerson,
     isLoading,
     error,
-    defaultPerson: apiDefaultPerson,
+    defaultPerson,
     selectedPersonId: storeSelectedPersonId,
     setSelectedPerson
-  } = usePeopleAPI();
-
-  // Use external data if provided, otherwise use API data
-  const people = externalPeople || apiPeople;
-  const defaultPerson = externalDefaultPerson || apiDefaultPerson;
+  } = peopleApi;
 
   const { user } = useUserStore();
-  const { sharedCharts, isLoading: isSharedChartsLoading } = useSharedCharts();
+  const { sharedCharts } = useSharedCharts();
 
   // State declarations must come before hook calls that use them
   const [editingPersonId, setEditingPersonId] = useState<string | null>(null);
   const [editingName, setEditingName] = useState('');
+  const [personToDelete, setPersonToDelete] = useState<Person | null>(null);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const { progress: scrollProgress, onScroll } = useScrollFade();
 
   // Dropdown state management
   const {
@@ -103,7 +103,7 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
       return person && person.id && person.name && person.userId;
     });
 
-    const seen = new Set();
+    const seen = new Set<string>();
     const unique = validPeople.filter(person => {
       if (seen.has(person.id)) {
         return false;
@@ -113,16 +113,15 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
     });
 
     // Find duplicates using service
-    const duplicates = new Map();
+    const duplicates: Person[][] = [];
+    const grouped = new Set<string>();
     unique.forEach(person => {
-      if (DuplicateDetectionService.hasCompleteBirthData(person)) {
+      if (!grouped.has(person.id) && DuplicateDetectionService.hasCompleteBirthData(person)) {
         const personDuplicates = DuplicateDetectionService.findDuplicates(person, unique);
         if (personDuplicates.length > 0) {
           const allDuplicates = [person, ...personDuplicates];
-          const displayName = person.name || 'Unknown';
-          if (!duplicates.has(displayName)) {
-            duplicates.set(displayName, allDuplicates);
-          }
+          allDuplicates.forEach(item => grouped.add(item.id));
+          duplicates.push(allDuplicates);
         }
       }
     });
@@ -135,9 +134,8 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
   const selectedPerson = uniquePeople.find(p => p.id === currentSelectedId) || defaultPerson;
 
   const handlePersonSelect = (person: Person | null) => {
-    if (person?.id) {
-      handlePersonAction(person.id);
-    }
+    setSelectedPerson(person?.id || null);
+    onPersonSelect(person);
     closeDropdown();
   };
 
@@ -168,27 +166,39 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
   };
 
 
-  const {
-    isDeleting,
-    duplicateWarning,
-    handleSelectPerson: handlePersonAction,
-    handleSetDefault,
-    handleEditPerson: startEditPerson,
-    handleDeletePerson,
-    checkForDuplicates,
-    clearDuplicateWarning
-  } = usePersonActions({
-    people,
-    onSelectionChange: (personId: string | null) => {
-      setSelectedPerson(personId);
-      const person = personId ? people.find(p => p.id === personId) || null : null;
-      onPersonSelect(person);
-    },
-    onEditPerson: (person: Person) => {
-      setEditingPersonId(person.id);
-      setEditingName(person.name);
+  const startEditPerson = (person: Person) => {
+    setEditingPersonId(person.id);
+    setEditingName(person.name);
+  };
+
+  const handleSetDefault = async (personId: string) => {
+    try {
+      await setDefaultPerson(personId);
+      toast.success("Default person updated");
+    } catch (error) {
+      console.error("Failed to set default person:", error);
+      toast.error("Failed to update the default person");
     }
-  });
+  };
+
+  const removePerson = async (person: Person) => {
+    if (!user?.id || person.userId !== user.id) {
+      throw new Error("Cannot remove a person owned by another user");
+    }
+    setIsDeleting(true);
+    try {
+      await deletePerson(person.id);
+      if (person.id === currentSelectedId) {
+        const remaining = uniquePeople.filter(item => item.id !== person.id && item.userId === user.id);
+        const next = remaining.find(item => item.isDefault) || remaining[0] || null;
+        setSelectedPerson(next?.id || null);
+        onPersonSelect(next);
+      }
+      await loadPeople();
+    } finally {
+      setIsDeleting(false);
+    }
+  };
 
   const handleSaveEdit = async (personId: string) => {
     if (editingName.trim()) {
@@ -212,80 +222,65 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
 
   if (isLoading && people.length === 0) {
     return (
-      <div className={`flex items-center justify-center p-4 bg-background-secondary-default rounded-lg ${className}`}>
+      <div className={cx("flex items-center justify-center rounded-xl bg-background-secondary-default p-4", className)}>
         <div className="flex items-center space-x-1">
           <div className="w-2 h-2 bg-accent-600 animate-bounce [animation-delay:-0.3s]"></div>
           <div className="w-2 h-2 bg-accent-600 animate-bounce [animation-delay:-0.15s]"></div>
           <div className="w-2 h-2 bg-accent-600 animate-bounce"></div>
         </div>
-        <span className="ml-2 text-sm text-text-secondary">Loading people...</span>
+        <span className="ms-2 text-body-2-regular text-text-secondary">Loading people...</span>
       </div>
     );
   }
 
-  if (error) {
+  if (error && people.length === 0) {
     return (
-      <div className={`p-4 bg-background-tertiary-error border border-border-error-default rounded-lg ${className}`}>
-        <div className="flex items-center text-text-error-primary">
-          <svg className="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-          </svg>
-          <span className="text-sm">{error}</span>
-        </div>
+      <div role="alert" className={cx("flex flex-col gap-3 rounded-xl border border-border-error-default bg-background-tertiary-error p-4", className)}>
+        <span className="text-body-2-regular text-text-error-primary">{error}</span>
+        <div><Button variant="secondary" size="small" onClick={() => void loadPeople()}>Try again</Button></div>
       </div>
     );
   }
 
   return (
-    <div 
-      className={`relative ${className}`}
-      style={{ 
-        zIndex: 1,
-        isolation: 'isolate',
-        transform: 'translateZ(0)'
-      }}
-    >
+    <div className={cx("relative", className)}>
+      {error && (
+        <div role="alert" className="mb-3 flex flex-wrap items-center justify-between gap-2 rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
+          <span className="text-body-2-regular text-text-error-primary">{error}</span>
+          <Button variant="secondary" size="small" onClick={() => void loadPeople()}>Try again</Button>
+        </div>
+      )}
       {/* Selected Person Display */}
-      <button
+      <Button
         ref={buttonRef}
         onClick={handleToggleDropdown}
-        className="w-full flex items-center justify-between p-3 bg-background-primary-default border border-border-button-default rounded-lg hover:border-blue-400 focus:outline-none focus:ring-2 focus:ring-border-focus-ring focus:border-transparent transition-colors"
+        variant="secondary"
+        trailingIcon={RiArrowDownSLine}
+        aria-expanded={isOpen}
+        aria-label="Choose a person for the chart"
+        className={cx("h-auto w-full justify-between gap-3 p-3 text-start [&>span]:min-w-0 [&>span]:flex-1 [&>span]:justify-start", isOpen && "[&>svg]:rotate-180")}
       >
         <SelectedPersonDisplay
           selectedPerson={selectedPerson}
           onToggleDropdown={handleToggleDropdown}
           isOpen={isOpen}
         />
-        <svg 
-          className={`w-5 h-5 text-text-tertiary transition-transform ${isOpen ? 'rotate-180' : ''}`} 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+      </Button>
 
       {/* Expandable List */}
       <div 
         ref={dropdownRef}
-        className={`overflow-hidden transition-all duration-300 ease-in-out ${
-          isOpen ? 'max-h-[600px] opacity-100 mt-2' : 'max-h-0 opacity-0'
-        }`}
+        hidden={!isOpen}
+        className="mt-2"
       >
         <div
-          className="bg-background-primary-default border border-separator-border rounded-lg shadow-lg max-h-[600px] flex flex-col overflow-hidden"
-          style={{
-            zIndex: 3000,
-            transform: 'translateZ(0)',
-            isolation: 'isolate',
-            position: 'relative'
-          }}
+          className="flex flex-col overflow-hidden rounded-xl border border-separator-border bg-background-primary-default shadow-xs"
         >
 
           <DuplicateManager
             duplicateGroups={duplicateGroups}
-            onCleanupComplete={loadPeople}
+            userId={user?.id}
+            onDelete={removePerson}
           />
 
           {uniquePeople.length === 0 ? (
@@ -296,24 +291,28 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
             />
           ) : (
             <>
-              <div className="flex-1 overflow-y-auto max-h-80">
-                {uniquePeople.map((person) => (
-                  <PersonListItem
-                    key={person.id}
-                    person={person}
-                    isSelected={person.id === currentSelectedId}
-                    editingPersonId={editingPersonId}
-                    editingName={editingName}
-                    isDeleting={isDeleting}
-                    onPersonSelect={handlePersonSelect}
-                    onStartEdit={startEditPerson}
-                    onSaveEdit={handleSaveEdit}
-                    onCancelEdit={handleCancelEdit}
-                    onSetDefault={handleSetDefault}
-                    onDelete={handleDeletePerson}
-                    onEditNameChange={setEditingName}
-                  />
-                ))}
+              <div className="relative">
+                <div className="max-h-80 overflow-y-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring" tabIndex={0} role="region" aria-label="Saved people" onScroll={onScroll}>
+                  {uniquePeople.map((person) => (
+                    <PersonListItem
+                      key={person.id}
+                      person={person}
+                      isSelected={person.id === currentSelectedId}
+                      editingPersonId={editingPersonId}
+                      editingName={editingName}
+                      isDeleting={isDeleting}
+                      canManage={Boolean(user?.id && person.userId === user.id)}
+                      onPersonSelect={handlePersonSelect}
+                      onStartEdit={startEditPerson}
+                      onSaveEdit={handleSaveEdit}
+                      onCancelEdit={handleCancelEdit}
+                      onSetDefault={handleSetDefault}
+                      onDelete={setPersonToDelete}
+                      onEditNameChange={setEditingName}
+                    />
+                  ))}
+                </div>
+                <ScrollFade progress={scrollProgress} />
               </div>
 
               {onSharedChartSelect && (
@@ -332,6 +331,26 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
             </>
           )}
         </div>
+        <AlertDialog
+          isOpen={Boolean(personToDelete)}
+          onOpenChange={(open) => { if (!open) setPersonToDelete(null); }}
+          title="Remove this saved person?"
+          description={personToDelete ? `Remove ${personToDelete.name}? This cannot be undone.` : ""}
+          confirmLabel="Remove person"
+          pendingLabel="Removing..."
+          onCancel={() => setPersonToDelete(null)}
+          onConfirm={async () => {
+            if (!personToDelete) return;
+            try {
+              await removePerson(personToDelete);
+              toast.success("Saved person removed");
+            } catch (error) {
+              console.error("Failed to remove person:", error);
+              toast.error("Failed to remove the saved person. Please try again.");
+              throw error;
+            }
+          }}
+        />
       </div>
     </div>
   );

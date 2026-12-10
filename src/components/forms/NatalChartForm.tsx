@@ -39,6 +39,8 @@ function parseBirthTime(value: string): Time | null {
   return new Time(Number(match[1]), Number(match[2]));
 }
 
+const fieldClassName = "bg-background-secondary-default data-[invalid]:bg-background-tertiary-error data-[disabled]:bg-input-disabled-background";
+
 const NatalChartForm = ({
   onSubmit,
   submitText = "Save Birth Data",
@@ -91,17 +93,18 @@ const NatalChartForm = ({
       </div>
 
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <Input label={mode === "person" ? "Name" : "Name (optional)"} value={formData.name} onChange={(value) => handleInputChange("name", value)} placeholder={mode === "person" ? "Enter person's name" : "Enter your name"} isRequired={mode === "person"} />
+        <Input label={mode === "person" ? "Name" : "Name (optional)"} value={formData.name} onChange={(value) => handleInputChange("name", value)} placeholder={mode === "person" ? "Enter person's name" : "Enter your name"} isRequired={mode === "person"} fieldClassName={fieldClassName} />
 
         {mode === "person" && <PersonModeFields relationship={relationship} setRelationship={handleRelationshipChange} notes={notes} setNotes={handleNotesChange} isDefault={isDefault} setIsDefault={handleIsDefaultChange} />}
 
-        <div className="rounded-2xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
+        <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4 sm:p-5">
           <h3 className="text-headline-semibold text-text-primary">When were you born?</h3>
           <p className="mt-1 text-body-2-regular text-text-secondary">Use your local birth date and exact time for the most accurate chart.</p>
           <div className="mt-4 flex flex-col gap-4">
-            <DateInput value={formData.dateOfBirth} onChange={(value) => handleInputChange("dateOfBirth", value)} />
+            <DateInput value={formData.dateOfBirth} onChange={(value) => handleInputChange("dateOfBirth", value)} fieldClassName={fieldClassName} />
             <TimeField
               label="Time of birth"
+              fieldClassName={fieldClassName}
               isRequired
               hourCycle={12}
               value={birthTime}
@@ -115,6 +118,7 @@ const NatalChartForm = ({
           hint="Search and select a city to use its coordinates."
           placeholder="Search for a city"
           leadingIcon={RiMapPinLine}
+          fieldClassName={fieldClassName}
           isRequired
           allowsCustomValue
           inputValue={locationSearch.locationQuery}

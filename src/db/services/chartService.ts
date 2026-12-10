@@ -339,10 +339,13 @@ export class ChartService {
    */
   static async findExistingChart(
     userId: string, 
+    subjectName: string,
     dateOfBirth: string, 
     timeOfBirth: string, 
+    locationOfBirth: string,
     latitude: number, 
-    longitude: number
+    longitude: number,
+    chartType: ChartData['chartType']
   ): Promise<ChartData | null> {
     return resilient.item(db, 'findExistingChart', async () => {
       const [chart] = await db
@@ -351,11 +354,13 @@ export class ChartService {
         .where(
           and(
             eq(natalCharts.userId, userId),
+            eq(natalCharts.subjectName, subjectName),
             eq(natalCharts.dateOfBirth, dateOfBirth),
             eq(natalCharts.timeOfBirth, timeOfBirth),
+            eq(natalCharts.locationOfBirth, locationOfBirth),
             eq(natalCharts.latitude, latitude),
             eq(natalCharts.longitude, longitude),
-            eq(natalCharts.chartType, 'natal')
+            eq(natalCharts.chartType, chartType)
           )
         )
         .orderBy(desc(natalCharts.createdAt));

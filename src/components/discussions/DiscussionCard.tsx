@@ -100,7 +100,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
   };
 
   return (
-    <article className="group relative p-4 transition-colors hover:bg-background-secondary-hover md:p-6">
+    <article className="group relative p-4 transition-colors hover:bg-background-secondary-hover focus-within:bg-background-secondary-hover md:p-6">
       <div>
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:gap-4">
           {thumbnailImage && (
@@ -126,7 +126,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                 <RiLockLine aria-label="Locked" className="mt-1 size-4 shrink-0 text-text-primary" />
               )}
               <Link href={href} className="min-w-0 flex-1" onClick={() => handleDiscussionClick(discussion)}>
-                <h3 className="text-body-semibold text-text-primary lg:text-title-3-semibold">
+                <h3 className="text-body-semibold text-text-primary transition-colors group-hover:text-accent-600 group-focus-within:text-accent-600 lg:text-title-3-semibold">
                   {discussion.title}
                 </h3>
               </Link>
@@ -146,7 +146,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
               <span className="hidden md:inline">{formatTimeAgo(discussion.createdAt)}</span>
             </div>
 
-            <p className="mt-2 line-clamp-2 text-body-2-regular text-text-secondary lg:line-clamp-3">
+            <p className="mt-2 line-clamp-2 text-body-2-regular text-text-secondary transition-colors group-hover:text-text-primary group-focus-within:text-text-primary lg:line-clamp-3">
               {createCleanExcerpt(discussion.content || discussion.excerpt, 150)}
             </p>
 
@@ -157,20 +157,21 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                     key={tag}
                     color="soft"
                     variant="caption"
+                    className="transition-colors group-hover:bg-background-primary-default group-focus-within:bg-background-primary-default"
                   >
                     #{tag}
                   </Chip>
                 ))}
                 {extraTags > 0 && (
-                  <Chip color="soft" variant="caption">
+                  <Chip color="soft" variant="caption" className="transition-colors group-hover:bg-background-primary-default group-focus-within:bg-background-primary-default">
                     +{extraTags}
                   </Chip>
                 )}
               </div>
             )}
 
-            <div className="mt-3 flex items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption-1-regular text-text-tertiary">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption-1-regular text-text-tertiary transition-colors group-hover:text-text-secondary group-focus-within:text-text-secondary">
                 <span className="flex items-center gap-1">
                   <RiChat3Line aria-hidden="true" className="size-4" />
                   <span>
@@ -190,7 +191,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                   <span>{formatTimeAgo(discussion.lastActivity)}</span>
                 </span>
               </div>
-              <div className="lg:hidden">
+              <div className="shrink-0">
                 <VoteButtons
                   id={discussion.id}
                   upvotes={discussion.upvotes}
@@ -207,20 +208,6 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             </div>
           </div>
 
-          <div className="hidden lg:order-3 lg:block">
-            <VoteButtons
-              id={discussion.id}
-              upvotes={discussion.upvotes}
-              downvotes={discussion.downvotes}
-              userVote={discussion.userVote}
-              type="discussion"
-              useHook={true}
-              layout="vertical"
-              showCount={true}
-              size="md"
-              onVoteSuccess={(newUpvotes, newDownvotes) => handleVote(newUpvotes, newDownvotes)}
-            />
-          </div>
         </div>
       </div>
     </article>

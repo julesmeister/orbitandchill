@@ -6,6 +6,7 @@ import LoadingSpinner from '@/components/reusable/LoadingSpinner';
 import ChartDisplayContainer from './ChartDisplayContainer';
 import ChartEmptyState from './ChartEmptyState';
 import { Button } from '@/components/base/buttons/button';
+import type { Person } from '@/types/people';
 
 interface BirthData {
   dateOfBirth: string;
@@ -34,6 +35,7 @@ interface ChartContentRendererProps {
   loadingDescription: string;
   cachedChart: CachedChart | null;
   personToShow: PersonToShow | null;
+  chartPerson?: Person | null;
   birthDataToShow: BirthData | null;
   chartSubjectAvatar: string;
   activeTab: string;
@@ -57,6 +59,7 @@ export default function ChartContentRenderer({
   loadingDescription,
   cachedChart,
   personToShow,
+  chartPerson,
   birthDataToShow,
   chartSubjectAvatar,
   activeTab,
@@ -124,6 +127,7 @@ export default function ChartContentRenderer({
       <ChartDisplayContainer
         cachedChart={cachedChart}
         personToShow={personToShow}
+        chartPerson={chartPerson}
         birthDataToShow={birthDataToShow}
         chartSubjectAvatar={chartSubjectAvatar}
         activeTab={activeTab}

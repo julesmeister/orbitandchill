@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
+import { LinkButton } from "@/components/base/buttons/link-button";
 import { Chip } from "@/components/base/badges/chip";
 import type { AstrologicalEvent } from "@/types/events";
 import { formatEventDate, formatEventTime } from "@/utils/events/eventFormattingUtils";
@@ -17,7 +17,7 @@ export interface EventsTableDesktopProps {
 
 export function EventsTableDesktop({ paginatedEvents, selectedTab, currentUserId, toggleBookmark, deleteEvent, handleRenameEvent, handleEventClick }: EventsTableDesktopProps) {
   return (
-    <div className="hidden md:block">
+    <div className="hidden overflow-x-auto md:block">
       <table className="w-full text-start">
         <thead className="border-b border-border-table bg-background-secondary-default text-caption-1-semibold text-text-secondary">
           <tr>{["Event", "Date & time", "Type", "Score", "Actions"].map((heading) => <th key={heading} scope="col" className="px-5 py-3 text-start last:text-end">{heading}</th>)}</tr>
@@ -28,7 +28,7 @@ export function EventsTableDesktop({ paginatedEvents, selectedTab, currentUserId
               <td className="px-5 py-4">
                 <div className="max-w-md">
                   <div className="flex flex-wrap items-center gap-2">
-                    <Button variant="ghost" className="h-auto max-w-full justify-start whitespace-normal p-0 text-start [&>span]:px-0" onClick={(e) => { e.stopPropagation(); handleEventClick(event); }}>{event.title}</Button>
+                    <LinkButton variant="secondary" className="min-w-0 max-w-full justify-start whitespace-normal text-start text-text-primary [&>span]:break-words" onClick={(e) => { e.stopPropagation(); handleEventClick(event); }}>{event.title}</LinkButton>
                     {event.isGenerated && event.userId !== currentUserId && <Chip color="blue" variant="caption" title="Shared optimal timing from community">Shared</Chip>}
                   </div>
                   {event.description && <p className="mt-1 line-clamp-2 text-body-2-regular text-text-secondary">{event.description}</p>}

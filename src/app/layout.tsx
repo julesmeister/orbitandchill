@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Open_Sans, Inter, JetBrains_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import "./globals.css";
 import "@/styles/synapsas-forms.css";
@@ -16,8 +15,6 @@ import { startMemoryMonitoring } from "@/utils/memoryMonitor";
 import MemoryCleanup from "@/components/MemoryCleanup";
 // Memory pressure monitoring disabled - import only when needed
 // import "@/utils/memoryPressure";
-
-// Optimized to only 2 fonts for better performance
 
 const spaceGrotesk = localFont({
   src: [
@@ -42,16 +39,28 @@ const spaceGrotesk = localFont({
 });
 
 
-const openSans = Open_Sans({
+const openSans = localFont({
+  src: "../../public/fonts/Open_Sans/OpenSans-Variable.ttf",
   variable: "--font-open-sans",
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
+  weight: "400 700",
+  style: "normal",
   display: "swap",
 });
 
-
-const inter = Inter({ variable: "--font-inter", subsets: ["latin"], axes: ["opsz"], display: "swap" });
-const jetbrainsMono = JetBrains_Mono({ variable: "--font-mono-source", subsets: ["latin"], display: "swap" });
+const inter = localFont({
+  src: "../../public/fonts/Inter/Inter-Variable.ttf",
+  variable: "--font-inter",
+  weight: "100 900",
+  style: "normal",
+  display: "swap",
+});
+const jetbrainsMono = localFont({
+  src: "../../public/fonts/JetBrains_Mono/JetBrainsMono-Variable.ttf",
+  variable: "--font-mono-source",
+  weight: "100 800",
+  style: "normal",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: {
@@ -160,8 +169,6 @@ export default function RootLayout({
     <html lang="en" className={inter.variable + " " + jetbrainsMono.variable}>
       <head>
         {/* Preload critical resources for better performance */}
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="" />
         <link rel="preconnect" href="https://nominatim.openstreetmap.org" />
         <link rel="dns-prefetch" href="https://accounts.google.com" />
         

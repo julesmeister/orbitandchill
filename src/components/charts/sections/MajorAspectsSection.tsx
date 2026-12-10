@@ -7,6 +7,7 @@ import React, { useMemo } from 'react';
 import { NatalChartData, ChartAspect } from '../../../utils/natalChart';
 import { getFullAspectInfo } from '../../../utils/astrologicalInterpretations';
 import { useAspectFilters, AspectCategory, AspectType } from '../../../store/chartStore';
+import { InterpretationCard, InterpretationDescription } from "./InterpretationCard";
 
 interface MajorAspectsSectionProps {
   id?: string;
@@ -258,8 +259,8 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
       )}
       {/* Aspects List */}
       {filteredAspects.length > 0 ? (
-        <div className="space-y-0 sm:border-t sm:border-separator-border">
-          <div className="sm:divide-y sm:divide-separator-border">
+        <div className="border-t border-separator-border p-4 sm:p-6">
+          <div className="grid gap-3">
             {filteredAspects.map((aspect, index) => {
               const aspectInfo = getFullAspectInfo(aspect);
               const getIconComponent = () => {
@@ -274,10 +275,10 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               };
 
               return (
-                <div key={index} className="py-3 px-2 sm:py-6 sm:px-10">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
+                <InterpretationCard key={index}>
+                  <div className="flex flex-wrap items-center justify-between gap-3">
                     <div className="flex items-center gap-2">
-                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background-secondary-default">
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background-primary-default">
                         {(() => { const AspectIcon = getIconComponent(); return <AspectIcon aria-hidden="true" className="size-4 text-foreground-icon-secondary" />; })()}
                       </div>
                       <span className="text-body-medium capitalize text-text-primary">
@@ -293,10 +294,10 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                       </span>
                     </div>
                   </div>
-                  <p className="text-body-regular text-text-secondary">
+                  <InterpretationDescription>
                     {aspectInfo.interpretation}
-                  </p>
-                </div>
+                  </InterpretationDescription>
+                </InterpretationCard>
               );
             })}
           </div>

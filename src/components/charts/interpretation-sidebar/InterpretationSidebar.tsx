@@ -7,7 +7,6 @@ import { usePremiumFeatures } from '@/hooks/usePremiumFeatures';
 import { useUserStore } from '@/store/userStore';
 import { useDragAndDrop } from '@/hooks/uiHooks/useDragAndDrop';
 import { filterVisibleSections, calculateSectionStats, isSectionAccessible } from '@/utils/helpers/sectionHelpers';
-import { InterpretationSectionService } from '@/services/businessServices/interpretationSectionService';
 import { SidebarHeader } from './SidebarHeader';
 import { SidebarSectionItem } from './SidebarSectionItem';
 import { SidebarFooter } from './SidebarFooter';
@@ -116,8 +115,14 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
       />
 
       {/* Sections List */}
-      <div className="relative">
-        <div className="max-h-96 space-y-2 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring" onScroll={onScroll} tabIndex={0} role="region" aria-label="Interpretation sections">
+      <div className="relative bg-background-secondary-default">
+        <div className="max-h-96 space-y-2 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring" onScroll={onScroll} tabIndex={0} role="region" aria-label="Interpretation sections">
+          {visibleSections.length === 0 && (
+            <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+              <p className="text-body-medium text-text-primary">No sections to show</p>
+              <p className="mt-1 text-body-2-regular text-text-secondary">Customize your reading to show sections again.</p>
+            </div>
+          )}
           {visibleSections.map((section, index) => {
             const isAccessible = isSectionAccessible(section, userIsPremium, shouldShowFeature, features);
             const isDragging = draggedItem === section.id;
@@ -145,7 +150,7 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
             );
           })}
         </div>
-        <ScrollFade progress={scrollProgress} />
+        <ScrollFade progress={scrollProgress} surfaceClassName="from-background-secondary-default" />
       </div>
 
       {/* Footer */}
@@ -156,7 +161,6 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
           lockedCount={stats.lockedSections}
           userIsPremium={userIsPremium}
           features={features}
-          onCustomize={() => setIsReorderMode(true)}
         />
       )}
     </div>

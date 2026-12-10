@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
+import { LinkButton } from "@/components/base/buttons/link-button";
 import { Chip } from "@/components/base/badges/chip";
 import type { AstrologicalEvent } from "@/types/events";
 import { formatEventDate, formatEventTime } from "@/utils/events/eventFormattingUtils";
@@ -15,7 +15,7 @@ export function EventsTableMobile({ paginatedEvents, selectedTab, currentUserId,
         <article key={event.id} className="p-4">
           <div className="flex items-start justify-between gap-3">
             <div className="min-w-0">
-              <Button variant="ghost" className="h-auto max-w-full justify-start whitespace-normal p-0 text-start [&>span]:px-0" onClick={() => handleEventClick(event)}>{event.title}</Button>
+              <LinkButton variant="secondary" className="min-w-0 max-w-full justify-start whitespace-normal text-start text-text-primary [&>span]:break-words" onClick={() => handleEventClick(event)}>{event.title}</LinkButton>
               {event.isGenerated && event.userId !== currentUserId && <Chip color="blue" variant="caption" className="ms-2">Shared</Chip>}
             </div>
             <EventScore event={event} toggleBookmark={toggleBookmark} />

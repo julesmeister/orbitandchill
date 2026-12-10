@@ -246,13 +246,8 @@ export function useFormData({
 
         let savedPerson: Person;
         if (editingPerson) {
-          try {
-            await updatePerson(editingPerson.id, personFormData);
-            savedPerson = { ...editingPerson, ...personFormData, updatedAt: new Date() };
-          } catch (error) {
-            console.log('Update failed, creating new person instead');
-            savedPerson = await addPerson(personFormData);
-          }
+          await updatePerson(editingPerson.id, personFormData);
+          savedPerson = { ...editingPerson, ...personFormData, updatedAt: new Date() };
         } else {
           savedPerson = await addPerson(personFormData);
         }
@@ -263,13 +258,6 @@ export function useFormData({
           await updateBirthData(birthData);
         }
 
-
-        // Reload people data
-        try {
-          await loadPeople();
-        } catch (reloadError) {
-          console.warn('Failed to reload people after save:', reloadError);
-        }
 
         if (onPersonSaved) {
           onPersonSaved(savedPerson);
@@ -312,7 +300,7 @@ export function useFormData({
   }, [
     formData, isFormValid, mode, relationship, notes, isDefault,
     editingPerson, addPerson, updatePerson, onPersonSaved,
-    router, showError, onSubmit, user, updateBirthData, loadPeople
+    router, showError, onSubmit, user, updateBirthData
   ]);
 
   return {

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button } from "@/components/base/buttons/button";
 import { Chip } from "@/components/base/badges/chip";
+import { cx } from "@/utils/cx";
 
 export interface EventsTableHeaderProps {
   selectedTab: string;
@@ -32,7 +33,7 @@ export function EventsTableHeader({ selectedTab, selectedType, hideChallengingDa
         )}
       </div>
       <div aria-label="Event type" className="flex flex-wrap gap-1">
-        {types.map(({ id, label }) => <Button key={id} variant={selectedType === id ? "primary" : "ghost"} size="small" aria-pressed={selectedType === id} onClick={() => setSelectedType(id)}>{label}</Button>)}
+        {types.map(({ id, label }) => <Button key={id} variant={selectedType === id ? "primary" : "ghost"} size="small" aria-pressed={selectedType === id} className={cx(selectedType !== id && "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default")} onClick={() => setSelectedType(id)}>{label}</Button>)}
       </div>
     </div>
   );

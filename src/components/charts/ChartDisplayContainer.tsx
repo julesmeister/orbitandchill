@@ -4,6 +4,7 @@ import NatalChartDisplay from './NatalChartDisplay';
 import ChartQuickActions from './ChartQuickActions';
 import BirthDataSummary from './BirthDataSummary';
 import InterpretationSidebar from './InterpretationSidebar';
+import type { Person } from '@/types/people';
 
 interface BirthData {
   dateOfBirth: string;
@@ -30,6 +31,7 @@ interface PersonToShow {
 interface ChartDisplayContainerProps {
   cachedChart: CachedChart;
   personToShow: PersonToShow | null;
+  chartPerson?: Person | null;
   birthDataToShow: BirthData | null;
   chartSubjectAvatar: string;
   activeTab: string;
@@ -47,6 +49,7 @@ interface ChartDisplayContainerProps {
 export default function ChartDisplayContainer({
   cachedChart,
   personToShow,
+  chartPerson,
   birthDataToShow,
   chartSubjectAvatar,
   activeTab,
@@ -58,9 +61,9 @@ export default function ChartDisplayContainer({
   onShare
 }: ChartDisplayContainerProps) {
   return (
-    <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default lg:grid-cols-6">
+    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-6">
       {/* Main Chart */}
-      <div className="min-w-0 border-separator-border lg:col-span-4 lg:border-e">
+      <div className="min-w-0 lg:col-span-4">
         <NatalChartDisplay
           svgContent={cachedChart.svg}
           chartName={
@@ -85,29 +88,34 @@ export default function ChartDisplayContainer({
       </div>
 
       {/* Sidebar with Actions */}
-      <div className="lg:col-span-2 bg-background-primary-default">
+      <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
         {/* Quick Actions */}
-        <ChartQuickActions
-          onRegenerateChart={onRegenerateChart}
-          isGenerating={isGenerating}
-          onPersonChange={onPersonChange}
-          onAddPersonClick={onAddPersonClick}
-          chartId={cachedChart?.id}
-        />
+        <div className="rounded-3xl border border-border-button-default bg-background-primary-default">
+          <ChartQuickActions
+            chartPerson={chartPerson}
+            onRegenerateChart={onRegenerateChart}
+            isGenerating={isGenerating}
+            onPersonChange={onPersonChange}
+            onAddPersonClick={onAddPersonClick}
+            chartId={cachedChart?.id}
+          />
+        </div>
 
         {/* Birth Data Summary */}
         {birthDataToShow && (
-          <BirthDataSummary
-            birthData={birthDataToShow}
-            personName={cachedChart?.metadata?.name || personToShow?.name}
-            timeZone={cachedChart?.metadata?.timeZone}
-            utcOffset={cachedChart?.metadata?.utcOffset}
-          />
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+            <BirthDataSummary
+              birthData={birthDataToShow}
+              personName={cachedChart?.metadata?.name || personToShow?.name}
+              timeZone={cachedChart?.metadata?.timeZone}
+              utcOffset={cachedChart?.metadata?.utcOffset}
+            />
+          </div>
         )}
 
         {/* Interpretation Sidebar with Draggable Sections - Show when interpretation tab is active */}
         {activeTab === 'interpretation' && cachedChart?.metadata?.chartData && (
-          <div className="border-t border-separator-border">
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
             <InterpretationSidebar 
               className="border-0"
               onSectionClick={(sectionId) => {

@@ -1,126 +1,100 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
+import { useState } from "react";
+import { RiErrorWarningLine, RiDeleteBinLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
+import { Chip } from "@/components/base/badges/chip";
+import { AlertDialog, Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import { toast } from "@/components/base/toast/toast";
-import { Person } from '@/types/people';
-import { useUserStore } from '@/store/userStore';
+import type { Person } from "@/types/people";
+import { getRelationshipDisplay } from "@/utils/formatters/relationshipFormatters";
 
 interface DuplicateManagerProps {
-  duplicateGroups: Map<string, Person[]>;
-  onCleanupComplete: () => void;
+  duplicateGroups: Person[][];
+  userId?: string;
+  onDelete: (person: Person) => Promise<void>;
 }
 
-const DuplicateManager: React.FC<DuplicateManagerProps> = ({
-  duplicateGroups,
-  onCleanupComplete
-}) => {
-  const { user } = useUserStore();
+export default function DuplicateManager({ duplicateGroups, userId, onDelete }: DuplicateManagerProps) {
+  const [reviewOpen, setReviewOpen] = useState(false);
+  const [personToRemove, setPersonToRemove] = useState<Person | null>(null);
 
-  const handleCleanupDuplicates = async (name: string, persons: Person[]) => {
-    console.log('🧹 Starting duplicate cleanup for:', name);
-    console.log('👥 All persons in group:', persons.map((p: any) => ({ id: p.id, name: p.name, isDefault: p.isDefault, userId: p.userId })));
-
-    // Keep the default person, or the first one if none is default
-    const defaultPerson = persons.find((p: any) => p.isDefault);
-    const keep = defaultPerson || persons[0];
-    const toDelete = persons.filter((p: any) => p.id !== keep.id);
-
-    console.log('✅ Keeping person:', { id: keep.id, name: keep.name, isDefault: keep.isDefault });
-    console.log('🗑️ Will delete persons:', toDelete.map((p: any) => ({ id: p.id, name: p.name, isDefault: p.isDefault })));
-
-    try {
-      console.log('🔍 PHANTOM CHECK: Verifying people exist in database before cleanup...');
-
-      // First, check what's actually in the database
-      const dbResponse = await fetch(`/api/people?userId=${user?.id}`);
-      const dbResult = await dbResponse.json();
-      const realPeople = dbResult.success ? (dbResult.people || []) : [];
-      const realPeopleIds = new Set(realPeople.map((p: any) => p.id));
-
-      console.log(`📊 Database has ${realPeople.length} real people`);
-
-      // Filter out phantom entries (exist in UI but not in database)
-      const phantomEntries = toDelete.filter((p: any) => !realPeopleIds.has(p.id));
-      const realEntries = toDelete.filter((p: any) => realPeopleIds.has(p.id));
-
-      if (phantomEntries.length > 0) {
-        console.log(`👻 Found ${phantomEntries.length} phantom entries that don't exist in database`);
-        toast.info(`Found ${phantomEntries.length} phantom entries. Forcing cache refresh...`);
-      }
-
-      let deletedCount = 0;
-
-      // Only attempt to delete entries that actually exist in the database
-      for (const person of realEntries) {
-        console.log(`🔥 Deleting real person: ${person.id} (${person.name})`);
-        try {
-          const response = await fetch(`/api/people/${person.id}`, {
-            method: 'DELETE',
-            headers: {
-              'Content-Type': 'application/json',
-            },
-            body: JSON.stringify({ userId: user?.id }),
-          });
-
-          if (response.ok) {
-            console.log(`✅ Successfully deleted person: ${person.id}`);
-            deletedCount++;
-          } else {
-            console.error(`❌ Failed to delete person ${person.id}:`, response.statusText);
-          }
-        } catch (personError) {
-          console.error(`❌ Failed to delete person ${person.id}:`, personError);
-        }
-      }
-
-      const totalPhantoms = phantomEntries.length;
-      if (deletedCount > 0 || totalPhantoms > 0) {
-        const message = deletedCount > 0
-          ? `Cleaned up ${deletedCount} real duplicate${deletedCount > 1 ? 's' : ''}${totalPhantoms > 0 ? ` and cleared ${totalPhantoms} phantom entries` : ''}`
-          : `Cleared ${totalPhantoms} phantom entries`;
-        toast.success(message);
-      } else {
-        toast.info('No cleanup needed - all entries are valid');
-      }
-
-      // Trigger parent refresh
-      onCleanupComplete();
-
-    } catch (error) {
-      console.error('❌ Failed to clean duplicates:', error);
-      toast.error('Failed to clean up duplicates');
-    }
-  };
-
-  if (duplicateGroups.size === 0) {
-    return null;
-  }
+  if (duplicateGroups.length === 0 && !personToRemove) return null;
 
   return (
-    <div className="border-b border-separator-border bg-[var(--color-brand-yellow)] p-3">
-      <div className="flex items-center mb-2">
-        <svg className="w-4 h-4 text-text-primary mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z" />
-        </svg>
-        <span className="text-sm font-medium text-text-primary">Duplicates Found</span>
-      </div>
-      {Array.from(duplicateGroups.entries()).map(([name, persons]) => (
-        <div key={name} className="mb-2 last:mb-0">
-          <div className="text-xs text-text-primary mb-1">
-            {persons.length} entries for "{persons[0].name}"
+    <>
+      {duplicateGroups.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-separator-border bg-background-secondary-default p-3">
+          <div className="flex items-center gap-2 text-body-2-medium text-text-primary">
+            <RiErrorWarningLine aria-hidden="true" className="size-4 text-foreground-icon-secondary" />
+            Possible duplicates found
           </div>
-          <Button
-            variant="ghost"
-            size="small"
-            onClick={() => handleCleanupDuplicates(name, persons)}
-          >
-            Clean up duplicates
-          </Button>
+          <Button variant="secondary" size="small" onClick={() => setReviewOpen(true)}>Review</Button>
         </div>
-      ))}
-    </div>
+      )}
+      <Modal isOpen={reviewOpen} onOpenChange={setReviewOpen} size="lg">
+        <ModalHeader title="Review possible duplicates" description="These saved people have the same name and birth details. Compare each record before removing it." />
+        <ModalBody>
+          <div className="flex flex-col gap-4">
+            {duplicateGroups.map((group) => (
+              <section key={group.map((person) => person.id).join(":")} className="flex flex-col gap-2">
+                <h3 className="text-body-semibold text-text-primary">{group[0].name}</h3>
+                {group.map((person) => (
+                  <div key={person.id} className="flex flex-wrap items-start justify-between gap-3 rounded-xl border border-border-button-default bg-background-primary-default p-4">
+                    <div className="min-w-0 flex-1">
+                      <div className="flex flex-wrap items-center gap-2">
+                        <span className="text-body-medium text-text-primary">{getRelationshipDisplay(person.relationship)}</span>
+                        {person.isDefault && <Chip color="blue" variant="caption">Default</Chip>}
+                        {person.userId !== userId && <Chip color="soft" variant="caption">Not owned</Chip>}
+                      </div>
+                      <p className="text-body-2-regular text-text-secondary" dir="auto">
+                        {person.birthData.dateOfBirth} · {person.birthData.timeOfBirth} · {person.birthData.locationOfBirth}
+                      </p>
+                      <p className="break-all text-caption-1-regular text-text-tertiary">Record ID: {person.id}</p>
+                      <p className="text-caption-1-regular text-text-tertiary">
+                        Added {Number.isNaN(person.createdAt.getTime()) ? "date unavailable" : person.createdAt.toLocaleString()}
+                      </p>
+                      {person.notes && <p className="mt-1 break-words text-body-2-regular text-text-secondary" dir="auto">{person.notes}</p>}
+                    </div>
+                    {person.userId === userId && (
+                      <Button variant="secondary" size="small" leadingIcon={RiDeleteBinLine} onClick={() => { setReviewOpen(false); setPersonToRemove(person); }}>
+                        Remove
+                      </Button>
+                    )}
+                  </div>
+                ))}
+              </section>
+            ))}
+          </div>
+        </ModalBody>
+        <ModalFooter><Button variant="secondary" onClick={() => setReviewOpen(false)}>Close</Button></ModalFooter>
+      </Modal>
+      <AlertDialog
+        isOpen={Boolean(personToRemove)}
+        onOpenChange={(open) => {
+          if (!open) setPersonToRemove(null);
+        }}
+        title="Remove this saved person?"
+        description={personToRemove ? `Remove ${personToRemove.name} (${getRelationshipDisplay(personToRemove.relationship)}, record ${personToRemove.id})? ${personToRemove.isDefault ? "This is your default person. " : ""}Other records will remain. This cannot be undone.` : ""}
+        confirmLabel="Remove person"
+        pendingLabel="Removing..."
+        onCancel={() => { setPersonToRemove(null); setReviewOpen(true); }}
+        onConfirm={async () => {
+          if (!personToRemove || personToRemove.userId !== userId) {
+            toast.error("You can only remove your own saved people.");
+            throw new Error("Cannot remove a person owned by another user");
+          }
+          try {
+            await onDelete(personToRemove);
+            toast.success("Saved person removed");
+          } catch (error) {
+            console.error("Failed to remove duplicate person:", error);
+            toast.error("Failed to remove the saved person. Please try again.");
+            throw error;
+          }
+        }}
+      />
+    </>
   );
-};
-
-export default DuplicateManager;
+}

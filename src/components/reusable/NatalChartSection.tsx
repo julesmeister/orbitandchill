@@ -34,7 +34,7 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
   const router = useRouter();
 
   return (
-    <section className={`px-[5%] py-20 min-h-screen flex items-center ${className}`} id="natal-chart-section">
+    <section className={`px-[5%] py-20 min-h-screen flex items-center ${className}`}>
       <div className="max-w-7xl mx-auto w-full">
         <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-card lg:grid-cols-2">
           {/* Left Side - Form */}

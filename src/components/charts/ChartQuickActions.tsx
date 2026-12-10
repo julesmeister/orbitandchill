@@ -10,8 +10,6 @@ import { usePeopleAPI } from '../../hooks/usePeopleAPI';
 import { ChartQuickActionsProps } from './types';
 import { useChartActions } from './hooks/useChartActions';
 import { usePersonFormState } from './hooks/usePersonFormState';
-import { usePerformanceMonitor } from './hooks/usePerformanceMonitor';
-import { useNatalChart } from '../../hooks/useNatalChart';
 
 // Component imports
 import RegenerateButton from './components/RegenerateButton';
@@ -23,7 +21,6 @@ import ChartSkeleton from './components/ChartSkeleton';
 // Dynamically imported components for better bundle splitting
 const PersonFormModal = lazy(() => import('./components/PersonFormModal'));
 // Temporary fix: Use direct import instead of lazy loading to avoid chunk loading issues
-import PeopleSelector from '../people/PeopleSelector';
 
 export default function ChartQuickActions({
   onRegenerateChart,
@@ -31,9 +28,11 @@ export default function ChartQuickActions({
   onPersonChange,
   onAddPersonClick,
   onDropdownToggle,
-  chartId
+  chartId,
+  chartPerson,
 }: ChartQuickActionsProps) {
   // Direct API people data management (no cache contamination)
+  const peopleApi = usePeopleAPI();
   const {
     people,
     selectedPersonId,
@@ -43,11 +42,9 @@ export default function ChartQuickActions({
     deletePerson,
     updatePerson,
     setDefaultPerson
-  } = usePeopleAPI();
+  } = peopleApi;
 
   const { toast, hideStatus } = useStatusToast();
-  const { measureRender } = usePerformanceMonitor('ChartQuickActions');
-  const { cachedChart } = useNatalChart();
   
   // Chart action logic
   const {
@@ -57,7 +54,7 @@ export default function ChartQuickActions({
     handlePersonSelect,
     handleShareChart,
     handleAstrocartographyClick,
-  } = useChartActions({ chartId, onPersonChange });
+  } = useChartActions({ chartId, onPersonChange, peopleApi, chartPerson });
 
   const {
     showAddPersonForm,
@@ -90,7 +87,6 @@ export default function ChartQuickActions({
       // Reload people data from API only (no store sync)
       await reloadApiPeople();
       handlePersonSelect(person);
-      onPersonChange?.(person);
     } catch (error) {
       console.error('❌ ChartQuickActions: Person save handling failed:', error);
     }
@@ -98,9 +94,7 @@ export default function ChartQuickActions({
 
   const handleEditDataClick = () => {
     // Find the person to edit directly from API data
-    const personToEdit = selectedPersonId
-      ? people.find(p => p.id === selectedPersonId)
-      : defaultPerson;
+    const personToEdit = currentPerson;
 
     if (!personToEdit) {
       console.error('No person selected to edit');
@@ -116,20 +110,7 @@ export default function ChartQuickActions({
     // Reload people data to get fresh data from database
     await reloadApiPeople();
 
-    // Wait a bit for React state to update after reloadApiPeople
-    await new Promise(resolve => setTimeout(resolve, 100));
-
-    // Get the freshly loaded person from the API (not the stale form data)
-    const freshPerson = people.find(p => p.id === person.id) || person;
-
-    // Force chart regeneration with updated person data
-    handlePersonSelect(freshPerson);
-    onPersonChange?.(freshPerson);
-
-    // Trigger chart regeneration with fresh data
-    if (onRegenerateChart) {
-      setTimeout(() => onRegenerateChart(), 200); // Small delay to ensure person selection is updated
-    }
+    handlePersonSelect(person);
   };
 
   // Update editing person data when selected person changes while form is open
@@ -150,9 +131,9 @@ export default function ChartQuickActions({
   };
 
   return (
-    <div className="bg-background-primary-default overflow-visible">
+    <div className="rounded-3xl bg-background-primary-default overflow-visible">
       {/* Header */}
-      <div className="border-b border-separator-border bg-background-secondary-default p-6">
+      <div className="rounded-t-3xl border-b border-separator-border bg-background-secondary-default p-6">
         <div className="flex items-center gap-3">
           <div className="flex size-10 items-center justify-center rounded-xl bg-background-primary-default">
             <RiFlashlightLine aria-hidden="true" className="size-5 text-foreground-icon-primary" />
@@ -189,7 +170,7 @@ export default function ChartQuickActions({
             />
           </Suspense>
         ) : (
-        <div className="border-b border-separator-border bg-background-primary-default">
+        <div className="rounded-b-3xl bg-background-primary-default">
           {/* Primary Action - Regenerate Chart */}
           <RegenerateButton onClick={onRegenerateChart} isGenerating={isGenerating} />
 
@@ -205,13 +186,12 @@ export default function ChartQuickActions({
 
           {/* People Selector Section */}
           <PeopleSelectorSection
-            people={people}
-            defaultPerson={defaultPerson}
-            selectedPersonId={selectedPersonId}
+            peopleApi={peopleApi}
+            selectedPersonId={chartPerson?.id}
             onPersonSelect={handlePersonSelect}
             onSharedChartSelect={handleSharedChartSelect}
             onAddNew={handleAddPersonClick}
-            onDropdownToggle={() => onDropdownToggle?.(false)}
+            onDropdownToggle={onDropdownToggle}
           />
         </div>
         )}

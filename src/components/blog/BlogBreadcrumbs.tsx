@@ -1,6 +1,5 @@
-import { RiArrowRightSLine } from "@remixicon/react";
 import React from 'react';
-import Link from 'next/link';
+import { Breadcrumb, BreadcrumbItem } from "@/components/base/breadcrumb/breadcrumb";
 
 
 interface BreadcrumbItem {
@@ -42,23 +41,9 @@ export default function BlogBreadcrumbs({ items, currentPage }: BlogBreadcrumbsP
       />
       
       {/* Visual Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-text-secondary mb-4">
-        {allItems.map((item, index) => (
-          <React.Fragment key={item.position}>
-            {index > 0 && <RiArrowRightSLine className="w-4 h-4 text-text-tertiary" />}
-            {item.href ? (
-              <Link 
-                href={item.href}
-                className="hover:text-text-primary transition-colors"
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <span className="text-text-primary font-medium">{item.name}</span>
-            )}
-          </React.Fragment>
-        ))}
-      </nav>
+      <Breadcrumb className="mb-4">
+        {allItems.map((item) => <BreadcrumbItem key={item.position} href={item.href || undefined} current={!item.href}>{item.name}</BreadcrumbItem>)}
+      </Breadcrumb>
     </>
   );
 }

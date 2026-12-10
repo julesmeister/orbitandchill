@@ -14,6 +14,7 @@ function ChartContent() {
     activeTab,
     cachedChart,
     personToShow,
+    activeSelectedPerson,
     birthDataToShow,
     isLoading,
     isGenerating,
@@ -46,6 +47,7 @@ function ChartContent() {
               loadingDescription={loadingDescription}
               cachedChart={cachedChart}
               personToShow={personToShow}
+              chartPerson={activeSelectedPerson}
               birthDataToShow={birthDataToShow || null}
               chartSubjectAvatar={chartSubjectAvatar}
               activeTab={activeTab}

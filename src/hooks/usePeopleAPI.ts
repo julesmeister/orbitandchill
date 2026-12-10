@@ -1,9 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useRef } from 'react';
 import { Person, PersonFormData } from '../types/people';
 import { useUserStore } from '../store/userStore';
 
-interface UsePeopleAPIReturn {
+export interface UsePeopleAPIReturn {
   people: Person[];
   isLoading: boolean;
   error: string | null;
@@ -23,6 +23,8 @@ interface UsePeopleAPIReturn {
   getPersonById: (personId: string) => Person | null;
 }
 
+const autoAddRequests = new Map<string, Promise<void>>();
+
 export const usePeopleAPI = (): UsePeopleAPIReturn => {
   const { user } = useUserStore();
   const [people, setPeople] = useState<Person[]>([]);
@@ -30,6 +32,9 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
   const [error, setError] = useState<string | null>(null);
   const [selectedPersonId, setSelectedPersonId] = useState<string | null>(null);
   const [isAutoAdding, setIsAutoAdding] = useState(false); // Prevent concurrent auto-add attempts
+  const [loadedUserId, setLoadedUserId] = useState<string | null>(null);
+  const currentUserId = useRef(user?.id);
+  currentUserId.current = user?.id;
   
   
   // Computed values - CRITICAL FIX: Only find default person for current user
@@ -50,7 +55,7 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
       const response = await fetch(`/api/people?userId=${user.id}`);
       const result = await response.json();
       
-      if (result.success && result.people) {
+      if (response.ok && result.success && result.people) {
         // Convert date strings back to Date objects, with validation
         const convertedPeople = result.people
           .filter((person: any) => person && person.createdAt && person.updatedAt)
@@ -60,16 +65,20 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
             updatedAt: new Date(person.updatedAt),
           }));
 
+        if (currentUserId.current !== user.id) return;
         setPeople(convertedPeople);
+        setLoadedUserId(user.id);
       } else {
+        if (currentUserId.current !== user.id) return;
+        setLoadedUserId(null);
         setError(result.error || 'Failed to load people');
-        setPeople([]); // Use empty array as fallback
       }
     } catch (err) {
+      if (currentUserId.current !== user.id) return;
+      setLoadedUserId(null);
       setError('Network error occurred');
-      setPeople([]); // Fallback to empty array
     } finally {
-      setIsLoading(false);
+      if (currentUserId.current === user.id) setIsLoading(false);
     }
   }, [user?.id]);
   
@@ -109,10 +118,11 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
         // Update local state
         setPeople(prev => {
           // If this is the new default, clear other defaults
+          const otherPeople = prev.filter(p => p.id !== newPerson.id);
           if (newPerson.isDefault) {
-            return [...prev.map(p => ({ ...p, isDefault: false })), newPerson];
+            return [...otherPeople.map(p => ({ ...p, isDefault: false })), newPerson];
           }
-          return [...prev, newPerson];
+          return [...otherPeople, newPerson];
         });
 
         // Set as selected
@@ -206,16 +216,8 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
 
       if (result.success) {
         // Update local state
-        setPeople(prev => {
-          const filtered = prev.filter(p => p.id !== personId);
-
-          // If we deleted the selected person, clear selection
-          if (selectedPersonId === personId) {
-            setSelectedPersonId(null);
-          }
-
-          return filtered;
-        });
+        setPeople(prev => prev.filter(p => p.id !== personId));
+        setSelectedPersonId(current => current === personId ? null : current);
 
       } else {
         console.error('DELETE failed:', result.error);
@@ -228,7 +230,7 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
     } finally {
       setIsLoading(false);
     }
-  }, [user?.id, selectedPersonId, people]);
+  }, [user?.id]);
   
   // Set default person via API
   const setDefaultPerson = useCallback(async (personId: string) => {
@@ -243,17 +245,21 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
   // Auto-load people when user changes
   useEffect(() => {
     if (user?.id) {
+      setPeople([]);
+      setSelectedPersonId(null);
+      setLoadedUserId(null);
       loadPeople();
     } else {
       setPeople([]);
       setSelectedPersonId(null);
+      setLoadedUserId(null);
     }
   }, [user?.id, loadPeople]);
   
   // Auto-add user as person if they have birth data but no people exist
   useEffect(() => {
     const autoAddUser = async () => {
-      if (!user?.id || !user.birthData || !user.username || isLoading || isAutoAdding) {
+      if (!user?.id || loadedUserId !== user.id || !user.birthData || !user.username || isLoading || isAutoAdding || error) {
         return;
       }
       
@@ -312,7 +318,25 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
             notes: 'Your personal birth data',
           };
           
-          const result = await addPerson(userPersonData);
+          let request = autoAddRequests.get(user.id);
+          if (!request) {
+            request = (async () => {
+              const response = await fetch(`/api/people?userId=${encodeURIComponent(user.id)}`, { cache: 'no-store' });
+              const result = await response.json();
+              if (!response.ok || !result.success || !Array.isArray(result.people)) {
+                throw new Error(result.error || 'Failed to verify saved people');
+              }
+              if (useUserStore.getState().user?.id !== user.id) throw new Error('User changed while verifying saved people');
+              if (result.people.length === 0) await addPerson(userPersonData);
+            })();
+            autoAddRequests.set(user.id, request);
+            const clearRequest = () => {
+              if (autoAddRequests.get(user.id) === request) autoAddRequests.delete(user.id);
+            };
+            void request.then(clearRequest, clearRequest);
+          }
+          await request;
+          await loadPeople();
         } catch (error) {
           console.error('autoAddUser failed:', error);
           
@@ -323,12 +347,11 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
                error.message.includes('409'))) {
             // Don't treat this as an error - the person already exists
             // Reload people to get the existing person
-            try {
-              await loadPeople();
-            } catch (reloadError) {
-            }
+            await loadPeople();
           } else {
-            console.error('autoAddUser failed:', error);
+            if (currentUserId.current === user.id) {
+              setError(error instanceof Error ? error.message : 'Failed to add your saved person');
+            }
           }
         } finally {
           setIsAutoAdding(false);
@@ -345,7 +368,7 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
     }, 100); // Small delay to allow state to stabilize
     
     return () => clearTimeout(timeoutId);
-  }, [user?.id, user?.birthData, user?.username, people.length, isLoading, isAutoAdding, addPerson]);
+  }, [user?.id, user?.birthData, user?.username, people.length, isLoading, isAutoAdding, loadedUserId, error, addPerson, loadPeople]);
   
   // TEMPORARILY DISABLED: Sync defaultPerson birth data with user birth data changes
   // This was causing excessive PATCH /api/people loops

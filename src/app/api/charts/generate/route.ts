@@ -137,10 +137,13 @@ export async function POST(request: NextRequest) {
     if (!body.forceRegenerate) {
       const existingChart = await ChartService.findExistingChart(
         body.userId,
+        body.subjectName,
         body.dateOfBirth,
         body.timeOfBirth,
+        body.locationOfBirth,
         latitude,
-        longitude
+        longitude,
+        body.chartType || 'natal'
       );
 
       if (existingChart) {

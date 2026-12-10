@@ -114,6 +114,8 @@ export interface ComboBoxProps<T extends object, M extends ComboBoxSelectionMode
   /** Multiple only: names a tag's remove button for assistive technology. */
   removeTagLabel?: (text: string) => string;
   className?: string;
+  /** Classes on the field shell. */
+  fieldClassName?: string;
   /** Classes on the list's popover. */
   popoverClassName?: string;
   children: ReactNode | ((item: T) => ReactNode);
@@ -133,6 +135,7 @@ export function ComboBox<T extends object, M extends ComboBoxSelectionMode = "si
   tagColor,
   removeTagLabel = defaultRemoveTagLabel,
   className,
+  fieldClassName,
   popoverClassName,
   children,
   ref,
@@ -197,6 +200,7 @@ export function ComboBox<T extends object, M extends ComboBoxSelectionMode = "si
                   isLocked={isDisabled || isReadOnly}
                   isDisabled={isDisabled}
                   toggle={toggle}
+                  fieldClassName={fieldClassName}
                 />
               ) : (
                 <InputBase
@@ -205,6 +209,7 @@ export function ComboBox<T extends object, M extends ComboBoxSelectionMode = "si
                   placeholder={placeholder}
                   leadingIcon={leadingIcon}
                   trailingAddon={toggle}
+                  fieldClassName={fieldClassName}
                 />
               )}
               {hint ? <HintText isInvalid={isInvalid}>{hint}</HintText> : null}
@@ -256,6 +261,7 @@ interface TagFieldProps<T extends object> {
   isLocked: boolean;
   isDisabled: boolean;
   toggle: ReactNode;
+  fieldClassName?: string;
 }
 
 /**
@@ -274,6 +280,7 @@ function TagField<T extends object>({
   isLocked,
   isDisabled,
   toggle,
+  fieldClassName,
 }: TagFieldProps<T>) {
   const state = useContext(AriaComboBoxStateContext);
   const inputRef = useRef<HTMLInputElement>(null);
@@ -301,6 +308,7 @@ function TagField<T extends object>({
           "cursor-text items-start gap-2",
           size === "small" ? "h-auto min-h-8 py-1" : "py-1.5",
           isDisabled && "cursor-not-allowed",
+          fieldClassName,
         )
       }
       // The gaps between and after tags are the field too: a press there goes

@@ -3,20 +3,19 @@ import React, { Suspense } from 'react';
 import { RiGroupLine } from '@remixicon/react';
 import { Person } from '../../../types/people';
 import PeopleSelector from '../../people/PeopleSelector';
+import type { UsePeopleAPIReturn } from '@/hooks/usePeopleAPI';
 
 interface PeopleSelectorSectionProps {
-  people: Person[];
-  defaultPerson: Person | null;
-  selectedPersonId: string | null;
+  peopleApi: UsePeopleAPIReturn;
+  selectedPersonId?: string;
   onPersonSelect: (person: Person | null) => void;
   onSharedChartSelect: (chart: any) => void;
   onAddNew: () => void;
-  onDropdownToggle?: () => void;
+  onDropdownToggle?: (isOpen: boolean) => void;
 }
 
 export default function PeopleSelectorSection({
-  people,
-  defaultPerson,
+  peopleApi,
   selectedPersonId,
   onPersonSelect,
   onSharedChartSelect,
@@ -50,8 +49,7 @@ export default function PeopleSelectorSection({
           onAddNew={onAddNew}
           onDropdownToggle={onDropdownToggle}
           className="w-full"
-          people={people}
-          defaultPerson={defaultPerson}
+          peopleApi={peopleApi}
           selectedPersonId={selectedPersonId}
         />
       </Suspense>

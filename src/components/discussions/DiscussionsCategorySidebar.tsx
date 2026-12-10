@@ -4,6 +4,7 @@ import { Button } from "@/components/base/buttons/button";
 import { Counter } from "@/components/base/badges/counter";
 import CommunityStats from "@/components/discussions/CommunityStats";
 import { RiApps2Line, RiChat3Line } from "@remixicon/react";
+import { cx } from "@/utils/cx";
 
 interface DiscussionsCategorySidebarProps {
   categories: string[];
@@ -37,7 +38,10 @@ export default function DiscussionsCategorySidebar({
               variant={active ? "secondary" : "ghost"}
               size="medium"
               aria-pressed={active}
-              className="h-auto min-h-11 w-full justify-start py-2 [&>span]:w-full"
+              className={cx(
+                "h-auto min-h-11 w-full justify-start py-2 [&>span]:w-full",
+                !active && "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default",
+              )}
               onClick={() => onCategoryChange(category)}
             >
               <span className="flex w-full min-w-0 items-center justify-between gap-3">

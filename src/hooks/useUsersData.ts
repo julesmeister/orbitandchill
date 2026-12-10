@@ -1,33 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect } from 'react';
 import { toast } from "@/components/base/toast/toast";
-
-interface UserAnalytics {
-  id: string;
-  name: string;
-  email: string;
-  joinDate: string;
-  lastActive: string;
-  chartsGenerated: number;
-  forumPosts: number;
-  isAnonymous: boolean;
-}
-
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
-}
+import type { AdminUserData } from "@/components/admin/users/types";
+import type { UserAnalytics } from "@/store/admin/types";
 
 export function useUsersData(
   userAnalytics?: UserAnalytics[],
@@ -43,6 +18,8 @@ export function useUsersData(
       id: user.id,
       username: user.name,
       email: user.email,
+      profilePictureUrl: user.profilePictureUrl,
+      preferredAvatar: user.preferredAvatar,
       authProvider: user.isAnonymous ? 'anonymous' : 'google',
       createdAt: user.joinDate,
       updatedAt: user.lastActive,

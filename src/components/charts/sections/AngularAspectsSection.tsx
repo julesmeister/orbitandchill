@@ -7,6 +7,7 @@ import { Chip, type ChipColor } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { angleAspectCombinations } from "@/utils/astrological/angleAspects";
 import type { NatalChartData } from "@/types/astrology";
+import { InterpretationCard, InterpretationDescription } from "./InterpretationCard";
 
 interface AngularAspectsSectionProps {
   chartData: NatalChartData;
@@ -119,63 +120,58 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
   };
 
   return (
-    <div className="angular-aspects-section">
-      <div className="mb-4 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
-        <div className="flex items-center border-b border-separator-border p-4 sm:p-6">
-          <div>
-            <h3 className="text-title-3-semibold text-text-primary">
-              Angular Aspects
-            </h3>
-            <p className="text-body-regular text-text-secondary">
-              Planets aspecting the angles (AC, MC, DC, IC, Vertex)
-            </p>
-          </div>
-        </div>
-
-        <div className="p-4 space-y-4">
-          {angularAspects.length === 0 ? (
-            <p className="text-body-regular text-text-secondary">No significant angular aspects found in your chart.</p>
-          ) : (
-            angularAspects.map((item, index) => (
-              <Button
-                key={index}
-                variant="ghost"
-                className="h-auto w-full justify-start whitespace-normal rounded-3xl border border-border-button-default bg-background-secondary-default p-4 text-start hover:bg-background-secondary-hover"
-                leadingIcon={openModal ? RiEyeLine : undefined}
-                disabled={!openModal}
-                onClick={() => openModal?.(
-                  `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
-                  `Orb: ${item.orb}°`,
-                  item.interpretation,
-                  '✨',
-                  'from-purple-400 to-blue-500'
-                )}
-              >
-                <span className="flex w-full flex-col gap-2">
-                  <span className="flex flex-wrap items-center gap-2">
-                      <Chip color={getAspectColor(item.aspect)} variant="caption">{formatAspectName(item.aspect)}</Chip>
-                      <span className="text-body-medium text-text-primary">
-                        {formatPlanetName(item.planet)} → {item.angleLabel}
-                      </span>
-                    <span className="text-caption-1-regular text-text-secondary">
-                      {item.orb}° orb
-                    </span>
-                  </span>
-                  <span className="line-clamp-2 text-body-regular text-text-secondary">
-                    {item.interpretation}
-                  </span>
-                  {openModal && (
-                    <span className="text-caption-1-semibold text-text-primary">
-                      View interpretation
-                    </span>
-                  )}
-                </span>
-              </Button>
-            ))
-          )}
+    <section className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+      <div className="flex items-center border-b border-separator-border p-4 sm:p-6">
+        <div>
+          <h3 className="text-title-3-semibold text-text-primary">
+            Angular Aspects
+          </h3>
+          <p className="text-body-regular text-text-secondary">
+            Planets aspecting the angles (AC, MC, DC, IC, Vertex)
+          </p>
         </div>
       </div>
-    </div>
+
+      <div className="grid gap-3 p-4 sm:p-6">
+        {angularAspects.length === 0 ? (
+          <p className="text-body-regular text-text-secondary">No significant angular aspects found in your chart.</p>
+        ) : (
+          angularAspects.map((item, index) => (
+            <InterpretationCard key={index}>
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <h4 className="text-body-medium text-text-primary">
+                  {formatPlanetName(item.planet)} {formatAspectName(item.aspect)} {item.angleLabel}
+                </h4>
+                <div className="flex flex-wrap items-center gap-2">
+                  <Chip color={getAspectColor(item.aspect)} variant="caption">{formatAspectName(item.aspect)}</Chip>
+                  <span className="text-caption-1-regular text-text-secondary">{item.orb}° orb</span>
+                </div>
+              </div>
+              <InterpretationDescription preview={Boolean(openModal)}>{item.interpretation}</InterpretationDescription>
+              {openModal && (
+                <div>
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    leadingIcon={RiEyeLine}
+                    aria-label={`View interpretation for ${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`}
+                    onClick={() => openModal(
+                      `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
+                      `Orb: ${item.orb}°`,
+                      item.interpretation,
+                      '✨',
+                      'from-purple-400 to-blue-500'
+                    )}
+                  >
+                    View interpretation
+                  </Button>
+                </div>
+              )}
+            </InterpretationCard>
+          ))
+        )}
+      </div>
+    </section>
   );
 };
 

@@ -1,304 +1,77 @@
-/* eslint-disable @typescript-eslint/no-explicit-any */
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
-import { RiArrowLeftLine, RiBookOpenLine } from "@remixicon/react";
-import React, { useEffect, use, useCallback, useRef, useMemo } from 'react';
-import { useRouter } from 'next/navigation';
-import BlogBreadcrumbs from '@/components/blog/BlogBreadcrumbs';
-import BlogPostCard from '@/components/blog/BlogPostCard';
-import FeaturedPostCard from '@/components/blog/FeaturedPostCard';
-import BlogSidebar from '@/components/blog/BlogSidebar';
-import BlogPagination from '@/components/blog/BlogPagination';
-import { useBlogData } from '@/hooks/useBlogData';
-import { useCategories } from '@/hooks/useCategories';
-import { useCarousel } from '@/hooks/useCarousel';
-import { shouldShowCarousel } from '@/utils/blogUtils';
-import { extractCategoryIdFromSlug } from '@/utils/categorySlugUtils';
+import { use, useEffect, useRef } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { RiArrowLeftLine } from "@remixicon/react";
+import { ButtonLink } from "@/components/base/buttons/button";
+import { Skeleton, SkeletonText } from "@/components/base/skeleton/skeleton";
+import { useBlogData } from "@/hooks/useBlogData";
+import { useCategories } from "@/hooks/useCategories";
+import { extractCategoryIdFromSlug } from "@/utils/categorySlugUtils";
+import { cx } from "@/utils/cx";
+import BlogArticles from "./BlogArticles";
+import BlogBreadcrumbs from "./BlogBreadcrumbs";
+import BlogSidebar, { BlogSearch } from "./BlogSidebar";
+import FeaturedArticles from "./FeaturedArticles";
 
-import Link from 'next/link';
+const BackIcon = ({ className }: { className?: string }) => <RiArrowLeftLine aria-hidden="true" className={cx(className, "rtl:rotate-180")} />;
 
-interface BlogCategoryClientProps {
-  params: Promise<{ categoryId: string }>;
-}
-
-export default function BlogCategoryClient({ params }: BlogCategoryClientProps) {
-  const resolvedParams = use(params);
-  const { categoryId: urlSlug } = resolvedParams;
+export default function BlogCategoryClient({ params }: { params: Promise<{ categoryId: string }> }) {
+  const { categoryId: urlSlug } = use(params);
   const router = useRouter();
-
-  // Extract actual category ID from URL slug
   const categoryId = extractCategoryIdFromSlug(urlSlug) || urlSlug;
-
-  // Get category information
+  const targetCategory = categoryId !== "all" ? categoryId : undefined;
   const { categories: dbCategories, isLoading: categoriesLoading } = useCategories();
-  
-  // Get blog data and functionality from custom hook
-  const {
-    featuredPosts,
-    posts,
-    categories,
-    popularPosts,
-    recentPosts,
-    paginationInfo,
-    filters,
-    isLoading,
-    error,
-    setFilters,
-    setCurrentPage
-  } = useBlogData();
-
-  // Get carousel functionality from custom hook
-  const { currentIndex: currentFeaturedIndex, carouselRef, goToIndex: goToFeaturedPost } = useCarousel({
-    itemCount: featuredPosts.length
-  });
-
-  // Find the current category
-  const currentCategory = dbCategories.find(cat => cat.id === categoryId);
-
-  // Track the last set category to prevent infinite loops
-  const lastSetCategoryRef = useRef<string | undefined>(undefined);
-  
-  const targetCategory = useMemo(() => {
-    return categoryId && categoryId !== 'all' ? categoryId : undefined;
-  }, [categoryId]);
+  const { featuredPosts, posts, categories, popularPosts, recentPosts, paginationInfo, filters, isLoading, error, setFilters, setCurrentPage } = useBlogData();
+  const currentCategory = dbCategories.find((category) => category.id === categoryId);
+  const lastSetCategory = useRef<string | undefined>(undefined);
 
   useEffect(() => {
-    // Only update if we haven't already set this category
-    if (lastSetCategoryRef.current !== targetCategory) {
-      lastSetCategoryRef.current = targetCategory;
-      setFilters({
-        sortBy: 'newest',
-        category: targetCategory
-      });
+    if (lastSetCategory.current !== targetCategory) {
+      lastSetCategory.current = targetCategory;
+      setFilters({ sortBy: "newest", category: targetCategory });
     }
   }, [targetCategory, setFilters]);
 
-  // If category is not found and not loading, redirect to main blog
   useEffect(() => {
-    if (!categoriesLoading && !currentCategory && categoryId !== 'all') {
-      router.replace('/blog');
-    }
+    if (!categoriesLoading && !currentCategory && categoryId !== "all") router.replace("/blog");
   }, [categoriesLoading, currentCategory, categoryId, router]);
 
-  // Filter featured posts by category
-  const categoryFeaturedPosts = featuredPosts.filter(post => {
-    if (!currentCategory) return false;
-    return post.category.toLowerCase() === currentCategory.name.toLowerCase();
-  });
+  const categoryFeatured = featuredPosts.filter((post) => currentCategory && post.category.toLowerCase() === currentCategory.name.toLowerCase());
+  const categoryReady = filters.category === targetCategory;
 
   if (categoriesLoading) {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <div className="flex items-center justify-center gap-3 mb-4">
-            <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
-            <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
-            <div className="w-4 h-4 bg-text-primary animate-bounce"></div>
-          </div>
-          <p className="text-text-secondary">Loading category...</p>
-        </div>
-      </div>
-    );
+    return <div role="status" aria-label="Loading category" className="mx-auto flex max-w-7xl flex-col gap-4 px-4 py-12"><Skeleton className="h-8 w-40" /><Skeleton className="h-48 w-full" /><SkeletonText lines={3} /></div>;
   }
 
-  if (!currentCategory && categoryId !== 'all') {
-    return (
-      <div className="min-h-screen flex items-center justify-center">
-        <div className="text-center">
-          <RiBookOpenLine className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
-          <h1 className="text-xl font-bold text-text-primary mb-2">Category Not Found</h1>
-          <p className="text-text-secondary mb-4">The category you're looking for doesn't exist.</p>
-          <Link 
-            href="/blog"
-            className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
-          >
-            <RiArrowLeftLine className="w-4 h-4 mr-2" />
-            Back to Blog
-          </Link>
-        </div>
-      </div>
-    );
+  if (!currentCategory && categoryId !== "all") {
+    return <div className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-8 text-center"><h1 className="text-title-2-semibold text-text-primary">Category not found</h1><p className="text-body-regular text-text-secondary">The category you&apos;re looking for doesn&apos;t exist.</p><Link href="/blog" legacyBehavior passHref><ButtonLink variant="secondary" leadingIcon={BackIcon}>Back to blog</ButtonLink></Link></div>;
   }
 
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-background-primary-default">
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] min-h-screen w-screen bg-background-full">
+      <div className="mx-auto flex max-w-7xl flex-col gap-8 px-4 py-8 sm:px-6 lg:gap-10 lg:py-12">
+        <header className="rounded-3xl border border-border-button-default bg-background-primary-default p-6 shadow-xs sm:p-8 lg:p-10">
+          <BlogBreadcrumbs items={[]} currentPage={currentCategory?.name || "All articles"} />
+          <p className="text-caption-1-semibold text-text-tertiary">EXPLORE THE JOURNAL</p>
+          <h1 className="mt-2 text-title-1-semibold text-text-primary sm:text-display-4-semibold">{currentCategory?.name || "All articles"}</h1>
+          {currentCategory?.description && <p className="mt-3 max-w-2xl text-body-regular text-text-secondary">{currentCategory.description}</p>}
+          {!isLoading && categoryReady && <p className="mt-4 text-body-2-medium text-text-tertiary">{paginationInfo.totalPosts} article{paginationInfo.totalPosts === 1 ? "" : "s"}</p>}
+        </header>
 
-        {/* Category Header */}
-        <section className="px-[2%] py-8 bg-background-secondary-default border-b border-separator-border">
-          <div className="w-full">
-            {/* Breadcrumbs */}
-            {currentCategory && (
-              <BlogBreadcrumbs 
-                items={[]}
-                currentPage={currentCategory.name}
-              />
-            )}
-            
-            <div className="flex items-center gap-4 mb-4">
-              <Link 
-                href="/blog"
-                className="inline-flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors"
-              >
-                <RiArrowLeftLine className="w-4 h-4 mr-1" />
-                All Articles
-              </Link>
-            </div>
-            
-            {currentCategory && (
-              <>
-                <h1 className="text-3xl font-bold text-text-primary mb-2">
-                  {currentCategory.name}
-                </h1>
-                {currentCategory.description && (
-                  <p className="text-text-secondary text-lg">
-                    {currentCategory.description}
-                  </p>
-                )}
-                <div className="mt-4 text-sm text-text-tertiary">
-                  {paginationInfo.totalPosts} article{paginationInfo.totalPosts !== 1 ? 's' : ''} in this category
-                </div>
-              </>
-            )}
-          </div>
-        </section>
+        <BlogSearch filters={filters} onFiltersChange={setFilters} className="lg:hidden" />
+        {categoryReady && !filters.searchQuery && categoryFeatured.length > 0 && <FeaturedArticles posts={categoryFeatured} title={`Featured in ${currentCategory?.name}`} />}
 
-        {/* Featured Posts Carousel - Only show if there are featured posts in this category */}
-        {shouldShowCarousel(categoryFeaturedPosts, filters) && (
-          <section className="px-[2%] py-12 border-b border-separator-border">
-            <div className="w-full">
-              <div className="flex items-center justify-between mb-8">
-                <h2 className="text-2xl font-bold text-text-primary">Featured in {currentCategory?.name}</h2>
-
-                {/* Pagination Boxes */}
-                {categoryFeaturedPosts.length > 1 && (
-                  <div className="flex items-center gap-1">
-                    {categoryFeaturedPosts.map((_, index) => (
-                      <Button
-                        variant={index === currentFeaturedIndex ? "primary" : "ghost"}
-                        size="small"
-                        key={index}
-                        onClick={() => goToFeaturedPost(index)}
-                        aria-label={`Go to featured article ${index + 1}`}
-                      >
-                        {index + 1}
-                      </Button>
-                    ))}
-                  </div>
-                )}
-              </div>
-
-              {/* Carousel Container */}
-              <div className="relative overflow-hidden">
-                <div
-                  ref={carouselRef}
-                  className="flex transition-transform duration-500 ease-in-out"
-                  style={{
-                    transform: `translateX(-${currentFeaturedIndex * 100}%)`
-                  }}
-                >
-                  {categoryFeaturedPosts.map((post) => (
-                    <div key={post.id} className="w-full flex-shrink-0">
-                      <FeaturedPostCard post={post} />
-                    </div>
-                  ))}
-                </div>
-              </div>
-
-              {/* Progress Indicator */}
-              {categoryFeaturedPosts.length > 1 && (
-                <div className="mt-6 w-full bg-background-tertiary-default border border-separator-border h-2 overflow-hidden">
-                  <div
-                    className="h-full bg-text-primary transition-all duration-300 ease-out"
-                    style={{
-                      width: `${((currentFeaturedIndex + 1) / categoryFeaturedPosts.length) * 100}%`
-                    }}
-                  />
-                </div>
-              )}
-            </div>
-          </section>
-        )}
-
-        {/* Main Content Area */}
-        <section className="px-[2%] py-12">
-          <div className="w-full">
-            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8">
-
-              {/* Main Content */}
-              <div className="lg:col-span-9">
-                {/* Loading State */}
-                {isLoading && (
-                  <div className="text-center py-12 px-6">
-                    <div className="flex items-center justify-center gap-3 mb-4">
-                      <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
-                      <div className="w-4 h-4 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
-                      <div className="w-4 h-4 bg-text-primary animate-bounce"></div>
-                    </div>
-                    <p className="text-text-secondary">Loading articles...</p>
-                  </div>
-                )}
-
-                {/* Error State */}
-                {error && (
-                  <div className="text-center py-12 px-6 bg-background-tertiary-error border border-border-error-default rounded-lg">
-                    <p className="text-text-error-primary">Error: {error}</p>
-                  </div>
-                )}
-
-                {/* Empty State */}
-                {!isLoading && !error && posts.length === 0 && (
-                  <div className="text-center py-12 px-6 bg-background-secondary-default border border-separator-border rounded-lg">
-                    <RiBookOpenLine className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
-                    <h3 className="text-lg font-semibold text-text-primary mb-2">No articles found in this category</h3>
-                    <p className="text-text-secondary mb-4">
-                      Check back later for new content in {currentCategory?.name}.
-                    </p>
-                    <Link
-                      href="/blog"
-                      className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
-                    >
-                      <RiArrowLeftLine className="w-4 h-4 mr-2" />
-                      Browse All Articles
-                    </Link>
-                  </div>
-                )}
-
-                {/* Blog Posts Grid */}
-                {!isLoading && !error && posts.length > 0 && (
-                  <>
-                    <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-6 mb-8">
-                      {posts.map((post) => (
-                        <BlogPostCard key={post.id} post={post} />
-                      ))}
-                    </div>
-
-                    {/* Pagination */}
-                    {paginationInfo.totalPages > 1 && (
-                      <BlogPagination
-                        paginationInfo={paginationInfo}
-                        onPageChange={setCurrentPage}
-                      />
-                    )}
-                  </>
-                )}
-              </div>
-
-              {/* Sidebar */}
-              <aside className="lg:col-span-3">
-                <BlogSidebar
-                  filters={filters}
-                  onFiltersChange={setFilters}
-                  categories={categories}
-                  popularPosts={popularPosts}
-                  recentPosts={recentPosts}
-                />
-              </aside>
-            </div>
-          </div>
-        </section>
+        <div className="grid items-start gap-6 lg:grid-cols-12 lg:gap-8">
+          <main className="min-w-0 lg:col-span-9">
+            <BlogArticles title={filters.searchQuery ? `Search results for "${filters.searchQuery}"` : "Latest articles"} posts={posts} filters={filters} paginationInfo={paginationInfo} isLoading={isLoading || !categoryReady} error={error} onFiltersChange={setFilters} onPageChange={setCurrentPage} categoryName={currentCategory?.name} />
+          </main>
+          <aside aria-label="Blog filters and recommendations" className="lg:col-span-3">
+            <BlogSidebar filters={filters} onFiltersChange={setFilters} categories={categories} popularPosts={popularPosts} recentPosts={recentPosts} />
+          </aside>
+        </div>
       </div>
     </div>
   );

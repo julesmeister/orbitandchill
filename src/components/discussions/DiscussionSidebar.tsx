@@ -72,7 +72,7 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
             </div>
           ))}
         </div>
-        <div className="mt-5 border-t border-separator-border pt-4">
+        <div className="mt-4 rounded-2xl border border-separator-border bg-background-secondary-default p-4">
           <h3 className="text-body-semibold text-text-primary">Rate this discussion</h3>
           <p className="mt-1 text-body-2-regular text-text-secondary">
             {showAuthPrompt ? "Creating anonymous user session... Please try voting again." : "Help the community discover helpful conversations."}

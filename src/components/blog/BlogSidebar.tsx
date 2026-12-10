@@ -1,204 +1,108 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
-import { Button } from "@/components/base/buttons/button";
+import Link from "next/link";
+import { usePathname, useRouter } from "next/navigation";
 import { RiCalendarLine, RiLineChartLine, RiPriceTag3Line, RiSearchLine } from "@remixicon/react";
-import React from 'react';
-import Link from 'next/link';
-import { useRouter, usePathname } from 'next/navigation';
-
-import { BlogCategory, BlogFilters } from '@/types/blog';
-import { POPULAR_TAGS } from '@/constants/blog';
-import { createCategoryUrl, extractCategoryIdFromSlug } from '@/utils/categorySlugUtils';
+import { Counter } from "@/components/base/badges/counter";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { POPULAR_TAGS } from "@/constants/blog";
+import type { BlogCategory, BlogFilters } from "@/types/blog";
+import { createCategoryUrl, extractCategoryIdFromSlug } from "@/utils/categorySlugUtils";
+import { cx } from "@/utils/cx";
 
 interface BlogSidebarProps {
   filters: BlogFilters;
   onFiltersChange: (filters: BlogFilters) => void;
   categories: BlogCategory[];
-  popularPosts?: Array<{
-    id: string;
-    title: string;
-    slug: string;
-    viewCount: number;
-  }>;
-  recentPosts?: Array<{
-    id: string;
-    title: string;
-    slug: string;
-    publishedAt: Date;
-  }>;
+  popularPosts?: Array<{ id: string; title: string; slug: string; viewCount: number }>;
+  recentPosts?: Array<{ id: string; title: string; slug: string; publishedAt: Date }>;
 }
 
-const BlogSidebar: React.FC<BlogSidebarProps> = ({
-  filters,
-  onFiltersChange,
-  categories,
-  popularPosts = [],
-  recentPosts = []
-}) => {
+const panel = "rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-xs";
+
+export function BlogSearch({ filters, onFiltersChange, className }: Pick<BlogSidebarProps, "filters" | "onFiltersChange"> & { className?: string }) {
+  return (
+    <section className={cx(panel, className)} aria-label="Search articles">
+      <Input label="Search articles" placeholder="Search the journal..." leadingIcon={RiSearchLine} value={filters.searchQuery || ""} onChange={(value) => onFiltersChange({ ...filters, searchQuery: value })} />
+    </section>
+  );
+}
+
+export default function BlogSidebar({ filters, onFiltersChange, categories, popularPosts = [], recentPosts = [] }: BlogSidebarProps) {
   const router = useRouter();
   const pathname = usePathname();
+  const categorySlug = pathname.startsWith("/blog/category/") ? pathname.replace("/blog/category/", "") : "";
+  const currentCategory = categorySlug ? extractCategoryIdFromSlug(categorySlug) || categorySlug : "all";
 
-  // Detect current category from URL
-  const getCurrentCategoryId = (): string => {
-    if (pathname.startsWith('/blog/category/')) {
-      const urlSlug = pathname.replace('/blog/category/', '');
-      const categoryId = extractCategoryIdFromSlug(urlSlug);
-      return categoryId || 'all';
-    }
-    return 'all';
-  };
-
-  const currentCategoryId = getCurrentCategoryId();
-
-  const handleSearchChange = (e: React.ChangeEvent<HTMLInputElement>) => {
-    onFiltersChange({ ...filters, searchQuery: e.target.value });
-  };
-
-  const handleCategoryClick = (categoryId: string, categoryName: string) => {
-    if (categoryId === 'all') {
-      router.push('/blog');
-    } else {
-      const url = createCategoryUrl(categoryId, categoryName);
-      router.push(url);
-    }
-  };
-
-  const handleTagClick = (tag: string) => {
-    const currentTags = filters.tags || [];
-    const newTags = currentTags.includes(tag)
-      ? currentTags.filter(t => t !== tag)
-      : [...currentTags, tag];
-    
-    onFiltersChange({ ...filters, tags: newTags });
+  const toggleTag = (tag: string) => {
+    const selected = filters.tags || [];
+    onFiltersChange({ ...filters, tags: selected.includes(tag) ? selected.filter((item) => item !== tag) : [...selected, tag] });
   };
 
   return (
-    <aside className="space-y-8">
-      {/* Search Box */}
-      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-        <h3 className="text-lg font-bold mb-4 flex items-center">
-          <RiSearchLine className="w-5 h-5 mr-2" />
-          Search Posts
-        </h3>
-        <div className="relative">
-          <input
-            type="text"
-            placeholder="Search blog posts..."
-            value={filters.searchQuery || ''}
-            onChange={handleSearchChange}
-            className="w-full px-4 py-2 border border-border-button-default rounded-none focus:outline-none focus:border-border-focus-ring transition-colors duration-200"
-          />
-          <RiSearchLine className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
-        </div>
-      </div>
+    <div className="flex flex-col gap-4">
+      <BlogSearch filters={filters} onFiltersChange={onFiltersChange} className="hidden lg:block" />
 
-      {/* Categories */}
-      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-        <h3 className="text-lg font-bold mb-4">Categories</h3>
-        <ul className="space-y-2">
+      <section className={panel} aria-labelledby="blog-categories-heading">
+        <h2 id="blog-categories-heading" className="text-headline-semibold text-text-primary">Explore by topic</h2>
+        <p className="mt-1 text-body-2-regular text-text-secondary">Find the astrology that interests you.</p>
+        <ul className="mt-4 flex flex-col gap-1">
           {categories.map((category) => (
             <li key={category.id}>
               <Button
-                variant={currentCategoryId === category.id ? "primary" : "ghost"}
-                className="w-full"
-                onClick={() => handleCategoryClick(category.id, category.name)}
+                variant={currentCategory === category.id ? "secondary" : "ghost"}
+                className="w-full justify-start [&>span]:w-full"
+                aria-current={currentCategory === category.id ? "page" : undefined}
+                onClick={() => router.push(category.id === "all" ? "/blog" : createCategoryUrl(category.id, category.name))}
               >
-                <span className="flex justify-between items-center">
-                <span>{category.name}</span>
-                <span className="text-sm">({category.postCount})</span>
-                </span>
+                <span className="flex w-full items-center justify-between gap-2"><span className="truncate">{category.name}</span><Counter>{category.postCount}</Counter></span>
               </Button>
             </li>
           ))}
         </ul>
-      </div>
+      </section>
 
-      {/* Popular Tags */}
-      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-        <h3 className="text-lg font-bold mb-4 flex items-center">
-          <RiPriceTag3Line className="w-5 h-5 mr-2" />
-          Popular Tags
-        </h3>
-        <div className="flex flex-wrap gap-2">
+      <section className={panel} aria-labelledby="blog-tags-heading">
+        <h2 id="blog-tags-heading" className="flex items-center gap-2 text-headline-semibold text-text-primary"><RiPriceTag3Line aria-hidden="true" className="size-5 text-foreground-icon-secondary" />Popular tags</h2>
+        <div className="mt-4 flex flex-wrap gap-2">
           {POPULAR_TAGS.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => handleTagClick(tag)}
-              className={`px-3 py-1 text-sm border rounded-sm transition-colors duration-200 ${
-                filters.tags?.includes(tag)
-                  ? 'bg-text-primary text-text-white border-separator-border'
-                  : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
-              }`}
-            >
-              {tag}
-            </button>
+            <Button key={tag} size="small" variant={filters.tags?.includes(tag) ? "primary" : "secondary"} aria-pressed={Boolean(filters.tags?.includes(tag))} onClick={() => toggleTag(tag)}>{tag}</Button>
           ))}
         </div>
-      </div>
+      </section>
 
-      {/* Popular Posts */}
       {popularPosts.length > 0 && (
-        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-          <h3 className="text-lg font-bold mb-4 flex items-center">
-            <RiLineChartLine className="w-5 h-5 mr-2" />
-            Popular Posts
-          </h3>
-          <ul className="space-y-3">
+        <section className={panel} aria-labelledby="popular-articles-heading">
+          <h2 id="popular-articles-heading" className="flex items-center gap-2 text-headline-semibold text-text-primary"><RiLineChartLine aria-hidden="true" className="size-5 text-foreground-icon-secondary" />Popular articles</h2>
+          <ol className="mt-4 flex flex-col divide-y divide-separator-border">
             {popularPosts.map((post, index) => (
-              <li key={post.id} className="pb-3 border-b border-separator-border last:border-0 last:pb-0">
-                <a
-                  href={`/discussions/${post.slug}`}
-                  className="group"
-                >
-                  <span className="text-sm font-bold text-text-tertiary mr-2">
-                    {String(index + 1).padStart(2, '0')}.
-                  </span>
-                  <span className="text-sm text-text-secondary group-hover:text-accent-600 transition-colors duration-200">
-                    {post.title}
-                  </span>
-                  <span className="block text-xs text-text-tertiary mt-1 ml-7">
-                    {post.viewCount.toLocaleString()} views
-                  </span>
-                </a>
+              <li key={post.id} className="py-3 first:pt-0 last:pb-0">
+                <Link href={`/discussions/${post.slug}`} className="group flex gap-3 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">
+                  <span className="text-caption-1-semibold text-text-tertiary">{String(index + 1).padStart(2, "0")}</span>
+                  <span className="flex flex-col gap-1"><span className="text-body-2-medium text-text-primary group-hover:text-accent-600">{post.title}</span><span className="text-caption-1-regular text-text-tertiary">{post.viewCount.toLocaleString()} views</span></span>
+                </Link>
               </li>
             ))}
-          </ul>
-        </div>
+          </ol>
+        </section>
       )}
-
-      {/* Recent Posts */}
       {recentPosts.length > 0 && (
-        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-          <h3 className="text-lg font-bold mb-4 flex items-center">
-            <RiCalendarLine className="w-5 h-5 mr-2" />
-            Recent Posts
-          </h3>
-          <ul className="space-y-3">
+        <section className={panel} aria-labelledby="recent-articles-heading">
+          <h2 id="recent-articles-heading" className="flex items-center gap-2 text-headline-semibold text-text-primary"><RiCalendarLine aria-hidden="true" className="size-5 text-foreground-icon-secondary" />Recently published</h2>
+          <ul className="mt-4 flex flex-col divide-y divide-separator-border">
             {recentPosts.map((post) => (
-              <li key={post.id} className="pb-3 border-b border-separator-border last:border-0 last:pb-0">
-                <a
-                  href={`/discussions/${post.slug}`}
-                  className="block group"
-                >
-                  <span className="text-sm text-text-secondary group-hover:text-accent-600 transition-colors duration-200">
-                    {post.title}
-                  </span>
-                  <span className="text-xs text-text-tertiary mt-1 block">
-                    {new Date(post.publishedAt).toLocaleDateString('en-US', {
-                      month: 'short',
-                      day: 'numeric',
-                      year: 'numeric'
-                    })}
-                  </span>
-                </a>
+              <li key={post.id} className="py-3 first:pt-0 last:pb-0">
+                <Link href={`/discussions/${post.slug}`} className="group flex flex-col gap-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">
+                  <span className="text-body-2-medium text-text-primary group-hover:text-accent-600">{post.title}</span>
+                  <span className="text-caption-1-regular text-text-tertiary">{new Date(post.publishedAt).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric" })}</span>
+                </Link>
               </li>
             ))}
           </ul>
-        </div>
+        </section>
       )}
-
-    </aside>
+    </div>
   );
-};
-
-export default BlogSidebar;
+}

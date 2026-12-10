@@ -269,15 +269,17 @@ export class SQLQueryBuilder {
     /**
      * Find duplicate birth data
      */
-    findDuplicate: (userId: string, relationship: string, birthData: any): QueryResult => {
+    findDuplicate: (userId: string, relationship: string, name: string, birthData: any): QueryResult => {
       return this.buildSelectQuery({
         table: 'people',
         columns: ['id'],
         where: [
           { field: 'userId', operator: '=', value: userId },
           { field: 'relationship', operator: '=', value: relationship },
+          { field: 'name', operator: '=', value: name },
           { field: 'dateOfBirth', operator: '=', value: birthData.dateOfBirth },
           { field: 'timeOfBirth', operator: '=', value: birthData.timeOfBirth },
+          { field: 'locationOfBirth', operator: '=', value: birthData.locationOfBirth },
           { field: 'coordinates', operator: '=', value: JSON.stringify(birthData.coordinates) }
         ]
       });
