@@ -1,5 +1,8 @@
 "use client";
 
+import { cx } from "@/utils/cx";
+import { Button } from "@/components/base/buttons/button";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -801,52 +804,40 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
       {/* Avatar Selection Modal */}
       {isOwnProfile && showAvatarModal && (
-        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[80vh] overflow-y-auto">
-            <div className="p-6 border-b border-separator-border">
-              <h3 className=" text-xl font-bold text-text-primary mb-2">Choose Avatar</h3>
-              <p className=" text-sm text-text-secondary">Select an avatar for your profile</p>
-            </div>
-            <div className="p-6">
-              <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-3 mb-6">
-                {avatarPaths.map((avatarPath, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleAvatarSelect(avatarPath)}
-                    className={`w-12 h-12 border bg-background-primary-default p-1 transition-all duration-200 ${
-                      selectedAvatar === avatarPath
-                        ? 'border-blue-500 bg-accent-50'
-                        : 'border-separator-border hover:border-gray-500'
-                    }`}
-                  >
-                    <Image
-                      src={avatarPath}
-                      alt={`Avatar ${index + 1}`}
-                      width={48}
-                      height={48}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-              <div className="flex space-x-0 border border-separator-border">
+        <Modal
+          isOpen
+          isDismissable
+          size="xl"
+          onOpenChange={(open) => {
+            if (!open) handleAvatarCancel();
+          }}
+        >
+          <ModalHeader title="Choose Avatar" description="Select an avatar for your profile" />
+          <ModalBody>
+            <div className="grid grid-cols-6 gap-3 md:grid-cols-8 lg:grid-cols-12">
+              {avatarPaths.map((avatarPath, index) => (
                 <button
-                  onClick={handleAvatarSave}
-                  disabled={!selectedAvatar}
-                  className="px-4 py-2 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-r border-separator-border disabled:opacity-50 disabled:cursor-not-allowed"
+                  type="button"
+                  key={index}
+                  aria-label={"Avatar " + (index + 1)}
+                  aria-pressed={selectedAvatar === avatarPath}
+                  onClick={() => handleAvatarSelect(avatarPath)}
+                  className={cx("size-12 rounded-xl border p-1 transition-colors", selectedAvatar === avatarPath ? "border-accent-600 bg-accent-50" : "border-border-button-default hover:border-border-button-hover")}
                 >
-                  Save Avatar
+                  <Image src={avatarPath} alt={"Avatar " + (index + 1)} width={48} height={48} className="size-full rounded-lg object-cover" />
                 </button>
-                <button
-                  onClick={handleAvatarCancel}
-                  className="px-4 py-2 bg-background-primary-default text-text-primary font-semibold hover:bg-accent-600 hover:text-text-white"
-                >
-                  Cancel
-                </button>
-              </div>
+              ))}
             </div>
-          </div>
-        </div>
+          </ModalBody>
+          <ModalFooter>
+            <Button variant="secondary" onClick={handleAvatarCancel}>
+              Cancel
+            </Button>
+            <Button variant="primary" disabled={!selectedAvatar} onClick={handleAvatarSave}>
+              Save Avatar
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
     </div>
   );

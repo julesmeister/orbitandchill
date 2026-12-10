@@ -1,7 +1,7 @@
-import { RiCloseLine, RiFilter3Line, RiLockLine } from "@remixicon/react";
+import { RiCloseLine, RiFilter3Line, RiLockLine, RiCircleLine, RiFlashlightLine, RiHeartLine } from "@remixicon/react";
 import React, { useMemo } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart, faBolt, faCircle, faFilter } from '@fortawesome/free-solid-svg-icons';
+
+
 import { NatalChartData, ChartAspect } from '../../../utils/natalChart';
 import { getFullAspectInfo } from '../../../utils/astrologicalInterpretations';
 import { useAspectFilters, AspectCategory, AspectType } from '../../../store/chartStore';
@@ -164,10 +164,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                     : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                   }`}
               >
-                <FontAwesomeIcon
-                  icon={faFilter}
-                  className={`text-xs sm:text-sm transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`}
-                />
+                <RiFilter3Line aria-hidden="true" className={`size-3 sm:size-3.5 transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`} />
                 <span className="hidden sm:inline">Filter Aspects</span>
                 <span className="sm:hidden">Filter</span>
                 {hasActiveFilters && (
@@ -280,11 +277,11 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               const getIconComponent = () => {
                 switch (aspectInfo.type) {
                   case 'harmonious':
-                    return faHeart;
+                    return RiHeartLine;
                   case 'challenging':
-                    return faBolt;
+                    return RiFlashlightLine;
                   default:
-                    return faCircle;
+                    return RiCircleLine;
                 }
               };
 
@@ -293,7 +290,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
                     <div className="flex items-center gap-2">
                       <div className="w-5 h-5 sm:w-6 sm:h-6 bg-text-primary flex items-center justify-center flex-shrink-0">
-                        <FontAwesomeIcon icon={getIconComponent()} className="text-text-white text-xs sm:text-sm" />
+                        {(() => { const AspectIcon = getIconComponent(); return <AspectIcon aria-hidden="true" className="size-3 text-text-white sm:size-3.5" />; })()}
                       </div>
                       <span className=" font-medium capitalize text-text-primary text-sm sm:text-base">
                         {aspect.planet1} {aspect.aspect} {aspect.planet2}

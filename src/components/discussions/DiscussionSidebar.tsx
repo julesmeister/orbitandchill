@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
 import { Button } from "@/components/base/buttons/button";
 import Link from 'next/link';
 import Image from 'next/image';
@@ -252,28 +253,23 @@ export default function DiscussionSidebar({ discussion, relatedDiscussions, firs
 
       {/* Image Modal */}
       {showImageModal && firstImage && (
-        <div 
-          className="fixed inset-0 bg-text-primary/75 z-50 flex items-center justify-center p-4"
-          onClick={() => setShowImageModal(false)}
+        <Modal
+          isOpen
+          isDismissable
+          size="xl"
+          onOpenChange={(open) => {
+            if (!open) setShowImageModal(false);
+          }}
         >
-          <div className="relative max-w-6xl max-h-[90vh]">
-            <img 
-              src={firstImage.url} 
-              alt={firstImage.alt || "Discussion featured image"} 
-              className="max-w-full max-h-[90vh] object-contain"
-              onClick={(e) => e.stopPropagation()}
+          <ModalHeader title={firstImage.alt || "Discussion featured image"} />
+          <ModalBody>
+            <img
+              src={firstImage.url}
+              alt={firstImage.alt || "Discussion featured image"}
+              className="mx-auto max-h-[70vh] max-w-full rounded-xl object-contain"
             />
-            <button
-              onClick={() => setShowImageModal(false)}
-              className="absolute top-4 right-4 bg-accent-600 text-text-white p-2 hover:bg-accent-700 transition-colors"
-              aria-label="Close modal"
-            >
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
+          </ModalBody>
+        </Modal>
       )}
     </div>
   );

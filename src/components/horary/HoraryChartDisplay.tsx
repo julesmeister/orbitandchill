@@ -3,8 +3,8 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faShare, faDownload, faClock, faQuestion } from "@fortawesome/free-solid-svg-icons";
+
+
 import { HoraryQuestion } from "../../store/horaryStore";
 import { useUserStore } from "../../store/userStore";
 import { useSharedLocation } from "../../hooks/useSharedLocation";

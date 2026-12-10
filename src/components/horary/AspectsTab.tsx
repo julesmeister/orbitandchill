@@ -1,8 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { RiCloseLine, RiFilter3Line } from "@remixicon/react";
 import React, { useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFilter } from '@fortawesome/free-solid-svg-icons';
+
+
 import { HoraryQuestion } from '@/store/horaryStore';
 import { 
   analyzeChartAspects,
@@ -394,10 +394,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                   : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
               }`}
             >
-              <FontAwesomeIcon
-                icon={faFilter}
-                className={`text-sm transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`}
-              />
+              <RiFilter3Line aria-hidden="true" className={`size-3.5 transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`} />
               <span>Filter Aspects</span>
               {hasActiveFilters && (
                 <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1.5 py-0.5 border border-separator-border rounded-full">

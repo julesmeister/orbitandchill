@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
 import { useState, useEffect, useRef, useMemo } from 'react';
 import { EmbeddedChart } from '../../types/threads';
 import ChartSummaryCard from './ChartSummaryCard';
@@ -422,58 +423,38 @@ export default function EmbeddedChartDisplay({
 
       {/* Full Chart Modal */}
       {showChartModal && (
-        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="p-6 border-b border-separator-border">
-              <div className="flex items-center justify-between">
-                <h2 className=" text-2xl font-bold text-text-primary">
-                  {chart.metadata.chartTitle}
-                </h2>
-                <button
-                  onClick={() => setShowChartModal(false)}
-                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors rounded-xl"
-                >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-
-            {/* Modal Content */}
-            <div className="p-6">
-              <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                {/* Chart SVG */}
-                <div className="border border-separator-border p-4 bg-background-secondary-default rounded-2xl">
-                  <div className="w-full h-96 flex items-center justify-center text-text-tertiary">
-                    <div className="text-center">
-                      {/* Three Square Loading Animation */}
-                      <div className="flex items-center justify-center space-x-2 mb-4">
-                        <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0s' }}></div>
-                        <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
-                        <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.4s' }}></div>
-                      </div>
-                      <p className="text-lg">
-                        Loading {chart.chartType.charAt(0).toUpperCase() + chart.chartType.slice(1)} Chart
-                      </p>
-                      <p className="text-sm text-text-tertiary mt-2">Preparing detailed view...</p>
+        <Modal
+          isOpen
+          isDismissable
+          size="xl"
+          onOpenChange={(open) => {
+            if (!open) setShowChartModal(false);
+          }}
+        >
+          <ModalHeader title={chart.metadata.chartTitle} />
+          <ModalBody>
+            <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+              <div className="rounded-2xl border border-border-button-default bg-background-secondary-default p-4">
+                <div className="flex h-96 w-full items-center justify-center text-text-tertiary">
+                  <div className="text-center">
+                    <div className="mb-4 flex items-center justify-center gap-2">
+                      <div className="size-3 animate-bounce rounded-full bg-text-tertiary" style={{ animationDelay: "0s" }} />
+                      <div className="size-3 animate-bounce rounded-full bg-text-tertiary" style={{ animationDelay: "0.2s" }} />
+                      <div className="size-3 animate-bounce rounded-full bg-text-tertiary" style={{ animationDelay: "0.4s" }} />
                     </div>
+                    <p className="text-body-regular">
+                      Loading {chart.chartType.charAt(0).toUpperCase() + chart.chartType.slice(1)} Chart
+                    </p>
+                    <p className="mt-2 text-body-2-regular text-text-tertiary">Preparing detailed view...</p>
                   </div>
                 </div>
-
-                {/* Chart Details */}
-                <div>
-                  <ChartSummaryCard
-                    chartType={chart.chartType}
-                    metadata={chart.metadata}
-                    isPreview={false}
-                  />
-                </div>
+              </div>
+              <div>
+                <ChartSummaryCard chartType={chart.chartType} metadata={chart.metadata} isPreview={false} />
               </div>
             </div>
-          </div>
-        </div>
+          </ModalBody>
+        </Modal>
       )}
     </>
   );

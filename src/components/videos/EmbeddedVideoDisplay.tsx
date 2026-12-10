@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiExternalLinkLine } from "@remixicon/react";
+import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
 import { useState } from 'react';
 import { EmbeddedVideo } from '../../types/threads';
 import { getPlatformIcon, getPlatformColor, formatDuration } from '../../utils/videoSharing';
@@ -230,75 +232,49 @@ export default function EmbeddedVideoDisplay({
 
       {/* Full Video Modal */}
       {showVideoModal && (
-        <div className="fixed inset-0 bg-text-primary/90 flex items-center justify-center z-50 p-4">
-          <div className="bg-background-primary-default border border-separator-border max-w-4xl w-full max-h-[90vh] overflow-y-auto">
-            {/* Modal Header */}
-            <div className="p-6 border-b border-separator-border">
-              <div className="flex items-center justify-between">
-                <h2 className=" text-2xl font-bold text-text-primary">
-                  {video.title}
-                </h2>
-                <button
-                  onClick={() => setShowVideoModal(false)}
-                  className="p-2 hover:bg-background-secondary-hover border border-separator-border transition-colors rounded-xl"
+        <Modal
+          isOpen
+          isDismissable
+          size="xl"
+          onOpenChange={(open) => {
+            if (!open) setShowVideoModal(false);
+          }}
+        >
+          <ModalHeader title={video.title} />
+          <ModalBody>
+            <div className="relative mb-6 w-full overflow-hidden rounded-xl" style={{ paddingBottom: "56.25%" }}>
+              <iframe
+                src={video.embedUrl}
+                title={video.title}
+                className="absolute left-0 top-0 h-full w-full"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                allowFullScreen
+              />
+            </div>
+            <div className="space-y-4">
+              {video.channelName && (
+                <p className="text-body-regular text-text-secondary">
+                  <span className="text-body-medium">Channel:</span> {video.channelName}
+                </p>
+              )}
+              {video.description && <p className="text-body-regular text-text-secondary">{video.description}</p>}
+              <div className="flex items-center justify-between border-t border-separator-border pt-4">
+                <a
+                  href={video.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex h-9 items-center rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-medium text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover"
                 >
-                  <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                  </svg>
-                </button>
+                  Watch on {video.platform.charAt(0).toUpperCase() + video.platform.slice(1)}
+                  <RiExternalLinkLine aria-hidden="true" className="ms-2 size-4" />
+                </a>
+                {video.publishedAt && (
+                  <span className="text-body-2-regular text-text-tertiary">Published: {new Date(video.publishedAt).toLocaleDateString()}</span>
+                )}
               </div>
             </div>
-
-            {/* Modal Content */}
-            <div className="p-6">
-              {/* Embedded Video Player */}
-              <div className="relative w-full mb-6" style={{ paddingBottom: '56.25%' }}>
-                <iframe
-                  src={video.embedUrl}
-                  title={video.title}
-                  className="absolute top-0 left-0 w-full h-full"
-                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                  allowFullScreen
-                />
-              </div>
-
-              {/* Video Info */}
-              <div className="space-y-4">
-                {video.channelName && (
-                  <p className="text-text-secondary">
-                    <span className="font-medium">Channel:</span> {video.channelName}
-                  </p>
-                )}
-                
-                {video.description && (
-                  <p className="text-text-secondary">
-                    {video.description}
-                  </p>
-                )}
-
-                <div className="flex items-center justify-between pt-4 border-t border-separator-border">
-                  <a
-                    href={video.url}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="inline-flex items-center px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
-                  >
-                    Watch on {video.platform.charAt(0).toUpperCase() + video.platform.slice(1)}
-                    <svg className="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" />
-                    </svg>
-                  </a>
-                  
-                  {video.publishedAt && (
-                    <span className="text-sm text-text-tertiary">
-                      Published: {new Date(video.publishedAt).toLocaleDateString()}
-                    </span>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
+          </ModalBody>
+        </Modal>
       )}
     </>
   );

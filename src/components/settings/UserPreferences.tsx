@@ -1,6 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
+import { RiDeleteBinLine } from "@remixicon/react";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Button } from "@/components/base/buttons/button";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import React, { useState, useEffect } from 'react';
 import { useUserStore } from '../../store/userStore';
 import { type UserPreferences as UserPreferencesType } from '../../app/api/users/preferences/route';
@@ -290,62 +294,45 @@ export default function UserPreferences() {
     <div className="max-w-4xl mx-auto p-6">
       {/* Account Deletion Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-text-primary/50 flex items-center justify-center z-50">
-          <div className="bg-background-primary-default border-4 border-separator-border p-6 max-w-md w-full mx-4">
-            <h3 className=" text-lg font-bold text-text-primary mb-4">
-              Delete Your Account
-            </h3>
-            <div className="mb-6">
-              <p className=" text-sm text-text-primary mb-4">
-                We're sorry to see you go! Please help us understand why you're leaving (optional):
-              </p>
-              <textarea
-                value={deletionReason}
-                onChange={(e) => setDeletionReason(e.target.value)}
-                placeholder="Reason for leaving..."
-                className="w-full border border-separator-border rounded p-3 text-sm h-20 resize-none"
-                maxLength={500}
-              />
-              <div className="space-y-4 mt-4">
-                <div className="p-3 bg-[var(--color-brand-yellow)] border border-border-button-default rounded-xl">
-                  <h4 className=" text-sm font-medium text-text-primary">Scheduled Deletion (Recommended)</h4>
-                  <p className=" text-xs text-text-secondary mt-1">
-                    Schedule deletion in 30 days. You can cancel anytime before then.
-                  </p>
-                </div>
-                <div className="p-3 bg-background-tertiary-error border border-border-error-default rounded-xl">
-                  <h4 className=" text-sm font-medium text-text-primary">Immediate Deletion</h4>
-                  <p className=" text-xs text-text-secondary mt-1">
-                    Request immediate deletion. Requires email confirmation.
-                  </p>
-                </div>
+        <Modal
+          isOpen
+          isDismissable={!isDeletionLoading}
+          size="md"
+          onOpenChange={(open) => {
+            if (!open && !isDeletionLoading) setShowDeleteModal(false);
+          }}
+        >
+          <ModalHeader
+            title="Delete Your Account"
+            icon={RiDeleteBinLine}
+            tone="danger"
+            description={"We\u2019re sorry to see you go! Please help us understand why you\u2019re leaving (optional):"}
+          />
+          <ModalBody>
+            <Textarea aria-label="Reason for leaving" placeholder="Reason for leaving..." maxLength={500} rows={3} value={deletionReason} onChange={(v: string) => setDeletionReason(v)} />
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl border border-border-button-default p-3" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+                <h4 className="text-body-medium text-text-primary">Scheduled Deletion (Recommended)</h4>
+                <p className="mt-1 text-caption-1-regular text-text-secondary">Schedule deletion in 30 days. You can cancel anytime before then.</p>
+              </div>
+              <div className="rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
+                <h4 className="text-body-medium text-text-primary">Immediate Deletion</h4>
+                <p className="mt-1 text-caption-1-regular text-text-secondary">Request immediate deletion. Requires email confirmation.</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => handleAccountDeletionRequest('grace_period')}
-                disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 text-sm font-medium text-text-primary bg-[var(--color-brand-yellow)] border border-separator-border hover:bg-[var(--color-brand-yellow-strong)] disabled:opacity-50 transition-colors rounded-xl"
-              >
-                {isDeletionLoading ? 'Processing...' : 'Schedule Deletion'}
-              </button>
-              <button
-                onClick={() => handleAccountDeletionRequest('immediate')}
-                disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors rounded-xl"
-              >
-                {isDeletionLoading ? 'Processing...' : 'Delete Now'}
-              </button>
-              <button
-                onClick={() => setShowDeleteModal(false)}
-                disabled={isDeletionLoading}
-                className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 transition-colors rounded-xl"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+          </ModalBody>
+          <ModalFooter>
+            <Button variant="secondary" disabled={isDeletionLoading} onClick={() => setShowDeleteModal(false)}>
+              Cancel
+            </Button>
+            <Button variant="secondary" disabled={isDeletionLoading} onClick={() => handleAccountDeletionRequest("grace_period")}>
+              {isDeletionLoading ? "Processing..." : "Schedule Deletion"}
+            </Button>
+            <Button variant="danger" disabled={isDeletionLoading} onClick={() => handleAccountDeletionRequest("immediate")}>
+              {isDeletionLoading ? "Processing..." : "Delete Now"}
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
 
       {/* Header */}
