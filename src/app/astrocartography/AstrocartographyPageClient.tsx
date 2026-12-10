@@ -249,7 +249,7 @@ export default function AstrocartographyPageClient() {
                 warnings={timeZoneInfo.warnings}
                 confidence={timeZoneInfo.confidence}
                 timeZone={timeZoneInfo.timeZone}
-                className="bg-white/60 backdrop-blur-sm border border-separator-border"
+                className="bg-background-primary-default border border-border-button-default shadow-xs"
               />
             </div>
           )}

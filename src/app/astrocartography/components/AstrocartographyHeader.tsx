@@ -2,6 +2,7 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
+import { RiArrowLeftLine } from "@remixicon/react";
 import { useRouter } from 'next/navigation';
 import { Person } from '../../../types/people';
 
@@ -62,19 +63,15 @@ export default function AstrocartographyHeader({
           )}
           <div className="mt-4 flex flex-col items-center gap-3">
             <div className="flex items-center justify-center gap-3">
-              <button
+              <Button
+                variant="secondary"
+                leadingIcon={RiArrowLeftLine}
                 onClick={() => router.push('/chart')}
-                className="inline-flex items-center px-4 py-2 bg-accent-100 hover:bg-blue-200 text-accent-800 border border-accent-200 rounded-full transition-colors"
               >
-                <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 19l-7-7m0 0l7-7m-7 7h18" />
-                </svg>
-                <span className="text-sm font-medium">
-                  {currentPerson ? 'Back to Chart' : 'Go to Chart and Pick a Person to Analyze'}
-                </span>
-              </button>
+                {currentPerson ? 'Back to Chart' : 'Go to Chart and Pick a Person to Analyze'}
+              </Button>
               {currentPerson && (
-                <div className="inline-flex items-center px-4 py-2 bg-white/60 backdrop-blur-sm border border-separator-border rounded-full">
+                <div className="inline-flex items-center px-4 py-2 bg-background-primary-default border border-border-button-default shadow-xs rounded-full">
                   <div className="w-2 h-2 bg-emerald-500 rounded-full mr-2"></div>
                   <span className="text-sm font-medium text-text-secondary">
                     Viewing chart for: {currentPerson.name}
