@@ -3,7 +3,8 @@
 
 import { RiFullscreenLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import { PLANET_COLORS } from '../../../utils/astrocartographyLineRenderer';
+import { Switch } from "@/components/base/switch/switch";
+import { Counter } from "@/components/base/badges/counter";
 
 interface AstrocartographyControlsProps {
   hasAstroData: boolean;
@@ -34,87 +35,49 @@ export default function AstrocartographyControls({
   onToggleFullscreen,
   parans
 }: AstrocartographyControlsProps) {
-  const planets = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
-
   return (
     <>
       {/* Map Controls */}
       <div className="px-6 md:px-12 lg:px-20 py-4">
-        <div className="flex items-center justify-between">
+        <div className="flex flex-wrap items-center justify-between gap-4">
           <div>
             <h2 className="text-2xl font-bold text-text-primary">Interactive World Map</h2>
             <p className="text-text-secondary">Click on any country to explore astrological influences</p>
           </div>
-          <div className="flex items-center gap-2">
-          <div className="flex items-center bg-white/60 backdrop-blur-sm border border-separator-border rounded-full p-1">
-            <button
-              onClick={onToggleParans}
-              className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showParans
-                ? 'bg-purple-500 text-text-white shadow-sm'
-                : 'text-text-secondary hover:bg-background-secondary-hover'
-                }`}
-            >
-              <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
-              </svg>
-              Parans
-              <span className={`ml-1.5 px-1.5 py-0.5 rounded-full text-xs ${showParans ? 'bg-purple-600 text-text-white' : 'bg-slate-200 text-text-secondary'
-                }`}>
-                {parans?.length || 0}
-              </span>
-            </button>
-          </div>
-          <div className="flex items-center bg-white/60 backdrop-blur-sm border border-separator-border rounded-full p-1">
-            <button
-              onClick={onToggleReferencePoints}
-              className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showReferencePoints
-                ? 'bg-emerald-500 text-text-white shadow-sm'
-                : 'text-text-secondary hover:bg-background-secondary-hover'
-                }`}
-            >
-              <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-              </svg>
+          <div className="flex flex-wrap items-center gap-4">
+            <div className="flex items-center gap-2">
+              <Switch size="sm" isSelected={showParans} onChange={() => onToggleParans()}>
+                Parans
+              </Switch>
+              <Counter color={showParans ? "primary" : "neutral"}>{parans?.length || 0}</Counter>
+            </div>
+            <Switch size="sm" isSelected={showReferencePoints} onChange={() => onToggleReferencePoints()}>
               Grid
-            </button>
-          </div>
-          <div className="flex items-center bg-white/60 backdrop-blur-sm border border-separator-border rounded-full p-1">
-            <Button
-              variant="ghost"
-              size="small"
-              leadingIcon={RiFullscreenLine}
-              className="inline-flex"
-              onClick={onToggleFullscreen}
-            >
+            </Switch>
+            <Button variant="secondary" size="small" leadingIcon={RiFullscreenLine} onClick={onToggleFullscreen}>
               Fullscreen
             </Button>
           </div>
         </div>
       </div>
-    </div>
 
-      {/* Planet Controls */}
+      {/* Calculation status */}
       {(hasAstroData || isCalculating) && (
-        <div className="px-6 md:px-12 lg:px-20 py-4 bg-white/70 backdrop-blur-sm border-t border-separator-border">
-          <div>
-            <div className="flex flex-wrap items-center justify-between gap-4">
-
-              <div className="flex items-center gap-2 text-sm text-text-secondary">
-                {astroError ? (
-                  <span className="text-text-error-primary">Error calculating lines</span>
-                ) : hasAstroData ? (
-                  <>
-                    <div className="w-2 h-2 bg-green-500 rounded-full"></div>
-                    <span>{astrocartographyLines.length} lines calculated</span>
-                  </>
-                ) : (
-                  <>
-                    <div className="w-2 h-2 bg-yellow-500 rounded-full"></div>
-                    <span>No birth data available</span>
-                  </>
-                )}
-              </div>
-            </div>
+        <div className="px-6 md:px-12 lg:px-20 py-4 border-t border-separator-border">
+          <div className="flex items-center gap-2 text-sm text-text-secondary" role="status">
+            {astroError ? (
+              <span className="text-text-error-primary">Error calculating lines</span>
+            ) : hasAstroData ? (
+              <>
+                <span aria-hidden="true" className="size-2 rounded-full bg-green-500" />
+                <span>{astrocartographyLines.length} lines calculated</span>
+              </>
+            ) : (
+              <>
+                <span aria-hidden="true" className="size-2 rounded-full bg-yellow-500" />
+                <span>No birth data available</span>
+              </>
+            )}
           </div>
         </div>
       )}
