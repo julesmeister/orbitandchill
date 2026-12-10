@@ -1,14 +1,15 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import type { CSSProperties } from "react";
 import Globe from "react-globe.gl";
 import type { GlobeMethods } from "react-globe.gl";
 import { RiRestartLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Switch } from "@/components/base/switch/switch";
-import { Tag, TagGroup } from "@/components/base/tag-group/tag-group";
 import { cx } from "@/utils/cx";
 import { PLANET_COLORS } from "@/utils/astrocartographyLineRenderer";
+import { getAstrocartographyInterpretation } from "@/utils/astrocartographyInterpretations";
 
 type LatLng = { lat: number; lng: number };
 type CountryHit = { countryId: string; countryName: string };
@@ -46,6 +47,36 @@ interface DotDatum {
   radius: number;
 }
 
+interface LineVec {
+  line: GlobeLine;
+  raw: LatLng[];
+  vecs: number[][];
+}
+
+interface Place {
+  key: string;
+  name: string;
+  lat: number;
+  lng: number;
+}
+
+interface Insight {
+  key: string;
+  planet: string;
+  lineType: string;
+  place: string;
+  lat: number;
+  lng: number;
+  km: number;
+}
+
+interface Bubble extends Insight {
+  id: number;
+  slot: number;
+  shown: boolean;
+  text: string;
+}
+
 export interface AstrocartographyGlobeProps {
   lines: GlobeLine[];
   parans: GlobeParan[];
@@ -61,10 +92,52 @@ export interface AstrocartographyGlobeProps {
 }
 
 const PLANETS = ["sun", "moon", "mercury", "venus", "mars", "jupiter", "saturn", "uranus", "neptune", "pluto"];
+const SYMBOL: Record<string, string> = {
+  sun: "\u2609",
+  moon: "\u263D",
+  mercury: "\u263F",
+  venus: "\u2640",
+  mars: "\u2642",
+  jupiter: "\u2643",
+  saturn: "\u2644",
+  uranus: "\u2645",
+  neptune: "\u2646",
+  pluto: "\u2647",
+};
 const LINE_MEANING: Record<string, string> = { MC: "Career", IC: "Home", AC: "Identity", DC: "Relationships" };
+const LINE_AREA: Record<string, string> = { MC: "career and reputation", IC: "home and family", AC: "how others see you", DC: "partners and close bonds" };
 const COLORS = PLANET_COLORS as unknown as Record<string, string>;
 const colorOf = (planet: string) => COLORS[planet] || "#6B7280";
 const titleCase = (value: string) => value.charAt(0).toUpperCase() + value.slice(1);
+/** The text-style variation selector stops Windows from drawing the gender signs as colour emoji. */
+const glyph = (planet: string) => (SYMBOL[planet] || "\u2022") + "\uFE0E";
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const TIP_STYLE = "padding:7px 10px;border-radius:10px;background:#0f172a;color:#ffffff;font:500 12px/1.5 Inter,system-ui,sans-serif;max-width:260px";
+const WIDE_PX = 900;
+const BUBBLE_LIFE_MS = 6500;
+const BUBBLE_EVERY_MS = 3200;
+const SLOT_STYLE: CSSProperties[] = [
+  { left: 16, top: "9%" },
+  { left: 16, top: "55%" },
+  { right: 16, top: "13%" },
+  { right: 16, top: "59%" },
+];
+const RAD = Math.PI / 180;
+
+function vec(lat: number, lng: number): number[] {
+  const a = lat * RAD;
+  const b = lng * RAD;
+  return [Math.cos(a) * Math.cos(b), Math.cos(a) * Math.sin(b), Math.sin(a)];
+}
+
+function minKm(v: number[], vecs: number[][]): number {
+  let best = -2;
+  for (const p of vecs) {
+    const d = v[0] * p[0] + v[1] * p[1] + v[2] * p[2];
+    if (d > best) best = d;
+  }
+  return Math.acos(Math.max(-1, Math.min(1, best))) * 6371;
+}
 
 function polygonsOf(feature: GeoFeature): number[][][][] {
   const geometry = feature.geometry;
@@ -100,6 +173,10 @@ function inRing(lng: number, lat: number, ring: number[][]): boolean {
     if (yi > lat !== yj > lat && lng < ((xj - xi) * (lat - yi)) / (yj - yi) + xi) inside = !inside;
   }
   return inside;
+}
+
+function inRingWrapped(lng: number, lat: number, ring: number[][]): boolean {
+  return inRing(lng, lat, ring) || inRing(lng + 360, lat, ring) || inRing(lng - 360, lat, ring);
 }
 
 function findCountryExact(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
@@ -160,6 +237,43 @@ function nearestCountry(features: GeoFeature[], lat: number, lng: number): Count
 function findCountry(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
   return findCountryExact(features, lat, lng) || nearestCountry(features, lat, lng);
 }
+
+/** Centre of a country: the average of the outer ring of its largest part (good enough to place a label or a bubble). */
+function centroidOf(feature: GeoFeature): LatLng | null {
+  let biggest: number[][] | null = null;
+  for (const poly of polygonsOf(feature)) {
+    if (poly.length > 0 && (!biggest || poly[0].length > biggest.length)) biggest = poly[0];
+  }
+  if (!biggest || biggest.length === 0) return null;
+  const ring = unwrap(biggest);
+  let sx = 0;
+  let sy = 0;
+  for (const p of ring) {
+    sx += p[0];
+    sy += p[1];
+  }
+  let lng = sx / ring.length;
+  while (lng > 180) lng -= 360;
+  while (lng < -180) lng += 360;
+  return { lat: sy / ring.length, lng };
+}
+
+/** First sentence of the interpretation the analysis dialog shows, so the bubbles and the dialog agree. */
+function shortMeaning(planet: string, lineType: string): string {
+  try {
+    const r = getAstrocartographyInterpretation(planet, lineType as "MC" | "IC" | "AC" | "DC") as unknown as { detailedDescription?: string } | null | undefined;
+    const t = r && r.detailedDescription ? r.detailedDescription.trim() : "";
+    if (t) {
+      const stop = t.search(/[.!?]\s/);
+      const first = stop > 0 ? t.slice(0, stop + 1) : t;
+      return first.length > 150 ? first.slice(0, 147).trimEnd() + "..." : first;
+    }
+  } catch {
+    // fall through to the generic sentence
+  }
+  return titleCase(planet) + " energy is strongest here for " + (LINE_AREA[lineType] || "you") + ".";
+}
+
 /** Paints the land as a field of dots on a light ocean, as an equirectangular image for the globe. */
 function buildTexture(features: GeoFeature[], dark: boolean): string {
   const W = 2048;
@@ -231,18 +345,29 @@ export default function AstrocartographyGlobe({
   const boxRef = useRef<HTMLDivElement>(null);
   const [size, setSize] = useState({ w: 0, h: 0 });
   const [dark, setDark] = useState(false);
+  const [reduced, setReduced] = useState(false);
   const [features, setFeatures] = useState<GeoFeature[]>([]);
   const [texture, setTexture] = useState("");
   const [showRings, setShowRings] = useState(showParans);
   const [autoRotate, setAutoRotate] = useState(true);
   const [clicked, setClicked] = useState<LatLng | null>(null);
+  const [hoverFeature, setHoverFeature] = useState<GeoFeature | null>(null);
+  const [bubbles, setBubbles] = useState<Bubble[]>([]);
+  const inView = useRef(true);
+  const nextId = useRef(1);
+  const pick = useRef(0);
+  const timers = useRef<number[]>([]);
+  const scheduled = useRef<Set<number>>(new Set());
 
   useEffect(() => {
     const media = window.matchMedia("(prefers-color-scheme: dark)");
     setDark(media.matches);
     const onChange = () => setDark(media.matches);
     media.addEventListener("change", onChange);
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) setAutoRotate(false);
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      setReduced(true);
+      setAutoRotate(false);
+    }
     return () => media.removeEventListener("change", onChange);
   }, []);
 
@@ -253,7 +378,14 @@ export default function AstrocartographyGlobe({
     const observer = new ResizeObserver(measure);
     observer.observe(box);
     measure();
-    return () => observer.disconnect();
+    const io = new IntersectionObserver((entries) => {
+      inView.current = entries[0] ? entries[0].isIntersecting : true;
+    });
+    io.observe(box);
+    return () => {
+      observer.disconnect();
+      io.disconnect();
+    };
   }, []);
 
   useEffect(() => {
@@ -275,18 +407,116 @@ export default function AstrocartographyGlobe({
 
   useEffect(() => {
     const globe = globeRef.current;
-    if (globe) globe.controls().autoRotate = autoRotate;
-  }, [autoRotate]);
+    if (globe) globe.controls().autoRotate = autoRotate && !hoverFeature;
+  }, [autoRotate, hoverFeature]);
+
+  useEffect(() => {
+    const list = timers.current;
+    return () => {
+      list.forEach((t) => window.clearTimeout(t));
+    };
+  }, []);
 
   const width = size.w;
   const height = fill ? Math.max(320, size.h) : Math.round(Math.min(640, Math.max(380, width * 0.62)));
+  const wide = width >= WIDE_PX;
+
+  const lineVecs = useMemo(() => {
+    const out: LineVec[] = [];
+    for (const line of lines) {
+      if (!line.coordinates || line.coordinates.length < 2) continue;
+      out.push({ line, raw: line.coordinates, vecs: line.coordinates.map((p) => vec(p.lat, p.lng)) });
+    }
+    return out;
+  }, [lines]);
+
+  /** Every country in the outline file, with its centre: the same places the flat map names. */
+  const places = useMemo(() => {
+    const out: Place[] = [];
+    for (const f of features) {
+      const c = centroidOf(f);
+      const name = f.properties?.name;
+      if (c && name) out.push({ key: String(f.id ?? name), name, lat: c.lat, lng: c.lng });
+    }
+    return out;
+  }, [features]);
+
+  /** For each country, the closest visible line within 450 km, shuffled so the bubbles do not always start in the same region. */
+  const insights = useMemo(() => {
+    const out: Insight[] = [];
+    if (lineVecs.length === 0) return out;
+    for (const p of places) {
+      const v = vec(p.lat, p.lng);
+      let best: LineVec | null = null;
+      let bestKm = 450;
+      for (const lv of lineVecs) {
+        const km = minKm(v, lv.vecs);
+        if (km < bestKm) {
+          bestKm = km;
+          best = lv;
+        }
+      }
+      if (best) out.push({ key: p.key + best.line.planet + best.line.lineType, planet: best.line.planet, lineType: best.line.lineType, place: p.name, lat: p.lat, lng: p.lng, km: bestKm });
+    }
+    for (let i = out.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      const tmp = out[i];
+      out[i] = out[j];
+      out[j] = tmp;
+    }
+    return out;
+  }, [places, lineVecs]);
+
+  const labelCache = useMemo(() => new WeakMap<object, string>(), [lineVecs]);
+
+  const countryLabel = useCallback(
+    (feature: GeoFeature) => {
+      const cached = labelCache.get(feature);
+      if (cached) return cached;
+      const name = esc(feature.properties?.name || "Unknown");
+      const rings = polygonsOf(feature).filter((p) => p.length > 0).map((p) => unwrap(p[0]));
+      const c = centroidOf(feature);
+      const rows: Array<{ line: GlobeLine; km: number }> = [];
+      for (const lv of lineVecs) {
+        let through = false;
+        for (let i = 0; i < lv.raw.length && !through; i += 2) {
+          const pt = lv.raw[i];
+          for (const ring of rings) {
+            if (inRingWrapped(pt.lng, pt.lat, ring)) {
+              through = true;
+              break;
+            }
+          }
+        }
+        if (through) {
+          rows.push({ line: lv.line, km: 0 });
+        } else if (c) {
+          const km = minKm(vec(c.lat, c.lng), lv.vecs);
+          if (km <= 400) rows.push({ line: lv.line, km });
+        }
+      }
+      rows.sort((a, b) => a.km - b.km);
+      const body = rows.length
+        ? rows
+            .slice(0, 3)
+            .map((r) => {
+              const where = r.km === 0 ? "runs through" : Math.round(r.km) + " km away";
+              return "<div><span style=\"color:" + colorOf(r.line.planet) + "\">" + glyph(r.line.planet) + "</span> " + esc(titleCase(r.line.planet)) + " " + esc(r.line.lineType) + " <span style=\"opacity:.7\">" + where + "</span></div>";
+            })
+            .join("")
+        : "<div style=\"opacity:.7\">No planetary line nearby</div>";
+      const html = "<div style=\"" + TIP_STYLE + "\"><div style=\"font-weight:600;margin-bottom:2px\">" + name + "</div>" + body + "<div style=\"opacity:.6;margin-top:3px\">Click for the full reading</div></div>";
+      labelCache.set(feature, html);
+      return html;
+    },
+    [labelCache, lineVecs]
+  );
 
   const paths = useMemo(() => {
     const out: PathDatum[] = [];
-    for (const line of lines) {
-      if (!line.coordinates || line.coordinates.length < 2) continue;
-      const dashed = line.lineType === "AC" || line.lineType === "DC";
-      out.push({ planet: line.planet, lineType: line.lineType, color: line.color, points: line.coordinates, dashed, band: false });
+    for (const lv of lineVecs) {
+      const dashed = lv.line.lineType === "AC" || lv.line.lineType === "DC";
+      out.push({ planet: lv.line.planet, lineType: lv.line.lineType, color: lv.line.color, points: lv.raw, dashed, band: false });
     }
     if (showRings) {
       for (const paran of parans.slice(0, 12)) {
@@ -296,7 +526,7 @@ export default function AstrocartographyGlobe({
       }
     }
     return out;
-  }, [lines, parans, showRings]);
+  }, [lineVecs, parans, showRings]);
 
   const paranDots = useMemo(() => {
     if (!showRings) return [] as DotDatum[];
@@ -322,6 +552,53 @@ export default function AstrocartographyGlobe({
     [features, onCountryClick, onMapClick]
   );
 
+  // Insight bubbles: one appears every few seconds in the empty space beside the globe, then fades away.
+  useEffect(() => {
+    if (reduced || insights.length === 0) return;
+    const max = wide ? 2 : 1;
+    const slots = wide ? [0, 1, 2, 3] : [0];
+    const spawn = () => {
+      if (!inView.current || document.hidden || hoverFeature) return;
+      setBubbles((prev) => {
+        if (prev.length >= max) return prev;
+        const used = new Set(prev.map((b) => b.slot));
+        const free = slots.filter((s) => !used.has(s));
+        if (free.length === 0) return prev;
+        const ins = insights[pick.current % insights.length];
+        pick.current += 1;
+        if (prev.some((b) => b.key === ins.key)) return prev;
+        const lead = ins.km < 60 ? "Runs right through " + ins.place + ". " : "Passes " + Math.round(ins.km) + " km from " + ins.place + ". ";
+        return prev.concat({ ...ins, id: nextId.current++, slot: free[Math.floor(Math.random() * free.length)], shown: false, text: lead + shortMeaning(ins.planet, ins.lineType) });
+      });
+    };
+    const first = window.setTimeout(spawn, 900);
+    const every = window.setInterval(spawn, BUBBLE_EVERY_MS);
+    return () => {
+      window.clearTimeout(first);
+      window.clearInterval(every);
+    };
+  }, [insights, wide, reduced, hoverFeature]);
+
+  useEffect(() => {
+    for (const b of bubbles) {
+      if (scheduled.current.has(b.id)) continue;
+      scheduled.current.add(b.id);
+      const id = b.id;
+      timers.current.push(window.setTimeout(() => setBubbles((prev) => prev.map((x) => (x.id === id ? { ...x, shown: true } : x))), 40));
+      timers.current.push(window.setTimeout(() => setBubbles((prev) => prev.map((x) => (x.id === id ? { ...x, shown: false } : x))), BUBBLE_LIFE_MS));
+      timers.current.push(
+        window.setTimeout(() => {
+          setBubbles((prev) => prev.filter((x) => x.id !== id));
+          scheduled.current.delete(id);
+        }, BUBBLE_LIFE_MS + 600)
+      );
+    }
+  }, [bubbles]);
+
+  useEffect(() => {
+    setBubbles([]);
+  }, [wide]);
+
   const handleReady = () => {
     const globe = globeRef.current;
     if (!globe) return;
@@ -338,32 +615,57 @@ export default function AstrocartographyGlobe({
 
   const asPath = (d: object) => d as PathDatum;
   const asDot = (d: object) => d as DotDatum;
+  const hoverFill = dark ? "rgba(96,165,250,0.22)" : "rgba(37,99,235,0.14)";
+  const hoverStroke = dark ? "rgba(147,197,253,0.9)" : "rgba(37,99,235,0.75)";
+
+  const renderBubble = (b: Bubble, style?: CSSProperties) => (
+    <div
+      key={b.id}
+      className={cx(
+        "pointer-events-none w-60 rounded-2xl border border-border-button-default bg-background-primary-default p-3 shadow-dropdown transition-all duration-500",
+        style ? "absolute z-10" : "",
+        b.shown ? "translate-y-0 opacity-100" : "translate-y-1.5 opacity-0"
+      )}
+      style={style}
+    >
+      <div className="mb-1 flex items-center gap-1.5 text-caption-1-semibold text-text-primary">
+        <span aria-hidden="true" className="text-base leading-none" style={{ color: colorOf(b.planet) }}>
+          {glyph(b.planet)}
+        </span>
+        <span>
+          {titleCase(b.planet)} {b.lineType}
+        </span>
+        <span className="truncate text-text-tertiary">{"\u00B7 " + b.place}</span>
+      </div>
+      <p className="text-caption-1-regular text-text-secondary">{b.text}</p>
+    </div>
+  );
 
   return (
     <div className={cx("w-full", fill && "flex h-full flex-col")}>
       <div className="flex shrink-0 flex-col gap-3 px-4 pt-4 md:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <TagGroup
-          aria-label="Planets shown on the globe"
-          selectionMode="multiple"
-          size="small"
-          selectedKeys={visiblePlanets}
-          onSelectionChange={(keys) => {
-            if (typeof keys === "string") return;
-            const next = new Set(Array.from(keys).map(String));
-            for (const planet of PLANETS) {
-              if (next.has(planet) !== visiblePlanets.includes(planet)) onTogglePlanet(planet);
-            }
-          }}
-        >
-          {PLANETS.map((planet) => (
-            <Tag key={planet} id={planet} textValue={titleCase(planet)}>
-              <span className="flex items-center gap-1.5">
-                <span aria-hidden="true" className="size-2 rounded-full ring-1 ring-white/70" style={{ backgroundColor: colorOf(planet) }} />
-                {titleCase(planet)}
-              </span>
-            </Tag>
-          ))}
-        </TagGroup>
+        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Planets shown on the globe">
+          {PLANETS.map((planet) => {
+            const on = visiblePlanets.includes(planet);
+            return (
+              <Button
+                key={planet}
+                type="button"
+                size="small"
+                variant={on ? "secondary" : "ghost"}
+                aria-pressed={on}
+                aria-label={titleCase(planet)}
+                title={titleCase(planet)}
+                className={cx("size-9 rounded-full p-0", !on && "opacity-40 grayscale")}
+                onClick={() => onTogglePlanet(planet)}
+              >
+                <span aria-hidden="true" className="text-lg leading-none" style={{ color: colorOf(planet) }}>
+                  {glyph(planet)}
+                </span>
+              </Button>
+            );
+          })}
+        </div>
         <div className="flex flex-wrap items-center gap-4">
           <Switch size="sm" isSelected={showRings} onChange={setShowRings}>
             Parans
@@ -395,11 +697,20 @@ export default function AstrocartographyGlobe({
             showGraticules
             onGlobeReady={handleReady}
             onGlobeClick={(coords) => handleClick(coords.lat, coords.lng)}
+            polygonsData={features}
+            polygonAltitude={(d: object) => (d === hoverFeature ? 0.006 : 0.003)}
+            polygonCapColor={(d: object) => (d === hoverFeature ? hoverFill : "rgba(0,0,0,0)")}
+            polygonSideColor={() => "rgba(0,0,0,0)"}
+            polygonStrokeColor={(d: object) => (d === hoverFeature ? hoverStroke : "rgba(0,0,0,0)")}
+            polygonsTransitionDuration={150}
+            polygonLabel={(d: object) => countryLabel(d as GeoFeature)}
+            onPolygonHover={(d: object | null) => setHoverFeature((d as GeoFeature | null) || null)}
+            onPolygonClick={(_d: object, _e: MouseEvent, coords: { lat: number; lng: number }) => handleClick(coords.lat, coords.lng)}
             pathsData={paths}
             pathPoints="points"
             pathPointLat="lat"
             pathPointLng="lng"
-            pathPointAlt={0.004}
+            pathPointAlt={0.008}
             pathColor="color"
             pathStroke={(d: object) => (asPath(d).band ? 0.6 : 1.6)}
             pathDashLength={(d: object) => (asPath(d).dashed || asPath(d).band ? 0.012 : 1)}
@@ -409,7 +720,7 @@ export default function AstrocartographyGlobe({
             pathLabel={(d: object) => {
               const p = asPath(d);
               const text = p.band ? titleCase(p.planet) + " paran latitude" : titleCase(p.planet) + " " + p.lineType + " (" + (LINE_MEANING[p.lineType] || "") + ")";
-              return "<div style=\"padding:4px 8px;border-radius:8px;background:#0f172a;color:#ffffff;font:500 12px Inter,system-ui,sans-serif\">" + text + "</div>";
+              return "<div style=\"" + TIP_STYLE + "\">" + glyph(p.planet) + " " + esc(text) + "</div>";
             }}
             onPathHover={(d: object | null) => {
               if (d && !asPath(d).band) onLineHover(asPath(d).planet, asPath(d).lineType);
@@ -432,10 +743,17 @@ export default function AstrocartographyGlobe({
             onPointClick={(d: object) => handleClick(asDot(d).lat, asDot(d).lng)}
           />
         )}
+        {wide && <div aria-live="polite">{bubbles.map((b) => renderBubble(b, SLOT_STYLE[b.slot]))}</div>}
       </div>
 
+      {!wide && (
+        <div className="flex min-h-24 shrink-0 justify-center px-4" aria-live="polite">
+          {bubbles.map((b) => renderBubble(b))}
+        </div>
+      )}
+
       <p className="shrink-0 px-4 pb-4 text-center text-caption-1-regular text-text-tertiary md:px-6">
-        Solid lines are MC and IC, dashed lines are AC and DC. Drag to rotate, scroll to zoom, click anywhere to analyze that spot.
+        Hover a country to see which lines touch it. Solid lines are MC and IC, dashed lines are AC and DC. Drag to rotate, scroll to zoom, click for the full reading.
       </p>
     </div>
   );
