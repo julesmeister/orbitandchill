@@ -163,6 +163,7 @@ export function useAstrocartographyData({
               planet: planetData.planet,
               lineType: upperLineType,
               path: svgPath,
+              coordinates: (line as any).coordinates,
               color: planetColor,
               style: { strokeDasharray: upperLineType === 'MC' || upperLineType === 'IC' ? 'none' : '5,5', opacity: 0.8 }
             });

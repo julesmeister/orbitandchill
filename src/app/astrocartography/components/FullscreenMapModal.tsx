@@ -1,10 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { useEffect } from "react";
+import dynamic from "next/dynamic";
 import { RiCloseLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import WorldMap from '../../../components/WorldMap';
-import { PLANET_COLORS } from '../../../utils/astrocartographyLineRenderer';
+
+const AstrocartographyGlobe = dynamic(() => import("./AstrocartographyGlobe"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-full items-center justify-center text-body-2-regular text-text-tertiary">Loading globe...</div>
+  ),
+});
 
 interface FullscreenMapModalProps {
   isFullscreen: boolean;
@@ -39,101 +46,43 @@ export default function FullscreenMapModal({
   onToggleReferencePoints,
   visiblePlanets,
   onTogglePlanet,
-  isCalculating
+  isCalculating,
 }: FullscreenMapModalProps) {
+  useEffect(() => {
+    if (!isFullscreen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onToggleFullscreen();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isFullscreen, onToggleFullscreen]);
+
   if (!isFullscreen) return null;
 
-  const planets = ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'];
-
   return (
-    <div className="fixed inset-0 z-50 bg-background-primary-default">
-      <div className="relative w-full h-full">
-        <WorldMap
-          onCountryClick={onCountryClick}
-          onMapClick={onMapClick}
-          className="w-full h-full"
-          astrocartographyLines={astrocartographyLines}
+    <div className="fixed inset-0 z-50 flex flex-col bg-background-primary-default" role="dialog" aria-modal="true" aria-label="Planetary lines, full screen">
+      <div className="flex shrink-0 items-center justify-between gap-3 border-b border-separator-border px-4 py-3 md:px-6">
+        <h2 className="text-body-semibold text-text-primary">Planetary lines</h2>
+        <Button variant="secondary" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Exit full screen" onClick={onToggleFullscreen} />
+      </div>
+      <div className="relative min-h-0 flex-1">
+        <AstrocartographyGlobe
+          fill
+          lines={astrocartographyLines}
           parans={parans}
+          showParans={showParans}
+          visiblePlanets={visiblePlanets}
+          onTogglePlanet={onTogglePlanet}
+          onMapClick={onMapClick}
+          onCountryClick={onCountryClick}
           onLineHover={onLineHover}
           onLineHoverEnd={onLineHoverEnd}
-          lineStyle={{ opacity: 0.8, strokeWidth: 2 }}
-          showReferencePoints={showReferencePoints}
-          showParans={showParans}
         />
-
-        {/* Exit fullscreen button */}
-        <Button
-          variant="ghost"
-          iconOnly
-          leadingIcon={RiCloseLine}
-          className="absolute top-4 right-4"
-          aria-label="Close"
-          onClick={onToggleFullscreen}
-        />
-
-        {/* Fullscreen controls */}
-        <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <div className="flex items-center bg-white/90 backdrop-blur-sm rounded-full p-1">
-              <button
-                onClick={onToggleParans}
-                className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showParans
-                  ? 'bg-purple-500 text-text-white shadow-sm'
-                  : 'text-text-secondary hover:bg-background-secondary-hover'
-                  }`}
-              >
-                <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707" />
-                </svg>
-                Parans ({parans.length})
-              </button>
-            </div>
-            <div className="flex items-center bg-white/90 backdrop-blur-sm rounded-full p-1">
-              <button
-                onClick={onToggleReferencePoints}
-                className={`inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium transition-all duration-200 ${showReferencePoints
-                  ? 'bg-emerald-500 text-text-white shadow-sm'
-                  : 'text-text-secondary hover:bg-background-secondary-hover'
-                  }`}
-              >
-                <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 6h16M4 10h16M4 14h16M4 18h16" />
-                </svg>
-                Grids
-              </button>
-            </div>
-          </div>
-
-          {/* Planet filters for fullscreen */}
-          <div className="flex flex-wrap items-center gap-1 bg-white/90 backdrop-blur-sm rounded-full p-2">
-            {planets.map(planetName => {
-              const planetColor = PLANET_COLORS[planetName] || '#6B7280';
-              return (
-                <Button
-                  variant={visiblePlanets.includes(planetName) ? "primary" : "secondary"}
-                  size="small"
-                  key={planetName}
-                  onClick={() => onTogglePlanet(planetName)}
-                >
-                  <span
-                  className="w-2 h-2 rounded-full"
-                  style={{ backgroundColor: planetColor }}
-                  />
-                  {planetName.charAt(0).toUpperCase()}
-                </Button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Loading overlay for fullscreen */}
         {isCalculating && (
-          <div className="absolute inset-0 bg-white/90 flex items-center justify-center">
-            <div className="bg-background-primary-default rounded-lg p-6 shadow-xl">
-              <div className="flex items-center space-x-3">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                <span className="text-text-secondary">Calculating planetary lines...</span>
-              </div>
+          <div className="absolute inset-0 z-10 flex items-center justify-center bg-background-primary-default/60">
+            <div className="flex items-center gap-3 rounded-2xl border border-border-button-default bg-background-primary-default px-4 py-3 shadow-dropdown">
+              <div className="size-5 animate-spin rounded-full border-2 border-accent-600 border-t-transparent" />
+              <span className="text-body-medium text-text-secondary">Calculating planetary lines...</span>
             </div>
           </div>
         )}

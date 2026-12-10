@@ -1,7 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import WorldMap from '../../../components/WorldMap';
+import { useState } from "react";
+import dynamic from "next/dynamic";
+import WorldMap from "../../../components/WorldMap";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+
+const AstrocartographyGlobe = dynamic(() => import("./AstrocartographyGlobe"), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[480px] items-center justify-center text-body-2-regular text-text-tertiary">Loading globe...</div>
+  ),
+});
 
 interface AstrocartographyMapProps {
   onCountryClick: (countryId: string) => void;
@@ -19,6 +29,8 @@ interface AstrocartographyMapProps {
   onTogglePlanet: (planet: string) => void;
 }
 
+type MapView = "globe" | "flat";
+
 export default function AstrocartographyMap({
   onCountryClick,
   onMapClick,
@@ -32,12 +44,41 @@ export default function AstrocartographyMap({
   visiblePlanets,
   isCalculating,
   hasAstroData,
-  onTogglePlanet
+  onTogglePlanet,
 }: AstrocartographyMapProps) {
+  const [view, setView] = useState<MapView>("globe");
+
   return (
-    <div className="w-full bg-white/80 backdrop-blur-sm">
-      <div className="w-full relative overflow-hidden">
-        <div className="max-w-7xl mx-auto">
+    <div className="w-full">
+      <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs">
+        <div className="flex items-center justify-between gap-3 border-b border-separator-border px-4 py-3 md:px-6">
+          <h2 className="text-body-semibold text-text-primary">Planetary lines</h2>
+          <SegmentedControl
+            aria-label="Map style"
+            selectedKeys={[view]}
+            onSelectionChange={(keys) => {
+              const next = Array.from(keys)[0];
+              if (next === "globe" || next === "flat") setView(next);
+            }}
+          >
+            <SegmentedControlItem id="globe">Globe</SegmentedControlItem>
+            <SegmentedControlItem id="flat">Flat map</SegmentedControlItem>
+          </SegmentedControl>
+        </div>
+
+        {view === "globe" ? (
+          <AstrocartographyGlobe
+            lines={astrocartographyLines}
+            parans={parans}
+            showParans={showParans}
+            visiblePlanets={visiblePlanets}
+            onTogglePlanet={onTogglePlanet}
+            onMapClick={onMapClick}
+            onCountryClick={onCountryClick}
+            onLineHover={onLineHover}
+            onLineHoverEnd={onLineHoverEnd}
+          />
+        ) : (
           <WorldMap
             onCountryClick={onCountryClick}
             onMapClick={onMapClick}
@@ -50,16 +91,13 @@ export default function AstrocartographyMap({
             showReferencePoints={showReferencePoints}
             showParans={showParans}
           />
-        </div>
+        )}
 
-        {/* Loading overlay for astrocartography calculations */}
         {isCalculating && (
-          <div className="absolute inset-0 bg-white/50 flex items-center justify-center z-40">
-            <div className="bg-background-primary-default rounded-lg p-4 shadow-lg">
-              <div className="flex items-center space-x-3">
-                <div className="animate-spin rounded-full h-6 w-6 border-b-2 border-blue-600"></div>
-                <span className="text-text-secondary">Calculating planetary lines...</span>
-              </div>
+          <div className="absolute inset-0 z-40 flex items-center justify-center bg-background-primary-default/60">
+            <div className="flex items-center gap-3 rounded-2xl border border-border-button-default bg-background-primary-default px-4 py-3 shadow-dropdown">
+              <div className="size-5 animate-spin rounded-full border-2 border-accent-600 border-t-transparent" />
+              <span className="text-body-medium text-text-secondary">Calculating planetary lines...</span>
             </div>
           </div>
         )}
