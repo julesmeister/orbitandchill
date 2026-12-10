@@ -140,7 +140,7 @@ export default function AstrocartographyPageClient() {
     calculateAstrocartography
   } = useAstrocartography({
     autoCalculate: false, // We'll manually trigger calculation with current person's data
-    includePlanets: ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'] // Always include all planets
+    includePlanets: ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'] // Always include all planets
   });
 
   // Use custom hooks for data processing

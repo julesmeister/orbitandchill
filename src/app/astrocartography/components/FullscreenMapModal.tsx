@@ -73,6 +73,7 @@ export default function FullscreenMapModal({
           showParans={showParans}
           visiblePlanets={visiblePlanets}
           onTogglePlanet={onTogglePlanet}
+          onToggleParans={onToggleParans}
           onMapClick={onMapClick}
           onCountryClick={onCountryClick}
           onLineHover={onLineHover}

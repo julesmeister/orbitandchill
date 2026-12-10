@@ -5,6 +5,7 @@ import { useState } from "react";
 import dynamic from "next/dynamic";
 import WorldMap from "../../../components/WorldMap";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import PlanetToggles from "./PlanetToggles";
 
 const AstrocartographyGlobe = dynamic(() => import("./AstrocartographyGlobe"), {
   ssr: false,
@@ -51,19 +52,22 @@ export default function AstrocartographyMap({
   return (
     <div className="w-full">
       <div className="relative mx-auto max-w-7xl overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs">
-        <div className="flex items-center justify-between gap-3 border-b border-separator-border px-4 py-3 md:px-6">
-          <h2 className="text-body-semibold text-text-primary">Planetary lines</h2>
-          <SegmentedControl
-            aria-label="Map style"
-            selectedKeys={[view]}
-            onSelectionChange={(keys) => {
-              const next = Array.from(keys)[0];
-              if (next === "globe" || next === "flat") setView(next);
-            }}
-          >
-            <SegmentedControlItem id="globe">Globe</SegmentedControlItem>
-            <SegmentedControlItem id="flat">Flat map</SegmentedControlItem>
-          </SegmentedControl>
+        <div className="flex flex-col gap-3 border-b border-separator-border px-4 py-3 md:px-6">
+          <div className="flex items-center justify-between gap-3">
+            <h2 className="text-body-semibold text-text-primary">Planetary lines</h2>
+            <SegmentedControl
+              aria-label="Map style"
+              selectedKeys={[view]}
+              onSelectionChange={(keys) => {
+                const next = Array.from(keys)[0];
+                if (next === "globe" || next === "flat") setView(next);
+              }}
+            >
+              <SegmentedControlItem id="globe">Globe</SegmentedControlItem>
+              <SegmentedControlItem id="flat">Flat map</SegmentedControlItem>
+            </SegmentedControl>
+          </div>
+          <PlanetToggles visiblePlanets={visiblePlanets} onTogglePlanet={onTogglePlanet} />
         </div>
 
         {view === "globe" ? (
@@ -77,6 +81,7 @@ export default function AstrocartographyMap({
             onCountryClick={onCountryClick}
             onLineHover={onLineHover}
             onLineHoverEnd={onLineHoverEnd}
+            showPlanetToggles={false}
           />
         ) : (
           <WorldMap

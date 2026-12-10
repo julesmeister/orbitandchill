@@ -98,26 +98,6 @@ export default function AstrocartographyControls({
         <div className="px-6 md:px-12 lg:px-20 py-4 bg-white/70 backdrop-blur-sm border-t border-separator-border">
           <div>
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex flex-wrap items-center gap-2">
-                <span className="text-sm font-medium text-text-secondary mr-2">Toggle Planets:</span>
-                {planets.map(planetName => {
-                  const planetColor = PLANET_COLORS[planetName] || '#6B7280';
-                  return (
-                    <Button
-                      variant={visiblePlanets.includes(planetName) ? "primary" : "secondary"}
-                      size="small"
-                      key={planetName}
-                      onClick={() => onTogglePlanet(planetName)}
-                    >
-                      <span
-                      className="w-2 h-2 rounded-full"
-                      style={{ backgroundColor: planetColor }}
-                      />
-                      {planetName.charAt(0).toUpperCase() + planetName.slice(1)}
-                    </Button>
-                  );
-                })}
-              </div>
 
               <div className="flex items-center gap-2 text-sm text-text-secondary">
                 {astroError ? (

@@ -10,6 +10,8 @@ import { Switch } from "@/components/base/switch/switch";
 import { cx } from "@/utils/cx";
 import { PLANET_COLORS } from "@/utils/astrocartographyLineRenderer";
 import { getAstrocartographyInterpretation } from "@/utils/astrocartographyInterpretations";
+import { WORLD_CITIES } from "@/data/worldCities";
+import PlanetToggles from "./PlanetToggles";
 
 type LatLng = { lat: number; lng: number };
 type CountryHit = { countryId: string; countryName: string };
@@ -65,6 +67,7 @@ interface Insight {
   planet: string;
   lineType: string;
   place: string;
+  country: string;
   lat: number;
   lng: number;
   km: number;
@@ -87,6 +90,10 @@ export interface AstrocartographyGlobeProps {
   onCountryClick: (countryId: string) => void;
   onLineHover: (planet: string, lineType: string) => void;
   onLineHoverEnd: () => void;
+  /** When given, the globe shows its own Parans switch and drives the page state (full screen). */
+  onToggleParans?: () => void;
+  /** Set to false when the page already shows the planet toggles (the map card does). */
+  showPlanetToggles?: boolean;
   /** Fill the parent height (full screen) instead of sizing from the width. */
   fill?: boolean;
 }
@@ -261,7 +268,9 @@ function centroidOf(feature: GeoFeature): LatLng | null {
 /** First sentence of the interpretation the analysis dialog shows, so the bubbles and the dialog agree. */
 function shortMeaning(planet: string, lineType: string): string {
   try {
-    const r = getAstrocartographyInterpretation(planet, lineType as "MC" | "IC" | "AC" | "DC") as unknown as { detailedDescription?: string } | null | undefined;
+    const r = getAstrocartographyInterpretation(planet, lineType as "MC" | "IC" | "AC" | "DC");
+    const short = r && r.shortDescription ? r.shortDescription.trim() : "";
+    if (short) return short.endsWith(".") ? short : short + ".";
     const t = r && r.detailedDescription ? r.detailedDescription.trim() : "";
     if (t) {
       const stop = t.search(/[.!?]\s/);
@@ -340,6 +349,8 @@ export default function AstrocartographyGlobe({
   onLineHover,
   onLineHoverEnd,
   fill = false,
+  onToggleParans,
+  showPlanetToggles = true,
 }: AstrocartographyGlobeProps) {
   const globeRef = useRef<GlobeMethods | undefined>(undefined);
   const boxRef = useRef<HTMLDivElement>(null);
@@ -349,6 +360,9 @@ export default function AstrocartographyGlobe({
   const [features, setFeatures] = useState<GeoFeature[]>([]);
   const [texture, setTexture] = useState("");
   const [showRings, setShowRings] = useState(showParans);
+  useEffect(() => {
+    setShowRings(showParans);
+  }, [showParans]);
   const [autoRotate, setAutoRotate] = useState(true);
   const [clicked, setClicked] = useState<LatLng | null>(null);
   const [hoverFeature, setHoverFeature] = useState<GeoFeature | null>(null);
@@ -441,10 +455,43 @@ export default function AstrocartographyGlobe({
     return out;
   }, [features]);
 
-  /** For each country, the closest visible line within 450 km, shuffled so the bubbles do not always start in the same region. */
+  /** Major cities with the country the outlines put them in, and their closest visible line. */
+  const cityInfo = useMemo(() => {
+    return WORLD_CITIES.map((c) => {
+      const hit = features.length > 0 ? findCountry(features, c.lat, c.lng) : null;
+      const v = vec(c.lat, c.lng);
+      let best: GlobeLine | null = null;
+      let bestKm = Number.POSITIVE_INFINITY;
+      for (const lv of lineVecs) {
+        const km = minKm(v, lv.vecs);
+        if (km < bestKm) {
+          bestKm = km;
+          best = lv.line;
+        }
+      }
+      return { name: c.name, country: hit ? hit.countryName : c.country, lat: c.lat, lng: c.lng, line: best, km: bestKm };
+    });
+  }, [features, lineVecs]);
+
+  /** Cities within 300 km of a visible line first (more specific), then countries within 450 km. Each group is shuffled. */
   const insights = useMemo(() => {
-    const out: Insight[] = [];
-    if (lineVecs.length === 0) return out;
+    const shuffle = (list: Insight[]) => {
+      for (let i = list.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        const tmp = list[i];
+        list[i] = list[j];
+        list[j] = tmp;
+      }
+      return list;
+    };
+    const fromCities: Insight[] = [];
+    const fromCountries: Insight[] = [];
+    if (lineVecs.length === 0) return fromCities;
+    for (const c of cityInfo) {
+      if (c.line && c.km <= 300) {
+        fromCities.push({ key: "city-" + c.name + c.line.planet + c.line.lineType, planet: c.line.planet, lineType: c.line.lineType, place: c.name, country: c.country, lat: c.lat, lng: c.lng, km: c.km });
+      }
+    }
     for (const p of places) {
       const v = vec(p.lat, p.lng);
       let best: LineVec | null = null;
@@ -456,18 +503,12 @@ export default function AstrocartographyGlobe({
           best = lv;
         }
       }
-      if (best) out.push({ key: p.key + best.line.planet + best.line.lineType, planet: best.line.planet, lineType: best.line.lineType, place: p.name, lat: p.lat, lng: p.lng, km: bestKm });
+      if (best) fromCountries.push({ key: p.key + best.line.planet + best.line.lineType, planet: best.line.planet, lineType: best.line.lineType, place: p.name, country: p.name, lat: p.lat, lng: p.lng, km: bestKm });
     }
-    for (let i = out.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      const tmp = out[i];
-      out[i] = out[j];
-      out[j] = tmp;
-    }
-    return out;
-  }, [places, lineVecs]);
+    return shuffle(fromCities).concat(shuffle(fromCountries));
+  }, [places, cityInfo, lineVecs]);
 
-  const labelCache = useMemo(() => new WeakMap<object, string>(), [lineVecs]);
+  const labelCache = useMemo(() => new WeakMap<object, string>(), [lineVecs, cityInfo]);
 
   const countryLabel = useCallback(
     (feature: GeoFeature) => {
@@ -496,6 +537,17 @@ export default function AstrocartographyGlobe({
         }
       }
       rows.sort((a, b) => a.km - b.km);
+      const rawName = feature.properties?.name || "";
+      const citiesHere = cityInfo
+        .filter((ci) => ci.country === rawName && ci.line !== null && ci.km <= 300)
+        .sort((a, b) => a.km - b.km)
+        .slice(0, 2);
+      const cityRows = citiesHere
+        .map((ci) => {
+          const ln = ci.line as GlobeLine;
+          return "<div style=\"opacity:.85\">" + esc(ci.name) + ": <span style=\"color:" + colorOf(ln.planet) + "\">" + glyph(ln.planet) + "</span> " + esc(titleCase(ln.planet)) + " " + esc(ln.lineType) + " " + Math.round(ci.km) + " km</div>";
+        })
+        .join("");
       const body = rows.length
         ? rows
             .slice(0, 3)
@@ -505,11 +557,11 @@ export default function AstrocartographyGlobe({
             })
             .join("")
         : "<div style=\"opacity:.7\">No planetary line nearby</div>";
-      const html = "<div style=\"" + TIP_STYLE + "\"><div style=\"font-weight:600;margin-bottom:2px\">" + name + "</div>" + body + "<div style=\"opacity:.6;margin-top:3px\">Click for the full reading</div></div>";
+      const html = "<div style=\"" + TIP_STYLE + "\"><div style=\"font-weight:600;margin-bottom:2px\">" + name + "</div>" + body + cityRows + "<div style=\"opacity:.6;margin-top:3px\">Click for the full reading</div></div>";
       labelCache.set(feature, html);
       return html;
     },
-    [labelCache, lineVecs]
+    [labelCache, lineVecs, cityInfo]
   );
 
   const paths = useMemo(() => {
@@ -567,7 +619,8 @@ export default function AstrocartographyGlobe({
         const ins = insights[pick.current % insights.length];
         pick.current += 1;
         if (prev.some((b) => b.key === ins.key)) return prev;
-        const lead = ins.km < 60 ? "Runs right through " + ins.place + ". " : "Passes " + Math.round(ins.km) + " km from " + ins.place + ". ";
+        const where = ins.country && ins.country !== ins.place ? ins.place + ", " + ins.country : ins.place;
+        const lead = ins.km < 60 ? "Runs right through " + where + ". " : "About " + Math.round(ins.km) + " km from " + where + ". ";
         return prev.concat({ ...ins, id: nextId.current++, slot: free[Math.floor(Math.random() * free.length)], shown: false, text: lead + shortMeaning(ins.planet, ins.lineType) });
       });
     };
@@ -644,32 +697,13 @@ export default function AstrocartographyGlobe({
   return (
     <div className={cx("w-full", fill && "flex h-full flex-col")}>
       <div className="flex shrink-0 flex-col gap-3 px-4 pt-4 md:px-6 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-1.5" role="group" aria-label="Planets shown on the globe">
-          {PLANETS.map((planet) => {
-            const on = visiblePlanets.includes(planet);
-            return (
-              <Button
-                key={planet}
-                type="button"
-                size="small"
-                variant={on ? "secondary" : "ghost"}
-                aria-pressed={on}
-                aria-label={titleCase(planet)}
-                title={titleCase(planet)}
-                className={cx("size-9 rounded-full p-0", !on && "opacity-40 grayscale")}
-                onClick={() => onTogglePlanet(planet)}
-              >
-                <span aria-hidden="true" className="text-lg leading-none" style={{ color: colorOf(planet) }}>
-                  {glyph(planet)}
-                </span>
-              </Button>
-            );
-          })}
-        </div>
+        {showPlanetToggles ? <PlanetToggles visiblePlanets={visiblePlanets} onTogglePlanet={onTogglePlanet} /> : <span />}
         <div className="flex flex-wrap items-center gap-4">
-          <Switch size="sm" isSelected={showRings} onChange={setShowRings}>
-            Parans
-          </Switch>
+          {onToggleParans && (
+            <Switch size="sm" isSelected={showRings} onChange={() => onToggleParans()}>
+              Parans
+            </Switch>
+          )}
           <Switch size="sm" isSelected={autoRotate} onChange={setAutoRotate}>
             Auto-rotate
           </Switch>
