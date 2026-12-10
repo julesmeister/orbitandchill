@@ -1,7 +1,8 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-
-import React from 'react';
+import React from "react";
+import { RiCloseLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
 
 interface PanelHeaderProps {
   title: string;
@@ -11,19 +12,10 @@ interface PanelHeaderProps {
 
 export default function PanelHeader({ title, onClose, className = "" }: PanelHeaderProps) {
   return (
-    <div className={`flex items-center justify-between mb-4 ${className}`}>
-      <h3 className=" text-lg font-bold text-text-primary">
-        {title}
-      </h3>
+    <div className={cx("mb-4 flex items-center justify-between", className)}>
+      <h3 className="text-title-3-semibold text-text-primary">{title}</h3>
       {onClose && (
-        <button
-          onClick={onClose}
-          className="text-text-primary hover:text-text-secondary transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        <Button type="button" variant="ghost" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Close" onClick={onClose} />
       )}
     </div>
   );

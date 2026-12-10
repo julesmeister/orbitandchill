@@ -1,21 +1,38 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-
-import React from 'react';
-import { formatTime12Hour } from '../../utils/timeNavigation';
-import { getDefaultTimeOptions } from '../../utils/timeOptions';
-import { calculateGridBorders, getSelectionClasses, getTimeInputClasses } from '../../utils/uiHelpers';
+"use client";
+import React from "react";
+import { Time } from "@internationalized/date";
+import { RiArrowLeftSLine, RiArrowRightSLine, RiInformationLine, RiStarFill, RiTimeLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { TimeField } from "@/components/base/time-field/time-field";
+import { formatTime12Hour } from "../../utils/timeNavigation";
+import { getDefaultTimeOptions } from "../../utils/timeOptions";
 
 interface EventTimePickerProps {
   selectedTime: string;
   onTimeChange: (time: string) => void;
   minuteIncrement: number;
   onMinuteIncrementChange: (increment: string) => void;
-  onNavigateMinutes: (direction: 'prev' | 'next') => void;
+  onNavigateMinutes: (direction: "prev" | "next") => void;
   isOptimal: boolean;
   eventTime: string;
   startTime?: string | null;
   endTime?: string | null;
   duration?: string | null;
+}
+
+function toTime(value: string): Time | null {
+  if (!value) return null;
+  const parts = value.split(":");
+  const hour = Number(parts[0]);
+  const minute = Number(parts[1]);
+  if (Number.isNaN(hour) || Number.isNaN(minute)) return null;
+  return new Time(hour, minute);
+}
+
+function fromTime(value: Time): string {
+  return String(value.hour).padStart(2, "0") + ":" + String(value.minute).padStart(2, "0");
 }
 
 export default function EventTimePicker({
@@ -28,152 +45,74 @@ export default function EventTimePicker({
   eventTime,
   startTime,
   endTime,
-  duration
+  duration,
 }: EventTimePickerProps) {
   const timeOptions = getDefaultTimeOptions();
+  const hasWindow = Boolean(startTime && endTime && duration);
+  const windowText = hasWindow ? "Window: " + formatTime12Hour(startTime as string) + " - " + formatTime12Hour(endTime as string) + " (" + duration + ")" : "";
 
   return (
-    <div className="bg-background-primary-default border border-separator-border overflow-hidden">
-      {/* Header */}
-      <div style={{ backgroundColor: 'var(--color-brand-sky)' }} className="px-6 py-4 border-b border-separator-border">
-        <div className="flex items-center justify-between">
-          <h3 className=" text-lg font-bold text-text-primary">Select Event Time</h3>
-          <div className="flex items-center space-x-3">
+    <div className="overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default shadow-xs">
+      <div className="border-b border-separator-border px-6 py-4" style={{ backgroundColor: "var(--color-brand-sky)" }}>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-title-3-semibold text-text-primary">Select Event Time</h3>
+          <div className="flex flex-wrap items-center gap-2">
             {isOptimal && (
-              <div className="flex items-center space-x-2 bg-text-primary text-text-white px-3 py-1.5 border border-separator-border rounded-xl">
-                <svg className="w-4 h-4 text-yellow-300" fill="currentColor" viewBox="0 0 20 20">
-                  <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                </svg>
-                <span className=" text-sm font-medium">Optimal: {formatTime12Hour(eventTime)}</span>
-                {/* Time Window Display inside optimal badge */}
-                {startTime && endTime && duration && (
-                  <div className="flex items-center space-x-2 ml-3 pl-3 border-l border-border-button-default">
-                    <svg className="w-4 h-4 text-gray-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                    </svg>
-                    <span className="text-gray-300 text-xs font-medium">
-                      Window: {formatTime12Hour(startTime)} - {formatTime12Hour(endTime)} ({duration})
-                    </span>
-                  </div>
-                )}
+              <div className="flex items-center gap-2 rounded-xl bg-text-primary px-3 py-1.5 text-text-white">
+                <RiStarFill aria-hidden="true" className="size-4" />
+                <span className="text-body-medium">Optimal: {formatTime12Hour(eventTime)}</span>
+                {hasWindow && <span className="border-s border-text-white/30 ps-2 text-caption-1-regular">{windowText}</span>}
               </div>
             )}
-            {/* Show time window separately if not optimal timing */}
-            {!isOptimal && startTime && endTime && duration && (
-              <div className="flex items-center space-x-2 bg-background-primary-default text-text-primary px-3 py-1.5 border border-separator-border rounded-xl">
-                <svg className="w-4 h-4 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-                </svg>
-                <span className=" text-sm font-medium">
-                  Window: {formatTime12Hour(startTime)} - {formatTime12Hour(endTime)} ({duration})
-                </span>
+            {!isOptimal && hasWindow && (
+              <div className="flex items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 py-1.5 text-text-primary">
+                <RiTimeLine aria-hidden="true" className="size-4" />
+                <span className="text-body-medium">{windowText}</span>
               </div>
             )}
           </div>
         </div>
       </div>
 
-      {/* Time Options Grid */}
       <div className="p-6">
-        <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-0 border border-separator-border">
-          {timeOptions.map((option, index) => {
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-7">
+          {timeOptions.map((option) => {
             const isSelected = selectedTime === option.value;
             const isOptimalTime = isOptimal && option.value === eventTime;
-            const borderClasses = calculateGridBorders(index, timeOptions.length, 7);
-            const selectionClasses = getSelectionClasses(
-              isSelected,
-              'bg-text-primary text-text-white',
-              'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-            );
-
             return (
-              <button
-                key={option.value}
-                onClick={() => onTimeChange(option.value)}
-                className={`group relative p-4 border-separator-border transition-all duration-300 overflow-hidden ${borderClasses} ${selectionClasses}`}
-              >
-                {/* Animated gradient for non-selected buttons */}
-                {!isSelected && (
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                )}
-
+              <div key={option.value} className="relative">
+                <Button type="button" variant={isSelected ? "primary" : "secondary"} className="h-auto w-full py-3" onClick={() => onTimeChange(option.value)}>
+                  <span className="flex flex-col items-center">
+                    <span className="text-body-semibold">{option.display}</span>
+                    <span className="text-caption-1-regular opacity-75">{option.label.split(" - ")[1]}</span>
+                  </span>
+                </Button>
                 {isOptimalTime && (
-                  <div className="absolute -top-1 -right-1 w-5 h-5 bg-yellow-400 border border-separator-border flex items-center justify-center">
-                    <svg className="w-2.5 h-2.5 text-text-primary" fill="currentColor" viewBox="0 0 20 20">
-                      <path d="M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z" />
-                    </svg>
-                  </div>
+                  <span className="absolute -end-1 -top-1 flex size-5 items-center justify-center rounded-full border border-border-button-default" style={{ backgroundColor: "var(--color-brand-yellow-strong)" }}>
+                    <RiStarFill aria-hidden="true" className="size-3 text-text-primary" />
+                  </span>
                 )}
-                <div className="relative text-sm font-bold">{option.display}</div>
-                <div className="relative text-xs opacity-75">{option.label.split(' - ')[1]}</div>
-              </button>
+              </div>
             );
           })}
         </div>
 
-        {/* Custom Time and Minute Navigation */}
-        <div className="mt-6 flex flex-col sm:flex-row items-center justify-between space-y-4 sm:space-y-0">
-          <div className="flex items-center space-x-4">
-            <label className=" text-sm font-bold text-text-primary">Custom Time:</label>
-
-            {/* Time Input with Minute Navigation */}
-            <div className="flex items-center">
-              <input
-                type="time"
-                value={selectedTime}
-                onChange={(e) => onTimeChange(e.target.value)}
-                className={getTimeInputClasses(isOptimal, selectedTime, eventTime)}
-              />
-
-              {/* Minute Navigation Controls - Connected to time input */}
-              <div className="flex">
-                {/* Previous Minute Button */}
-                <button
-                  onClick={() => onNavigateMinutes('prev')}
-                  className="group relative px-3 py-2 bg-background-primary-default border border-separator-border border-r-0 text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center rounded-xl"
-                  title="Previous minute"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                  <svg className="w-3 h-3 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                  </svg>
-                </button>
-
-                {/* Minute Increment Input */}
-                <input
-                  type="number"
-                  min="1"
-                  max="59"
-                  value={minuteIncrement}
-                  onChange={(e) => onMinuteIncrementChange(e.target.value)}
-                  className="w-16 px-2 py-2 text-center text-sm font-medium border border-separator-border border-r-0 bg-background-primary-default h-[38px] focus:outline-none focus:bg-background-secondary-default transition-all duration-200 rounded-xl"
-                  title="Set minute increment/decrement value"
-                />
-
-                {/* Minutes label */}
-                <span className="px-2 py-2 bg-background-primary-default border border-separator-border border-r-0 text-sm font-medium text-text-primary h-[38px] flex items-center rounded-xl">mins</span>
-
-                {/* Next Minute Button */}
-                <button
-                  onClick={() => onNavigateMinutes('next')}
-                  className="group relative px-3 py-2 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white h-[38px] transition-all duration-300 overflow-hidden flex items-center justify-center rounded-xl"
-                  title="Next minute"
-                >
-                  <div className="absolute inset-0 bg-gradient-to-l from-transparent via-blue-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
-                  <svg className="w-3 h-3 relative" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                  </svg>
-                </button>
+        <div className="mt-6 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+          <div className="flex flex-wrap items-end gap-3">
+            <TimeField label="Custom Time" value={toTime(selectedTime)} onChange={(t) => { if (t) onTimeChange(fromTime(t)); }} />
+            <div className="flex items-end gap-2">
+              <Button type="button" variant="secondary" iconOnly leadingIcon={RiArrowLeftSLine} aria-label="Previous minute" title="Previous minute" onClick={() => onNavigateMinutes("prev")} />
+              <div className="w-20">
+                <Input aria-label="Minute increment" maxLength={2} value={String(minuteIncrement)} onChange={(v: string) => onMinuteIncrementChange(v.replace(/\D/g, ""))} />
               </div>
+              <span className="pb-2 text-body-medium text-text-secondary">mins</span>
+              <Button type="button" variant="secondary" iconOnly leadingIcon={RiArrowRightSLine} aria-label="Next minute" title="Next minute" onClick={() => onNavigateMinutes("next")} />
             </div>
           </div>
-
           {isOptimal && (
-            <div className="flex items-center space-x-2 text-sm text-text-primary bg-[var(--color-brand-yellow)] px-3 py-2 border border-separator-border rounded-xl">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-              </svg>
-              <span className=" font-medium">Optimal timing based on planetary positions</span>
+            <div className="flex items-center gap-2 rounded-xl border border-border-button-default px-3 py-2 text-text-primary" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+              <RiInformationLine aria-hidden="true" className="size-4" />
+              <span className="text-body-medium">Optimal timing based on planetary positions</span>
             </div>
           )}
         </div>
