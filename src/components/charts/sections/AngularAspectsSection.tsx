@@ -136,39 +136,47 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
         {angularAspects.length === 0 ? (
           <p className="text-body-regular text-text-secondary">No significant angular aspects found in your chart.</p>
         ) : (
-          angularAspects.map((item, index) => (
-            <InterpretationCard key={index}>
-              <div className="flex flex-wrap items-center justify-between gap-3">
-                <h4 className="text-body-medium text-text-primary">
-                  {formatPlanetName(item.planet)} {formatAspectName(item.aspect)} {item.angleLabel}
-                </h4>
-                <div className="flex flex-wrap items-center gap-2">
-                  <Chip color={getAspectColor(item.aspect)} variant="caption">{formatAspectName(item.aspect)}</Chip>
-                  <span className="text-caption-1-regular text-text-secondary">{item.orb}° orb</span>
+          angularAspects.map((item, index) => {
+            const title = `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`;
+            const normalize = (text: string) => text.trim().replace(/\s+/g, " ").toLowerCase();
+            const hasInterpretation = Boolean(item.interpretation.trim()) && normalize(item.interpretation) !== normalize(title);
+
+            return (
+              <InterpretationCard key={index}>
+                <div className="flex flex-wrap items-center justify-between gap-3">
+                  <h4 className="text-body-medium text-text-primary">
+                    {title}
+                  </h4>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <Chip color={getAspectColor(item.aspect)} variant="caption">{formatAspectName(item.aspect)}</Chip>
+                    <span className="text-caption-1-regular text-text-secondary">{item.orb}° orb</span>
+                  </div>
                 </div>
-              </div>
-              <InterpretationDescription preview={Boolean(openModal)}>{item.interpretation}</InterpretationDescription>
-              {openModal && (
-                <div>
-                  <Button
-                    variant="secondary"
-                    size="small"
-                    leadingIcon={RiEyeLine}
-                    aria-label={`View interpretation for ${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`}
-                    onClick={() => openModal(
-                      `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
-                      `Orb: ${item.orb}°`,
-                      item.interpretation,
-                      '✨',
-                      'from-purple-400 to-blue-500'
-                    )}
-                  >
-                    View interpretation
-                  </Button>
-                </div>
-              )}
-            </InterpretationCard>
-          ))
+                {hasInterpretation && (
+                  <InterpretationDescription preview={Boolean(openModal)}>{item.interpretation}</InterpretationDescription>
+                )}
+                {hasInterpretation && openModal && (
+                  <div>
+                    <Button
+                      variant="secondary"
+                      size="small"
+                      leadingIcon={RiEyeLine}
+                      aria-label={`View interpretation for ${title}`}
+                      onClick={() => openModal(
+                        title,
+                        `Orb: ${item.orb}°`,
+                        item.interpretation,
+                        '✨',
+                        'from-purple-400 to-blue-500'
+                      )}
+                    >
+                      View interpretation
+                    </Button>
+                  </div>
+                )}
+              </InterpretationCard>
+            );
+          })
         )}
       </div>
     </section>
