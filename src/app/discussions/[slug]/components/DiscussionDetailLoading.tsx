@@ -1,6 +1,6 @@
+"use client";
 import { Skeleton } from "@/components/base/skeleton/skeleton";
 /* eslint-disable @typescript-eslint/no-unused-vars */
-"use client";
 
 export default function DiscussionDetailLoading() {
   return (

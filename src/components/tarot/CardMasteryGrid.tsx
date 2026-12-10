@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
 import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { tarotCards, TarotCard } from '@/data/tarotCards';
@@ -375,150 +376,72 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
 
       {/* Card Detail Modal */}
       {selectedCard && (
-        <div className="fixed inset-0 bg-transparent flex items-center justify-center p-4 z-50">
-          <div className="bg-background-primary-default  p-6 max-w-md w-full border border-separator-border max-h-[90vh] overflow-y-auto rounded-2xl">
-            <div className="flex items-start justify-between mb-4">
-              <div>
-                <h3 className="text-xl font-bold text-text-primary">{selectedCard.name}</h3>
-                <p className="text-text-secondary text-sm font-inter">{selectedCard.type}{selectedCard.suit && ` • ${selectedCard.suit}`}</p>
-              </div>
-              <Button
-                variant="ghost"
-                onClick={() => setSelectedCard(null)}
-              >
-                ×
-              </Button>
+        <Modal
+          isOpen
+          isDismissable
+          size="md"
+          onOpenChange={(open) => {
+            if (!open) setSelectedCard(null);
+          }}
+        >
+          <ModalHeader title={selectedCard.name} description={selectedCard.type + (selectedCard.suit ? " \u2022 " + selectedCard.suit : "")} />
+          <ModalBody>
+            <div className="mb-4 text-center">
+              <div className="mb-2 text-6xl">{getCardIcon(selectedCard)}</div>
+              <div className="text-body-2-regular text-text-tertiary">{selectedCard.element ? "Element: " + selectedCard.element : ""}</div>
             </div>
-
-            {/* Card Icon */}
-            <div className="text-center mb-4">
-              <div className="text-6xl mb-2">{getCardIcon(selectedCard)}</div>
-              <div className="text-sm text-text-tertiary">
-                {selectedCard.element && `Element: ${selectedCard.element}`}
-              </div>
-            </div>
-
-            {/* Progress Stats */}
-            {cardProgress[selectedCard.id] ? (
-              <div className="border border-separator-border mb-4">
-                <div className="p-4 border-b border-separator-border">
-                  <h4 className=" text-base font-bold text-text-primary">Your Progress</h4>
-                </div>
-                
-                <div className="grid grid-cols-2">
-                  {/* Mastery Level */}
-                  <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
-                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-green-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
-                        {Math.round(cardProgress[selectedCard.id].masteryPercentage)}%
-                      </span>
-                      <span className="font-medium text-xs text-text-primary text-center">
-                        Mastery Level
-                      </span>
-                    </div>
+            {(() => {
+              const cp = cardProgress[selectedCard.id];
+              if (!cp) {
+                return (
+                  <div className="mb-4 rounded-2xl border border-border-button-default p-4 text-center" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+                    <p className="text-body-2-regular text-text-primary">You haven&apos;t practiced this card yet. Start playing to track your progress!</p>
                   </div>
-                  
-                  {/* Average Score */}
-                  <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
-                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-accent-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
-                        {Math.round(cardProgress[selectedCard.id].averageScore)}%
-                      </span>
-                      <span className="font-medium text-xs text-text-primary text-center">
-                        Average Score
-                      </span>
-                    </div>
-                  </div>
-                  
-                  {/* Total Attempts */}
-                  <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-b border-separator-border transition-all duration-200 hover:pl-5">
-                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-purple-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
-                        {cardProgress[selectedCard.id].totalAttempts}
-                      </span>
-                      <span className="font-medium text-xs text-text-primary text-center">
-                        Total Attempts
-                      </span>
-                    </div>
-                  </div>
-                  
-                  {/* Familiarity Level */}
-                  <div className="group relative">
-                    <div className="flex flex-col items-center justify-center px-3 py-4 border-b border-separator-border transition-all duration-200 hover:pl-5">
-                      <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-orange-500" />
-                      <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 capitalize rounded-full">
-                        {cardProgress[selectedCard.id].familiarityLevel}
-                      </span>
-                      <span className="font-medium text-xs text-text-primary text-center">
-                        Familiarity
-                      </span>
-                    </div>
-                  </div>
-                  
-                  {/* Upright Score (if available) */}
-                  {cardProgress[selectedCard.id].uprightAttempts > 0 && (
-                    <div className="group relative">
-                      <div className="flex flex-col items-center justify-center px-3 py-4 border-r border-separator-border transition-all duration-200 hover:pl-5">
-                        <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-emerald-500" />
-                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
-                          {Math.round(cardProgress[selectedCard.id].uprightAverage)}%
-                        </span>
-                        <span className="font-medium text-xs text-text-primary text-center">
-                          Upright Score
-                        </span>
+                );
+              }
+              const tiles: Array<{ label: string; value: string | number; color: string }> = [
+                { label: "Mastery Level", value: Math.round(cp.masteryPercentage) + "%", color: "var(--color-brand-green-strong)" },
+                { label: "Average Score", value: Math.round(cp.averageScore) + "%", color: "var(--color-brand-sky-strong)" },
+                { label: "Total Attempts", value: cp.totalAttempts, color: "var(--color-brand-pink-strong)" },
+                { label: "Familiarity", value: String(cp.familiarityLevel), color: "var(--color-brand-yellow-strong)" },
+              ];
+              if (cp.uprightAttempts > 0) tiles.push({ label: "Upright Score", value: Math.round(cp.uprightAverage) + "%", color: "var(--color-brand-green-strong)" });
+              if (cp.reversedAttempts > 0) tiles.push({ label: "Reversed Score", value: Math.round(cp.reversedAverage) + "%", color: "var(--color-text-error-primary)" });
+              return (
+                <div className="mb-4">
+                  <h4 className="mb-2 text-body-semibold text-text-primary">Your Progress</h4>
+                  <div className="grid grid-cols-2 gap-2">
+                    {tiles.map((tile) => (
+                      <div key={tile.label} className="relative overflow-hidden rounded-xl border border-border-button-default bg-background-secondary-default p-3 text-center">
+                        <span aria-hidden="true" className="absolute inset-y-0 start-0 w-1" style={{ backgroundColor: tile.color }} />
+                        <div className="text-title-3-semibold capitalize text-text-primary">{tile.value}</div>
+                        <div className="text-caption-1-regular text-text-secondary">{tile.label}</div>
                       </div>
-                    </div>
-                  )}
-                  
-                  {/* Reversed Score (if available) */}
-                  {cardProgress[selectedCard.id].reversedAttempts > 0 && (
-                    <div className="group relative">
-                      <div className={`flex flex-col items-center justify-center px-3 py-4 transition-all duration-200 hover:pl-5 ${cardProgress[selectedCard.id].uprightAttempts > 0 ? '' : 'border-r border-separator-border'}`}>
-                        <div className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300 bg-red-500" />
-                        <span className="text-xs px-2 py-1 border border-separator-border text-text-primary font-bold mb-2 rounded-full">
-                          {Math.round(cardProgress[selectedCard.id].reversedAverage)}%
-                        </span>
-                        <span className="font-medium text-xs text-text-primary text-center">
-                          Reversed Score
-                        </span>
-                      </div>
-                    </div>
-                  )}
+                    ))}
+                  </div>
                 </div>
-              </div>
-            ) : (
-              <div className="bg-[var(--color-brand-yellow)] border border-border-button-default  p-4 mb-4 text-center rounded-2xl">
-                <p className="text-text-primary text-sm">
-                  You haven't practiced this card yet. Start playing to track your progress!
-                </p>
-              </div>
-            )}
-
-            {/* Card Meanings */}
-            <div className="space-y-4 text-sm">
+              );
+            })()}
+            <div className="space-y-4 text-body-2-regular">
               <div>
-                <h4 className="font-semibold text-state-success-text mb-2">Upright Meaning</h4>
+                <h4 className="mb-2 text-body-semibold text-state-success-text">Upright Meaning</h4>
                 <p className="text-text-secondary">{selectedCard.uprightMeaning}</p>
                 <div className="mt-2">
-                  <span className="font-medium">Keywords: </span>
-                  <span className="text-text-secondary">{selectedCard.keywords.upright.join(', ')}</span>
+                  <span className="text-body-2-medium text-text-primary">Keywords: </span>
+                  <span className="text-text-secondary">{selectedCard.keywords.upright.join(", ")}</span>
                 </div>
               </div>
-              
               <div>
-                <h4 className="font-semibold text-text-error-primary mb-2">Reversed Meaning</h4>
+                <h4 className="mb-2 text-body-semibold text-text-error-primary">Reversed Meaning</h4>
                 <p className="text-text-secondary">{selectedCard.reversedMeaning}</p>
                 <div className="mt-2">
-                  <span className="font-medium">Keywords: </span>
-                  <span className="text-text-secondary">{selectedCard.keywords.reversed.join(', ')}</span>
+                  <span className="text-body-2-medium text-text-primary">Keywords: </span>
+                  <span className="text-text-secondary">{selectedCard.keywords.reversed.join(", ")}</span>
                 </div>
               </div>
             </div>
-          </div>
-        </div>
+          </ModalBody>
+        </Modal>
       )}
 
       {/* Matching Exercise Modal */}
