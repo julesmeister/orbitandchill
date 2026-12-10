@@ -3,11 +3,16 @@
 
 import { Button } from "@/components/base/buttons/button";
 import React from 'react';
+import dynamic from "next/dynamic";
+import { RiSparklingLine } from "@remixicon/react";
+import { Skeleton } from "@/components/base/skeleton/skeleton";
 import { AstrologicalEvent } from '../../store/eventsStore';
-import { DailyAspect } from '../../hooks/useDailyAspects';
 import { FilterCounts } from './utils/calendarUtils';
-import EventsCalendar from './EventsCalendar';
 import EventsTable from './EventsTable';
+
+const EventsCalendar = dynamic(() => import("./EventsCalendar"), {
+  loading: () => <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6"><Skeleton className="h-8 w-48" /><Skeleton className="mt-6 h-64 w-full" /></div>,
+});
 
 interface EventsRightPanelProps {
   // View mode
@@ -28,11 +33,6 @@ interface EventsRightPanelProps {
   challengingEventsCount: number;
   comboEventsCount: number;
   filterCounts: FilterCounts;
-  generateDailyAspects: (date: Date, options?: { 
-    timeOfDay?: 'morning' | 'noon' | 'evening' | 'custom';
-    customHour?: number;
-    showOnlyAllDay?: boolean;
-  }) => DailyAspect[];
   
   // Calendar handlers
   setCurrentDate: (date: Date) => void;
@@ -74,7 +74,6 @@ export default function EventsRightPanel({
   challengingEventsCount,
   comboEventsCount,
   filterCounts,
-  generateDailyAspects,
   setCurrentDate,
   setHideChallengingDates,
   setShowCombosOnly,
@@ -113,7 +112,6 @@ export default function EventsRightPanel({
             challengingEventsCount={challengingEventsCount}
             comboEventsCount={comboEventsCount}
             filterCounts={filterCounts}
-            generateDailyAspects={generateDailyAspects}
             setCurrentDate={setCurrentDate}
             setHideChallengingDates={setHideChallengingDates}
             setShowCombosOnly={setShowCombosOnly}
@@ -153,13 +151,13 @@ export default function EventsRightPanel({
 
       {/* Empty State for Generated Events */}
       {events.filter(e => e.isGenerated).length === 0 && viewMode === 'list' && (
-        <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
+        <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-8 text-center shadow-xs">
           <div className="max-w-md mx-auto">
-            <div className="text-6xl mb-4">✨</div>
-            <h3 className=" text-xl font-bold text-text-primary mb-2">
+            <div className="mx-auto mb-4 flex size-12 items-center justify-center rounded-2xl bg-background-secondary-default"><RiSparklingLine aria-hidden="true" className="size-6 text-foreground-icon-secondary" /></div>
+            <h3 className="mb-2 text-title-3-semibold text-text-primary">
               No Generated Events Yet
             </h3>
-            <p className="text-text-secondary mb-6">
+            <p className="mb-6 text-body-regular text-text-secondary">
               Click "Generate Optimal Times" in the left panel to create astrological recommendations based on your priorities.
             </p>
             <Button

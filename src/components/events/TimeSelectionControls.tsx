@@ -1,92 +1,33 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiCheckLine } from "@remixicon/react";
+import { RiCheckLine, RiTimeLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
+import { Select, SelectItem } from "@/components/base/select/select";
 
 interface TimeSelectionControlsProps {
   showAspects: boolean;
-  aspectTimeOfDay: 'morning' | 'noon' | 'evening' | 'custom';
+  aspectTimeOfDay: "morning" | "noon" | "evening" | "custom";
   customHour: number;
   showOnlyAllDay: boolean;
-  setAspectTimeOfDay: (time: 'morning' | 'noon' | 'evening' | 'custom') => void;
+  setAspectTimeOfDay: (time: "morning" | "noon" | "evening" | "custom") => void;
   setCustomHour: (hour: number) => void;
   setShowOnlyAllDay: (show: boolean) => void;
 }
 
-export default function TimeSelectionControls({
-  showAspects,
-  aspectTimeOfDay,
-  customHour,
-  showOnlyAllDay,
-  setAspectTimeOfDay,
-  setCustomHour,
-  setShowOnlyAllDay
-}: TimeSelectionControlsProps) {
+export default function TimeSelectionControls({ showAspects, aspectTimeOfDay, customHour, showOnlyAllDay, setAspectTimeOfDay, setCustomHour, setShowOnlyAllDay }: TimeSelectionControlsProps) {
   if (!showAspects) return null;
-
+  const times = [{ id: "morning", label: "9 AM" }, { id: "noon", label: "12 PM" }, { id: "evening", label: "6 PM" }, { id: "custom", label: "Custom" }] as const;
   return (
-    <div className="px-8 py-4 border-b border-separator-border bg-gradient-to-r from-purple-50 to-indigo-50">
-      <div className="flex items-center justify-between flex-wrap gap-4">
-        <div className="flex items-center space-x-3">
-          <svg className="w-5 h-5 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-          <span className="text-sm font-semibold text-text-secondary">Calculate aspects for:</span>
-        </div>
-        
-        <div className="flex items-center space-x-3">
-          {/* Time of Day Selection */}
-          <div className="bg-background-primary-default border border-border-button-default rounded-lg p-1 inline-flex">
-            {(['morning', 'noon', 'evening'] as const).map(time => (
-              <Button
-                variant={aspectTimeOfDay === time ? "primary" : "ghost"}
-                size="small"
-                key={time}
-                onClick={() => setAspectTimeOfDay(time)}
-              >
-                {time === 'morning' ? '🌅 9 AM' : time === 'noon' ? '☀️ 12 PM' : '🌆 6 PM'}
-              </Button>
-            ))}
-            <Button
-              variant={aspectTimeOfDay === 'custom' ? "primary" : "ghost"}
-              size="small"
-              onClick={() => setAspectTimeOfDay('custom')}
-            >
-              ⚙️ Custom
-            </Button>
-          </div>
-          
-          {/* Custom Hour Input */}
-          {aspectTimeOfDay === 'custom' && (
-            <div className="flex items-center space-x-2">
-              <input
-                type="number"
-                min="0"
-                max="23"
-                value={customHour}
-                onChange={(e) => setCustomHour(Math.max(0, Math.min(23, parseInt(e.target.value) || 0)))}
-                className="w-16 px-2 py-1.5 text-sm border border-border-button-default rounded-md focus:outline-none focus:ring-2 focus:ring-purple-500"
-              />
-              <span className="text-sm text-text-secondary">:00</span>
-            </div>
-          )}
-          
-          {/* All-Day Filter */}
-          <div className="border-l border-border-button-default pl-3">
-            <Button
-              variant={showOnlyAllDay ? "primary" : "secondary"}
-              size="small"
-              leadingIcon={RiCheckLine}
-              className="inline-flex"
-              onClick={() => setShowOnlyAllDay(!showOnlyAllDay)}
-            >
-              All-Day Only
-            </Button>
-          </div>
-        </div>
-      </div>
+    <div className="flex flex-wrap items-center gap-3 border-b border-separator-border bg-background-secondary-default p-5 sm:px-6">
+      <span className="flex items-center gap-2 text-body-2-medium text-text-secondary"><RiTimeLine aria-hidden="true" className="size-4" />Calculate aspects for</span>
+      <div className="flex flex-wrap gap-1">{times.map(({ id, label }) => <Button key={id} variant={aspectTimeOfDay === id ? "primary" : "secondary"} size="small" aria-pressed={aspectTimeOfDay === id} onClick={() => setAspectTimeOfDay(id)}>{label}</Button>)}</div>
+      {aspectTimeOfDay === "custom" && (
+        <Select aria-label="Custom hour" selectedKey={String(customHour)} onSelectionChange={(key) => { if (key !== null) setCustomHour(Number(key)); }}>
+          {Array.from({ length: 24 }, (_, hour) => <SelectItem key={hour} id={String(hour)}>{String(hour).padStart(2, "0")}:00</SelectItem>)}
+        </Select>
+      )}
+      <Button variant={showOnlyAllDay ? "primary" : "secondary"} size="small" leadingIcon={RiCheckLine} aria-pressed={showOnlyAllDay} onClick={() => setShowOnlyAllDay(!showOnlyAllDay)}>All-day only</Button>
     </div>
   );
 }

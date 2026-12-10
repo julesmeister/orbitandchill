@@ -11,10 +11,14 @@ import type { AstrologicalEvent } from '../types/events';
  */
 export function useEventsCompat() {
   const store = useUnifiedEventsStore();
+  const events = useMemo(
+    () => Object.values(store.allEvents).map(toAstrologicalEvent),
+    [store.allEvents]
+  );
 
   return useMemo(() => ({
     // Convert UnifiedEvents back to AstrologicalEvents for compatibility
-    events: store.getAllEvents().map(toAstrologicalEvent),
+    events,
     generatedEvents: store.getGeneratedEvents().map(toAstrologicalEvent),
     isLoading: store.isLoading,
 
@@ -129,7 +133,7 @@ export function useEventsCompat() {
         await store.addEvent(event);
       }
     }
-  }), [store]);
+  }), [store, events]);
 }
 
 // For components that need the raw unified store

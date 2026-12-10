@@ -54,7 +54,7 @@ export default function EventsTable({
   const rename = useEventsRename(renameEvent);
 
   return (
-    <div className="border border-separator-border bg-background-primary-default mb-8 relative z-0">
+    <div className="relative z-0 mb-6 rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs">
       <EventsTableTabs
         selectedTab={selectedTab}
         events={events}
@@ -103,7 +103,6 @@ export default function EventsTable({
           endIndex={pagination.endIndex}
           onPageChange={pagination.handlePageChange}
           showItemsPerPageSelector={false}
-          backgroundColor="#f3f4f6"
           label="events"
         />
       )}

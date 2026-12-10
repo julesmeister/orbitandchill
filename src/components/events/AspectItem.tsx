@@ -5,7 +5,8 @@ import React from 'react';
 import { AstrologicalEvent } from '../../store/eventsStore';
 import { DailyAspect } from '../../hooks/useDailyAspects';
 import ScoreTooltip from '../reusable/ScoreTooltip';
-import { getAspectStyling } from './utils/calendarUtils';
+import { CHIP_COLORS } from "@/components/base/badges/chip";
+import { cx } from "@/utils/cx";
 
 interface AspectItemProps {
   aspect: DailyAspect;
@@ -14,8 +15,6 @@ interface AspectItemProps {
 }
 
 export default function AspectItem({ aspect, aspectIndex, day }: AspectItemProps) {
-  const aspectStyling = getAspectStyling(aspect);
-
   // Create a mock event for the aspect to use with ScoreTooltip
   const aspectAsEvent: AstrologicalEvent = {
     id: `aspect-${day.getTime()}-${aspectIndex}`,
@@ -39,45 +38,17 @@ export default function AspectItem({ aspect, aspectIndex, day }: AspectItemProps
   };
 
   return (
-    <div key={`aspect-${aspectIndex}`} className="relative z-40">
+    <div key={`aspect-${aspectIndex}`} className="mt-2">
       <ScoreTooltip 
         event={aspectAsEvent} 
         position="right" 
         simplified={true} 
         onToggleBookmark={undefined}
       >
-        <div
-          className={`w-full mt-2 text-xs px-2 py-1.5 font-medium transition-all duration-200 cursor-help relative flex items-center border border-separator-border ${aspectStyling.text} ${aspectStyling.hover}`}
-          style={{ backgroundColor: aspectStyling.bgColor }}
-        >
-          {/* Aspect type indicator with applying/separating */}
-          <div className="flex-shrink-0 mr-2">
-            <div className={`w-3 h-3 flex items-center justify-center text-[6px] font-bold text-text-white border border-separator-border ${
-              aspect.type === 'harmonious' ? 'bg-green-500' :
-              aspect.type === 'challenging' ? 'bg-orange-500' :
-              'bg-indigo-500'
-            }`}>
-              {aspect.applying ? '→' : '←'}
-            </div>
-          </div>
-
-          {/* Aspect text with traditional horary info */}
-          <div className="flex-1 min-w-0">
-            <div className=" font-semibold truncate leading-tight text-[9px]">
-              {aspect.planets} {aspect.aspect}
-            </div>
-            {/* Show exact time and applying/separating status */}
-            <div className="text-[8px] opacity-75 truncate">
-              <span>Exact: {aspect.exactTime}</span>
-              <span className={`ml-1 ${aspect.applying ? 'text-state-success-text' : 'text-text-tertiary'}`}>
-                • {aspect.applying ? 'Applying' : 'Separating'}
-              </span>
-            </div>
-            {/* Strength and significance indicators */}
-            <div className="text-[8px] opacity-75">
-              {aspect.strength} • {aspect.significance}
-            </div>
-          </div>
+        <div className={cx("w-full rounded-lg p-2 text-start", CHIP_COLORS[aspect.type === "harmonious" ? "lime" : aspect.type === "challenging" ? "rose" : "blue"])}>
+          <div className="text-caption-1-semibold">{aspect.planets} {aspect.aspect}</div>
+          <div className="text-caption-1-regular">Exact: {aspect.exactTime} · {aspect.applying ? "Applying" : "Separating"}</div>
+          <div className="text-caption-1-regular">{aspect.strength} · {aspect.significance}</div>
         </div>
       </ScoreTooltip>
     </div>

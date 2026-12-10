@@ -9,7 +9,7 @@ import FilterHeader from './FilterHeader';
 import QuickFilters from './QuickFilters';
 import AdvancedFilters from './AdvancedFilters';
 import FilterLegend from './FilterLegend';
-import FilterToast from '../reusable/FilterToast';
+import StatusToast from '../reusable/StatusToast';
 import { FilterCounts as AdvancedFilterCounts } from './utils/calendarUtils';
 
 // Re-export types for backward compatibility
@@ -84,7 +84,7 @@ export default function EventsCalendarFilters({
 
   return (
     <div className="border-b border-separator-border bg-background-secondary-default">
-      <div className="px-8 py-6">
+      <div className="p-5 sm:px-6">
         {/* Header Section */}
         <FilterHeader 
           activeFiltersCount={activeFilters.length}
@@ -118,8 +118,10 @@ export default function EventsCalendarFilters({
       </div>
       
       {/* Toast Notification */}
-      <FilterToast
+      <StatusToast
+        title="Filters updated"
         message={toast.message}
+        status="info"
         isVisible={toast.isVisible}
         onHide={hideToast}
         duration={3000}

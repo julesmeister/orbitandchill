@@ -2,6 +2,7 @@
 
 import React, { useState, useEffect } from 'react';
 import { AstrologicalEvent } from '../../store/eventsStore';
+import { RiCalendarEventLine, RiTimeLine } from "@remixicon/react";
 
 interface NextBookmarkedEventCountdownProps {
   events: AstrologicalEvent[];
@@ -127,12 +128,6 @@ export default function NextBookmarkedEventCountdown({
     return `${value} ${unit}${value !== 1 ? 's' : ''}`;
   };
 
-  const getEventTypeIcon = (event: AstrologicalEvent) => {
-    if (event.type === 'benefic') return '✨';
-    if (event.type === 'challenging') return '⚠️';
-    return '📅';
-  };
-
   const getTimeDisplay = () => {
     const { days, hours, minutes, seconds } = timeRemaining;
     
@@ -148,29 +143,29 @@ export default function NextBookmarkedEventCountdown({
   };
 
   return (
-    <div className="border border-separator-border p-4 rounded-2xl" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-      <div className="flex items-center gap-2 mb-2">
-        <span className="text-lg">{getEventTypeIcon(nextEvent)}</span>
-        <span className="text-xs font-semibold text-text-primary uppercase tracking-wider">
+    <div className="rounded-2xl bg-background-secondary-default p-4">
+      <div className="mb-2 flex items-center gap-2">
+        <RiCalendarEventLine aria-hidden="true" className="size-4 text-foreground-icon-secondary" />
+        <span className="text-caption-1-semibold text-text-secondary">
           Next Event
         </span>
       </div>
       
-      <div className="text-left">
-        <h4 className=" font-medium text-text-primary text-sm mb-1">
+      <div className="text-start">
+        <h4 className="mb-1 text-body-medium text-text-primary">
           {nextEvent.title}
         </h4>
         
-        <div className="flex items-center gap-2 text-xs text-text-secondary">
-          <span>⏰</span>
+        <div className="flex items-center gap-2 text-caption-1-regular text-text-secondary">
+          <RiTimeLine aria-hidden="true" className="size-4" />
           <span className="">
-            in <span className="font-medium text-text-primary">{getTimeDisplay()}</span>
+            in <span className="text-caption-1-semibold text-text-primary">{getTimeDisplay()}</span>
           </span>
         </div>
         
         {nextEvent.time && (
-          <div className="flex items-center gap-2 text-xs text-text-tertiary mt-1">
-            <span>📅</span>
+          <div className="mt-1 flex items-center gap-2 text-caption-1-regular text-text-tertiary">
+            <RiCalendarEventLine aria-hidden="true" className="size-4" />
             <span className="">
               {new Date(nextEvent.date).toLocaleDateString('en-US', { 
                 weekday: 'short', 

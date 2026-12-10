@@ -3,7 +3,7 @@
 
 import React from 'react';
 import type { AstrologicalEvent } from '../../types/events';
-import { DailyAspect } from '../../hooks/useDailyAspects';
+import { useDailyAspects } from '../../hooks/useDailyAspects';
 import EventsCalendarFilters, { AdvancedFilterState } from './EventsCalendarFilters';
 import CalendarHeader from './CalendarHeader';
 import TimeSelectionControls from './TimeSelectionControls';
@@ -24,11 +24,6 @@ interface EventsCalendarProps {
   challengingEventsCount: number;
   comboEventsCount: number;
   filterCounts: FilterCounts;
-  generateDailyAspects: (date: Date, options?: { 
-    timeOfDay?: 'morning' | 'noon' | 'evening' | 'custom';
-    customHour?: number;
-    showOnlyAllDay?: boolean;
-  }) => DailyAspect[];
   setCurrentDate: (date: Date) => void;
   setHideChallengingDates: (hide: boolean) => void;
   setShowCombosOnly: (show: boolean) => void;
@@ -56,7 +51,6 @@ export default function EventsCalendar({
   challengingEventsCount,
   comboEventsCount,
   filterCounts,
-  generateDailyAspects,
   setCurrentDate,
   setHideChallengingDates,
   setShowCombosOnly,
@@ -70,6 +64,7 @@ export default function EventsCalendar({
   userId,
   onMonthChange
 }: EventsCalendarProps) {
+  const { generateDailyAspects } = useDailyAspects();
   // Local state for time controls
   const [aspectTimeOfDay, setAspectTimeOfDay] = React.useState<'morning' | 'noon' | 'evening' | 'custom'>('noon');
   const [customHour, setCustomHour] = React.useState(12);
@@ -106,19 +101,19 @@ export default function EventsCalendar({
     }
   }, [setCurrentDate, onMonthChange, userId]);
   
-  if (!showCalendar) return null;
-
   // Prepare filter object for CalendarGrid
-  const filters = {
+  const filters = React.useMemo(() => ({
     hideChallengingDates,
     showCombosOnly,
     showHousesOnly,
     showAspectsOnly,
     showElectionalOnly
-  };
+  }), [hideChallengingDates, showCombosOnly, showHousesOnly, showAspectsOnly, showElectionalOnly]);
+
+  if (!showCalendar) return null;
 
   return (
-    <div className="border border-separator-border bg-background-primary-default mb-8 relative overflow-visible">
+    <div className="relative mb-8 rounded-3xl border border-border-button-default bg-background-primary-default shadow-xs">
       {/* Calendar Header */}
       <CalendarHeader 
         currentDate={currentDate}

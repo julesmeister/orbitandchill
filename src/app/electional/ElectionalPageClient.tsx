@@ -10,7 +10,6 @@ import type { AstrologicalEvent } from '../../types/events';
 import { useNatalChart } from '../../hooks/useNatalChart';
 import { useOptimalTiming } from '../../hooks/useOptimalTiming';
 import { useManualEventAnalysis } from '../../hooks/useManualEventAnalysis';
-import { useDailyAspects } from '../../hooks/useDailyAspects';
 import { useConfirmationToast } from '../../hooks/useConfirmationToast';
 import { useStatusToast } from '../../hooks/useStatusToast';
 import { calculatePlanetaryPositions, ASPECTS, ChartAspect, PlanetPosition } from '../../utils/natalChart';
@@ -30,7 +29,6 @@ import ConfirmationToast from '../../components/reusable/ConfirmationToast';
 import StatusToast from '../../components/reusable/StatusToast';
 import LocationRequestToast from '../../components/reusable/LocationRequestToast';
 import { useSharedLocation } from '../../hooks/useSharedLocation';
-import { useEventsLimits } from '../../hooks/useEventsLimits';
 import EventsLimitBanner from '../../components/events/EventsLimitBanner';
 import { useEventStats } from '../../hooks/useEventStats';
 import { useLocationForGeneration } from '../../hooks/useLocationForGeneration';
@@ -52,9 +50,6 @@ export default function ElectionalPageClient() {
   // Use manual event analysis hook
   const { isAnalyzing: isAnalyzingEvent, analyzeManualEvent } = useManualEventAnalysis();
 
-  // Use daily aspects hook
-  const { generateDailyAspects } = useDailyAspects();
-
   // Use confirmation toast hook
   const { toast: confirmationToast, showConfirmation, hideConfirmation } = useConfirmationToast();
 
@@ -70,9 +65,6 @@ export default function ElectionalPageClient() {
     hideLocationToast,
     setLocation
   } = useSharedLocation();
-
-  // Use events limits hook
-  const eventsLimits = useEventsLimits();
 
   // Get current location data from the shared location hook
   const currentLocationData = locationDisplay.isUserSet ? {
@@ -134,7 +126,7 @@ export default function ElectionalPageClient() {
   } = useEventsPageState();
 
   // Get all events (including generated ones)
-  const allEvents = getAllEvents();
+  const allEvents = events;
 
   // Local state for form and animation
   const [isFormAnimating, setIsFormAnimating] = useState(false);
@@ -197,8 +189,8 @@ export default function ElectionalPageClient() {
 
   // Calculate advanced filter counts
   const filterCounts = useMemo(() => {
-    return calculateFilterCounts(allEvents);
-  }, [allEvents]);
+    return calculateFilterCounts(viewMode === 'calendar' ? allEvents : []);
+  }, [allEvents, viewMode]);
 
   const { filteredEvents } = useEventFiltering({
     events: allEvents,
@@ -277,12 +269,12 @@ export default function ElectionalPageClient() {
   const handleEventClick = navigateToEventChart;
 
   return (
-    <div className="w-screen min-h-screen bg-background-primary-default">
-      <main className="bg-background-primary-default">
+    <div className="relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] min-h-screen w-screen bg-background-full">
+      <main className="bg-background-full">
         {/* Events Limit Banner for Free Users - Hide when forms are active */}
         {!showTimingOptions && !showAddForm && (
           <section className="px-6 md:px-12 lg:px-20 py-4">
-            <div className="max-w-6xl mx-auto">
+            <div className="mx-auto max-w-screen-2xl">
               <EventsLimitBanner />
             </div>
           </section>
@@ -290,7 +282,7 @@ export default function ElectionalPageClient() {
 
         {/* Main Layout - Two Panel Design */}
         <section className="px-4 md:px-8 py-8">
-          <div className="w-full">
+          <div className="mx-auto w-full max-w-screen-2xl">
             <div className="grid grid-cols-1 xl:grid-cols-4 gap-6">
               
               {/* Left Panel - Controls */}
@@ -335,7 +327,6 @@ export default function ElectionalPageClient() {
                 challengingEventsCount={challengingEventsCount}
                 comboEventsCount={comboEventsCount}
                 filterCounts={filterCounts}
-                generateDailyAspects={generateDailyAspects}
                 setCurrentDate={setCurrentDate}
                 setHideChallengingDates={setHideChallengingDates}
                 setShowCombosOnly={setShowCombosOnly}

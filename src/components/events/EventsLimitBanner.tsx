@@ -1,237 +1,56 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
+
+import { RiAlertLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
-import { useEventsLimits, formatTimeUntilReset } from '@/hooks/useEventsLimits';
-import { useUserStore } from '@/store/userStore';
+import { Chip } from "@/components/base/badges/chip";
+import { ProgressBar } from "@/components/base/progress/progress";
+import { useEventsLimits, formatTimeUntilReset } from "@/hooks/useEventsLimits";
+import { useUserStore } from "@/store/userStore";
 
 export default function EventsLimitBanner() {
   const { user } = useUserStore();
   const limits = useEventsLimits();
-  
-  if (!user || user.subscriptionTier === 'premium') {
-    return null; // Don't show banner for premium users
-  }
-  
+  if (!user || user.subscriptionTier === "premium") return null;
+
+  const dailyPercentage = limits.dailyGenerationUsed / limits.dailyGenerationLimit * 100;
+  const monthlyPercentage = limits.monthlyGenerationUsed / limits.monthlyGenerationLimit * 100;
+  const storagePercentage = limits.currentStoredEvents / limits.maxStoredEvents * 100;
+  const bookmarkPercentage = limits.currentBookmarks / limits.maxBookmarks * 100;
+  if (limits.canGenerateEvents && limits.canAddMoreEvents && limits.canBookmarkMore && dailyPercentage < 60 && monthlyPercentage < 70 && storagePercentage < 80 && bookmarkPercentage < 80) return null;
+
   const dailyRemaining = Math.max(0, limits.dailyGenerationLimit - limits.dailyGenerationUsed);
   const monthlyRemaining = Math.max(0, limits.monthlyGenerationLimit - limits.monthlyGenerationUsed);
-  const dailyPercentage = (limits.dailyGenerationUsed / limits.dailyGenerationLimit) * 100;
-  const monthlyPercentage = (limits.monthlyGenerationUsed / limits.monthlyGenerationLimit) * 100;
-  const storagePercentage = (limits.currentStoredEvents / limits.maxStoredEvents) * 100;
-  const bookmarkPercentage = (limits.currentBookmarks / limits.maxBookmarks) * 100;
-  
-  // Show banner if user is approaching any limits or has hit limits
-  const shouldShow = !limits.canGenerateEvents || 
-                    !limits.canAddMoreEvents || 
-                    !limits.canBookmarkMore ||
-                    dailyPercentage >= 60 || 
-                    monthlyPercentage >= 70 ||
-                    storagePercentage >= 80 ||
-                    bookmarkPercentage >= 80;
-  
-  if (!shouldShow) return null;
-  
+  const stats = [
+    { label: "Daily generations", used: limits.dailyGenerationUsed, max: limits.dailyGenerationLimit, description: dailyRemaining > 0 ? `${dailyRemaining} remaining today` : `Resets in ${formatTimeUntilReset(limits.nextResetDaily)}` },
+    { label: "Monthly generations", used: limits.monthlyGenerationUsed, max: limits.monthlyGenerationLimit, description: monthlyRemaining > 0 ? `${monthlyRemaining} remaining this month` : `Resets in ${formatTimeUntilReset(limits.nextResetMonthly)}` },
+    { label: "Stored events", used: limits.currentStoredEvents, max: limits.maxStoredEvents, description: limits.canAddMoreEvents ? `${limits.maxStoredEvents - limits.currentStoredEvents} slots remaining` : "Storage full - delete events or upgrade" },
+    { label: "Bookmarks", used: limits.currentBookmarks, max: limits.maxBookmarks, description: limits.canBookmarkMore ? `${limits.maxBookmarks - limits.currentBookmarks} remaining` : "Bookmark limit reached" },
+  ];
+
   return (
-    <div className="mb-6">
-      {/* Limit Reached Banner - Synapsas Style */}
+    <section className="rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-xs">
       {(!limits.canGenerateEvents || !limits.canAddMoreEvents) && (
-        <div className="bg-background-primary-default border border-separator-border mb-4" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-          <div className="flex items-start gap-4 p-6">
-            <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
-              <span className="text-text-white text-lg">⚠</span>
-            </div>
-            <div className="flex-1">
-              <h3 className=" text-lg font-bold text-text-primary mb-2">Limit Reached</h3>
-              <p className=" text-sm text-text-primary mb-4">{limits.limitMessage}</p>
-              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <Button
-                  variant="primary"
-                  size="small"
-                  className="inline-flex"
-                >
-                  🚀 Upgrade to Premium
-                </Button>
-                <span className=" text-sm text-text-primary font-medium">
-                  Get unlimited event generation & storage
-                </span>
-              </div>
-            </div>
-          </div>
+        <div role="alert" className="mb-5 flex items-start gap-3 rounded-2xl bg-status-yellow-background p-4">
+          <RiAlertLine aria-hidden="true" className="size-5 shrink-0 text-status-yellow-text" />
+          <div><h2 className="text-body-semibold text-text-primary">Limit reached</h2><p className="mt-1 text-body-2-regular text-text-secondary">{limits.limitMessage}</p><Button size="small" className="mt-3">Upgrade to premium</Button></div>
         </div>
       )}
-      
-      {/* Usage Stats - Synapsas Grid Style */}
-      <div className="bg-background-primary-default border border-separator-border">
-        <div className="p-6 border-b-2 border-separator-border">
-          <div className="flex items-center justify-between">
-            <h3 className=" text-xl font-bold text-text-primary">Your Event Limits</h3>
-            <div className="px-3 py-1 bg-text-primary border border-separator-border rounded-xl">
-              <span className=" text-xs text-text-white font-bold uppercase tracking-wide">Free Plan</span>
-            </div>
+      <div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-title-3-semibold text-text-primary">Your event limits</h2><Chip color="soft" variant="caption">Free plan</Chip></div>
+      <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+        {stats.map((stat) => (
+          <div key={stat.label} className="rounded-2xl bg-background-secondary-default p-4">
+            <div className="flex items-center justify-between gap-2"><span className="text-body-2-medium text-text-secondary">{stat.label}</span><span className="text-body-semibold text-text-primary">{stat.used} / {stat.max}</span></div>
+            <ProgressBar className="mt-3" aria-label={stat.label} value={Math.min(stat.used, stat.max)} maxValue={stat.max} showValueLabel={false} description={stat.description} />
           </div>
-        </div>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border-t-2 border-separator-border">
-          {/* Daily Generation Limit */}
-          <div className="p-6 border-separator-border md:border-r-2" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
-                  <span className="text-text-white text-sm">🔮</span>
-                </div>
-                <span className=" text-sm text-text-primary font-medium">Daily Generations</span>
-              </div>
-              <span className=" text-xl font-bold text-text-primary">
-                {limits.dailyGenerationUsed} / {limits.dailyGenerationLimit}
-              </span>
-            </div>
-            <div className="w-full bg-background-primary-default border border-separator-border h-4 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  dailyPercentage >= 100 ? 'bg-red-500' : 
-                  dailyPercentage >= 80 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, dailyPercentage)}%` }}
-              />
-            </div>
-            <p className=" text-xs text-text-secondary mt-2">
-              {dailyRemaining > 0 
-                ? `${dailyRemaining} generation${dailyRemaining !== 1 ? 's' : ''} remaining today`
-                : `Resets in ${formatTimeUntilReset(limits.nextResetDaily)}`
-              }
-            </p>
-          </div>
-          
-          {/* Monthly Generation Limit */}
-          <div className="p-6 border-separator-border border-b-2 md:border-b-0" style={{ backgroundColor: '#4ade80' }}>
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
-                  <span className="text-text-white text-sm">📅</span>
-                </div>
-                <span className=" text-sm text-text-primary font-medium">Monthly Generations</span>
-              </div>
-              <span className=" text-xl font-bold text-text-primary">
-                {limits.monthlyGenerationUsed} / {limits.monthlyGenerationLimit}
-              </span>
-            </div>
-            <div className="w-full bg-background-primary-default border border-separator-border h-4 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  monthlyPercentage >= 100 ? 'bg-red-500' : 
-                  monthlyPercentage >= 80 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, monthlyPercentage)}%` }}
-              />
-            </div>
-            <p className=" text-xs text-text-secondary mt-2">
-              {monthlyRemaining > 0 
-                ? `${monthlyRemaining} generation${monthlyRemaining !== 1 ? 's' : ''} remaining this month`
-                : `Resets in ${formatTimeUntilReset(limits.nextResetMonthly)}`
-              }
-            </p>
-          </div>
-          
-          {/* Storage Limit */}
-          <div className="p-6 border-separator-border md:border-r-2 border-b-2" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
-                  <span className="text-text-white text-sm">💾</span>
-                </div>
-                <span className=" text-sm text-text-primary font-medium">Stored Events</span>
-              </div>
-              <span className=" text-xl font-bold text-text-primary">
-                {limits.currentStoredEvents} / {limits.maxStoredEvents}
-              </span>
-            </div>
-            <div className="w-full bg-background-primary-default border border-separator-border h-4 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  storagePercentage >= 100 ? 'bg-red-500' : 
-                  storagePercentage >= 90 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, storagePercentage)}%` }}
-              />
-            </div>
-            <p className=" text-xs text-text-secondary mt-2">
-              {limits.canAddMoreEvents 
-                ? `${limits.maxStoredEvents - limits.currentStoredEvents} slots remaining`
-                : 'Storage full - delete events or upgrade'
-              }
-            </p>
-          </div>
-          
-          {/* Bookmark Limit */}
-          <div className="p-6 border-b-2 border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-            <div className="flex items-center justify-between mb-4">
-              <div className="flex items-center gap-3">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
-                  <span className="text-text-white text-sm">⭐</span>
-                </div>
-                <span className=" text-sm text-text-primary font-medium">Bookmarks</span>
-              </div>
-              <span className=" text-xl font-bold text-text-primary">
-                {limits.currentBookmarks} / {limits.maxBookmarks}
-              </span>
-            </div>
-            <div className="w-full bg-background-primary-default border border-separator-border h-4 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  bookmarkPercentage >= 100 ? 'bg-red-500' : 
-                  bookmarkPercentage >= 90 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, bookmarkPercentage)}%` }}
-              />
-            </div>
-            <p className=" text-xs text-text-secondary mt-2">
-              {limits.canBookmarkMore 
-                ? `${limits.maxBookmarks - limits.currentBookmarks} bookmark${limits.maxBookmarks - limits.currentBookmarks !== 1 ? 's' : ''} remaining`
-                : 'Bookmark limit reached'
-              }
-            </p>
-          </div>
-        </div>
-        
-        {/* Premium Features Preview - Synapsas Style */}
-        <div className="p-6 border-t-2 border-separator-border">
-          <div className="flex items-center justify-between mb-4">
-            <p className=" text-sm text-text-primary font-medium">
-              Premium features locked:
-            </p>
-          </div>
-          <div className="flex flex-wrap gap-3 mb-4">
-            {!limits.canAccessTimeWindows && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
-                <span className="text-sm">🕐</span>
-                <span className=" text-xs text-text-primary font-medium">Time Windows</span>
-              </div>
-            )}
-            {!limits.canAccessElectionalData && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
-                <span className="text-sm">📊</span>
-                <span className=" text-xs text-text-primary font-medium">Electional Data</span>
-              </div>
-            )}
-            {!limits.canExportEvents && (
-              <div className="inline-flex items-center gap-2 px-3 py-2 bg-background-primary-default border border-separator-border rounded-xl">
-                <span className="text-sm">📤</span>
-                <span className=" text-xs text-text-primary font-medium">Export Events</span>
-              </div>
-            )}
-          </div>
-          <Button
-            variant="secondary"
-            size="small"
-            className="inline-flex"
-          >
-            View Premium Benefits →
-          </Button>
-        </div>
+        ))}
       </div>
-    </div>
+      <div className="mt-4 flex flex-wrap items-center gap-2">
+        {!limits.canAccessTimeWindows && <Chip color="soft" variant="caption">Time windows</Chip>}
+        {!limits.canAccessElectionalData && <Chip color="soft" variant="caption">Electional data</Chip>}
+        {!limits.canExportEvents && <Chip color="soft" variant="caption">Export events</Chip>}
+        <Button variant="secondary" size="small">View premium benefits</Button>
+      </div>
+    </section>
   );
 }

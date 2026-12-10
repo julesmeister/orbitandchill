@@ -1,14 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { useState } from "react";
 import { Button } from "@/components/base/buttons/button";
-import React, { useState } from 'react';
-import { AstrologicalEvent } from '../../store/eventsStore';
-import { DailyAspect } from '../../hooks/useDailyAspects';
-import { CalendarDay as CalendarDayType } from './utils/calendarUtils';
-import ScoreTooltip from '../reusable/ScoreTooltip';
-import EventItem from './EventItem';
-import AspectItem from './AspectItem';
+import { cx } from "@/utils/cx";
+import type { AstrologicalEvent } from "@/types/events";
+import type { CalendarDay as CalendarDayType } from "./utils/calendarUtils";
+import EventItem from "./EventItem";
+import AspectItem from "./AspectItem";
 
 interface CalendarDayProps {
   day: CalendarDayType;
@@ -18,145 +17,20 @@ interface CalendarDayProps {
   toggleBookmark: (eventId: string) => void;
 }
 
-export default function CalendarDay({ 
-  day, 
-  index, 
-  showAspects, 
-  handleEventClick, 
-  toggleBookmark 
-}: CalendarDayProps) {
-  const isLastRow = Math.floor(index / 7) === 5;
-  const isLastColumn = (index % 7) === 6;
-  
-  // State for showing more events
+export default function CalendarDay({ day, index, showAspects, handleEventClick, toggleBookmark }: CalendarDayProps) {
   const [showAllEvents, setShowAllEvents] = useState(false);
   const [showAllAspects, setShowAllAspects] = useState(false);
-  
-  // Limit for visible events/aspects
-  const EVENT_LIMIT = 5;
-  const ASPECT_LIMIT = 5;
-
-  // Create a day tooltip component for showing events and aspects
-  const DayTooltip = ({ children }: { children: React.ReactNode }) => {
-    // Don't show day tooltip if there are events (they have their own tooltips)
-    if (day.events.length > 0) {
-      return <>{children}</>;
-    }
-
-    // Don't show day tooltip if there are aspects (they have their own tooltips)
-    if (day.dailyAspects.length > 0) {
-      return <>{children}</>;
-    }
-
-    // Only show day tooltip if there are no events and no aspects
-    if (day.events.length === 0 && day.dailyAspects.length === 0) {
-      return <>{children}</>;
-    }
-
-    const mockEvent: AstrologicalEvent = {
-      id: `day-${day.date.getTime()}`,
-      userId: '', // Mock events don't need real userId
-      title: `Daily Overview - ${day.date.toLocaleDateString()}`,
-      description: '',
-      date: day.date.toISOString().split('T')[0],
-      time: '12:00',
-      score: day.score,
-      type: day.score >= 6 ? 'benefic' : day.score >= 4 ? 'neutral' : 'challenging',
-      isBookmarked: false,
-      isGenerated: true,
-      aspects: day.dailyAspects.map(aspect => `${aspect.planets} ${aspect.aspect}`),
-      planetaryPositions: day.dailyAspects.map(aspect => `${aspect.planets} in ${aspect.aspect} aspect`),
-      timeWindow: undefined,
-      createdAt: ''
-    };
-
-    return (
-      <ScoreTooltip 
-        event={mockEvent} 
-        position="top" 
-        simplified={true} 
-        onToggleBookmark={() => {}}
-      >
-        {children}
-      </ScoreTooltip>
-    );
-  };
-
+  const limit = 5;
   return (
-    <DayTooltip>
-      <div
-        className={`relative min-h-[120px] p-3 transition-all duration-200 hover:bg-background-secondary-hover ${
-          day.isCurrentMonth ? 'bg-background-primary-default' : 'bg-background-secondary-default'
-        } ${
-          !isLastRow ? 'border-b' : ''
-        } ${
-          !isLastColumn ? 'border-r' : ''
-        } border-separator-border`}
-        style={{
-          backgroundColor: day.hasOptimalTiming ? '#fafffe' : (day.isCurrentMonth ? 'white' : '#f3f4f6')
-        }}
-      >
-        <div className={` text-sm font-bold ${
-          day.isCurrentMonth ? 'text-text-primary' : 'text-text-tertiary'
-        } ${day.hasOptimalTiming ? 'text-state-success-text' : ''}`}>
-          {day.date.getDate()}
-        </div>
-        {day.hasOptimalTiming && (
-          <div className="absolute top-2 right-2 w-3 h-3 bg-text-primary animate-pulse"></div>
-        )}
-        
-        {/* Events */}
-        {day.events.slice(0, showAllEvents ? day.events.length : EVENT_LIMIT).map(event => (
-          <EventItem
-            key={event.id}
-            event={event}
-            handleEventClick={handleEventClick}
-            toggleBookmark={toggleBookmark}
-          />
-        ))}
-        
-        {/* Show More Events Button */}
-        {day.events.length > EVENT_LIMIT && (
-          <Button
-            variant="ghost"
-            size="small"
-            className="w-full mt-1"
-            onClick={() => setShowAllEvents(!showAllEvents)}
-          >
-            {showAllEvents ? (
-            <>Show Less ({day.events.length - EVENT_LIMIT} hidden)</>
-            ) : (
-            <>Show More ({day.events.length - EVENT_LIMIT} more)</>
-            )}
-          </Button>
-        )}
-        
-        {/* Daily Aspects as Event Entries */}
-        {showAspects && day.dailyAspects.slice(0, showAllAspects ? day.dailyAspects.length : ASPECT_LIMIT).map((aspect, aspectIndex) => (
-          <AspectItem
-            key={`aspect-${aspectIndex}`}
-            aspect={aspect}
-            aspectIndex={aspectIndex}
-            day={day.date}
-          />
-        ))}
-        
-        {/* Show More Aspects Button */}
-        {showAspects && day.dailyAspects.length > ASPECT_LIMIT && (
-          <Button
-            variant="ghost"
-            size="small"
-            className="w-full mt-1"
-            onClick={() => setShowAllAspects(!showAllAspects)}
-          >
-            {showAllAspects ? (
-            <>Show Less ({day.dailyAspects.length - ASPECT_LIMIT} hidden)</>
-            ) : (
-            <>Show More ({day.dailyAspects.length - ASPECT_LIMIT} more)</>
-            )}
-          </Button>
-        )}
+    <div className={cx("relative min-h-32 border-b border-border-table p-2", index % 7 !== 6 && "border-e", day.isCurrentMonth ? "bg-background-primary-default" : "bg-background-secondary-default")}>
+      <div className="flex items-center justify-between gap-1">
+        <span className={cx("text-body-2-semibold", day.isCurrentMonth ? "text-text-primary" : "text-text-tertiary")}>{day.date.getDate()}</span>
+        {day.hasOptimalTiming && <span className="size-2 rounded-full bg-status-lime-text" title="Favorable election: score 8 or higher" aria-label="Favorable election" />}
       </div>
-    </DayTooltip>
+      {day.events.slice(0, showAllEvents ? day.events.length : limit).map((event) => <EventItem key={event.id} event={event} handleEventClick={handleEventClick} toggleBookmark={toggleBookmark} />)}
+      {day.events.length > limit && <Button variant="ghost" size="xs" className="mt-1 w-full" aria-expanded={showAllEvents} onClick={() => setShowAllEvents(!showAllEvents)}>{showAllEvents ? "Show less" : `+${day.events.length - limit} more`}</Button>}
+      {showAspects && day.dailyAspects.slice(0, showAllAspects ? day.dailyAspects.length : limit).map((aspect, aspectIndex) => <AspectItem key={`aspect-${aspectIndex}`} aspect={aspect} aspectIndex={aspectIndex} day={day.date} />)}
+      {showAspects && day.dailyAspects.length > limit && <Button variant="ghost" size="xs" className="mt-1 w-full" aria-expanded={showAllAspects} onClick={() => setShowAllAspects(!showAllAspects)}>{showAllAspects ? "Show less" : `+${day.dailyAspects.length - limit} aspects`}</Button>}
+    </div>
   );
 }

@@ -1,6 +1,7 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
 import React, { useState, useEffect } from 'react';
 
 interface RenameToastProps {
@@ -44,32 +45,27 @@ export default function RenameToast({
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999]">
-      <div className="bg-background-primary-default border border-separator-border shadow-lg max-w-sm w-80">
-        <div className="px-4 py-3 border-b border-separator-border bg-text-primary">
-          <h3 className=" font-bold text-text-white text-sm">
+    <div className="fixed bottom-6 end-6 z-[9999]">
+      <div className="w-80 max-w-[calc(100vw-3rem)] rounded-3xl border border-border-button-default bg-background-primary-default shadow-dropdown">
+        <div className="border-b border-separator-border px-4 py-3">
+          <h3 className="text-headline-semibold text-text-primary">
             Rename Event
           </h3>
         </div>
         
-        <form onSubmit={handleSubmit} className="p-4">
+        <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className="p-4">
           <div className="mb-4">
-            <label className="block text-xs font-medium text-text-primary mb-2">
-              Event Title
-            </label>
-            <input
-              type="text"
+            <Input
+              label="Event title"
               value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="w-full px-3 py-2 border border-separator-border text-sm text-text-primary focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent rounded-xl"
+              onChange={setNewTitle}
               placeholder="Enter new event title"
               autoFocus
               maxLength={100}
             />
           </div>
           
-          <div className="flex space-x-2">
+          <div className="flex gap-2">
             <Button
               variant="primary"
               size="small"

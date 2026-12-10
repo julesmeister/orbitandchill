@@ -3,6 +3,7 @@ import React from "react";
 import { RiCheckLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { TimingPriority } from "../../hooks/optimalTiming/types";
+import { cx } from "@/utils/cx";
 
 interface PriorityButtonProps {
   priority: TimingPriority;
@@ -16,12 +17,13 @@ export default function PriorityButton({ priority, isSelected, onToggle, classNa
     <Button
       type="button"
       variant={isSelected ? "primary" : "secondary"}
-      className={"h-auto w-full justify-start whitespace-normal py-3 text-start " + className}
+      className={cx("h-auto w-full justify-start whitespace-normal py-3 text-start [&>span]:min-w-0 [&>span]:flex-1 [&>span]:justify-start", className)}
       trailingIcon={isSelected ? RiCheckLine : undefined}
+      aria-pressed={isSelected}
       onClick={() => onToggle(priority.id)}
     >
       <span className="flex items-center gap-3 text-start">
-        <span className="text-xl">{priority.icon}</span>
+        <span aria-hidden="true">{priority.icon}</span>
         <span className="flex flex-col items-start">
           <span className="text-body-semibold">{priority.label}</span>
           <span className="text-caption-1-regular opacity-75">{priority.description}</span>

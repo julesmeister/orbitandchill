@@ -4,7 +4,7 @@
 import React from 'react';
 import { AstrologicalEvent } from '../../store/eventsStore';
 import { DailyAspect } from '../../hooks/useDailyAspects';
-import { CalendarDay as CalendarDayType, applyFiltersToEvents, logFilteringResults } from './utils/calendarUtils';
+import { CalendarDay as CalendarDayType, applyFiltersToEvents } from './utils/calendarUtils';
 import { AdvancedFilterState } from './EventsCalendarFilters';
 import CalendarDay from './CalendarDay';
 
@@ -46,7 +46,7 @@ export default function CalendarGrid({
   toggleBookmark
 }: CalendarGridProps) {
   
-  const getCalendarDays = (): CalendarDayType[] => {
+  const calendarDays = React.useMemo((): CalendarDayType[] => {
     const year = currentDate.getFullYear();
     const month = currentDate.getMonth();
     const firstDay = new Date(year, month, 1);
@@ -56,27 +56,21 @@ export default function CalendarGrid({
     const days: CalendarDayType[] = [];
     const currentDay = new Date(startDate);
     
+    const eventsByDay = new Map<string, AstrologicalEvent[]>();
+    for (const event of events) {
+      const key = new Date(event.date).toDateString();
+      const existing = eventsByDay.get(key);
+      if (existing) existing.push(event);
+      else eventsByDay.set(key, [event]);
+    }
     for (let i = 0; i < 42; i++) {
-      const eventsBeforeAdvancedFilters = events.filter(event => 
-        new Date(event.date).toDateString() === currentDay.toDateString()
-      ).length;
-
       const dayEvents = applyFiltersToEvents(
-        events,
+        eventsByDay.get(currentDay.toDateString()) || [],
         filters,
         advancedFilters,
         currentDay.toDateString()
       );
 
-      // Log filtering results
-      logFilteringResults(
-        eventsBeforeAdvancedFilters,
-        dayEvents.length,
-        currentDay.toDateString(),
-        filters,
-        advancedFilters
-      );
-      
       const averageScore = dayEvents.length > 0 
         ? dayEvents.reduce((sum, event) => sum + event.score, 0) / dayEvents.length 
         : 0;
@@ -87,34 +81,33 @@ export default function CalendarGrid({
         isCurrentMonth: currentDay.getMonth() === month,
         events: dayEvents,
         hasOptimalTiming: averageScore >= 8,
-        dailyAspects: generateDailyAspects(new Date(currentDay), {
+        dailyAspects: showAspects ? generateDailyAspects(new Date(currentDay), {
           timeOfDay: aspectTimeOfDay,
           customHour: aspectTimeOfDay === 'custom' ? customHour : undefined,
           showOnlyAllDay
-        })
+        }) : []
       });
       
       currentDay.setDate(currentDay.getDate() + 1);
     }
     
     return days;
-  };
-
-  const calendarDays = getCalendarDays();
+  }, [currentDate, events, filters, advancedFilters, showAspects, generateDailyAspects, aspectTimeOfDay, customHour, showOnlyAllDay]);
 
   return (
-    <div className="p-8">
+    <div className="overflow-x-auto p-4 sm:p-6">
+      <div className="min-w-[56rem]">
       {/* Calendar Header */}
-      <div className="grid grid-cols-7 gap-0 mb-6 border border-separator-border">
-        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day, index) => (
-          <div key={day} className={`text-center py-4 bg-background-primary-default border-separator-border font-bold text-text-primary ${index < 6 ? 'border-r' : ''}`}>
+      <div className="grid grid-cols-7 gap-0 rounded-t-xl border border-border-table bg-background-secondary-default">
+        {['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'].map((day) => (
+          <div key={day} className="py-3 text-center text-caption-1-semibold text-text-secondary">
             {day}
           </div>
         ))}
       </div>
       
       {/* Calendar Grid */}
-      <div className="grid grid-cols-7 gap-0 border border-separator-border">
+      <div className="grid grid-cols-7 gap-0 border-x border-border-table">
         {calendarDays.map((day, index) => (
           <CalendarDay
             key={index}
@@ -125,6 +118,7 @@ export default function CalendarGrid({
             toggleBookmark={toggleBookmark}
           />
         ))}
+      </div>
       </div>
     </div>
   );

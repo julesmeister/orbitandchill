@@ -19,6 +19,7 @@ interface AddEventFormProps {
   onSubmit: (e: React.FormEvent) => void;
   onClose: () => void;
   isAnalyzing: boolean;
+  onFillNow?: () => void;
 }
 
 function toDate(value: string): CalendarDate | null {
@@ -47,17 +48,20 @@ const SpinIcon = ({ className }: { className?: string }) => (
   <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />
 );
 
-export default function AddEventForm({ newEvent, setNewEvent, onSubmit, onClose, isAnalyzing }: AddEventFormProps) {
+export default function AddEventForm({ newEvent, setNewEvent, onSubmit, onClose, isAnalyzing, onFillNow }: AddEventFormProps) {
+  const [dateError, setDateError] = React.useState(false);
   const handleSubmit = (e: React.FormEvent) => {
     if (!newEvent.title.trim() || !newEvent.date) {
       e.preventDefault();
+      setDateError(!newEvent.date);
       return;
     }
+    setDateError(false);
     onSubmit(e);
   };
 
   return (
-    <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-6 shadow-xs" data-add-form>
+    <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-xs" data-add-form>
       <div className="mb-4 flex items-center justify-between">
         <h3 className="text-title-3-semibold text-text-primary">Add Manual Event</h3>
         <Button type="button" variant="ghost" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Close" onClick={onClose} />
@@ -67,8 +71,9 @@ export default function AddEventForm({ newEvent, setNewEvent, onSubmit, onClose,
         <Input label="Event Title" placeholder="Enter event title..." isRequired value={newEvent.title} onChange={(v: string) => setNewEvent({ ...newEvent, title: v })} />
 
         <div>
-          <span className="mb-2 block text-body-medium text-text-primary">Date</span>
-          <DatePicker aria-label="Event date" value={toDate(newEvent.date)} onChange={(d) => setNewEvent({ ...newEvent, date: d ? d.toString() : "" })} />
+          <span className="mb-2 block text-body-medium text-text-primary">Date (required)</span>
+          <DatePicker aria-label="Event date (required)" value={toDate(newEvent.date)} onChange={(d) => { setNewEvent({ ...newEvent, date: d ? d.toString() : "" }); setDateError(false); }} />
+          {dateError && <p role="alert" className="mt-1 text-body-2-regular text-text-error-primary">Choose an event date.</p>}
         </div>
 
         <TimeField label="Time (Optional)" value={toTime(newEvent.time)} onChange={(t) => setNewEvent({ ...newEvent, time: t ? fromTime(t) : "" })} />
@@ -78,6 +83,7 @@ export default function AddEventForm({ newEvent, setNewEvent, onSubmit, onClose,
           <Textarea aria-label="Description" placeholder="Brief description..." rows={3} value={newEvent.description} onChange={(v: string) => setNewEvent({ ...newEvent, description: v })} />
         </div>
 
+        {onFillNow && <Button variant="secondary" className="w-full" onClick={onFillNow}>Use current date and time</Button>}
         <Button type="submit" variant="primary" className="w-full" disabled={isAnalyzing} leadingIcon={isAnalyzing ? SpinIcon : undefined}>
           {isAnalyzing ? "Analyzing..." : "Add Event"}
         </Button>
