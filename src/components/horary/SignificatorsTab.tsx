@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
 import React, { useState } from 'react';
 import { HoraryQuestion } from '@/store/horaryStore';
 import { 
@@ -208,12 +209,12 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
 
   const SectionHeader = ({ icon, title, size = 'lg' }: { icon: string; title: string; size?: 'sm' | 'lg' }) => (
     <div className="flex items-center mb-6">
-      <div className={`${size === 'lg' ? 'w-16 h-16' : 'w-12 h-12'} bg-text-primary flex items-center justify-center mr-4`}>
-        <span className={`text-text-white ${size === 'lg' ? 'text-2xl' : 'text-lg'}`}>{icon}</span>
+      <div className={`${size === 'lg' ? 'size-11' : 'size-9'} rounded-xl border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0`}>
+        <span className={`text-text-primary ${size === 'lg' ? 'text-xl' : 'text-base'}`}>{icon}</span>
       </div>
       <div>
-        <h4 className=" font-bold text-text-primary text-xl">{title}</h4>
-        <div className={`${size === 'lg' ? 'w-16' : 'w-24'} h-0.5 bg-text-primary mt-1`}></div>
+        <h4 className="text-title-3-semibold text-text-primary">{title}</h4>
+        <div className={`hidden`}></div>
       </div>
     </div>
   );
@@ -387,13 +388,12 @@ export default function SignificatorsTab({ chartData, analysisData, question }: 
     return (
       <div className="space-y-6">
         <div>
-          <label className="block text-sm font-bold mb-2">Search Natural Rulerships:</label>
-          <input
-            type="text"
-            value={searchTerm}
-            onChange={(e) => setSearchTerm(e.target.value)}
+          
+          <Input
+            label="Search natural rulerships"
             placeholder="Enter object, person, concept, or animal..."
-            className="w-full px-3 py-2 border border-border-button-default rounded focus:outline-none focus:border-border-focus-ring"
+            value={searchTerm}
+            onChange={(value: string) => setSearchTerm(value)}
           />
         </div>
         

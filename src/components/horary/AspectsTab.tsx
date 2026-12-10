@@ -642,8 +642,8 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
               </div>
             ) : (
               <div className="text-center py-8 border border-separator-border bg-background-secondary-default rounded-xl">
-                <div className="w-12 h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
-                  <RiFilter3Line className="text-text-white size-[1em]" />
+                <div className="size-11 rounded-full bg-background-tertiary-default flex items-center justify-center mx-auto mb-3">
+                  <RiFilter3Line className="text-text-tertiary size-5" />
                 </div>
                 <p className=" text-text-primary font-medium mb-1">No aspects match your filters</p>
                 <p className=" text-sm text-text-tertiary mb-4">Try adjusting your filter criteria or clear all filters</p>

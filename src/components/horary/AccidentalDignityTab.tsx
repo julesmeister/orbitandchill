@@ -585,13 +585,13 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
             <div className="grid md:grid-cols-2 gap-4 mb-6">
               <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
-                    <span className="text-text-white text-lg">🎯</span>
+                  <div className="size-8 rounded-lg border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0">
+                    <span className="text-text-primary text-base">🎯</span>
                   </div>
                   <div className=" font-bold text-lg text-text-primary">Essential Dignity</div>
                 </div>
                 <div className="text-sm text-text-primary leading-relaxed mb-2">
-                  Shows if the player is <span className="font-bold bg-text-primary text-text-white px-1">skilled</span> (good or bad)
+                  Shows if the player is <span className="font-semibold rounded bg-background-tertiary-default text-text-primary px-1">skilled</span> (good or bad)
                 </div>
                 <div className="text-xs text-text-tertiary">
                   Raw talent and ability
@@ -600,13 +600,13 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
               
               <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
                 <div className="flex items-center mb-3">
-                  <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
-                    <span className="text-text-white text-lg">⚡</span>
+                  <div className="size-8 rounded-lg border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0">
+                    <span className="text-text-primary text-base">⚡</span>
                   </div>
                   <div className=" font-bold text-lg text-text-primary">Accidental Dignity</div>
                 </div>
                 <div className="text-sm text-text-primary leading-relaxed mb-2">
-                  Shows if the player can <span className="font-bold bg-text-primary text-text-white px-1">perform</span> (power to act)
+                  Shows if the player can <span className="font-semibold rounded bg-background-tertiary-default text-text-primary px-1">perform</span> (power to act)
                 </div>
                 <div className="text-xs text-text-tertiary">
                   Current circumstances and state
@@ -616,8 +616,8 @@ export default function AccidentalDignityTab({ chartData, analysisData, question
             
             <div className="bg-background-secondary-default border border-separator-border p-4 rounded-2xl">
               <div className="flex items-start">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3 mt-1">
-                  <span className="text-text-white text-lg">💭</span>
+                <div className="size-8 rounded-lg border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0 mt-1">
+                  <span className="text-text-primary text-base">💭</span>
                 </div>
                 <div>
                   <div className=" font-bold text-sm text-text-primary mb-2">Frawley's Example:</div>

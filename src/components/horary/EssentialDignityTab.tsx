@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
 import React, { useState } from "react";
 import { HoraryQuestion } from "@/store/horaryStore";
 import {
@@ -175,21 +176,21 @@ export default function EssentialDignityTab({
     <div className="flex items-center mb-6">
       <div
         className={`${
-          size === "lg" ? "w-16 h-16" : "w-12 h-12"
-        } bg-black flex items-center justify-center mr-4`}
+          size === "lg" ? "size-11" : "size-9"
+        } rounded-xl border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0`}
       >
         <span
-          className={`text-text-white ${size === "lg" ? "text-2xl" : "text-lg"}`}
+          className={`text-text-primary ${size === "lg" ? "text-xl" : "text-base"}`}
         >
           {icon}
         </span>
       </div>
       <div>
-        <h4 className=" font-bold text-text-primary text-xl">
+        <h4 className="text-title-3-semibold text-text-primary">
           {title}
         </h4>
         <div
-          className={`${size === "lg" ? "w-16" : "w-24"} h-0.5 bg-text-primary mt-1`}
+          className={`hidden`}
         ></div>
       </div>
     </div>
@@ -577,18 +578,15 @@ export default function EssentialDignityTab({
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2">Degree:</label>
-              <input
-                type="number"
-                min="0"
-                max="29"
-                step="0.1"
-                value={almutenDegree}
-                onChange={(e) =>
-                  setAlmutenDegree(parseFloat(e.target.value) || 0)
-                }
-                className="w-full px-3 py-3 border border-border-button-default focus:outline-none focus:border-gray-500 font-medium text-base rounded-xl"
-                style={{ borderRadius: 0 }}
+              
+              <Input
+                label="Degree (0 to 29)"
+                placeholder="0"
+                value={String(almutenDegree)}
+                onChange={(value: string) => {
+                  const n = parseInt(value.replace(/[^0-9]/g, ""), 10);
+                  setAlmutenDegree(isNaN(n) ? 0 : Math.min(29, Math.max(0, n)));
+                }}
               />
             </div>
           </div>

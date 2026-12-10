@@ -1,137 +1,88 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
+import React from "react";
 import { RiCalendarLine, RiLockLine, RiStarLine, RiTimeLine } from "@remixicon/react";
-import React from 'react';
+import { Button } from "@/components/base/buttons/button";
+import { useHoraryLimits, formatTimeUntilReset } from "@/hooks/useHoraryLimits";
+import { useUserStore } from "@/store/userStore";
 
+type IconType = React.ComponentType<{ className?: string; "aria-hidden"?: boolean | "true" | "false" }>;
 
-import { useHoraryLimits, formatTimeUntilReset } from '@/hooks/useHoraryLimits';
-import { useUserStore } from '@/store/userStore';
+function Meter({ icon: Icon, label, used, limit, warnAt, footer }: { icon: IconType; label: string; used: number; limit: number; warnAt: number; footer: string }) {
+  const pct = limit > 0 ? Math.min(100, (used / limit) * 100) : 0;
+  const color = pct >= 100 ? "var(--color-text-error-primary)" : pct >= warnAt ? "var(--color-brand-yellow-strong)" : "var(--color-brand-green-strong)";
+  return (
+    <div className="min-w-0 flex-1">
+      <div className="mb-1.5 flex items-center justify-between gap-2 text-body-2-regular">
+        <span className="flex items-center gap-1.5 text-text-secondary">
+          <Icon aria-hidden="true" className="size-4 text-text-tertiary" />
+          {label}
+        </span>
+        <span className="text-body-2-medium text-text-primary">
+          {used} / {limit}
+        </span>
+      </div>
+      <div className="h-1.5 w-full overflow-hidden rounded-full bg-background-tertiary-default" role="progressbar" aria-label={label} aria-valuenow={used} aria-valuemin={0} aria-valuemax={limit}>
+        <div className="h-full rounded-full transition-all duration-500" style={{ width: pct + "%", backgroundColor: color }} />
+      </div>
+      <p className="mt-1 text-caption-1-regular text-text-tertiary">{footer}</p>
+    </div>
+  );
+}
 
 export default function HoraryLimitBanner() {
   const { user } = useUserStore();
   const limits = useHoraryLimits();
-  
-  if (!user || user.subscriptionTier === 'premium') {
-    return null; // Don't show banner for premium users
-  }
-  
-  // Don't show banner if limits are effectively unlimited (999)
-  if (limits.dailyLimit >= 999 && limits.monthlyLimit >= 999) {
-    return null;
-  }
-  
+
+  if (!user || user.subscriptionTier === "premium") return null;
+  if (limits.dailyLimit >= 999 && limits.monthlyLimit >= 999) return null;
+
   const dailyRemaining = Math.max(0, limits.dailyLimit - limits.dailyUsed);
   const monthlyRemaining = Math.max(0, limits.monthlyLimit - limits.monthlyUsed);
-  const dailyPercentage = (limits.dailyUsed / limits.dailyLimit) * 100;
-  const monthlyPercentage = (limits.monthlyUsed / limits.monthlyLimit) * 100;
-  
+  const dailyPct = limits.dailyLimit > 0 ? (limits.dailyUsed / limits.dailyLimit) * 100 : 0;
+  const monthlyPct = limits.monthlyLimit > 0 ? (limits.monthlyUsed / limits.monthlyLimit) * 100 : 0;
+  const plural = (n: number) => (n === 1 ? "" : "s");
+
   return (
-    <div className="mb-6">
-      {/* Limit Reached Banner */}
+    <div className="mb-6 space-y-3">
       {!limits.canAskQuestion && (
-        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 mb-4 rounded-2xl">
+        <div className="flex flex-col gap-3 rounded-2xl border border-border-button-default p-4 sm:flex-row sm:items-center sm:justify-between" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
           <div className="flex items-start gap-3">
-            <RiLockLine className="text-text-primary mt-1 size-[1em]" />
-            <div className="flex-1">
-              <h3 className="font-semibold text-text-primary mb-1">Question Limit Reached</h3>
-              <p className="text-sm text-text-secondary mb-3">{limits.limitMessage}</p>
-              <div className="flex items-center gap-4">
-                <Button
-                  variant="ghost"
-                  size="small"
-                  leadingIcon={RiStarLine}
-                >
-                  Upgrade to Premium
-                </Button>
-                <span className="text-sm text-text-secondary">
-                  Get unlimited horary questions
-                </span>
-              </div>
+            <RiLockLine aria-hidden="true" className="mt-0.5 size-5 shrink-0 text-text-primary" />
+            <div>
+              <h3 className="text-body-semibold text-text-primary">Question limit reached</h3>
+              <p className="text-body-2-regular text-text-secondary">{limits.limitMessage}</p>
             </div>
           </div>
+          <Button variant="primary" size="small" leadingIcon={RiStarLine}>
+            Upgrade to Premium
+          </Button>
         </div>
       )}
-      
-      {/* Usage Stats */}
-      <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
-        <div className="flex items-center justify-between mb-3">
-          <h3 className="font-semibold text-text-primary">Your Question Limits</h3>
-          <span className="text-xs text-text-tertiary uppercase tracking-wide">Free Plan</span>
+
+      <div className="flex flex-col gap-4 rounded-2xl border border-border-button-default bg-background-primary-default p-4 shadow-xs md:flex-row md:items-center">
+        <div className="shrink-0 md:w-40">
+          <div className="text-body-semibold text-text-primary">Question limits</div>
+          <div className="text-caption-1-medium uppercase tracking-wide text-text-tertiary">Free plan</div>
         </div>
-        
-        <div className="space-y-3">
-          {/* Daily Limit */}
-          <div>
-            <div className="flex items-center justify-between text-sm mb-1">
-              <div className="flex items-center gap-2">
-                <RiTimeLine className="text-text-tertiary size-[1em]" />
-                <span className="text-text-secondary">Daily Questions</span>
-              </div>
-              <span className="font-medium text-text-primary">
-                {limits.dailyUsed} / {limits.dailyLimit}
-              </span>
-            </div>
-            <div className="w-full bg-background-tertiary-default h-2 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  dailyPercentage >= 100 ? 'bg-red-500' : 
-                  dailyPercentage >= 66 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, dailyPercentage)}%` }}
-              />
-            </div>
-            <p className="text-xs text-text-tertiary mt-1">
-              {dailyRemaining > 0 
-                ? `${dailyRemaining} question${dailyRemaining !== 1 ? 's' : ''} remaining today`
-                : `Resets in ${formatTimeUntilReset(limits.nextResetDaily)}`
-              }
-            </p>
-          </div>
-          
-          {/* Monthly Limit */}
-          <div>
-            <div className="flex items-center justify-between text-sm mb-1">
-              <div className="flex items-center gap-2">
-                <RiCalendarLine className="text-text-tertiary size-[1em]" />
-                <span className="text-text-secondary">Monthly Questions</span>
-              </div>
-              <span className="font-medium text-text-primary">
-                {limits.monthlyUsed} / {limits.monthlyLimit}
-              </span>
-            </div>
-            <div className="w-full bg-background-tertiary-default h-2 overflow-hidden">
-              <div 
-                className={`h-full transition-all duration-500 ${
-                  monthlyPercentage >= 100 ? 'bg-red-500' : 
-                  monthlyPercentage >= 80 ? 'bg-yellow-500' : 
-                  'bg-green-500'
-                }`}
-                style={{ width: `${Math.min(100, monthlyPercentage)}%` }}
-              />
-            </div>
-            <p className="text-xs text-text-tertiary mt-1">
-              {monthlyRemaining > 0 
-                ? `${monthlyRemaining} question${monthlyRemaining !== 1 ? 's' : ''} remaining this month`
-                : `Resets in ${formatTimeUntilReset(limits.nextResetMonthly)}`
-              }
-            </p>
-          </div>
-        </div>
-        
-        {/* Upgrade CTA */}
-        {(dailyPercentage >= 66 || monthlyPercentage >= 80) && (
-          <div className="mt-4 pt-4 border-t border-separator-border">
-            <p className="text-xs text-text-secondary mb-2">
-              Running low on questions? Upgrade for unlimited access.
-            </p>
-            <Button
-              variant="ghost"
-              size="small"
-            >
-              View Premium Benefits →
-            </Button>
-          </div>
+        <Meter
+          icon={RiTimeLine}
+          label="Today"
+          used={limits.dailyUsed}
+          limit={limits.dailyLimit}
+          warnAt={66}
+          footer={dailyRemaining > 0 ? `${dailyRemaining} question${plural(dailyRemaining)} left today` : `Resets in ${formatTimeUntilReset(limits.nextResetDaily)}`}
+        />
+        <Meter
+          icon={RiCalendarLine}
+          label="This month"
+          used={limits.monthlyUsed}
+          limit={limits.monthlyLimit}
+          warnAt={80}
+          footer={monthlyRemaining > 0 ? `${monthlyRemaining} question${plural(monthlyRemaining)} left this month` : `Resets in ${formatTimeUntilReset(limits.nextResetMonthly)}`}
+        />
+        {(dailyPct >= 66 || monthlyPct >= 80) && limits.canAskQuestion && (
+          <Button variant="secondary" size="small" leadingIcon={RiStarLine}>
+            Premium benefits
+          </Button>
         )}
       </div>
     </div>
