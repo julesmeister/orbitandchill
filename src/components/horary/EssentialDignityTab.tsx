@@ -33,7 +33,7 @@ import {
   SectionHeader,
   TabConfig,
 } from "@/components/horary/common/HoraryComponents";
-import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { Select, SelectItem } from "@/components/base/select/select";
 
 interface EssentialDignityTabProps {
   chartData: any;
@@ -564,17 +564,20 @@ export default function EssentialDignityTab({
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="block text-sm font-bold mb-2">Sign:</label>
-              <AdminDropdown
-                options={ESSENTIAL_DIGNITY_TABLE.map((sign) => ({
-                  value: sign.sign,
-                  label: sign.sign,
-                }))}
-                value={almutenSign}
-                onChange={setAlmutenSign}
+              <Select
+                label="Sign"
                 placeholder="Select a sign"
-                variant="thin"
-              />
+                selectedKey={almutenSign}
+                onSelectionChange={(key) => {
+                  if (key !== null && key !== undefined) setAlmutenSign(String(key));
+                }}
+              >
+                {ESSENTIAL_DIGNITY_TABLE.map((sign) => (
+                  <SelectItem key={sign.sign} id={sign.sign}>
+                    {sign.sign}
+                  </SelectItem>
+                ))}
+              </Select>
             </div>
 
             <div>

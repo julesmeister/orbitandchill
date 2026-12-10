@@ -1,63 +1,21 @@
 "use client";
 
-import { RiTimeLine } from "@remixicon/react";
 import { useState, useEffect } from "react";
 
-
-
 export default function LiveClock() {
-  const [currentTime, setCurrentTime] = useState<Date | null>(null);
-  const [isMounted, setIsMounted] = useState(false);
+  const [now, setNow] = useState<Date | null>(null);
 
   useEffect(() => {
-    setIsMounted(true);
-    setCurrentTime(new Date());
+    setNow(new Date());
+    const id = window.setInterval(() => setNow(new Date()), 1000);
+    return () => window.clearInterval(id);
   }, []);
 
-  useEffect(() => {
-    if (!isMounted) return;
-    
-    const interval = setInterval(() => {
-      setCurrentTime(new Date());
-    }, 1000);
-
-    return () => clearInterval(interval);
-  }, [isMounted]);
-
-  // Show placeholder during SSR and initial mount
-  if (!isMounted || !currentTime) {
-    return (
-      <div className="flex items-center justify-center gap-4">
-        <div className="flex items-center gap-2">
-          <RiTimeLine className="text-indigo-600 size-[1em]" />
-          <span className="text-2xl font-mono font-bold text-text-primary">
-            --:--:--
-          </span>
-        </div>
-        <div className="h-8 w-px bg-slate-300"></div>
-        <div className="text-lg text-text-secondary">
-          Loading...
-        </div>
-      </div>
-    );
-  }
-
   return (
-    <div className="flex items-center justify-center gap-4">
-      <div className="flex items-center gap-2">
-        <RiTimeLine className="text-indigo-600 size-[1em]" />
-        <span className="text-2xl font-mono font-bold text-text-primary">
-          {currentTime.toLocaleTimeString()}
-        </span>
-      </div>
-      <div className="h-8 w-px bg-slate-300"></div>
-      <div className="text-lg text-text-secondary">
-        {currentTime.toLocaleDateString('en-US', { 
-          weekday: 'long', 
-          year: 'numeric', 
-          month: 'long', 
-          day: 'numeric' 
-        })}
+    <div>
+      <div className="font-mono text-title-1-semibold tabular-nums text-text-primary">{now ? now.toLocaleTimeString() : "--:--:--"}</div>
+      <div className="text-body-2-regular text-text-secondary">
+        {now ? now.toLocaleDateString("en-US", { weekday: "long", year: "numeric", month: "long", day: "numeric" }) : "Loading..."}
       </div>
     </div>
   );

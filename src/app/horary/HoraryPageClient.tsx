@@ -19,7 +19,7 @@ import HoraryChartDisplay from "../../components/horary/HoraryChartDisplay";
 import HoraryQuestionForm from "../../components/horary/HoraryQuestionForm";
 import HoraryQuestionsList from "../../components/horary/HoraryQuestionsList";
 import HoraryReferenceCards from "../../components/horary/HoraryReferenceCards";
-import ConfirmationModal from "../../components/reusable/ConfirmationModal";
+import HoraryConfirmDialog from "../../components/horary/HoraryConfirmDialog";
 import VoidMoonWarningModal from "../../components/horary/VoidMoonWarningModal";
 import StatusToast from "../../components/reusable/StatusToast";
 import LocationRequestToast from "../../components/reusable/LocationRequestToast";
@@ -237,7 +237,7 @@ export default function HoraryPageClient() {
           <HoraryReferenceCards />
         </section>
 
-        <ConfirmationModal
+        <HoraryConfirmDialog tone="danger"
           isOpen={showDeleteConfirm}
           title="Delete Question"
           message={
