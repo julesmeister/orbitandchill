@@ -18,7 +18,7 @@ export default function ChartActionsGrid({
   hasPersonData
 }: ChartActionsGridProps) {
   return (
-    <div className="grid grid-cols-3 gap-0 border-b border-separator-border">
+    <div className="grid grid-cols-3 gap-2 border-b border-separator-border p-3">
       {/* Edit Data Button */}
       <ChartActionButton
         onClick={onEditData}

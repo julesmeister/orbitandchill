@@ -153,14 +153,14 @@ export default function ChartQuickActions({
       {/* Header */}
       <div className="p-6 border-b border-separator-border">
         <div className="flex items-center">
-          <div className="w-10 h-10 bg-text-primary flex items-center justify-center mr-3">
+          <div className="mr-3 flex size-10 items-center justify-center rounded-xl bg-text-primary">
             <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
             </svg>
           </div>
           <div>
-            <h3 className=" text-lg font-bold text-text-primary">Quick Actions</h3>
-            <p className=" text-sm text-text-tertiary">Manage your chart and explore</p>
+            <h3 className="text-title-3-semibold text-text-primary">Quick Actions</h3>
+            <p className="text-body-2-regular text-text-tertiary">Manage your chart and explore</p>
           </div>
         </div>
       </div>

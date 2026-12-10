@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Input } from "@/components/base/input/input";
 import React from 'react';
 import { Person } from '../../types/people';
 import { useFormData } from '../../hooks/dataHooks/useFormData';
@@ -129,14 +130,7 @@ const NatalChartForm = ({
             {mode === 'person' ? 'Name' : 'Name (Optional)'}
             {mode === 'person' && <span className="text-text-error-primary ml-1">*</span>}
           </label>
-          <input
-            type="text"
-            value={formData.name}
-            onChange={(e) => handleInputChange('name', e.target.value)}
-            placeholder={mode === 'person' ? "Enter person's name" : "Enter your name"}
-            className="synapsas-input"
-            required={mode === 'person'}
-          />
+          <Input aria-label="Name" value={formData.name} onChange={(v: string) => handleInputChange('name', v)} placeholder={mode === 'person' ? "Enter person's name" : "Enter your name"} isRequired={mode === 'person'} />
         </div>
 
         {/* Person Mode Fields */}

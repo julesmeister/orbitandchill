@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Input } from "@/components/base/input/input";
 import React from 'react';
 import { Person } from '../../types/people';
 import { useFormData } from '../../hooks/dataHooks/useFormData';
@@ -92,14 +94,7 @@ const CompactNatalChartForm = ({
             <label className="synapsas-label mb-2 block">
               Name <span className="text-text-error-primary">*</span>
             </label>
-            <input
-              type="text"
-              value={formData.name}
-              onChange={(e) => handleInputChange('name', e.target.value)}
-              placeholder="Person's name"
-              className="synapsas-input"
-              required
-            />
+            <Input aria-label="Name" value={formData.name} onChange={(v: string) => handleInputChange('name', v)} placeholder="Person's name" isRequired />
           </div>
           
           <RelationshipSelector
@@ -145,13 +140,7 @@ const CompactNatalChartForm = ({
           <label className="synapsas-label mb-2 block">
             Notes (Optional)
           </label>
-          <textarea
-            value={notes}
-            onChange={(e) => handleNotesChange(e.target.value)}
-            placeholder="Add any notes about this person..."
-            className="synapsas-input resize-none"
-            rows={3}
-          />
+          <Textarea aria-label="Notes" value={notes} onChange={(v: string) => handleNotesChange(v)} placeholder="Add any notes about this person..." rows={3} />
         </div>
 
         {/* Action Buttons */}
