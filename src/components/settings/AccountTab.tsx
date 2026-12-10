@@ -2,6 +2,7 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
 import React, { useState } from 'react';
 import { useUserStore } from '../../store/userStore';
 import SettingsSection from './SettingsSection';
@@ -68,7 +69,6 @@ export default function AccountTab() {
         <SettingsSection
           title="Privacy Settings"
           description="Control information visibility"
-          headerColor="#ff91e9"
         >
           <div className="space-y-4">
             <SettingsItem
@@ -76,6 +76,7 @@ export default function AccountTab() {
               description="Display sun sign in discussions"
             >
               <ToggleSwitch
+                label="Show Zodiac Sign Publicly"
                 enabled={user.privacy.showZodiacPublicly}
                 onChange={(enabled) => handlePrivacyUpdate('showZodiacPublicly', enabled)}
               />
@@ -86,6 +87,7 @@ export default function AccountTab() {
               description="Display birth details in profile"
             >
               <ToggleSwitch
+                label="Show Birth Information"
                 enabled={user.privacy.showBirthInfoPublicly}
                 onChange={(enabled) => handlePrivacyUpdate('showBirthInfoPublicly', enabled)}
               />
@@ -96,6 +98,7 @@ export default function AccountTab() {
               description="Let users send private messages"
             >
               <ToggleSwitch
+                label="Allow Direct Messages"
                 enabled={user.privacy.allowDirectMessages}
                 onChange={(enabled) => handlePrivacyUpdate('allowDirectMessages', enabled)}
               />
@@ -106,6 +109,7 @@ export default function AccountTab() {
               description="Display when actively using site"
             >
               <ToggleSwitch
+                label="Show Online Status"
                 enabled={user.privacy.showOnlineStatus}
                 onChange={(enabled) => handlePrivacyUpdate('showOnlineStatus', enabled)}
               />
@@ -117,19 +121,15 @@ export default function AccountTab() {
         <SettingsSection
           title="Account Status"
           description="Your account information"
-          headerColor="#51bd94"
         >
           <div className="space-y-4">
             <SettingsItem
               title="Account Type"
               description={user.authProvider === 'anonymous' ? 'Anonymous account' : 'Registered account'}
             >
-              <span 
-                className="px-3 py-1 text-xs font-semibold border border-separator-border rounded-xl"
-                style={{ backgroundColor: '#e7fff6', color: '#000' }}
-              >
+              <Chip color="lime" variant="caption">
                 Active
-              </span>
+              </Chip>
             </SettingsItem>
 
             <SettingsItem
@@ -163,20 +163,19 @@ export default function AccountTab() {
       <SettingsSection
         title="Danger Zone"
         description="Irreversible account actions"
-        headerColor="#ef4444"
-        className="border-red-500"
+        className="border-border-error-default"
       >
-        <div className="border border-red-500 p-6 bg-background-tertiary-error rounded-2xl">
+        <div className="rounded-2xl border border-border-error-default bg-background-tertiary-error p-6">
           <div className="flex items-start justify-between mb-4">
             <div className="flex-1">
-              <div className=" text-lg font-semibold text-text-primary mb-2">
+              <div className="mb-2 text-headline-medium text-text-primary">
                 Delete Your Account
               </div>
-              <p className=" text-sm text-text-secondary mb-4">
+              <p className="mb-4 text-body-2-regular text-text-secondary">
                 Permanently delete your account and all associated data. This action cannot be undone.
               </p>
               <div className="p-4 border border-border-error-default bg-background-primary-default rounded-2xl">
-                <p className=" text-xs text-text-error-primary">
+                <p className="text-caption-1-regular text-text-error-primary">
                   <strong>What gets deleted:</strong> Your profile, birth data, generated charts, forum posts, votes, and all personal information. Some content may be anonymized rather than deleted to preserve forum discussions.
                 </p>
               </div>

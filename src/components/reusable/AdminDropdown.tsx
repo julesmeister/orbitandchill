@@ -14,9 +14,10 @@ interface AdminDropdownProps {
   placeholder?: string;
   /** Accepted for old SynapsasDropdown call sites. BoardUI Select has one look. */
   variant?: string;
+  disabled?: boolean;
 }
 
-export default function AdminDropdown({ options, value, onChange, className = "", label, placeholder }: AdminDropdownProps) {
+export default function AdminDropdown({ options, value, onChange, className = "", label, placeholder, disabled = false }: AdminDropdownProps) {
   const items = (options as Option[]).map((option) => {
     const optionValue = typeof option === "string" ? option : option.value;
     const optionLabel = typeof option === "string" ? option : option.label;
@@ -30,6 +31,7 @@ export default function AdminDropdown({ options, value, onChange, className = ""
         aria-label={label ?? placeholder ?? "Select option"}
         className="w-full min-w-36"
         selectedKey={value}
+        isDisabled={disabled}
         onSelectionChange={(key) => {
           if (key !== null && key !== undefined) onChange(String(key));
         }}

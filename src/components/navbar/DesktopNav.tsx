@@ -53,7 +53,7 @@ const DesktopNav = React.memo(({
               size="normal"
               className="text-text-primary transition-opacity group-hover:opacity-80"
             />
-            <span className="text-body-semibold text-text-primary xl:text-title-1-semibold">
+            <span className="whitespace-nowrap font-space-grotesk text-headline-semibold text-text-primary">
               {BRAND.name}
             </span>
           </Link>

@@ -224,12 +224,12 @@ export default function Navbar() {
         <div className="bg-background-full border-b border-separator-border">
           <div className="flex items-center justify-between h-16 px-4">
             {/* Brand - Mobile */}
-            <Link href="/" className="flex items-center space-x-2 group">
+            <Link href="/" className="group flex items-center gap-2">
               <OrbitingLogo 
                 size="small"
                 className="text-text-primary transition-opacity hover:opacity-80"
               />
-              <span className="text-text-primary text-body-semibold">
+              <span className="whitespace-nowrap font-space-grotesk text-headline-semibold text-text-primary">
                 {BRAND.name}
               </span>
             </Link>

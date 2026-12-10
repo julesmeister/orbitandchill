@@ -1,8 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
+
+import { useState, useEffect } from "react";
+import {
+  RiBarChartLine, RiBookmarkLine, RiChat3Line, RiEyeLine, RiFileListLine,
+  RiFlashlightLine, RiLoginBoxLine, RiReplyLine, RiSettings3Line,
+} from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import { useState, useEffect } from 'react';
-import { toast } from "@/components/base/toast/toast";
-import { formatRelativeTime } from '@/utils/dateFormatting';
+import { Chip } from "@/components/base/badges/chip";
+import { formatRelativeTime } from "@/utils/dateFormatting";
 
 interface UserActivity {
   id: string;
@@ -24,277 +30,115 @@ interface ActivitySummary {
   activityByType: Record<string, number>;
 }
 
-interface UserActivitySectionProps {
-  userId: string;
-}
+const activityIcons: Record<string, typeof RiBarChartLine> = {
+  chart_generated: RiBarChartLine,
+  chart_viewed: RiEyeLine,
+  discussion_created: RiChat3Line,
+  discussion_viewed: RiEyeLine,
+  reply_created: RiReplyLine,
+  event_bookmarked: RiBookmarkLine,
+  user_login: RiLoginBoxLine,
+  settings_changed: RiSettings3Line,
+  page_view: RiFileListLine,
+};
 
-export default function UserActivitySection({ userId }: UserActivitySectionProps) {
+export default function UserActivitySection({ userId }: { userId: string }) {
   const [recentActivities, setRecentActivities] = useState<UserActivity[]>([]);
   const [summary, setSummary] = useState<ActivitySummary | null>(null);
   const [isLoading, setIsLoading] = useState(true);
   const [showAll, setShowAll] = useState(false);
-
-  // Fetch user activity data
-  const fetchUserActivity = async () => {
-    setIsLoading(true);
-    try {
-      // Fetch summary
-      const summaryResponse = await fetch(`/api/users/activity?userId=${userId}&summary=true`);
-      if (summaryResponse.ok) {
-        const summaryData = await summaryResponse.json();
-        setSummary(summaryData.data);
-      }
-
-      // Fetch recent activities
-      const activitiesResponse = await fetch(`/api/users/activity?userId=${userId}&limit=10`);
-      if (activitiesResponse.ok) {
-        const activitiesData = await activitiesResponse.json();
-        console.log('Fetched activities:', activitiesData.data.activities);
-        setRecentActivities(activitiesData.data.activities || []);
-      } else {
-        console.warn('Failed to fetch user activity, using fallback data');
-        // Provide meaningful fallback data instead of empty array
-        setRecentActivities([
-          {
-            id: 'fallback-1',
-            activityType: 'page_view',
-            description: 'Welcome to your activity timeline',
-            createdAt: new Date().toISOString(),
-            metadata: { page: '/profile' }
-          },
-          {
-            id: 'fallback-2', 
-            activityType: 'account_created',
-            description: 'Account created successfully',
-            createdAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(), // 1 day ago
-            metadata: { source: 'registration' }
-          }
-        ]);
-      }
-    } catch (error) {
-      console.error('Error fetching user activity:', error);
-      // Provide fallback data when there's an error
-      setRecentActivities([
-        {
-          id: 'error-fallback-1',
-          activityType: 'profile_viewed',
-          description: 'Viewing your profile page',
-          createdAt: new Date().toISOString(),
-          metadata: { page: '/profile' }
-        }
-      ]);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+  const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
-    if (userId) {
-      fetchUserActivity();
-    }
+    const fetchUserActivity = async () => {
+      setIsLoading(true);
+      setError(null);
+      setSummary(null);
+      try {
+        const summaryResponse = await fetch(`/api/users/activity?userId=${userId}&summary=true`);
+        if (summaryResponse.ok) {
+          const summaryData = await summaryResponse.json();
+          setSummary(summaryData.data);
+        }
+        const activitiesResponse = await fetch(`/api/users/activity?userId=${userId}&limit=10`);
+        if (!activitiesResponse.ok) throw new Error("Failed to load activity");
+        const activitiesData = await activitiesResponse.json();
+        setRecentActivities(activitiesData.data.activities || []);
+      } catch (error) {
+        console.error("Error fetching user activity:", error);
+        setRecentActivities([]);
+        setError("Unable to load activity. Please try again later.");
+      } finally {
+        setIsLoading(false);
+      }
+    };
+    if (userId) fetchUserActivity();
   }, [userId]);
 
-  const getActivityIcon = (activityType: string) => {
-    const iconMap: Record<string, React.JSX.Element> = {
-      chart_generated: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-      chart_viewed: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-      ),
-      discussion_created: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-        </svg>
-      ),
-      discussion_viewed: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-        </svg>
-      ),
-      reply_created: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 10h10a8 8 0 018 8v2M3 10l6 6m-6-6l6-6" />
-        </svg>
-      ),
-      event_bookmarked: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 5a2 2 0 012-2h10a2 2 0 012 2v16l-7-3.5L5 21V5z" />
-        </svg>
-      ),
-      user_login: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 16l-4-4m0 0l4-4m-4 4h14m-5 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h7a3 3 0 013 3v1" />
-        </svg>
-      ),
-      settings_changed: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      ),
-      page_view: (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      )
-    };
-    return iconMap[activityType] || (
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-      </svg>
-    );
-  };
-
-  const getActivityColor = (activityType: string) => {
-    if (!activityType || typeof activityType !== 'string') return '#6bdbff'; // Default blue for undefined/null
-    if (activityType.includes('chart')) return '#6bdbff';      // Synapsas blue
-    if (activityType.includes('discussion') || activityType.includes('reply')) return '#51bd94'; // Synapsas green
-    if (activityType.includes('event')) return '#ff91e9';      // Synapsas purple
-    if (activityType.includes('user')) return '#f2e356';       // Synapsas yellow
-    if (activityType.includes('premium')) return '#19181a';    // Synapsas black
-    return '#6bdbff'; // Default blue
-  };
-
-
   if (isLoading) {
-    return (
-      <div className="bg-background-primary-default">
-        <div className="p-6 border-b border-separator-border">
-          <p className=" text-text-tertiary">Loading your activity timeline...</p>
-        </div>
-        <div className="p-6">
-          <div className="animate-pulse">
-            <div className="space-y-4">
-              {[...Array(3)].map((_, i) => (
-                <div key={i} className="flex items-center space-x-4 p-4 bg-background-secondary-default rounded">
-                  <div className="w-8 h-8 bg-background-tertiary-default rounded"></div>
-                  <div className="flex-1 space-y-2">
-                    <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
-                    <div className="h-3 bg-background-tertiary-default rounded w-1/2"></div>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      </div>
-    );
+    return <p className="p-6 text-body-2-regular text-text-secondary" aria-live="polite">Loading activity timeline...</p>;
   }
 
   return (
-    <div className="bg-background-primary-default">
-      <div className="p-6 border-b border-separator-border">
-        <div className="flex items-center justify-between">
-          <div>
-            <p className=" text-text-tertiary">Your platform usage and interaction timeline</p>
-          </div>
-          {recentActivities.length > 5 && (
-            <Button
-              variant="secondary"
-              className="relative"
-              onClick={() => setShowAll(!showAll)}
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-              <span className="relative text-sm">{showAll ? 'Show Less' : 'Show All'}</span>
-            </Button>
-          )}
-        </div>
+    <div className="flex flex-col gap-6 p-4 sm:p-6">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <p className="text-body-2-regular text-text-secondary">Platform usage and interaction timeline</p>
+        {recentActivities.length > 5 && (
+          <Button variant="secondary" size="small" onClick={() => setShowAll(!showAll)}>
+            {showAll ? "Show Less" : "Show All"}
+          </Button>
+        )}
       </div>
-
-      {/* Activity Summary */}
       {summary && (
-        <div className="p-6 border-b border-separator-border">
-          <h3 className=" text-lg font-bold text-text-primary mb-4">Activity Summary</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-0 border border-separator-border">
-            <div className="p-6 text-center border-r border-separator-border" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-              <div className=" text-3xl font-bold text-text-primary">{summary.chartActivities}</div>
-              <div className=" text-sm font-semibold text-text-primary">CHART ACTIONS</div>
-            </div>
-            <div className="p-6 text-center border-r border-separator-border md:border-r-0 lg:border-r" style={{ backgroundColor: 'var(--color-brand-green)' }}>
-              <div className=" text-3xl font-bold text-text-primary">{summary.discussionActivities}</div>
-              <div className=" text-sm font-semibold text-text-primary">DISCUSSION ACTIONS</div>
-            </div>
-            <div className="p-6 text-center" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
-              <div className=" text-3xl font-bold text-text-primary">{summary.eventActivities}</div>
-              <div className=" text-sm font-semibold text-text-primary">EVENT ACTIONS</div>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* Activity List */}
-      <div className="p-6">
-        {recentActivities.length === 0 ? (
-          <div className="text-center py-16" style={{ backgroundColor: 'var(--color-brand-lavender)' }}>
-            <div className="w-16 h-16 bg-background-primary-default border border-separator-border flex items-center justify-center mx-auto mb-6">
-              <svg className="w-8 h-8 text-text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-              </svg>
-            </div>
-            <h3 className=" text-xl font-bold text-text-primary mb-2">No Activity Yet</h3>
-            <p className=" text-text-tertiary">Start using the platform to see your activity timeline here</p>
-          </div>
-        ) : (
-          <div className="space-y-0 border border-separator-border">
-            {(showAll ? recentActivities : recentActivities.slice(0, 5)).map((activity, index, array) => (
-              <div 
-                key={activity.id} 
-                className={`relative p-6 hover:bg-background-secondary-hover transition-all duration-300 group ${
-                  index < array.length - 1 ? 'border-b border-separator-border' : ''
-                }`}
-              >
-                {/* Activity color indicator */}
-                <div 
-                  className="absolute left-0 top-6 w-1 h-8"
-                  style={{ backgroundColor: getActivityColor(activity.activityType) }}
-                />
-                
-                <div className="pl-6 flex items-start space-x-4">
-                  {/* Activity Icon */}
-                  <div 
-                    className="w-8 h-8 border border-separator-border flex items-center justify-center text-text-primary"
-                    style={{ backgroundColor: getActivityColor(activity.activityType) }}
-                  >
-                    {getActivityIcon(activity.activityType)}
-                  </div>
-
-                  {/* Activity Details */}
-                  <div className="flex-1 min-w-0">
-                    <p className=" text-base font-semibold text-text-primary mb-2">
-                      {activity.description}
-                    </p>
-                    <div className="flex items-center space-x-3">
-                      <span className="px-2 py-1 bg-text-primary text-text-white text-xs font-semibold border border-separator-border rounded-full">
-                        {(activity.activityType || 'unknown').replace('_', ' ').toUpperCase()}
-                      </span>
-                      <span className=" text-sm text-text-tertiary font-medium">
-                        {formatRelativeTime(activity.createdAt)}
-                      </span>
-                    </div>
-                  </div>
-                </div>
+        <section>
+          <h3 className="mb-3 text-headline-medium text-text-primary">Activity Summary</h3>
+          <div className="grid gap-3 sm:grid-cols-3">
+            {[
+              { label: "Chart actions", value: summary.chartActivities },
+              { label: "Discussion actions", value: summary.discussionActivities },
+              { label: "Event actions", value: summary.eventActivities },
+            ].map((item) => (
+              <div key={item.label} className="rounded-xl border border-border-button-default bg-background-secondary-default p-4">
+                <p className="text-title-3-semibold text-text-primary">{item.value}</p>
+                <p className="text-caption-1-medium text-text-secondary">{item.label}</p>
               </div>
             ))}
           </div>
-        )}
-      </div>
-
-      {/* Last Activity */}
-      {summary?.lastActivity && (
-        <div className="px-6 py-4 border-t border-separator-border bg-background-secondary-default">
-          <p className=" text-sm text-text-tertiary">
-            Last activity: <span className="font-semibold text-text-primary">
-              {new Date(summary.lastActivity).toLocaleDateString()} at {new Date(summary.lastActivity).toLocaleTimeString()}
-            </span>
-          </p>
+        </section>
+      )}
+      {error ? (
+        <p role="alert" className="rounded-xl border border-border-error-default bg-background-tertiary-error p-4 text-body-2-regular text-text-error-primary">{error}</p>
+      ) : recentActivities.length === 0 ? (
+        <div className="rounded-2xl bg-background-secondary-default p-8 text-center">
+          <RiFlashlightLine aria-hidden="true" className="mx-auto mb-3 size-6 text-foreground-icon-secondary" />
+          <h3 className="text-headline-medium text-text-primary">No activity yet</h3>
+          <p className="mt-1 text-body-2-regular text-text-secondary">Start using the platform to see your activity timeline here.</p>
         </div>
+      ) : (
+        <div className="overflow-hidden rounded-2xl border border-border-button-default divide-y divide-separator-border">
+          {(showAll ? recentActivities : recentActivities.slice(0, 5)).map((activity) => {
+            const Icon = activityIcons[activity.activityType] || RiFileListLine;
+            return (
+              <div key={activity.id} className="flex items-start gap-3 p-4">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default">
+                  <Icon aria-hidden="true" className="size-5 text-foreground-icon-secondary" />
+                </div>
+                <div className="min-w-0">
+                  <p className="text-body-medium text-text-primary">{activity.description}</p>
+                  <div className="mt-2 flex flex-wrap items-center gap-2">
+                    <Chip color="soft" variant="caption">{(activity.activityType || "unknown").replace(/_/g, " ")}</Chip>
+                    <span className="text-caption-1-regular text-text-secondary">{formatRelativeTime(activity.createdAt)}</span>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      )}
+      {summary?.lastActivity && (
+        <p className="text-body-2-regular text-text-secondary">
+          Last activity: <span className="text-text-primary">{new Date(summary.lastActivity).toLocaleDateString()} at {new Date(summary.lastActivity).toLocaleTimeString()}</span>
+        </p>
       )}
     </div>
   );

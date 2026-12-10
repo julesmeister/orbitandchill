@@ -15,7 +15,7 @@ const RegenerateButton = memo(function RegenerateButton({ onClick, isGenerating 
     <div className="border-b border-separator-border p-3">
       <Button
         variant={isGenerating ? "secondary" : "primary"}
-        className="h-auto w-full justify-start py-4 text-start"
+        className="h-auto w-full justify-start py-4 ps-3 text-start"
         leadingIcon={isGenerating ? SpinIcon : RiRefreshLine}
         disabled={isGenerating}
         aria-label={isGenerating ? "Regenerating chart in progress" : "Regenerate chart"}
