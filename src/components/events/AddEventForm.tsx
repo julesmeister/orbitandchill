@@ -1,8 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
-import { NewEvent } from '../../hooks/useEventForm';
+import React from "react";
+import { Time, parseDate } from "@internationalized/date";
+import type { CalendarDate } from "@internationalized/date";
+import { RiCloseLine, RiLoader4Line } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { DatePicker } from "@/components/base/date-picker/date-picker";
+import { Input } from "@/components/base/input/input";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { TimeField } from "@/components/base/time-field/time-field";
+import { cx } from "@/utils/cx";
+import { NewEvent } from "../../hooks/useEventForm";
 
 interface AddEventFormProps {
   newEvent: NewEvent;
@@ -12,96 +21,66 @@ interface AddEventFormProps {
   isAnalyzing: boolean;
 }
 
-export default function AddEventForm({
-  newEvent,
-  setNewEvent,
-  onSubmit,
-  onClose,
-  isAnalyzing
-}: AddEventFormProps) {
+function toDate(value: string): CalendarDate | null {
+  if (!value) return null;
+  try {
+    return parseDate(value.slice(0, 10));
+  } catch {
+    return null;
+  }
+}
+
+function toTime(value: string): Time | null {
+  if (!value) return null;
+  const parts = value.split(":");
+  const hour = Number(parts[0]);
+  const minute = Number(parts[1]);
+  if (Number.isNaN(hour) || Number.isNaN(minute)) return null;
+  return new Time(hour, minute);
+}
+
+function fromTime(value: Time): string {
+  return String(value.hour).padStart(2, "0") + ":" + String(value.minute).padStart(2, "0");
+}
+
+const SpinIcon = ({ className }: { className?: string }) => (
+  <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />
+);
+
+export default function AddEventForm({ newEvent, setNewEvent, onSubmit, onClose, isAnalyzing }: AddEventFormProps) {
+  const handleSubmit = (e: React.FormEvent) => {
+    if (!newEvent.title.trim() || !newEvent.date) {
+      e.preventDefault();
+      return;
+    }
+    onSubmit(e);
+  };
+
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl" data-add-form>
-      <div className="flex items-center justify-between mb-4">
-        <h3 className=" text-lg font-bold text-text-primary">
-          Add Manual Event
-        </h3>
-        <button
-          onClick={onClose}
-          className="text-text-primary hover:text-text-secondary transition-colors"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+    <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-6 shadow-xs" data-add-form>
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="text-title-3-semibold text-text-primary">Add Manual Event</h3>
+        <Button type="button" variant="ghost" size="small" iconOnly leadingIcon={RiCloseLine} aria-label="Close" onClick={onClose} />
       </div>
 
-      <form onSubmit={onSubmit} className="space-y-4">
+      <form onSubmit={handleSubmit} className="space-y-4">
+        <Input label="Event Title" placeholder="Enter event title..." isRequired value={newEvent.title} onChange={(v: string) => setNewEvent({ ...newEvent, title: v })} />
+
         <div>
-          <label className="block font-medium text-text-primary mb-2">
-            Event Title
-          </label>
-          <input
-            type="text"
-            value={newEvent.title}
-            onChange={(e) => setNewEvent({ ...newEvent, title: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-            placeholder="Enter event title..."
-            required
-          />
-        </div>
-        
-        <div>
-          <label className="block font-medium text-text-primary mb-2">
-            Date
-          </label>
-          <input
-            type="date"
-            value={newEvent.date}
-            onChange={(e) => setNewEvent({ ...newEvent, date: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-            required
-          />
-        </div>
-        
-        <div>
-          <label className="block font-medium text-text-primary mb-2">
-            Time (Optional)
-          </label>
-          <input
-            type="time"
-            value={newEvent.time}
-            onChange={(e) => setNewEvent({ ...newEvent, time: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-          />
-        </div>
-        
-        <div>
-          <label className="block font-medium text-text-primary mb-2">
-            Description (Optional)
-          </label>
-          <textarea
-            value={newEvent.description}
-            onChange={(e) => setNewEvent({ ...newEvent, description: e.target.value })}
-            className="w-full px-3 py-2 border border-separator-border focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-            placeholder="Brief description..."
-            rows={3}
-          />
+          <span className="mb-2 block text-body-medium text-text-primary">Date</span>
+          <DatePicker aria-label="Event date" value={toDate(newEvent.date)} onChange={(d) => setNewEvent({ ...newEvent, date: d ? d.toString() : "" })} />
         </div>
 
-        <button
-          type="submit"
-          disabled={isAnalyzing}
-          className="w-full px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
-        >
-          {isAnalyzing ? (
-            <>
-              <div className="inline-block w-4 h-4 border border-white border-t-transparent rounded-full animate-spin mr-2"></div>
-              Analyzing...
-            </>
-          ) : (
-            'Add Event'
-          )}
-        </button>
+        <TimeField label="Time (Optional)" value={toTime(newEvent.time)} onChange={(t) => setNewEvent({ ...newEvent, time: t ? fromTime(t) : "" })} />
+
+        <div>
+          <span className="mb-2 block text-body-medium text-text-primary">Description (Optional)</span>
+          <Textarea aria-label="Description" placeholder="Brief description..." rows={3} value={newEvent.description} onChange={(v: string) => setNewEvent({ ...newEvent, description: v })} />
+        </div>
+
+        <Button type="submit" variant="primary" className="w-full" disabled={isAnalyzing} leadingIcon={isAnalyzing ? SpinIcon : undefined}>
+          {isAnalyzing ? "Analyzing..." : "Add Event"}
+        </Button>
       </form>
     </div>
   );
