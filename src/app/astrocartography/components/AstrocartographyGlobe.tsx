@@ -102,7 +102,7 @@ function inRing(lng: number, lat: number, ring: number[][]): boolean {
   return inside;
 }
 
-function findCountry(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
+function findCountryExact(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
   for (const feature of features) {
     for (const poly of polygonsOf(feature)) {
       if (poly.length === 0) continue;
@@ -121,6 +121,45 @@ function findCountry(features: GeoFeature[], lat: number, lng: number): CountryH
   return null;
 }
 
+const NEAR_KM = 75;
+
+/** The 110m outlines are coarse, so a click on a coastal city can land a few km out to sea. Snap to the nearest country within 75 km. */
+function nearestCountry(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
+  const kx = 111.32 * Math.cos((lat * Math.PI) / 180);
+  const ky = 110.57;
+  let best: CountryHit | null = null;
+  let bestKm = NEAR_KM;
+  for (const feature of features) {
+    for (const poly of polygonsOf(feature)) {
+      if (poly.length === 0) continue;
+      const ring = unwrap(poly[0]);
+      for (const shift of [0, 360, -360]) {
+        const x0 = lng + shift;
+        for (let i = 1; i < ring.length; i++) {
+          const ax = (ring[i - 1][0] - x0) * kx;
+          const ay = (ring[i - 1][1] - lat) * ky;
+          const dx = (ring[i][0] - x0) * kx - ax;
+          const dy = (ring[i][1] - lat) * ky - ay;
+          const len2 = dx * dx + dy * dy;
+          let t = len2 === 0 ? 0 : -(ax * dx + ay * dy) / len2;
+          t = Math.max(0, Math.min(1, t));
+          const px = ax + t * dx;
+          const py = ay + t * dy;
+          const d = Math.sqrt(px * px + py * py);
+          if (d < bestKm) {
+            bestKm = d;
+            best = { countryId: String(feature.id ?? ""), countryName: feature.properties?.name || "Unknown" };
+          }
+        }
+      }
+    }
+  }
+  return best;
+}
+
+function findCountry(features: GeoFeature[], lat: number, lng: number): CountryHit | null {
+  return findCountryExact(features, lat, lng) || nearestCountry(features, lat, lng);
+}
 /** Paints the land as a field of dots on a light ocean, as an equirectangular image for the globe. */
 function buildTexture(features: GeoFeature[], dark: boolean): string {
   const W = 2048;
@@ -277,7 +316,7 @@ export default function AstrocartographyGlobe({
     (lat: number, lng: number) => {
       setClicked({ lat, lng });
       const country = findCountry(features, lat, lng);
-      if (country) onCountryClick(country.countryId);
+      if (country) onCountryClick(country.countryName);
       void onMapClick(lat, lng, country);
     },
     [features, onCountryClick, onMapClick]
