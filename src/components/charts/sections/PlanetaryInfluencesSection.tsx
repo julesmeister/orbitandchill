@@ -15,9 +15,9 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
   openModal
 }) => {
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
+    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-green-strong)', icon: '👑' },
     exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
+    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-yellow)', icon: '⚠️' },
     fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
@@ -67,11 +67,11 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-8 h-8 sm:w-10 sm:h-10 bg-text-primary flex items-center justify-center">
+            <div className="flex size-8 items-center justify-center rounded-xl bg-text-primary sm:size-10">
               <span className="text-text-white text-sm sm:text-lg">🪐</span>
             </div>
             <div className="min-w-0 flex-1">
-              <h5 className=" text-lg sm:text-xl font-bold text-text-primary">
+              <h5 className="text-title-3-semibold text-text-primary">
                 Planetary Influences
               </h5>
               <p className=" text-xs sm:text-sm text-text-tertiary">How different areas of life are expressed</p>
@@ -86,12 +86,12 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
             const dignity = getPlanetaryDignity(planet.name, planet.sign);
 
             return (
-              <div key={planet.name} className="bg-background-primary-default sm:border sm:border-separator-border p-2 sm:p-4">
+              <div key={planet.name} className="bg-background-primary-default sm:border sm:border-border-button-default rounded-xl p-2 sm:p-4">
                 {/* Clean vertical layout for mobile */}
                 <div className="flex flex-col gap-2 sm:gap-0">
                   {/* Row 1: Planet icon and name */}
                   <div className="flex items-start gap-2 sm:gap-3">
-                    <div className="w-6 h-6 sm:w-7 sm:h-7 bg-text-primary flex items-center justify-center flex-shrink-0">
+                    <div className="flex size-6 shrink-0 items-center justify-center rounded-lg bg-text-primary sm:size-7">
                       <span className="text-text-white text-xs sm:text-sm">{planetIcons[planet.name] || '●'}</span>
                     </div>
                     <div className="flex-1">
@@ -107,7 +107,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                         {dignity !== 'neutral' && dignityBadges[dignity] && (
                           <div className="mt-1">
                             <span
-                              className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border ${dignityBadges[dignity].color}`}
+                              className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption-1-medium border ${dignityBadges[dignity].color}`}
                               style={{ backgroundColor: dignityBadges[dignity].backgroundColor }}
                             >
                               <span>{dignityBadges[dignity].icon}</span>
@@ -134,7 +134,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                                 planetColors[planet.name] || 'from-slate-400 to-gray-500'
                               );
                             }}
-                            className="group relative inline-flex items-center gap-1 px-3 py-1.5 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden rounded-xl"
+                            className="group relative inline-flex items-center gap-1 overflow-hidden rounded-xl border border-border-button-default bg-background-secondary-default px-3 py-1.5 transition-colors duration-200 hover:bg-text-primary"
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                             <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
@@ -156,7 +156,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                             </span>
                             {dignity !== 'neutral' && dignityBadges[dignity] && (
                               <span
-                                className={`inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border ${dignityBadges[dignity].color}`}
+                                className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-caption-1-medium border ${dignityBadges[dignity].color}`}
                                 style={{ backgroundColor: dignityBadges[dignity].backgroundColor }}
                               >
                                 <span>{dignityBadges[dignity].icon}</span>

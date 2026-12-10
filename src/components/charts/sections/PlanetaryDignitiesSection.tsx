@@ -17,9 +17,9 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
   }
 
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
+    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-green-strong)', icon: '👑' },
     exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
+    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-yellow)', icon: '⚠️' },
     fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
@@ -210,7 +210,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           <div className="flex items-start gap-2">
             <span
               className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
-              style={{ backgroundColor: '#4ade80' }}
+              style={{ backgroundColor: 'var(--color-brand-green-strong)' }}
             >
               <span>👑</span>
               <span>Ruler</span>
@@ -230,7 +230,7 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
           <div className="flex items-start gap-2">
             <span
               className="inline-flex items-center gap-1 px-2 py-0.5 text-xs font-medium border border-separator-border text-text-primary flex-shrink-0 rounded-full"
-              style={{ backgroundColor: '#fffbed' }}
+              style={{ backgroundColor: 'var(--color-brand-yellow)' }}
             >
               <span>⚠️</span>
               <span>Detriment</span>

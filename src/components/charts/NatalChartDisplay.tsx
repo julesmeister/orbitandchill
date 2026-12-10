@@ -22,7 +22,7 @@ const MatrixOfDestiny = lazy(() =>
     // Return a fallback component
     return {
       default: () => (
-        <div className="p-8 bg-background-primary-default border border-red-500 rounded-2xl">
+        <div className="p-8 bg-background-primary-default border border-border-error-default rounded-2xl">
           <p className="text-text-error-primary">Failed to load Matrix of Destiny. Please refresh the page.</p>
         </div>
       )

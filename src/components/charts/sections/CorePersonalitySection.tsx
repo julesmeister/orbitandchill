@@ -19,9 +19,9 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
   userIsPremium
 }) => {
   const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: '#4ade80', icon: '👑' },
+    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-green-strong)', icon: '👑' },
     exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: '#fffbed', icon: '⚠️' },
+    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-yellow)', icon: '⚠️' },
     fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
   };
 
@@ -39,11 +39,11 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
       <div className="relative mb-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-text-primary flex items-center justify-center">
+            <div className="flex size-10 items-center justify-center rounded-xl bg-text-primary">
               <span className="text-text-white text-lg">✨</span>
             </div>
             <div>
-              <h5 className=" text-xl font-bold text-text-primary">
+              <h5 className="text-title-3-semibold text-text-primary">
                 Core Personality
               </h5>
               <p className=" text-sm text-text-tertiary">Your fundamental self-expression</p>
@@ -58,9 +58,9 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[sunDignity];
 
           return (
-            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
+            <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
               <div className="flex items-center mb-3">
-                <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
+                <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
                   <span className="text-text-white text-sm">☉</span>
                 </div>
                 <div className="flex-1">
@@ -69,7 +69,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       <h6 className=" text-md font-semibold text-text-primary">Sun</h6>
                       {sunDignity !== 'neutral' && dignityBadge && (
                         <span
-                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium border ${dignityBadge.color}`}
+                          className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-caption-1-medium border ${dignityBadge.color}`}
                           style={{ backgroundColor: dignityBadge.backgroundColor }}
                         >
                           <span className="text-xs">{dignityBadge.icon}</span>
@@ -94,7 +94,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-yellow-400 to-orange-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -120,9 +120,9 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
           const dignityBadge = dignityBadges[moonDignity];
 
           return (
-            <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
+            <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
               <div className="flex items-center mb-3">
-                <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
+                <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
                   <span className="text-text-white text-sm">☽</span>
                 </div>
                 <div className="flex-1">
@@ -131,7 +131,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       <h6 className=" text-md font-semibold text-text-primary">Moon</h6>
                       {moonDignity !== 'neutral' && dignityBadge && (
                         <span
-                          className={`inline-flex items-center gap-0.5 px-1.5 py-0.5 text-xs font-medium border ${dignityBadge.color}`}
+                          className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-caption-1-medium border ${dignityBadge.color}`}
                           style={{ backgroundColor: dignityBadge.backgroundColor }}
                         >
                           <span className="text-xs">{dignityBadge.icon}</span>
@@ -156,7 +156,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-blue-400 to-indigo-500'
                         );
                       }}
-                      className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                      className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
@@ -175,9 +175,9 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
 
         {/* Rising Sign */}
         {ascendantSign && (
-          <div className="bg-background-primary-default sm:border sm:border-separator-border p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
+          <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
             <div className="flex items-center mb-3">
-              <div className="w-7 h-7 bg-text-primary flex items-center justify-center mr-3">
+              <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
                 <span className="text-text-white text-sm">↗</span>
               </div>
               <div className="flex-1">
@@ -191,7 +191,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       '↗',
                       'from-pink-400 to-rose-500'
                     )}
-                    className="group relative w-6 h-6 bg-black/10 hover:bg-text-primary border border-separator-border transition-all duration-300 flex items-center justify-center overflow-hidden"
+                    className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                   >
                     {/* Animated background gradient */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
