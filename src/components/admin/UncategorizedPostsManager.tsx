@@ -1,13 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiCloseLine } from "@remixicon/react";
+import { RiCheckLine, RiCloseLine, RiDraggable } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import { useState, useEffect } from 'react';
+import { Counter } from "@/components/base/badges/counter";
+import { useState, useMemo } from 'react';
 import { useAdminStore } from '@/store/adminStore';
 import { useCategories } from '@/hooks/useCategories';
+import { cx } from '@/utils/cx';
 import StatusToast from '../reusable/StatusToast';
-
 interface Thread {
   id: string;
   title: string;
@@ -42,7 +43,8 @@ interface UncategorizedPostsManagerProps {
 }
 
 export default function UncategorizedPostsManager({ isVisible, onClose }: UncategorizedPostsManagerProps) {
-  const { threads, updateThread } = useAdminStore();
+  const threads = useAdminStore((s) => s.threads);
+  const updateThread = useAdminStore((s) => s.updateThread);
   const { categories } = useCategories();
   const [draggedPost, setDraggedPost] = useState<Thread | null>(null);
   const [dropTarget, setDropTarget] = useState<string | null>(null);
@@ -58,22 +60,30 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
     status: 'info'
   });
 
-  // Get database category names
-  const dbCategoryNames = categories.map(cat => cat.name);
+  const { uncategorizedPosts, groupedPosts } = useMemo(() => {
+    const dbCategoryNames = new Set(categories.map(cat => cat.name));
 
-  // Find posts with categories not in database
-  const uncategorizedPosts = threads.filter((thread: Thread) => 
-    !dbCategoryNames.includes(thread.category) && thread.category !== 'All Categories'
+    // Posts whose category is not in the database
+    const uncategorized = threads.filter((thread: Thread) =>
+      !dbCategoryNames.has(thread.category) && thread.category !== 'All Categories'
+    );
+
+    // Grouped by their current category
+    const grouped = uncategorized.reduce((acc, post) => {
+      if (!acc[post.category]) {
+        acc[post.category] = [];
+      }
+      acc[post.category].push(post);
+      return acc;
+    }, {} as Record<string, Thread[]>);
+
+    return { uncategorizedPosts: uncategorized, groupedPosts: grouped };
+  }, [threads, categories]);
+
+  const targetCategories = useMemo(
+    () => categories.filter(cat => cat.name !== 'All Categories'),
+    [categories]
   );
-
-  // Group uncategorized posts by their current category
-  const groupedPosts = uncategorizedPosts.reduce((acc, post) => {
-    if (!acc[post.category]) {
-      acc[post.category] = [];
-    }
-    acc[post.category].push(post);
-    return acc;
-  }, {} as Record<string, Thread[]>);
 
   const handleDragStart = (e: React.DragEvent, post: Thread) => {
     setDraggedPost(post);
@@ -158,19 +168,20 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
   }
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4 space-y-4 rounded-2xl">
-      <div className="flex justify-between items-center">
-        <div>
-          <h3 className="text-lg font-semibold text-text-primary">
+    <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-4">
+      <div className="flex items-start justify-between gap-3">
+        <div className="flex flex-col gap-1">
+          <h3 className="text-title-3-semibold text-text-primary">
             Uncategorized Posts Manager
           </h3>
-          <p className="text-sm text-text-secondary">
-            {uncategorizedPosts.length} posts with categories not found in database. 
-            Drag them to proper categories below. <strong>Each post can only have one category.</strong>
+          <p className="text-body-2-regular text-text-secondary">
+            {uncategorizedPosts.length} posts with categories not found in database.
+            Drag them to proper categories below. <strong className="text-body-2-semibold text-text-primary">Each post can only have one category.</strong>
           </p>
         </div>
         <Button
           variant="secondary"
+          size="small"
           iconOnly
           leadingIcon={RiCloseLine}
           aria-label="Close manager"
@@ -179,107 +190,98 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
         />
       </div>
 
-      <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-        {/* Left: Uncategorized Posts */}
-        <div className="space-y-3">
-          <h4 className="font-medium text-text-primary">Posts to Categorize</h4>
-          <div className="space-y-2">
+      <div className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+        <div className="flex flex-col gap-3">
+          <h4 className="text-headline-medium text-text-primary">Posts to Categorize</h4>
+          <div className="flex flex-col gap-2">
             {Object.entries(groupedPosts).map(([categoryName, posts]) => (
-              <div key={categoryName} className="border border-border-button-default p-3 bg-background-secondary-default rounded-xl">
-                <div className="text-sm font-medium text-text-secondary mb-2">
-                  Current category: "{categoryName}" ({posts.length} posts)
+              <div key={categoryName} className="flex flex-col gap-2 rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+                <div className="flex items-center gap-2 text-body-2-medium text-text-secondary">
+                  <span>Current category: &quot;{categoryName}&quot;</span>
+                  <Counter color="neutral">{posts.length} posts</Counter>
                 </div>
-                <div className="space-y-1">
+                <ul className="flex flex-col gap-1">
                   {posts.map((post) => (
-                    <div
+                    <li
                       key={post.id}
                       draggable
                       onDragStart={(e) => handleDragStart(e, post)}
                       onDragEnd={handleDragEnd}
-                      className={`p-2 bg-background-primary-default border border-separator-border cursor-move hover:border-blue-400 transition-colors ${
-                        draggedPost?.id === post.id ? 'opacity-50' : ''
-                      }`}
+                      className={cx(
+                        'flex cursor-move items-center gap-2 rounded-lg border border-separator-border bg-background-primary-default p-2 transition-colors hover:border-border-button-hover',
+                        draggedPost?.id === post.id && 'opacity-50'
+                      )}
                       title="Drag to move to a proper category (replaces current category)"
                     >
-                      <div className="flex items-center space-x-2">
-                        <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 8h16M4 16h16" />
-                        </svg>
-                        <div className="flex-1">
-                          <div className="text-sm font-medium text-text-primary">
-                            {post.title}
-                          </div>
-                          <div className="text-xs text-text-secondary">
-                            {post.isBlogPost ? 'Blog' : 'Forum'} • {post.isPublished ? 'Published' : 'Draft'}
-                          </div>
-                        </div>
+                      <RiDraggable aria-hidden className="size-4 shrink-0 text-foreground-icon-tertiary" />
+                      <div className="flex min-w-0 flex-1 flex-col">
+                        <span className="truncate text-body-2-medium text-text-primary">{post.title}</span>
+                        <span className="text-caption-1-medium text-text-tertiary">
+                          {post.isBlogPost ? 'Blog' : 'Forum'} • {post.isPublished ? 'Published' : 'Draft'}
+                        </span>
                       </div>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
               </div>
             ))}
           </div>
         </div>
 
-        {/* Right: Database Categories */}
-        <div className="space-y-3">
-          <h4 className="font-medium text-text-primary">Database Categories</h4>
-          <div className="space-y-2">
-            {categories.filter(cat => cat.name !== 'All Categories').map((category) => (
-              <div
-                key={category.id}
-                onDragOver={(e) => handleDragOver(e, category.name)}
-                onDragLeave={handleDragLeave}
-                onDrop={(e) => handleDrop(e, category.name)}
-                className={`p-3 border border-dashed transition-all duration-200 ${
-                  dropTarget === category.name
-                    ? 'border-blue-400 bg-accent-50'
-                    : 'border-border-button-default bg-background-primary-default hover:border-gray-400'
-                }`}
-              >
-                <div className="flex items-center space-x-3">
-                  <div 
-                    className="w-4 h-4 rounded-full border border-separator-border"
-                    style={{ backgroundColor: category.color }}
-                  />
-                  <div className="flex-1">
-                    <div className="font-medium text-text-primary">
-                      {category.name}
+        <div className="flex flex-col gap-3">
+          <h4 className="text-headline-medium text-text-primary">Database Categories</h4>
+          <ul className="flex flex-col gap-2">
+            {targetCategories.map((category) => {
+              const isTarget = dropTarget === category.name;
+              return (
+                <li
+                  key={category.id}
+                  onDragOver={(e) => handleDragOver(e, category.name)}
+                  onDragLeave={handleDragLeave}
+                  onDrop={(e) => handleDrop(e, category.name)}
+                  className={cx(
+                    'flex flex-col gap-2 rounded-xl border border-dashed p-3 transition-colors duration-200',
+                    isTarget
+                      ? 'border-border-focus-ring bg-background-secondary-hover'
+                      : 'border-border-button-default bg-background-primary-default hover:border-border-button-hover'
+                  )}
+                >
+                  <div className="flex items-center gap-3">
+                    {/* Swatch shows the category's stored colour value (user data, not a theme colour) */}
+                    <span
+                      aria-hidden
+                      className="size-4 shrink-0 rounded-full border border-separator-border"
+                      style={{ backgroundColor: category.color }}
+                    />
+                    <div className="flex min-w-0 flex-1 flex-col">
+                      <span className="text-body-medium text-text-primary">{category.name}</span>
+                      {category.description && (
+                        <span className="text-caption-1-medium text-text-tertiary">{category.description}</span>
+                      )}
                     </div>
-                    {category.description && (
-                      <div className="text-xs text-text-secondary">
-                        {category.description}
-                      </div>
+                    {category.usageCount > 0 && (
+                      <Counter color="neutral">{category.usageCount} posts</Counter>
                     )}
                   </div>
-                  {category.usageCount > 0 && (
-                    <div className="text-xs text-text-tertiary">
-                      {category.usageCount} posts
-                    </div>
+                  {isTarget && (
+                    <span className="text-body-2-medium text-text-primary">
+                      Drop here to move to &quot;{category.name}&quot;
+                    </span>
                   )}
-                </div>
-                {dropTarget === category.name && (
-                  <div className="mt-2 text-sm text-accent-600">
-                    Drop here to move to "{category.name}"
-                  </div>
-                )}
-              </div>
-            ))}
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
       {uncategorizedPosts.length === 0 && (
-        <div className="text-center py-8 text-text-secondary">
-          <svg className="w-8 h-8 mx-auto mb-2 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-          </svg>
-          <p className="">All posts are properly categorized!</p>
+        <div className="flex flex-col items-center gap-2 py-8 text-center">
+          <RiCheckLine aria-hidden className="size-8 text-foreground-icon-tertiary" />
+          <p className="text-body-regular text-text-secondary">All posts are properly categorized!</p>
         </div>
       )}
 
-      {/* Status Toast */}
       <StatusToast
         title={toast.title}
         message={toast.message}
@@ -288,6 +290,6 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
         onHide={() => setToast(prev => ({ ...prev, show: false }))}
         duration={toast.status === 'success' ? 3000 : toast.status === 'error' ? 5000 : 0}
       />
-    </div>
+    </section>
   );
 }

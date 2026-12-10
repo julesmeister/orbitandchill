@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+'use client';
 
-import LoadingSpinner from '../../reusable/LoadingSpinner';
+import { Cell, Pie, PieChart } from 'recharts';
+import { Chip } from '@/components/base/badges/chip';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
+import { AdminPanel } from '../overview/AdminPanel';
+import { memoryTone, statusTone, TONE_CHIP, TONE_FILL } from '../overview/healthTone';
 
 interface SystemHealthChartProps {
   healthMetrics?: {
@@ -20,17 +25,32 @@ interface SystemHealthChartProps {
   isLoading?: boolean;
 }
 
+const DONUT_SIZE = 128;
+
+function StatusLine({ label, status }: { label: string; status: string }) {
+  return (
+    <div className="flex items-center justify-between gap-3 rounded-xl bg-background-secondary-default px-4 py-3">
+      <span className="text-body-medium text-text-secondary">{label}</span>
+      <Chip variant="caption" color={TONE_CHIP[statusTone(status)]} className="capitalize">
+        {status}
+      </Chip>
+    </div>
+  );
+}
+
 export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHealthChartProps) {
   if (isLoading) {
     return (
-      <div className="h-48 flex items-center justify-center bg-background-primary-default border border-separator-border">
-        <LoadingSpinner
-          variant="dots"
-          size="sm"
-          subtitle="Loading system status..."
-          centered={true}
-        />
-      </div>
+      <AdminPanel title="System Health">
+        <div aria-busy="true" className="grid grid-cols-1 items-center gap-6 sm:grid-cols-2">
+          <Skeleton shape="circle" className="mx-auto size-32" />
+          <div className="flex flex-col gap-2">
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-11 w-full" />
+            <Skeleton className="h-11 w-full" />
+          </div>
+        </div>
+      </AdminPanel>
     );
   }
 
@@ -40,150 +60,62 @@ export default function SystemHealthChart({ healthMetrics, isLoading }: SystemHe
   const apiStatus = healthMetrics?.api.status || 'operational';
   const overallStatus = healthMetrics?.status || 'healthy';
 
-  // Calculate donut chart for memory usage
-  const radius = 50;
-  const strokeWidth = 12;
-  const circumference = 2 * Math.PI * radius;
-  const memoryStrokeDasharray = `${(memoryUsage / 100) * circumference} ${circumference}`;
-
-  // Status colors
-  const getStatusColor = (status: string) => {
-    switch (status) {
-      case 'healthy':
-      case 'connected':
-      case 'operational':
-        return '#51bd94'; // Green
-      case 'degraded':
-      case 'slow':
-        return '#f2e356'; // Yellow
-      case 'down':
-      case 'disconnected':
-      case 'error':
-        return '#ff6b6b'; // Red
-      default:
-        return '#6b7280'; // Gray
-    }
-  };
-
-  // Memory usage color based on percentage
-  const getMemoryColor = (percentage: number) => {
-    if (percentage > 80) return '#ff6b6b'; // Red
-    if (percentage > 60) return '#f2e356'; // Yellow
-    return '#51bd94'; // Green
-  };
+  const clamped = Math.min(100, Math.max(0, memoryUsage));
+  const donutData = [
+    { name: 'used', value: clamped },
+    { name: 'free', value: 100 - clamped },
+  ];
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-      <h3 className=" text-lg font-bold text-text-primary mb-4">System Health</h3>
-      
-      <div className="grid grid-cols-2 gap-6">
-        {/* Memory Usage Donut Chart */}
-        <div className="text-center">
-          <div className="relative inline-block">
-            <svg width="120" height="120" className="transform -rotate-90">
-              {/* Background circle */}
-              <circle
-                cx="60"
-                cy="60"
-                r={radius}
-                fill="none"
-                stroke="#e5e7eb"
-                strokeWidth={strokeWidth}
-              />
-              {/* Progress circle */}
-              <circle
-                cx="60"
-                cy="60"
-                r={radius}
-                fill="none"
-                stroke={getMemoryColor(memoryUsage)}
-                strokeWidth={strokeWidth}
-                strokeDasharray={memoryStrokeDasharray}
-                strokeLinecap="round"
-                className="transition-all duration-500"
-              />
-            </svg>
-            {/* Center text */}
-            <div className="absolute inset-0 flex items-center justify-center">
-              <div className="text-center">
-                <div className=" text-lg font-bold text-text-primary">
-                  {memoryUsage.toFixed(1)}%
-                </div>
-                <div className=" text-xs text-text-tertiary">Memory</div>
-              </div>
-            </div>
+    <AdminPanel title="System Health">
+      <div className="grid grid-cols-1 items-center gap-6 sm:grid-cols-2">
+        <div className="relative mx-auto size-32">
+          <PieChart width={DONUT_SIZE} height={DONUT_SIZE}>
+            <Pie
+              data={donutData}
+              dataKey="value"
+              innerRadius={48}
+              outerRadius={60}
+              startAngle={90}
+              endAngle={-270}
+              stroke="none"
+              cornerRadius={6}
+              isAnimationActive
+              animationDuration={500}
+            >
+              <Cell fill={TONE_FILL[memoryTone(memoryUsage)]} />
+              <Cell fill="var(--color-chart-track)" />
+            </Pie>
+          </PieChart>
+          <div className="pointer-events-none absolute inset-0 flex flex-col items-center justify-center">
+            <span className="text-headline-medium text-text-primary tabular-nums">{memoryUsage.toFixed(1)}%</span>
+            <span className="text-caption-1-medium text-text-tertiary">Memory</span>
           </div>
         </div>
 
-        {/* Status Indicators */}
-        <div className="space-y-3">
-          {/* Overall System Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
-            <span className=" text-sm text-text-primary">System</span>
-            <div className="flex items-center space-x-2">
-              <div 
-                className="w-3 h-3"
-                style={{ backgroundColor: getStatusColor(overallStatus) }}
-              ></div>
-              <span className=" text-xs text-text-tertiary capitalize">
-                {overallStatus}
-              </span>
-            </div>
-          </div>
-
-          {/* Database Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
-            <span className=" text-sm text-text-primary">Database</span>
-            <div className="flex items-center space-x-2">
-              <div 
-                className="w-3 h-3"
-                style={{ backgroundColor: getStatusColor(dbStatus) }}
-              ></div>
-              <span className=" text-xs text-text-tertiary capitalize">
-                {dbStatus}
-              </span>
-            </div>
-          </div>
-
-          {/* API Status */}
-          <div className="flex items-center justify-between p-3 border border-separator-border rounded-xl">
-            <span className=" text-sm text-text-primary">API</span>
-            <div className="flex items-center space-x-2">
-              <div 
-                className="w-3 h-3"
-                style={{ backgroundColor: getStatusColor(apiStatus) }}
-              ></div>
-              <span className=" text-xs text-text-tertiary capitalize">
-                {apiStatus}
-              </span>
-            </div>
-          </div>
+        <div className="flex flex-col gap-2">
+          <StatusLine label="System" status={overallStatus} />
+          <StatusLine label="Database" status={dbStatus} />
+          <StatusLine label="API" status={apiStatus} />
         </div>
       </div>
 
-      {/* Response Times */}
-      {healthMetrics && (
-        <div className="mt-4 pt-4 border-t border-separator-border">
-          <div className="grid grid-cols-2 gap-4 text-center">
-            {healthMetrics.database.responseTime && (
-              <div>
-                <div className=" text-sm font-bold text-text-primary">
-                  {healthMetrics.database.responseTime}ms
-                </div>
-                <div className=" text-xs text-text-tertiary">DB Response</div>
-              </div>
-            )}
-            {healthMetrics.api.responseTime && (
-              <div>
-                <div className=" text-sm font-bold text-text-primary">
-                  {healthMetrics.api.responseTime}ms
-                </div>
-                <div className=" text-xs text-text-tertiary">API Response</div>
-              </div>
-            )}
-          </div>
-        </div>
-      )}
-    </div>
+      {healthMetrics && (healthMetrics.database.responseTime || healthMetrics.api.responseTime) ? (
+        <dl className="grid grid-cols-2 gap-4 border-t border-separator-border pt-4 text-center">
+          {healthMetrics.database.responseTime ? (
+            <div className="flex flex-col-reverse gap-0.5">
+              <dt className="text-caption-1-medium text-text-tertiary">DB Response</dt>
+              <dd className="text-body-semibold text-text-primary tabular-nums">{healthMetrics.database.responseTime}ms</dd>
+            </div>
+          ) : null}
+          {healthMetrics.api.responseTime ? (
+            <div className="flex flex-col-reverse gap-0.5">
+              <dt className="text-caption-1-medium text-text-tertiary">API Response</dt>
+              <dd className="text-body-semibold text-text-primary tabular-nums">{healthMetrics.api.responseTime}ms</dd>
+            </div>
+          ) : null}
+        </dl>
+      ) : null}
+    </AdminPanel>
   );
 }

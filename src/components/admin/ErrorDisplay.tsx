@@ -1,7 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { RiRefreshLine } from "@remixicon/react";
-import { Button } from "@/components/base/buttons/button";
 import React from 'react';
+import { RiErrorWarningLine, RiRefreshLine } from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { cx } from '@/utils/cx';
+import { PANEL_CLASS } from './overview/AdminPanel';
 
 interface ErrorDisplayProps {
   eventsError?: string | null;
@@ -9,41 +11,28 @@ interface ErrorDisplayProps {
   onRetry: () => void;
 }
 
-export default function ErrorDisplay({ 
-  eventsError, 
-  analyticsError, 
-  onRetry 
+export default function ErrorDisplay({
+  eventsError,
+  analyticsError,
+  onRetry
 }: ErrorDisplayProps) {
   const errorMessage = eventsError || analyticsError || 'Failed to load data';
 
   return (
-    <div className="space-y-8">
-      {/* Synapsas-style error display */}
-      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-        {/* Three-dot error indicator */}
-        <div className="flex items-center justify-center space-x-2 mb-4">
-          <div className="w-2 h-2 bg-text-primary [animation-delay:-0.3s] animate-pulse"></div>
-          <div className="w-2 h-2 bg-text-primary [animation-delay:-0.15s] animate-pulse"></div>
-          <div className="w-2 h-2 bg-text-primary animate-pulse"></div>
-        </div>
-        
-        <div className="text-center">
-          <h3 className=" text-lg font-bold text-text-primary mb-3">
-            Data Loading Error
-          </h3>
-          <p className="font-inter text-text-secondary mb-4 text-sm leading-relaxed">
-            {errorMessage}
-          </p>
-          <Button
-            variant="primary"
-            leadingIcon={RiRefreshLine}
-            className="inline-flex"
-            onClick={onRetry}
-          >
-            Try Again
-          </Button>
-        </div>
+    <div
+      role="alert"
+      className={cx(PANEL_CLASS, 'flex flex-col items-center gap-4 border-border-error-default px-6 py-10 text-center')}
+    >
+      <span className="flex size-12 items-center justify-center rounded-2xl bg-background-secondary-default">
+        <RiErrorWarningLine aria-hidden className="size-6 text-foreground-icon-error" />
+      </span>
+      <div className="flex max-w-md flex-col gap-1">
+        <h3 className="text-headline-medium text-text-primary">Data Loading Error</h3>
+        <p className="text-body-regular text-text-secondary">{errorMessage}</p>
       </div>
+      <Button variant="primary" leadingIcon={RiRefreshLine} onClick={onRetry}>
+        Try Again
+      </Button>
     </div>
   );
 }

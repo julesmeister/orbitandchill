@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
 import React from 'react';
+import type { Key } from 'react-aria-components';
 import { MOOD_OPTIONS } from '@/hooks/useAIConfiguration';
+import { SegmentedControl, SegmentedControlItem } from '@/components/base/segmented-control/segmented-control';
 
 interface MoodSelectorProps {
   discussionIndex: number;
@@ -11,30 +12,36 @@ interface MoodSelectorProps {
   onMoodSelect: (discussionIndex: number, mood: string) => void;
 }
 
+const DEFAULT_MOOD = 'supportive';
+
 const MoodSelector: React.FC<MoodSelectorProps> = ({
   discussionIndex,
   selectedMood,
   onMoodSelect,
 }) => {
+  const handleSelectionChange = (keys: Set<Key>) => {
+    const [key] = keys;
+    if (key !== undefined) onMoodSelect(discussionIndex, String(key));
+  };
+
   return (
-    <div className="flex items-center gap-2">
-      <span className="text-xs text-text-secondary font-semibold mr-2">Reply Mood:</span>
-      <div className="flex gap-1">
+    <div className="flex flex-wrap items-center gap-3">
+      <span className="text-caption-1-semibold text-text-secondary">Reply Mood</span>
+      <SegmentedControl
+        aria-label="Reply mood"
+        selectedKeys={[selectedMood || DEFAULT_MOOD]}
+        onSelectionChange={handleSelectionChange}
+        className="flex-wrap"
+      >
         {MOOD_OPTIONS.map((mood) => (
-          <Button
-            variant={selectedMood === mood.name || (!selectedMood && mood.name === 'supportive') ? "primary" : "secondary"}
-            size="small"
-            key={mood.name}
-            onClick={() => onMoodSelect(discussionIndex, mood.name)}
-            title={mood.description}
-          >
-            <span className="text-base">{mood.emoji}</span>
-            <span className="font-medium capitalize">{mood.name}</span>
-          </Button>
+          <SegmentedControlItem key={mood.name} id={mood.name} aria-label={`${mood.name}: ${mood.description}`}>
+            <span aria-hidden className="me-1">{mood.emoji}</span>
+            <span className="capitalize">{mood.name}</span>
+          </SegmentedControlItem>
         ))}
-      </div>
+      </SegmentedControl>
     </div>
   );
 };
 
-export default MoodSelector;
+export default React.memo(MoodSelector);

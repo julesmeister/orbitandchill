@@ -1,139 +1,122 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-import React, { useCallback, useEffect, useRef, useState } from "react";
-import {
-  RiArrowLeftSLine,
-  RiArrowRightSLine,
-  RiLayoutGridLine,
-  RiListUnordered,
-  RiMore2Line,
-  RiQuestionLine,
-  RiSearchLine,
-} from "@remixicon/react";
-import { Button } from "@/components/base/buttons/button";
+
+import { memo } from "react";
 import { Counter } from "@/components/base/badges/counter";
 import { cx } from "@/utils/cx";
-
-interface Tab {
-  id: string;
-  label: string;
-  icon: React.ReactNode;
-  count?: number;
-  alert?: boolean;
-}
+import {
+  ADMIN_TAB_GROUPS,
+  ADMIN_TABS,
+  prefetchAdminTab,
+  type AdminTabId,
+  type AdminTabMeta,
+} from "./adminTabs";
 
 interface AdminNavigationProps {
-  activeTab: string;
-  onTabChange: (tabId: string) => void;
-  tabs: Tab[];
+  activeTab: AdminTabId;
+  onTabChange: (tabId: AdminTabId) => void;
+  counts?: Partial<Record<AdminTabId, number>>;
+  alerts?: Partial<Record<AdminTabId, boolean>>;
 }
 
-function measure(el: HTMLDivElement | null) {
-  if (!el) return { left: false, right: false };
-  return {
-    left: el.scrollLeft > 0,
-    right: el.scrollLeft < el.scrollWidth - el.clientWidth - 1,
-  };
+const formatCount = (count: number) => (count > 99 ? "99+" : count);
+
+interface NavRowProps {
+  tab: AdminTabMeta;
+  isActive: boolean;
+  count?: number;
+  alert?: boolean;
+  compact?: boolean;
+  onSelect: (id: AdminTabId) => void;
 }
 
-function TabButton({ tab, isActive, onClick }: { tab: Tab; isActive: boolean; onClick: () => void }) {
+const NavRow = memo(function NavRow({ tab, isActive, count, alert, compact, onSelect }: NavRowProps) {
+  const Icon = tab.icon;
   return (
     <button
       type="button"
-      role="tab"
-      aria-selected={isActive}
-      onClick={onClick}
-      title={tab.label}
+      aria-current={isActive ? "page" : undefined}
+      onClick={() => onSelect(tab.id)}
+      onPointerEnter={() => prefetchAdminTab(tab.id)}
+      onFocus={() => prefetchAdminTab(tab.id)}
       className={cx(
-        "relative inline-flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg px-3 text-body-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-        isActive
-          ? "bg-background-secondary-default text-text-primary"
-          : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary"
+        "relative flex shrink-0 cursor-pointer items-center gap-2 rounded-2lg p-2 text-start outline-none transition-colors duration-150",
+        "focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring",
+        compact ? "pe-3" : "w-full",
+        isActive ? "bg-background-secondary-hover" : "hover:bg-background-secondary-hover",
       )}
     >
-      <span className="flex items-center justify-center">{tab.icon}</span>
-      <span className="hidden lg:block">{tab.label}</span>
-      {tab.count !== undefined && tab.count > 0 && (
-        <Counter color={isActive ? "primary" : "neutral"}>{tab.count > 99 ? "99+" : tab.count}</Counter>
+      <Icon
+        aria-hidden
+        className={cx("size-5 shrink-0", isActive ? "text-foreground-icon-primary" : "text-foreground-icon-secondary")}
+      />
+      <span
+        className={cx(
+          "min-w-0 truncate text-body-medium",
+          !compact && "flex-1",
+          isActive ? "text-text-primary" : "text-text-secondary",
+        )}
+      >
+        {tab.label}
+      </span>
+      {count !== undefined && count > 0 && (
+        <Counter color={isActive ? "primary" : "neutral"}>{formatCount(count)}</Counter>
       )}
-      {tab.alert && (
-        <span aria-label="Alert" className="absolute end-1 top-1 size-2 rounded-full bg-foreground-icon-error" />
+      {alert && (
+        <span className="absolute start-6 top-1.5 size-2 rounded-full bg-foreground-icon-error ring-2 ring-background-primary-default">
+          <span className="sr-only">Needs attention</span>
+        </span>
       )}
     </button>
   );
-}
+});
 
-export default function AdminNavigation({ activeTab, onTabChange, tabs }: AdminNavigationProps) {
-  const listRef = useRef<HTMLDivElement>(null);
-  const [edges, setEdges] = useState({ left: false, right: false });
-
-  const sync = useCallback(() => {
-    setEdges(measure(listRef.current));
-  }, []);
-
-  useEffect(() => {
-    sync();
-    window.addEventListener("resize", sync);
-    return () => window.removeEventListener("resize", sync);
-  }, [sync, tabs.length]);
-
-  const scrollTabs = (direction: "left" | "right") => {
-    listRef.current?.scrollBy({ left: direction === "left" ? -200 : 200, behavior: "smooth" });
-  };
-
+function AdminNavigation({ activeTab, onTabChange, counts = {}, alerts = {} }: AdminNavigationProps) {
   return (
-    <nav
-      aria-label="Admin sections"
-      className="w-full border-b border-separator-border bg-background-full px-4 py-3 md:px-6 lg:px-8"
-    >
-      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
-        <div className="relative min-w-0 flex-1">
-          {edges.left && (
-            <div className="absolute start-0 top-1/2 z-10 -translate-y-1/2">
-              <Button variant="secondary" size="small" iconOnly leadingIcon={RiArrowLeftSLine} aria-label="Scroll tabs left" onClick={() => scrollTabs("left")} />
-            </div>
-          )}
-          <div
-            ref={listRef}
-            role="tablist"
-            aria-label="Admin tabs"
-            onScroll={sync}
-            style={{ scrollbarWidth: "none" }}
-            className="flex gap-1 overflow-x-auto"
-          >
-            {tabs.map((tab) => (
-              <TabButton key={tab.id} tab={tab} isActive={activeTab === tab.id} onClick={() => onTabChange(tab.id)} />
+    <>
+      {/* Small screens: one scrollable row */}
+      <nav
+        aria-label="Admin sections"
+        className="sticky top-0 z-20 border-b border-separator-border bg-background-primary-default lg:hidden"
+      >
+        <div style={{ scrollbarWidth: "none" }} className="flex gap-1 overflow-x-auto px-4 py-2">
+          {ADMIN_TABS.map((tab) => (
+            <NavRow
+              key={tab.id}
+              tab={tab}
+              compact
+              isActive={activeTab === tab.id}
+              count={counts[tab.id]}
+              alert={alerts[tab.id]}
+              onSelect={onTabChange}
+            />
+          ))}
+        </div>
+      </nav>
+
+      {/* Large screens: grouped sidebar */}
+      <nav
+        aria-label="Admin sections"
+        className="sticky top-0 hidden h-dvh w-64 shrink-0 flex-col gap-6 overflow-y-auto border-e border-separator-border bg-background-primary-default px-3 py-6 lg:flex"
+      >
+        {ADMIN_TAB_GROUPS.map((group) => (
+          <div key={group} className="flex flex-col gap-0.5">
+            <p className="px-2 pb-1 text-caption-1-medium text-text-tertiary">{group}</p>
+            {ADMIN_TABS.filter((tab) => tab.group === group).map((tab) => (
+              <NavRow
+                key={tab.id}
+                tab={tab}
+                isActive={activeTab === tab.id}
+                count={counts[tab.id]}
+                alert={alerts[tab.id]}
+                onSelect={onTabChange}
+              />
             ))}
           </div>
-          {edges.right && (
-            <div className="absolute end-0 top-1/2 z-10 -translate-y-1/2">
-              <Button variant="secondary" size="small" iconOnly leadingIcon={RiArrowRightSLine} aria-label="Scroll tabs right" onClick={() => scrollTabs("right")} />
-            </div>
-          )}
-        </div>
-
-        <div className="flex shrink-0 items-center gap-2">
-          <div className="relative flex-1 md:flex-none">
-            <RiSearchLine
-              aria-hidden="true"
-              className="pointer-events-none absolute start-3 top-1/2 size-4 -translate-y-1/2 text-foreground-icon-secondary"
-            />
-            <input
-              type="text"
-              aria-label="Search admin"
-              placeholder="Search..."
-              className="h-9 w-full rounded-lg border border-border-button-default bg-background-primary-default pe-3 ps-9 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring md:w-44 xl:w-64"
-            />
-          </div>
-          <div className="hidden items-center gap-1 lg:flex">
-            <Button variant="secondary" size="medium" iconOnly leadingIcon={RiLayoutGridLine} aria-label="Grid view" />
-            <Button variant="secondary" size="medium" iconOnly leadingIcon={RiListUnordered} aria-label="List view" />
-          </div>
-          <Button variant="secondary" size="medium" iconOnly leadingIcon={RiMore2Line} aria-label="More options" />
-          <div className="hidden xl:block">
-            <Button variant="secondary" size="medium" iconOnly leadingIcon={RiQuestionLine} aria-label="Help" />
-          </div>
-        </div>
-      </div>
-    </nav>
+        ))}
+      </nav>
+    </>
   );
 }
+
+export default memo(AdminNavigation);

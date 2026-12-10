@@ -1,10 +1,24 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiArrowGoBackLine, RiArrowGoForwardLine, RiBold, RiDoubleQuotesL, RiEditLine, RiEyeLine, RiHeading, RiImageLine, RiItalic, RiLink, RiListOrdered, RiListUnordered, RiStrikethrough } from "@remixicon/react";
-import React from 'react';
-
-
+import {
+  RiArrowGoBackLine,
+  RiArrowGoForwardLine,
+  RiBold,
+  RiDoubleQuotesL,
+  RiEditLine,
+  RiEyeLine,
+  RiH1,
+  RiH2,
+  RiH3,
+  RiImageLine,
+  RiItalic,
+  RiLink,
+  RiListOrdered,
+  RiListUnordered,
+  RiStrikethrough,
+} from "@remixicon/react";
+import React, { memo } from 'react';
 import ToolbarButton from './ToolbarButton';
 
 interface EditorToolbarProps {
@@ -17,6 +31,9 @@ interface EditorToolbarProps {
   showPreview?: boolean;
 }
 
+export const TOOLBAR_CLASS = "flex flex-wrap items-center gap-1 border-b border-separator-border bg-background-primary-default p-2 sm:p-3";
+export const TOOLBAR_GROUP_CLASS = "flex items-center gap-0.5 border-e border-separator-border pe-1.5 me-0.5 last:border-e-0 last:pe-0 last:me-0";
+
 const EditorToolbar: React.FC<EditorToolbarProps> = ({
   onExecCommand,
   onFormatBlock,
@@ -27,138 +44,47 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
   showPreview = true
 }) => {
   return (
-    <div className="border-b border-separator-border p-2 sm:p-3 bg-background-primary-default">
-      <div className="flex flex-wrap gap-1 text-sm">
-        {/* Text Formatting */}
-        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
-          <ToolbarButton
-            onClick={() => onExecCommand('bold')}
-            title="Bold (Ctrl+B)"
-          >
-            <RiBold className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onExecCommand('italic')}
-            title="Italic (Ctrl+I)"
-          >
-            <RiItalic className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onExecCommand('strikethrough')}
-            title="Strikethrough"
-          >
-            <RiStrikethrough className="w-3 h-3" />
-          </ToolbarButton>
-        </div>
+    <div role="toolbar" aria-label="Formatting" className={TOOLBAR_CLASS}>
+      <div className={TOOLBAR_GROUP_CLASS}>
+        <ToolbarButton icon={RiBold} onClick={() => onExecCommand('bold')} title="Bold (Ctrl+B)" />
+        <ToolbarButton icon={RiItalic} onClick={() => onExecCommand('italic')} title="Italic (Ctrl+I)" />
+        <ToolbarButton icon={RiStrikethrough} onClick={() => onExecCommand('strikethrough')} title="Strikethrough" />
+      </div>
 
-        {/* Headings */}
-        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
-          <ToolbarButton
-            onClick={() => onFormatBlock('h1')}
-            title="Heading 1"
-          >
-            <div className="relative">
-              <RiHeading className="w-3 h-3" />
-              <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">1</span>
-            </div>
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onFormatBlock('h2')}
-            title="Heading 2"
-          >
-            <div className="relative">
-              <RiHeading className="w-3 h-3" />
-              <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">2</span>
-            </div>
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onFormatBlock('h3')}
-            title="Heading 3"
-          >
-            <div className="relative">
-              <RiHeading className="w-3 h-3" />
-              <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">3</span>
-            </div>
-          </ToolbarButton>
-        </div>
+      <div className={TOOLBAR_GROUP_CLASS}>
+        <ToolbarButton icon={RiH1} onClick={() => onFormatBlock('h1')} title="Heading 1" />
+        <ToolbarButton icon={RiH2} onClick={() => onFormatBlock('h2')} title="Heading 2" />
+        <ToolbarButton icon={RiH3} onClick={() => onFormatBlock('h3')} title="Heading 3" />
+      </div>
 
-        {/* Lists & Blocks */}
-        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
-          <ToolbarButton
-            onClick={() => onExecCommand('insertUnorderedList')}
-            title="Bullet List"
-          >
-            <RiListUnordered className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onExecCommand('insertOrderedList')}
-            title="Numbered List"
-          >
-            <RiListOrdered className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onFormatBlock('blockquote')}
-            title="Quote"
-          >
-            <RiDoubleQuotesL className="w-3 h-3" />
-          </ToolbarButton>
-        </div>
+      <div className={TOOLBAR_GROUP_CLASS}>
+        <ToolbarButton icon={RiListUnordered} onClick={() => onExecCommand('insertUnorderedList')} title="Bullet List" />
+        <ToolbarButton icon={RiListOrdered} onClick={() => onExecCommand('insertOrderedList')} title="Numbered List" />
+        <ToolbarButton icon={RiDoubleQuotesL} onClick={() => onFormatBlock('blockquote')} title="Quote" />
+      </div>
 
-        {/* Media & Links */}
-        <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
-          <ToolbarButton
-            onClick={onAddLink}
-            title="Add Link"
-          >
-            <RiLink className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={onAddImage}
-            title="Add Image"
-          >
-            <RiImageLine className="w-3 h-3" />
-          </ToolbarButton>
-        </div>
+      <div className={TOOLBAR_GROUP_CLASS}>
+        <ToolbarButton icon={RiLink} onClick={onAddLink} title="Add Link" />
+        <ToolbarButton icon={RiImageLine} onClick={onAddImage} title="Add Image" />
+      </div>
 
-        {/* View & Actions */}
-        {showPreview && (
-          <div className="flex gap-1 border-r border-separator-border pr-2 sm:pr-3 mr-2 sm:mr-3">
-            <ToolbarButton
-              onClick={onTogglePreview}
-              isActive={isPreviewMode}
-              title={isPreviewMode ? "Edit Mode" : "Preview Mode"}
-            >
-              {isPreviewMode ? <RiEditLine className="w-3 h-3" /> : <RiEyeLine className="w-3 h-3" />}
-            </ToolbarButton>
-          </div>
-        )}
-
-        {/* Actions */}
-        <div className="flex gap-1">
+      {showPreview && (
+        <div className={TOOLBAR_GROUP_CLASS}>
           <ToolbarButton
-            onClick={() => onExecCommand('undo')}
-            title="Undo (Ctrl+Z)"
-          >
-            <RiArrowGoBackLine className="w-3 h-3" />
-          </ToolbarButton>
-          
-          <ToolbarButton
-            onClick={() => onExecCommand('redo')}
-            title="Redo (Ctrl+Y)"
-          >
-            <RiArrowGoForwardLine className="w-3 h-3" />
-          </ToolbarButton>
+            icon={isPreviewMode ? RiEditLine : RiEyeLine}
+            onClick={onTogglePreview}
+            isActive={isPreviewMode}
+            title={isPreviewMode ? "Edit Mode" : "Preview Mode"}
+          />
         </div>
+      )}
+
+      <div className={TOOLBAR_GROUP_CLASS}>
+        <ToolbarButton icon={RiArrowGoBackLine} onClick={() => onExecCommand('undo')} title="Undo (Ctrl+Z)" />
+        <ToolbarButton icon={RiArrowGoForwardLine} onClick={() => onExecCommand('redo')} title="Redo (Ctrl+Y)" />
       </div>
     </div>
   );
 };
 
-export default EditorToolbar;
+export default memo(EditorToolbar);

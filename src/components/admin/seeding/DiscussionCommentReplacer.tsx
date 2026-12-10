@@ -2,10 +2,13 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
-import React, { useState, useEffect } from 'react';
+import { Select, SelectItem } from "@/components/base/select/select";
+import React, { useState, useEffect, useMemo } from 'react';
+import type { Key } from 'react-aria-components';
+import { RiInformationLine, RiRefreshLine, RiSwapLine } from '@remixicon/react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAdminStore } from '@/store/adminStore';
-import StatusToast from '@/components/reusable/StatusToast';
-import { stripHtmlTags } from '@/utils/textUtils';
+import { Callout, SeedingCard, SpinnerIcon } from './seedingUi';
 
 interface DiscussionCommentReplacerProps {
   previewContent: any[];
@@ -22,20 +25,28 @@ export default function DiscussionCommentReplacer({
   showSuccessToast,
   showErrorToast
 }: DiscussionCommentReplacerProps) {
-  const { threads, loadThreads } = useAdminStore();
+  const { threads, loadThreads } = useAdminStore(
+    useShallow((state) => ({ threads: state.threads, loadThreads: state.loadThreads })),
+  );
   const [selectedDiscussionId, setSelectedDiscussionId] = useState<string>('');
   const [isReplacing, setIsReplacing] = useState(false);
   const [showSelector, setShowSelector] = useState(false);
 
-  // Load threads when component mounts if not already loaded
   useEffect(() => {
     if (threads.length === 0) {
       loadThreads();
     }
   }, [threads.length, loadThreads]);
 
-  // Filter for published forum discussions only
-  const forumDiscussions = threads.filter(t => !t.isBlogPost && t.isPublished);
+  const forumDiscussions = useMemo(
+    () => threads.filter(t => !t.isBlogPost && t.isPublished),
+    [threads],
+  );
+  const selectedDiscussion = useMemo(
+    () => forumDiscussions.find(d => d.id === selectedDiscussionId),
+    [forumDiscussions, selectedDiscussionId],
+  );
+  const newReplyCount = previewContent[0]?.replies?.length || 0;
 
   const handleReplaceComments = async () => {
     if (!selectedDiscussionId || previewContent.length === 0) {
@@ -43,8 +54,7 @@ export default function DiscussionCommentReplacer({
       return;
     }
 
-    // Find the selected preview content
-    const selectedPreview = previewContent[0]; // Use the first preview content
+    const selectedPreview = previewContent[0];
     if (!selectedPreview || !selectedPreview.replies || selectedPreview.replies.length === 0) {
       showErrorToast('Replace Failed', 'No replies found in preview content.');
       return;
@@ -78,8 +88,6 @@ export default function DiscussionCommentReplacer({
         showSuccessToast('Comments Replaced', `Successfully replaced ${result.repliesCount} comments in the discussion.`);
         setSelectedDiscussionId('');
         setShowSelector(false);
-        
-        // Reload threads to reflect changes
         loadThreads();
       } else {
         showErrorToast('Replace Failed', result.error || 'Failed to replace comments.');
@@ -91,65 +99,66 @@ export default function DiscussionCommentReplacer({
     }
   };
 
+  const handleSelectionChange = (key: Key | null) => {
+    setSelectedDiscussionId(key == null ? '' : String(key));
+  };
+
   return (
-    <div className="bg-[var(--color-brand-lavender)] border border-border-button-default mb-8 p-6 rounded-2xl">
-      <div className="flex items-center justify-between mb-4">
-        <div>
-          <h3 className=" font-semibold text-text-primary mb-2">
-            Replace Discussion Comments
-          </h3>
-          <p className="text-text-primary">
-            Replace all comments in an existing discussion with the AI-generated comments from your preview.
-          </p>
-        </div>
+    <SeedingCard
+      title="Replace Discussion Comments"
+      description="Replace all comments in an existing discussion with the AI-generated comments from your preview."
+      icon={RiSwapLine}
+      className="mb-6"
+      bodyClassName="flex flex-col gap-4"
+      actions={
         <Button
-          variant="primary"
+          variant={showSelector ? 'secondary' : 'primary'}
           onClick={() => setShowSelector(!showSelector)}
           disabled={previewContent.length === 0 || !previewContent[0]?.replies?.length}
         >
           {showSelector ? 'Cancel' : 'Replace Comments'}
         </Button>
-      </div>
-
-      {showSelector && (
-        <div className="mt-4 space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-text-primary mb-2">
-              Select Discussion to Update
-            </label>
-            <select
-              value={selectedDiscussionId}
-              onChange={(e) => setSelectedDiscussionId(e.target.value)}
-              className="w-full px-3 py-2 border border-border-button-default bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-purple-500 rounded-xl"
-              disabled={isReplacing}
-            >
-              <option value="">-- Select a discussion --</option>
-              {forumDiscussions.map((discussion) => (
-                <option key={discussion.id} value={discussion.id}>
-                  {discussion.title} ({discussion.replies} replies)
-                </option>
-              ))}
-            </select>
-          </div>
+      }
+    >
+      {showSelector ? (
+        <>
+          <Select
+            label="Select Discussion to Update"
+            placeholder="-- Select a discussion --"
+            selectedKey={selectedDiscussionId || null}
+            onSelectionChange={handleSelectionChange}
+            isDisabled={isReplacing}
+            variant="comfortable"
+            className="w-full"
+            popoverClassName="w-(--trigger-width)"
+          >
+            {forumDiscussions.map((discussion) => (
+              <SelectItem key={discussion.id} id={discussion.id} textValue={discussion.title}>
+                {discussion.title} ({discussion.replies} replies)
+              </SelectItem>
+            ))}
+          </Select>
 
           {selectedDiscussionId && (
-            <div className="bg-background-primary-default border border-border-button-default p-4 rounded">
-              <h4 className="font-semibold text-text-primary mb-2">Preview</h4>
-              <p className="text-sm text-text-secondary mb-2">
+            <Callout tone="info" icon={RiInformationLine} title="Preview">
+              <p>
                 This will replace all existing comments in the selected discussion with{' '}
-                <strong>{previewContent[0]?.replies?.length || 0}</strong> new AI-generated comments.
+                <span className="text-body-2-semibold">{newReplyCount}</span> new AI-generated comments.
               </p>
-              {forumDiscussions.find(d => d.id === selectedDiscussionId) && (
-                <div className="text-sm text-text-secondary">
-                  <p><strong>Current discussion:</strong> {forumDiscussions.find(d => d.id === selectedDiscussionId)?.title}</p>
-                  <p><strong>Current comment count:</strong> {forumDiscussions.find(d => d.id === selectedDiscussionId)?.replies}</p>
-                  <p><strong>New comment count:</strong> {previewContent[0]?.replies?.length || 0}</p>
-                </div>
+              {selectedDiscussion && (
+                <dl className="mt-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-1">
+                  <dt className="text-body-2-medium">Current discussion</dt>
+                  <dd>{selectedDiscussion.title}</dd>
+                  <dt className="text-body-2-medium">Current comment count</dt>
+                  <dd>{selectedDiscussion.replies}</dd>
+                  <dt className="text-body-2-medium">New comment count</dt>
+                  <dd>{newReplyCount}</dd>
+                </dl>
               )}
-            </div>
+            </Callout>
           )}
 
-          <div className="flex justify-end gap-3">
+          <div className="flex justify-end gap-2">
             <Button
               variant="ghost"
               onClick={() => {
@@ -162,14 +171,16 @@ export default function DiscussionCommentReplacer({
             </Button>
             <Button
               variant="primary"
+              leadingIcon={isReplacing ? SpinnerIcon : RiRefreshLine}
               onClick={handleReplaceComments}
               disabled={!selectedDiscussionId || isReplacing}
+              aria-busy={isReplacing || undefined}
             >
               {isReplacing ? 'Replacing...' : 'Confirm Replace'}
             </Button>
           </div>
-        </div>
-      )}
-    </div>
+        </>
+      ) : null}
+    </SeedingCard>
   );
 }

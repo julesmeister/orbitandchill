@@ -1,7 +1,23 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
-import { useState } from 'react';
-import LoadingSpinner from '../../reusable/LoadingSpinner';
+'use client';
+
+import { memo, useMemo, useState } from 'react';
+import type { ComponentType } from 'react';
+import {
+  RiArrowRightLine,
+  RiChat3Line,
+  RiErrorWarningLine,
+  RiInformationLine,
+  RiPulseLine,
+  RiSettings3Line,
+  RiUserAddLine,
+} from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { Chip } from '@/components/base/badges/chip';
+import { SegmentedControl, SegmentedControlItem } from '@/components/base/segmented-control/segmented-control';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
+import { cx } from '@/utils/cx';
+import { AdminPanel, EmptyPanelState } from '../overview/AdminPanel';
 
 interface ActivityItem {
   id: string;
@@ -17,36 +33,53 @@ interface ActivityTimelineChartProps {
   isLoading?: boolean;
 }
 
-export default function ActivityTimelineChart({ activities, isLoading }: ActivityTimelineChartProps) {
-  const [timePeriod, setTimePeriod] = useState<'daily' | 'monthly' | 'yearly'>('daily');
-  if (isLoading) {
-    return (
-      <div className="h-64 flex items-center justify-center bg-background-primary-default border border-separator-border">
-        <LoadingSpinner
-          variant="dots"
-          size="sm"
-          subtitle="Loading activity..."
-          centered={true}
-        />
-      </div>
-    );
-  }
+type TimePeriod = 'daily' | 'monthly' | 'yearly';
 
-  const mockActivities: ActivityItem[] = [
+const DAY_MS = 24 * 60 * 60 * 1000;
+const PERIOD_WINDOW_MS: Record<TimePeriod, number> = {
+  daily: DAY_MS,
+  monthly: 30 * DAY_MS,
+  yearly: 365 * DAY_MS,
+};
+const PERIOD_LABEL: Record<TimePeriod, string> = {
+  daily: '24 hours',
+  monthly: '30 days',
+  yearly: 'year',
+};
+const PERIODS: ReadonlyArray<{ id: TimePeriod; label: string }> = [
+  { id: 'daily', label: 'Daily' },
+  { id: 'monthly', label: 'Monthly' },
+  { id: 'yearly', label: 'Yearly' },
+];
+
+type IconComponent = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+
+const TYPE_STYLE: Record<string, { icon: IconComponent; tone: string; dot: string }> = {
+  new_user: { icon: RiUserAddLine, tone: 'text-chart-4-active', dot: 'bg-chart-4-active' },
+  new_discussion: { icon: RiChat3Line, tone: 'text-chart-2-active', dot: 'bg-chart-2-active' },
+  system_alert: { icon: RiSettings3Line, tone: 'text-chart-8-active', dot: 'bg-chart-8-active' },
+  high_activity: { icon: RiPulseLine, tone: 'text-chart-3-active', dot: 'bg-chart-3-active' },
+  error: { icon: RiErrorWarningLine, tone: 'text-foreground-icon-error', dot: 'bg-notification-error-foreground' },
+};
+const DEFAULT_TYPE_STYLE = { icon: RiInformationLine, tone: 'text-foreground-icon-secondary', dot: 'bg-chart-neutral' };
+
+function createMockActivities(): ActivityItem[] {
+  const now = Date.now();
+  return [
     {
       id: '1',
       type: 'new_user',
       title: 'New User Registration',
       message: 'StarGazer joined the platform',
-      timestamp: new Date(Date.now() - 2 * 60 * 1000).toISOString(),
+      timestamp: new Date(now - 2 * 60 * 1000).toISOString(),
       priority: 'low'
     },
     {
-      id: '2', 
+      id: '2',
       type: 'new_discussion',
       title: 'New Discussion',
       message: 'Mercury Retrograde discussion posted',
-      timestamp: new Date(Date.now() - 15 * 60 * 1000).toISOString(),
+      timestamp: new Date(now - 15 * 60 * 1000).toISOString(),
       priority: 'medium'
     },
     {
@@ -54,7 +87,7 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
       type: 'system_alert',
       title: 'System Update',
       message: 'Database optimization completed',
-      timestamp: new Date(Date.now() - 45 * 60 * 1000).toISOString(),
+      timestamp: new Date(now - 45 * 60 * 1000).toISOString(),
       priority: 'low'
     },
     {
@@ -62,204 +95,127 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
       type: 'new_discussion',
       title: 'Popular Discussion',
       message: 'Mars placement guide gaining traction',
-      timestamp: new Date(Date.now() - 90 * 60 * 1000).toISOString(),
+      timestamp: new Date(now - 90 * 60 * 1000).toISOString(),
       priority: 'medium'
     }
   ];
+}
 
-  const timelineData = activities || mockActivities;
+function getTimeAgo(timestamp: string) {
+  const diffMinutes = Math.floor((Date.now() - new Date(timestamp).getTime()) / (1000 * 60));
 
-  const getTypeColor = (type: string) => {
-    switch (type) {
-      case 'new_user': return '#6bdbff';
-      case 'new_discussion': return '#51bd94';
-      case 'system_alert': return '#f2e356';
-      case 'high_activity': return '#ff91e9';
-      case 'error': return '#ff6b6b';
-      default: return '#6b7280';
-    }
-  };
+  if (diffMinutes < 1) return 'Just now';
+  if (diffMinutes < 60) return `${diffMinutes}m ago`;
 
-  const getTypeIcon = (type: string) => {
-    switch (type) {
-      case 'new_user':
-        return (
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-          </svg>
-        );
-      case 'new_discussion':
-        return (
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-          </svg>
-        );
-      case 'system_alert':
-        return (
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          </svg>
-        );
-      default:
-        return (
-          <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
-        );
-    }
-  };
+  const diffHours = Math.floor(diffMinutes / 60);
+  if (diffHours < 24) return `${diffHours}h ago`;
 
-  const getTimeAgo = (timestamp: string) => {
-    const now = new Date().getTime();
-    const time = new Date(timestamp).getTime();
-    const diffMinutes = Math.floor((now - time) / (1000 * 60));
-    
-    if (diffMinutes < 1) return 'Just now';
-    if (diffMinutes < 60) return `${diffMinutes}m ago`;
-    
-    const diffHours = Math.floor(diffMinutes / 60);
-    if (diffHours < 24) return `${diffHours}h ago`;
-    
-    const diffDays = Math.floor(diffHours / 24);
-    return `${diffDays}d ago`;
-  };
+  return `${Math.floor(diffHours / 24)}d ago`;
+}
 
-  // Filter activities based on time period
-  const getFilteredActivities = () => {
-    const now = new Date();
-    let filteredData = [...timelineData];
-
-    switch (timePeriod) {
-      case 'daily':
-        // Last 24 hours
-        filteredData = timelineData.filter(activity => {
-          const activityTime = new Date(activity.timestamp);
-          return (now.getTime() - activityTime.getTime()) < 24 * 60 * 60 * 1000;
-        });
-        break;
-      case 'monthly':
-        // Last 30 days
-        filteredData = timelineData.filter(activity => {
-          const activityTime = new Date(activity.timestamp);
-          return (now.getTime() - activityTime.getTime()) < 30 * 24 * 60 * 60 * 1000;
-        });
-        break;
-      case 'yearly':
-        // Last 365 days
-        filteredData = timelineData.filter(activity => {
-          const activityTime = new Date(activity.timestamp);
-          return (now.getTime() - activityTime.getTime()) < 365 * 24 * 60 * 60 * 1000;
-        });
-        break;
-    }
-
-    return filteredData;
-  };
-
-  const filteredActivities = getFilteredActivities();
-
+const TimelineEntry = memo(function TimelineEntry({ activity, isLast }: { activity: ActivityItem; isLast: boolean }) {
+  const style = TYPE_STYLE[activity.type] ?? DEFAULT_TYPE_STYLE;
+  const Icon = style.icon;
   return (
-    // Full width container that spans entire available space
-    <div className="w-full">
-      <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
-        {/* Header with time period controls */}
-        <div className="flex items-center justify-between mb-8">
-          <h3 className=" text-xl font-bold text-text-primary">Activity Timeline</h3>
-          
-          {/* Time period selector */}
-          <div className="flex items-center space-x-1 border border-separator-border">
-            {(['daily', 'monthly', 'yearly'] as const).map((period) => (
-              <Button
-                variant={timePeriod === period ? "primary" : "ghost"}
-                size="small"
-                key={period}
-                onClick={() => setTimePeriod(period)}
-              >
-                {period.charAt(0).toUpperCase() + period.slice(1)}
-              </Button>
-            ))}
-          </div>
-        </div>
+    <li className="flex items-stretch gap-4">
+      <div className="flex flex-col items-center gap-2">
+        <span className={cx('flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default', style.tone)}>
+          <Icon aria-hidden className="size-5" />
+        </span>
+        {!isLast && <span aria-hidden className="w-px flex-1 bg-separator-border" />}
+      </div>
 
-        {/* Timeline content with more spacing */}
-        <div className="space-y-8">
-          {filteredActivities.length === 0 ? (
-            <div className="text-center py-12">
-              <p className=" text-text-tertiary">No activity in this time period</p>
+      <div className={cx('min-w-0 flex-1', !isLast && 'pb-4')}>
+        <div className="flex flex-col gap-3 rounded-2xl border border-separator-border bg-background-primary-default p-4">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 flex-col gap-1">
+              <h4 className="text-body-semibold text-text-primary">{activity.title}</h4>
+              <p className="text-body-regular text-text-secondary">{activity.message}</p>
             </div>
-          ) : (
-            filteredActivities.map((activity, index) => (
-              <div key={activity.id} className="flex items-start space-x-6">
-                {/* Timeline connector with more space */}
-                <div className="flex flex-col items-center">
-                  <div
-                    className="w-12 h-12 border border-separator-border flex items-center justify-center text-text-white"
-                    style={{ backgroundColor: getTypeColor(activity.type) }}
-                  >
-                    {getTypeIcon(activity.type)}
-                  </div>
-                  {index < filteredActivities.length - 1 && (
-                    <div className="w-px h-12 bg-black/20 mt-4"></div>
-                  )}
-                </div>
-
-                {/* Activity content with more breathing room */}
-                <div className="flex-1 min-w-0">
-                  <div className="p-6 border border-separator-border bg-background-primary-default rounded-2xl">
-                    <div className="flex items-start justify-between mb-3">
-                      <div className="flex-1">
-                        <h4 className=" text-lg font-bold text-text-primary mb-2">
-                          {activity.title}
-                        </h4>
-                        <p className=" text-base text-text-secondary leading-relaxed">
-                          {activity.message}
-                        </p>
-                      </div>
-                      
-                      <div className="flex items-center space-x-3 ml-4">
-                        {activity.priority === 'high' && (
-                          <span className="px-3 py-1 text-xs font-bold text-text-white bg-red-500">
-                            HIGH PRIORITY
-                          </span>
-                        )}
-                        <span className=" text-sm text-text-tertiary whitespace-nowrap">
-                          {getTimeAgo(activity.timestamp)}
-                        </span>
-                      </div>
-                    </div>
-                    
-                    {/* Activity type indicator */}
-                    <div className="flex items-center space-x-2">
-                      <div 
-                        className="w-3 h-3 border border-separator-border"
-                        style={{ backgroundColor: getTypeColor(activity.type) }}
-                      ></div>
-                      <span className=" text-sm text-text-tertiary capitalize">
-                        {activity.type.replace('_', ' ')}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))
-          )}
-        </div>
-
-        {/* Footer with stats */}
-        <div className="mt-8 pt-6 border-t border-separator-border">
-          <div className="flex items-center justify-between">
-            <div className=" text-sm text-text-tertiary">
-              Showing {filteredActivities.length} activities in the last {timePeriod === 'daily' ? '24 hours' : timePeriod === 'monthly' ? '30 days' : 'year'}
+            <div className="flex shrink-0 items-center gap-2">
+              {activity.priority === 'high' && (
+                <Chip variant="caption" color="rose">
+                  High priority
+                </Chip>
+              )}
+              <span className="whitespace-nowrap text-caption-1-medium text-text-tertiary">{getTimeAgo(activity.timestamp)}</span>
             </div>
-            <Button
-              variant="ghost"
-              size="small"
-            >
-              View all activity →
-            </Button>
           </div>
+
+          <span className="flex items-center gap-2 text-caption-1-medium text-text-tertiary capitalize">
+            <span aria-hidden className={cx('size-2 rounded-full', style.dot)} />
+            {activity.type.replace('_', ' ')}
+          </span>
         </div>
       </div>
-    </div>
+    </li>
+  );
+});
+
+export default function ActivityTimelineChart({ activities, isLoading }: ActivityTimelineChartProps) {
+  const [timePeriod, setTimePeriod] = useState<TimePeriod>('daily');
+  const mockActivities = useMemo(() => (activities ? null : createMockActivities()), [activities]);
+
+  const filteredActivities = useMemo(() => {
+    const timelineData = activities || mockActivities || [];
+    const now = Date.now();
+    const windowMs = PERIOD_WINDOW_MS[timePeriod];
+    return timelineData.filter((activity) => now - new Date(activity.timestamp).getTime() < windowMs);
+  }, [activities, mockActivities, timePeriod]);
+
+  if (isLoading) {
+    return (
+      <AdminPanel title="Activity Timeline">
+        <div aria-busy="true" className="flex flex-col gap-4">
+          {Array.from({ length: 3 }, (_, index) => (
+            <div key={index} className="flex items-start gap-4">
+              <Skeleton className="size-10 shrink-0" />
+              <Skeleton className="h-24 flex-1" />
+            </div>
+          ))}
+        </div>
+      </AdminPanel>
+    );
+  }
+
+  return (
+    <AdminPanel
+      title="Activity Timeline"
+      actions={
+        <SegmentedControl
+          aria-label="Time period"
+          selectedKeys={[timePeriod]}
+          onSelectionChange={(keys) => {
+            const next = [...(keys as Set<TimePeriod>)][0];
+            if (next) setTimePeriod(next);
+          }}
+        >
+          {PERIODS.map(({ id, label }) => (
+            <SegmentedControlItem key={id} id={id}>
+              {label}
+            </SegmentedControlItem>
+          ))}
+        </SegmentedControl>
+      }
+    >
+      {filteredActivities.length === 0 ? (
+        <EmptyPanelState>No activity in this time period</EmptyPanelState>
+      ) : (
+        <ol className="flex flex-col">
+          {filteredActivities.map((activity, index) => (
+            <TimelineEntry key={activity.id} activity={activity} isLast={index === filteredActivities.length - 1} />
+          ))}
+        </ol>
+      )}
+
+      <footer className="flex flex-col gap-3 border-t border-separator-border pt-4 sm:flex-row sm:items-center sm:justify-between">
+        <p className="text-body-2-regular text-text-tertiary">
+          Showing {filteredActivities.length} activities in the last {PERIOD_LABEL[timePeriod]}
+        </p>
+        <Button variant="ghost" size="small" trailingIcon={RiArrowRightLine}>
+          View all activity
+        </Button>
+      </footer>
+    </AdminPanel>
   );
 }

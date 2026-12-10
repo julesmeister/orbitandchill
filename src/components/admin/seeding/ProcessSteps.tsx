@@ -1,10 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { memo } from 'react';
+import { cx } from '@/utils/cx';
 
 interface ProcessStep {
   number: number;
   title: string;
   description: string;
-  color: string;
+  /** @deprecated Ignored; steps use BoardUI accent tokens. */
+  color?: string;
 }
 
 interface ProcessStepsProps {
@@ -12,23 +15,25 @@ interface ProcessStepsProps {
   className?: string;
 }
 
-export default function ProcessSteps({ steps, className = "" }: ProcessStepsProps) {
+function ProcessSteps({ steps, className = "" }: ProcessStepsProps) {
   return (
-    <div className={`grid grid-cols-1 md:grid-cols-3 gap-4 ${className}`}>
+    <ol className={cx('grid grid-cols-1 gap-4 md:grid-cols-3', className)}>
       {steps.map((step) => (
-        <div key={step.number} className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
-          <div className="flex items-center mb-2">
-            <div 
-              className={`w-8 h-8 text-text-white rounded-full flex items-center justify-center font-bold mr-3`}
-              style={{ backgroundColor: step.color }}
-            >
+        <li
+          key={step.number}
+          className="flex flex-col gap-2 rounded-3xl border border-border-button-default bg-background-primary-default p-5"
+        >
+          <div className="flex items-center gap-3">
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-50 text-body-semibold text-accent-600">
               {step.number}
-            </div>
-            <h3 className=" font-semibold">{step.title}</h3>
+            </span>
+            <h3 className="text-headline-medium text-text-primary">{step.title}</h3>
           </div>
-          <p className="text-sm text-text-secondary">{step.description}</p>
-        </div>
+          <p className="text-body-2-regular text-text-secondary">{step.description}</p>
+        </li>
       ))}
-    </div>
+    </ol>
   );
 }
+
+export default memo(ProcessSteps);

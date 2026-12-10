@@ -1,14 +1,53 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
 import React from 'react';
+import type { Key } from 'react-aria-components';
+import { RiChat1Line, RiFileTextLine, RiLightbulbLine, RiSendPlaneLine } from '@remixicon/react';
+import { Button } from "@/components/base/buttons/button";
+import { SegmentedControl, SegmentedControlItem } from '@/components/base/segmented-control/segmented-control';
+import { Textarea } from '@/components/base/textarea/textarea';
+import { Callout, SeedingCard, SpinnerIcon } from './seedingUi';
 
 interface ContentInputFormProps {
   pastedContent: string;
   onContentChange: (content: string) => void;
   onProcessComments?: (comments: string) => void;
 }
+
+const CONTENT_PLACEHOLDER = `Paste Reddit discussions or any content here...
+
+Example:
+Understanding Saturn Return
+
+I'm 28 and hearing about Saturn return everywhere. Can someone explain what this means? I've been going through major life changes lately...
+
+[More content can be pasted here]`;
+
+const COMMENTS_PLACEHOLDER = `Paste individual Reddit comments here, one per line or separated by blank lines...
+
+Example:
+Saturn return hit me like a truck! Everything changed when I turned 28.
+
+I'm going through this right now and it's been the most challenging but transformative time of my life.
+
+My therapist explained that Saturn return is like a cosmic reality check where you have to face who you really are.
+
+Can confirm - lost my job, ended a toxic relationship, and moved cities all during my Saturn return. Best thing that ever happened to me though!`;
+
+const CONTENT_TIPS = [
+  'Paste entire Reddit threads or individual posts',
+  'Separate multiple discussions with double line breaks',
+  'Include titles, content, and comments if available',
+  'AI will automatically reorganize and rephrase',
+];
+
+const COMMENT_FEATURES = [
+  'AI will rephrase each comment to make it unique',
+  'Random personas will be assigned to each comment',
+  'Comments will be organized as replies to a discussion',
+  'Perfect for quick reply generation',
+];
 
 const ContentInputForm: React.FC<ContentInputFormProps> = ({
   pastedContent,
@@ -29,129 +68,82 @@ const ContentInputForm: React.FC<ContentInputFormProps> = ({
     }
   };
 
+  const handleModeChange = (keys: Set<Key>) => {
+    const [key] = keys;
+    if (key !== undefined) setCommentsMode(key === 'comments');
+  };
+
   return (
-    <div className="bg-background-primary-default border border-separator-border">
-      <div className="p-4 border-b border-separator-border bg-blue-200">
-        <div className="flex items-center justify-between">
-          <h2 className=" font-semibold text-text-primary">
-            Content Input
-          </h2>
-          {onProcessComments && (
-            <div className="flex bg-background-primary-default border border-separator-border">
-              <Button
-                variant={!commentsMode ? "primary" : "secondary"}
-                size="small"
-                onClick={() => setCommentsMode(false)}
-              >
-                Full Content
-              </Button>
-              <Button
-                variant="ghost"
-                size="small"
-                onClick={() => setCommentsMode(true)}
-              >
-                Comments Only
-              </Button>
-            </div>
-          )}
-        </div>
-      </div>
-      
-      <div className="p-4">
-        {!commentsMode ? (
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-semibold mb-2">
-                Reddit Content
-              </label>
-              <textarea
-                value={pastedContent}
-                onChange={(e) => onContentChange(e.target.value)}
-                placeholder="Paste Reddit discussions or any content here...
+    <SeedingCard
+      title="Content Input"
+      icon={RiFileTextLine}
+      actions={
+        onProcessComments && (
+          <SegmentedControl
+            aria-label="Input mode"
+            selectedKeys={[commentsMode ? 'comments' : 'full']}
+            onSelectionChange={handleModeChange}
+          >
+            <SegmentedControlItem id="full">Full Content</SegmentedControlItem>
+            <SegmentedControlItem id="comments">Comments Only</SegmentedControlItem>
+          </SegmentedControl>
+        )
+      }
+      bodyClassName="flex flex-col gap-4"
+    >
+      {!commentsMode ? (
+        <>
+          <Textarea
+            label="Reddit Content"
+            value={pastedContent}
+            onChange={onContentChange}
+            placeholder={CONTENT_PLACEHOLDER}
+            rows={12}
+            resize="none"
+            hint={`Character count: ${pastedContent.length}`}
+          />
+          <Callout tone="neutral" icon={RiLightbulbLine} title="Tips">
+            <ul className="flex list-disc flex-col gap-1 ps-5">
+              {CONTENT_TIPS.map((tip) => (
+                <li key={tip}>{tip}</li>
+              ))}
+            </ul>
+          </Callout>
+        </>
+      ) : (
+        <>
+          <Textarea
+            label="Reddit Comments"
+            value={commentsText}
+            onChange={setCommentsText}
+            placeholder={COMMENTS_PLACEHOLDER}
+            rows={12}
+            resize="none"
+            hint={`Character count: ${commentsText.length}`}
+          />
 
-Example:
-Understanding Saturn Return
+          <Callout tone="success" icon={RiChat1Line} title="Comments Mode Features">
+            <ul className="flex list-disc flex-col gap-1 ps-5">
+              {COMMENT_FEATURES.map((feature) => (
+                <li key={feature}>{feature}</li>
+              ))}
+            </ul>
+          </Callout>
 
-I'm 28 and hearing about Saturn return everywhere. Can someone explain what this means? I've been going through major life changes lately...
-
-[More content can be pasted here]"
-                className="w-full h-64 p-3 border border-separator-border text-sm resize-none rounded-xl"
-              />
-            </div>
-            <div className="text-sm text-text-secondary">
-              <p className="mb-2"><strong>Tips:</strong></p>
-              <ul className="list-disc pl-5 space-y-1">
-                <li>Paste entire Reddit threads or individual posts</li>
-                <li>Separate multiple discussions with double line breaks</li>
-                <li>Include titles, content, and comments if available</li>
-                <li>AI will automatically reorganize and rephrase</li>
-              </ul>
-            </div>
-            <div className="text-xs text-text-tertiary">
-              Character count: {pastedContent.length}
-            </div>
+          <div>
+            <Button
+              variant="primary"
+              leadingIcon={processingComments ? SpinnerIcon : RiSendPlaneLine}
+              onClick={handleProcessComments}
+              disabled={!commentsText.trim() || processingComments}
+              aria-busy={processingComments || undefined}
+            >
+              {processingComments ? 'Processing...' : 'Process Comments'}
+            </Button>
           </div>
-        ) : (
-          <div className="space-y-4">
-            <div>
-              <label className="block text-sm font-semibold mb-2">
-                Reddit Comments
-              </label>
-              <textarea
-                value={commentsText}
-                onChange={(e) => setCommentsText(e.target.value)}
-                placeholder="Paste individual Reddit comments here, one per line or separated by blank lines...
-
-Example:
-Saturn return hit me like a truck! Everything changed when I turned 28.
-
-I'm going through this right now and it's been the most challenging but transformative time of my life.
-
-My therapist explained that Saturn return is like a cosmic reality check where you have to face who you really are.
-
-Can confirm - lost my job, ended a toxic relationship, and moved cities all during my Saturn return. Best thing that ever happened to me though!"
-                className="w-full h-64 p-3 border border-separator-border text-sm resize-none rounded-xl"
-              />
-            </div>
-            
-            <div className="bg-[var(--color-brand-green)] p-4 border border-border-button-default rounded-2xl">
-              <h4 className=" font-semibold text-state-success-text mb-2">Comments Mode Features:</h4>
-              <ul className="text-sm text-state-success-text space-y-1">
-                <li>• AI will rephrase each comment to make it unique</li>
-                <li>• Random personas will be assigned to each comment</li>
-                <li>• Comments will be organized as replies to a discussion</li>
-                <li>• Perfect for quick reply generation</li>
-              </ul>
-            </div>
-            
-            <div className="flex items-center gap-4">
-              <Button
-                variant="primary"
-                onClick={handleProcessComments}
-                disabled={!commentsText.trim() || processingComments}
-              >
-                {processingComments ? (
-                <>
-                <div className="flex items-center space-x-1">
-                <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
-                </div>
-                Processing...
-                </>
-                ) : (
-                'Process Comments'
-                )}
-              </Button>
-              <div className="text-xs text-text-tertiary">
-                Character count: {commentsText.length}
-              </div>
-            </div>
-            
-          </div>
-        )}
-      </div>
-    </div>
+        </>
+      )}
+    </SeedingCard>
   );
 };
 

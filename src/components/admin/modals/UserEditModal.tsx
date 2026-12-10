@@ -1,26 +1,12 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiUserLine } from "@remixicon/react";
-import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { RiUserSettingsLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Input } from "@/components/base/input/input";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
-
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
-}
+import { Select, SelectItem } from "@/components/base/select/select";
+import type { AdminUserData } from "../users/types";
 
 interface EditFormData {
   username: string;
@@ -49,15 +35,6 @@ const STATUS_OPTIONS = [
   { value: "inactive", label: "Inactive" },
 ];
 
-function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return (
-    <div>
-      <span className="mb-1 block text-body-medium text-text-primary">{label}</span>
-      {children}
-    </div>
-  );
-}
-
 export default function UserEditModal({ user, formData, isLoading, onFormChange, onSave, onClose }: UserEditModalProps) {
   if (!user) return null;
 
@@ -68,23 +45,43 @@ export default function UserEditModal({ user, formData, isLoading, onFormChange,
         if (!open) onClose();
       }}
     >
-      <ModalHeader title={"Edit User: " + user.username} description="Update the profile, role and account status." icon={RiUserLine} />
+      <ModalHeader
+        title={`Edit User: ${user.username}`}
+        description="Update the profile, role and account status."
+        icon={RiUserSettingsLine}
+      />
       <ModalBody>
-        <div className="space-y-4">
-          <Field label="Username">
-            <Input aria-label="Username" value={formData.username} onChange={(v: string) => onFormChange({ username: v })} />
-          </Field>
+        <div className="flex flex-col gap-4">
+          <Input label="Username" value={formData.username} onChange={(v) => onFormChange({ username: v })} />
           {user.email && (
-            <Field label="Email">
-              <Input aria-label="Email" type="email" value={formData.email} onChange={(v: string) => onFormChange({ email: v })} />
-            </Field>
+            <Input label="Email" type="email" value={formData.email} onChange={(v) => onFormChange({ email: v })} />
           )}
-          <Field label="Role">
-            <AdminDropdown options={ROLE_OPTIONS} value={formData.role} onChange={(value) => onFormChange({ role: value })} placeholder="Select role" className="w-full" />
-          </Field>
-          <Field label="Account Status">
-            <AdminDropdown options={STATUS_OPTIONS} value={formData.status} onChange={(value) => onFormChange({ status: value })} placeholder="Select status" className="w-full" />
-          </Field>
+          <Select
+            label="Role"
+            placeholder="Select role"
+            className="w-full"
+            selectedKey={formData.role || null}
+            onSelectionChange={(key) => key != null && onFormChange({ role: String(key) })}
+          >
+            {ROLE_OPTIONS.map((option) => (
+              <SelectItem key={option.value} id={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+          <Select
+            label="Account Status"
+            placeholder="Select status"
+            className="w-full"
+            selectedKey={formData.status || null}
+            onSelectionChange={(key) => key != null && onFormChange({ status: String(key) })}
+          >
+            {STATUS_OPTIONS.map((option) => (
+              <SelectItem key={option.value} id={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         </div>
       </ModalBody>
       <ModalFooter>

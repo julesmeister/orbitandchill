@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAdminStore } from '@/store/adminStore';
 import { useUserStore } from '@/store/userStore';
 import { stripHtmlTags } from '@/utils/textUtils';
@@ -59,7 +60,15 @@ interface ToastState {
 }
 
 export function usePostsManagement() {
-  const { threads, createThread, updateThread, deleteThread, loadThreads } = useAdminStore();
+  const { threads, createThread, updateThread, deleteThread, loadThreads } = useAdminStore(
+    useShallow((s) => ({
+      threads: s.threads,
+      createThread: s.createThread,
+      updateThread: s.updateThread,
+      deleteThread: s.deleteThread,
+      loadThreads: s.loadThreads,
+    }))
+  );
   const { user } = useUserStore();
   
   // Form state

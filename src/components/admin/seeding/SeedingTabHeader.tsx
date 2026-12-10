@@ -5,13 +5,13 @@ import { SeedingTabHeaderProps } from '@/types/seeding';
 
 export default function SeedingTabHeader({ activeTab }: SeedingTabHeaderProps) {
   return (
-    <div className="mb-8">
-      <h1 className="text-2xl font-bold text-text-primary mb-2">
+    <header className="mb-6 flex flex-col gap-1">
+      <h1 className="text-title-2-medium text-text-primary">
         AI-Powered Discussion Seeding
       </h1>
-      <p className="text-text-secondary">
+      <p className="text-body-regular text-text-secondary">
         Paste Reddit content and let AI rephrase, reformat, and reorganize it into unique astrology forum discussions with user personas.
       </p>
-    </div>
+    </header>
   );
 }

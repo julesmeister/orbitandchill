@@ -1,54 +1,36 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import dynamic from 'next/dynamic';
+import { useCallback, useMemo } from 'react';
+import { RiDraftLine, RiSendPlaneLine } from '@remixicon/react';
 import { Button } from "@/components/base/buttons/button";
-import { useRef } from 'react';
-import DiscussionForm from '../../forms/DiscussionForm';
+import { Modal, ModalBody, ModalFooter, ModalHeader } from '@/components/base/modal/modal';
+import { Skeleton, SkeletonText } from '@/components/base/skeleton/skeleton';
 import { User } from '@/types/user';
+import type { PostFormData, Thread } from './types';
 
-interface Thread {
-  id: string;
-  title: string;
-  content: string;
-  excerpt: string;
-  authorId: string;
-  authorName: string;
-  preferredAvatar?: string;
-  slug?: string;
-  isBlogPost: boolean;
-  isPublished: boolean;
-  isPinned: boolean;
-  isLocked: boolean;
-  createdAt: string;
-  updatedAt: string;
-  tags: string[];
-  views: number;
-  likes: number;
-  comments: number;
-  upvotes: number;
-  downvotes: number;
-  replies: number;
-  featuredImage?: string;
-  category: string;
-  embeddedChart?: any;
-  embeddedVideo?: any;
+function DiscussionFormSkeleton() {
+  return (
+    <div aria-busy className="flex flex-col gap-4 py-2">
+      <Skeleton shape="text" className="h-4 w-24" />
+      <Skeleton className="h-9 w-full" />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+        <Skeleton className="h-9 w-full" />
+        <Skeleton className="h-9 w-full" />
+      </div>
+      <Skeleton className="h-11 w-full" />
+      <Skeleton className="h-[300px] w-full sm:h-[400px]" />
+      <SkeletonText lines={2} />
+    </div>
+  );
 }
 
-interface PostFormData {
-  title: string;
-  content: string;
-  excerpt: string;
-  category: string;
-  tags: string[];
-  slug?: string;
-  authorName?: string;
-  isBlogPost?: boolean;
-  isPublished?: boolean;
-  isPinned?: boolean;
-  embeddedChart?: any;
-  embeddedVideo?: any;
-  thumbnailUrl?: string;
-}
+// The form pulls in the rich text editor; load it only when the modal opens.
+const DiscussionForm = dynamic(() => import('../../forms/DiscussionForm'), {
+  ssr: false,
+  loading: () => <DiscussionFormSkeleton />,
+});
 
 interface PostFormModalProps {
   isVisible: boolean;
@@ -62,6 +44,10 @@ interface PostFormModalProps {
   user?: User | null;
 }
 
+const noopSubmit = () => {
+  // Intentional submits go through the footer buttons, not the form's own submit
+};
+
 export default function PostFormModal({
   isVisible,
   isLoading,
@@ -73,98 +59,80 @@ export default function PostFormModal({
   onButtonSubmit,
   user
 }: PostFormModalProps) {
-  if (!isVisible) return null;
+  const editingThread = useMemo(
+    () => (editingPost ? threads.find((t: any) => t.id === editingPost) : undefined),
+    [editingPost, threads]
+  );
+  const username = user?.username;
+
+  const initialData = useMemo(() => {
+    if (!isVisible) return null;
+
+    if (editingPost) {
+      if (!editingThread) {
+        return {};
+      }
+      const formData = {
+        title: editingThread.title || '',
+        content: editingThread.content || '',
+        excerpt: editingThread.excerpt || '',
+        category: editingThread.category || 'Natal Charts',
+        tags: Array.isArray(editingThread.tags) ? editingThread.tags : [],
+        slug: editingThread.slug,
+        authorName: editingThread.authorName || '',
+        isBlogPost: editingThread.isBlogPost ?? false,
+        isPublished: editingThread.isPublished ?? false,
+        isPinned: editingThread.isPinned ?? false,
+        embeddedChart: editingThread.embeddedChart,
+        embeddedVideo: editingThread.embeddedVideo
+      };
+      formDataRef.current = formData;
+      return formData;
+    }
+
+    const createData = {
+      title: '',
+      content: '',
+      excerpt: '',
+      category: 'Natal Charts',
+      tags: [],
+      authorName: username || 'Admin User',
+      isBlogPost: true,
+      isPublished: false,
+      isPinned: false
+    };
+    formDataRef.current = createData;
+    return createData;
+  }, [isVisible, editingPost, editingThread, username, formDataRef]);
+
+  const handleFormChange = useCallback((formData: PostFormData) => {
+    formDataRef.current = formData;
+    onAdminOptionsChange(formData);
+  }, [formDataRef, onAdminOptionsChange]);
+
+  const title = editingPost ? 'Edit Post' : 'Create New Post';
 
   return (
-    <section 
-      className="px-[2%] py-8" 
-      style={{ backgroundColor: 'var(--color-brand-lavender)' }}
-      onClick={(e) => e.stopPropagation()}
+    <Modal
+      isOpen={isVisible}
+      onOpenChange={(open) => {
+        if (!open) onCancel();
+      }}
+      isDismissable={false}
+      isKeyboardDismissDisabled
+      size="xl"
     >
-      <div className="max-w-none mx-auto">
-        {/* Header */}
-        <div className="bg-background-primary-default border border-separator-border p-4 mb-4 rounded-2xl">
-          <div className="flex justify-between items-center">
-            <h2 className=" text-3xl font-bold text-text-primary">
-              {editingPost ? 'Edit Post' : 'Create New Post'}
-            </h2>
-            <button
-              onClick={onCancel}
-              className="group relative p-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden rounded-xl"
-            >
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-              <svg className="relative w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
-          </div>
-        </div>
-
-        {/* Form Content */}
-        <div 
-          className="bg-background-primary-default border border-separator-border"
-          onClick={(e) => e.stopPropagation()}
-        >
+      <ModalHeader
+        title={title}
+        description={editingPost ? 'Update the content and settings of this post.' : 'Write a new blog post or forum thread.'}
+      />
+      <ModalBody>
+        {initialData && (
           <DiscussionForm
-            initialData={editingPost ? (() => {
-              const thread = threads.find((t: any) => t.id === editingPost);
-              if (!thread) {
-                return {};
-              }
-              
-              console.log('🔍 PostFormModal - Constructing initialData from thread:', {
-                threadId: thread.id,
-                threadCategory: thread.category,
-                title: thread.title
-              });
-              
-              const formData = {
-                title: thread.title || '',
-                content: thread.content || '',
-                excerpt: thread.excerpt || '',
-                category: thread.category || 'Natal Charts',
-                tags: Array.isArray(thread.tags) ? thread.tags : [],
-                slug: thread.slug,
-                authorName: thread.authorName || '',
-                isBlogPost: thread.isBlogPost ?? false,
-                isPublished: thread.isPublished ?? false,
-                isPinned: thread.isPinned ?? false,
-                embeddedChart: thread.embeddedChart,
-                embeddedVideo: thread.embeddedVideo
-              };
-              formDataRef.current = formData;
-              return formData;
-            })() : (() => {
-              const initialData = {
-                title: '',
-                content: '',
-                excerpt: '',
-                category: 'Natal Charts',
-                tags: [],
-                authorName: user?.username || 'Admin User',
-                isBlogPost: true,
-                isPublished: false,
-                isPinned: false
-              };
-              formDataRef.current = initialData;
-              return initialData;
-            })()}
-            onSubmit={() => {
-              // Don't call handleFormSubmit for auto-submits from the form
-              // We'll handle intentional submits through the action buttons
-            }}
+            initialData={initialData}
+            onSubmit={noopSubmit}
             onCancel={onCancel}
-            onAdminOptionsChange={(formData) => {
-              console.log('🔍 Form data updated:', {
-                title: formData.title,
-                tags: formData.tags,
-                tagsArray: JSON.stringify(formData.tags),
-                contentLength: formData.content?.length,
-                contentPreview: formData.content?.substring(0, 100) + '...'
-              });
-              formDataRef.current = formData;
-              onAdminOptionsChange(formData);
-            }}
+            onAdminOptionsChange={handleFormChange}
             isLoading={isLoading}
             submitText={editingPost ? 'Update Post' : 'Create Post'}
             showBlogPostToggle={true}
@@ -175,38 +143,29 @@ export default function PostFormModal({
             showAuthorField={true}
             mode={editingPost ? 'edit' : 'create'}
           />
-        </div>
-
-        {/* Action Buttons */}
-        <div className="flex gap-0 mt-6 border border-separator-border overflow-hidden">
-          <Button
-            variant="ghost"
-            className="relative flex-1"
-            onClick={onCancel}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-            <span className="relative">Cancel</span>
-          </Button>
-          <Button
-            variant="ghost"
-            className="relative flex-1"
-            onClick={() => onButtonSubmit(false)}
-            disabled={isLoading}
-          >
-            <div className="absolute inset-0 bg-gradient-to-l from-transparent via-yellow-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
-            <span className="relative">Save Draft</span>
-          </Button>
-          <Button
-            variant="primary"
-            className="relative flex-1"
-            onClick={() => onButtonSubmit(true)}
-            disabled={isLoading}
-          >
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-            <span className="relative">{editingPost ? 'Update & Publish' : 'Create & Publish'}</span>
-          </Button>
-        </div>
-      </div>
-    </section>
+        )}
+      </ModalBody>
+      <ModalFooter>
+        <Button variant="secondary" onClick={onCancel}>
+          Cancel
+        </Button>
+        <Button
+          variant="secondary"
+          leadingIcon={RiDraftLine}
+          onClick={() => onButtonSubmit(false)}
+          disabled={isLoading}
+        >
+          Save Draft
+        </Button>
+        <Button
+          variant="primary"
+          leadingIcon={RiSendPlaneLine}
+          onClick={() => onButtonSubmit(true)}
+          disabled={isLoading}
+        >
+          {editingPost ? 'Update & Publish' : 'Create & Publish'}
+        </Button>
+      </ModalFooter>
+    </Modal>
   );
 }

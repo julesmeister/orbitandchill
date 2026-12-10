@@ -2,8 +2,9 @@
 "use client";
 
 import React from 'react';
+import type { Key } from 'react-aria-components';
 import { AI_PROVIDERS } from '@/hooks/useAIConfiguration';
-import AdminDropdown from "@/components/reusable/AdminDropdown";
+import { Select, SelectItem } from '@/components/base/select/select';
 
 interface ProviderSelectorProps {
   aiProvider: string;
@@ -11,31 +12,33 @@ interface ProviderSelectorProps {
   onModelChange: (model: string) => void;
 }
 
+const PROVIDER_OPTIONS = AI_PROVIDERS.map((provider) => ({ id: provider.id, name: provider.name }));
+
 const ProviderSelector: React.FC<ProviderSelectorProps> = ({
   aiProvider,
   onProviderChange,
   onModelChange,
 }) => {
-  // Note: The provider change logic is now handled in the parent component
-  // to allow proper preservation of saved models during configuration loading
-  const handleProviderChange = (newProvider: string) => {
-    onProviderChange(newProvider);
+  // Model reset on provider change lives in the parent, which knows whether
+  // the saved configuration has finished loading.
+  const handleSelectionChange = (key: Key | null) => {
+    if (key != null && key !== aiProvider) onProviderChange(String(key));
   };
 
   return (
-    <div>
-      <label className="block text-sm font-semibold mb-2">AI Provider</label>
-      <AdminDropdown
-        options={AI_PROVIDERS.map(provider => ({
-          value: provider.id,
-          label: provider.name
-        }))}
-        value={aiProvider}
-        onChange={handleProviderChange}
-        placeholder="Select AI Provider"
-        variant="thin"
-      />
-    </div>
+    <Select
+      label="AI Provider"
+      placeholder="Select AI Provider"
+      selectedKey={aiProvider || null}
+      onSelectionChange={handleSelectionChange}
+      className="w-full"
+    >
+      {PROVIDER_OPTIONS.map((provider) => (
+        <SelectItem key={provider.id} id={provider.id} textValue={provider.name}>
+          {provider.name}
+        </SelectItem>
+      ))}
+    </Select>
   );
 };
 

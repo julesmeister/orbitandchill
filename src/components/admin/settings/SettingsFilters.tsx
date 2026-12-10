@@ -1,10 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
-import AdminDropdown from "@/components/reusable/AdminDropdown";
-
-import { Category, CategoryInfo } from '@/types/adminSettings';
+import React, { useEffect, useRef, useState } from "react";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { Select, SelectItem } from "@/components/base/select/select";
+import { Switch } from "@/components/base/switch/switch";
+import { Category, CategoryInfo } from "@/types/adminSettings";
 
 interface SettingsFiltersProps {
   categories: Category[];
@@ -17,6 +18,8 @@ interface SettingsFiltersProps {
   onAdvancedToggle: (show: boolean) => void;
 }
 
+const SEARCH_DEBOUNCE_MS = 300;
+
 export default function SettingsFilters({
   categories,
   categoryInfo,
@@ -25,72 +28,57 @@ export default function SettingsFilters({
   showAdvanced,
   onCategoryChange,
   onSearchChange,
-  onAdvancedToggle
+  onAdvancedToggle,
 }: SettingsFiltersProps) {
+  // Each search change refetches settings, so wait for a pause in typing.
+  const [query, setQuery] = useState(searchQuery);
+  const lastEmitted = useRef(searchQuery);
+
+  useEffect(() => {
+    if (searchQuery !== lastEmitted.current) {
+      lastEmitted.current = searchQuery;
+      setQuery(searchQuery);
+    }
+  }, [searchQuery]);
+
+  useEffect(() => {
+    if (query === lastEmitted.current) return;
+    const timer = setTimeout(() => {
+      lastEmitted.current = query;
+      onSearchChange(query);
+    }, SEARCH_DEBOUNCE_MS);
+    return () => clearTimeout(timer);
+  }, [query, onSearchChange]);
+
   return (
-    <section className="px-6 py-4">
-      <div className="max-w-none mx-auto">
-        <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-4 items-end">
-            <div className="synapsas-input-group">
-              <label className="synapsas-label">
-                Category
-              </label>
-              <div className="w-full">
-                <AdminDropdown
-                  options={[
-                    { value: 'all', label: 'All Categories' },
-                    ...categories.map((cat) => ({
-                      value: cat.category,
-                      label: `${categoryInfo[cat.category]?.name || cat.category} (${cat.count})`
-                    }))
-                  ]}
-                  value={selectedCategory}
-                  onChange={onCategoryChange}
-                  placeholder="Select category"
-                  className="w-full"
-                />
-                <style jsx>{`
-                  :global(.synapsas-sort-field) {
-                    border: 1px solid #e5e7eb !important;
-                  }
-                  :global(.synapsas-sort-select) {
-                    padding: 1rem 0.75rem !important;
-                    font-size: 1rem !important;
-                    font-weight: 500 !important;
-                  }
-                `}</style>
-              </div>
-            </div>
+    <div className="grid grid-cols-1 items-end gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-4 lg:grid-cols-3">
+      <Select
+        label="Category"
+        className="w-full"
+        selectedKey={selectedCategory}
+        onSelectionChange={(key) => key != null && onCategoryChange(String(key))}
+      >
+        <SelectItem id="all">All Categories</SelectItem>
+        {categories.map((cat) => (
+          <SelectItem key={cat.category} id={cat.category}>
+            {`${categoryInfo[cat.category]?.name || cat.category} (${cat.count})`}
+          </SelectItem>
+        ))}
+      </Select>
 
-            <div className="synapsas-input-group">
-              <label className="synapsas-label">Search settings</label>
-              <input
-                type="text"
-                placeholder="Search by name or description..."
-                value={searchQuery}
-                onChange={(e) => onSearchChange(e.target.value)}
-                className="synapsas-input"
-              />
-            </div>
+      <SearchField
+        label="Search settings"
+        placeholder="Search by name or description..."
+        shape="rounded"
+        value={query}
+        onChange={setQuery}
+      />
 
-            <div className="flex items-center justify-end">
-              <div className="synapsas-checkbox-group">
-                <input
-                  type="checkbox"
-                  checked={showAdvanced}
-                  onChange={(e) => onAdvancedToggle(e.target.checked)}
-                  className="synapsas-checkbox"
-                  id="show-advanced"
-                />
-                <label htmlFor="show-advanced" className="synapsas-checkbox-label">
-                  Show advanced
-                </label>
-              </div>
-            </div>
-          </div>
-        </div>
+      <div className="flex h-9 items-center lg:justify-end">
+        <Switch isSelected={showAdvanced} onChange={onAdvancedToggle}>
+          Show advanced
+        </Switch>
       </div>
-    </section>
+    </div>
   );
 }

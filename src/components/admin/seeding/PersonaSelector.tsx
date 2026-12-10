@@ -2,8 +2,12 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
-import React, { useState, useEffect } from 'react';
+import { Chip } from "@/components/base/badges/chip";
+import { CheckboxCard } from "@/components/base/checkbox/checkbox-card";
+import React, { memo, useEffect, useState } from 'react';
+import { RiArrowDownSLine, RiArrowUpSLine, RiCheckboxMultipleLine, RiTeamLine } from '@remixicon/react';
 import { SEED_PERSONA_TEMPLATES } from '@/data/seedPersonas';
+import { Callout, SeedingCard } from './seedingUi';
 
 interface PersonaSelectorProps {
   activePersonas: string[];
@@ -19,147 +23,110 @@ interface AvailablePersona {
   writingStyle: string;
 }
 
+const AVAILABLE_PERSONAS: AvailablePersona[] = SEED_PERSONA_TEMPLATES.map(template => ({
+  id: template.id,
+  username: template.username,
+  description: template.description,
+  writingStyle: template.writingStyle.replace(/_/g, ' '),
+}));
+
+const ALL_PERSONA_IDS = AVAILABLE_PERSONAS.map(p => p.id);
+const COLLAPSED_COUNT = 6;
+
+const PersonaOption = memo(function PersonaOption({
+  persona,
+  isActive,
+  onToggle,
+}: {
+  persona: AvailablePersona;
+  isActive: boolean;
+  onToggle: (personaId: string) => void;
+}) {
+  return (
+    <CheckboxCard
+      isSelected={isActive}
+      onChange={() => onToggle(persona.id)}
+      title={persona.username}
+      description={
+        <>
+          <Chip variant="caption" color="soft" className="me-1.5 capitalize">{persona.writingStyle}</Chip>
+          {persona.description}
+        </>
+      }
+    />
+  );
+});
+
 export default function PersonaSelector({
   activePersonas,
   onTogglePersona,
   onSetAllActive,
   className = ""
 }: PersonaSelectorProps) {
-  const [availablePersonas, setAvailablePersonas] = useState<AvailablePersona[]>([]);
-  const [loading, setLoading] = useState(true);
   const [expanded, setExpanded] = useState(false);
 
-  // Load available personas from templates
+  // If no personas are active yet, activate all by default
   useEffect(() => {
-    const personas = SEED_PERSONA_TEMPLATES.map(template => ({
-      id: template.id,
-      username: template.username,
-      description: template.description,
-      writingStyle: template.writingStyle
-    }));
-    
-    setAvailablePersonas(personas);
-    
-    // If no personas are active yet, activate all by default
-    if (activePersonas.length === 0 && personas.length > 0) {
-      console.log('PersonaSelector: Auto-activating all personas by default');
-      onSetAllActive(personas.map(p => p.id), true);
+    if (activePersonas.length === 0 && ALL_PERSONA_IDS.length > 0) {
+      onSetAllActive([...ALL_PERSONA_IDS], true);
     }
-    
-    setLoading(false);
-  }, [activePersonas.length, onSetAllActive]); // Add dependencies
+  }, [activePersonas.length, onSetAllActive]);
+
+  const allSelected = activePersonas.length === AVAILABLE_PERSONAS.length;
 
   const handleSelectAll = () => {
-    const allSelected = activePersonas.length === availablePersonas.length;
-    onSetAllActive(availablePersonas.map(p => p.id), !allSelected);
+    onSetAllActive([...ALL_PERSONA_IDS], !allSelected);
   };
 
-  if (loading) {
-    return (
-      <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
-        <h3 className=" font-semibold text-text-primary mb-2">
-          Active Reply Personas
-        </h3>
-        <p className="text-text-secondary">Loading personas...</p>
-      </div>
-    );
-  }
-
-  const allSelected = activePersonas.length === availablePersonas.length;
-  const someSelected = activePersonas.length > 0;
+  const activeSet = new Set(activePersonas);
+  const visiblePersonas = expanded ? AVAILABLE_PERSONAS : AVAILABLE_PERSONAS.slice(0, COLLAPSED_COUNT);
 
   return (
-    <div className={`bg-background-primary-default border border-separator-border ${className}`}>
-      <div className="p-4">
-        <div className="flex items-center justify-between mb-4">
-          <h3 className=" font-semibold text-text-primary">
-            Active Reply Personas ({activePersonas.length}/{availablePersonas.length})
-          </h3>
-          <div className="flex items-center gap-3">
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={handleSelectAll}
-            >
-              {allSelected ? 'Deselect All' : 'Select All'}
-            </Button>
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => setExpanded(!expanded)}
-            >
-              {expanded ? 'Collapse' : 'Expand'}
-            </Button>
-          </div>
-        </div>
+    <SeedingCard
+      title={`Active Reply Personas (${activePersonas.length}/${AVAILABLE_PERSONAS.length})`}
+      icon={RiTeamLine}
+      className={className}
+      bodyClassName="flex flex-col gap-4"
+      actions={
+        <>
+          <Button variant="secondary" size="small" leadingIcon={RiCheckboxMultipleLine} onClick={handleSelectAll}>
+            {allSelected ? 'Deselect All' : 'Select All'}
+          </Button>
+          <Button
+            variant="ghost"
+            size="small"
+            trailingIcon={expanded ? RiArrowUpSLine : RiArrowDownSLine}
+            onClick={() => setExpanded(!expanded)}
+            aria-expanded={expanded}
+          >
+            {expanded ? 'Collapse' : 'Expand'}
+          </Button>
+        </>
+      }
+    >
+      <Callout tone="neutral">
+        <span className="text-body-2-medium text-text-primary">Active personas can generate replies.</span>{' '}
+        Only selected personas will be available for AI reply generation.
+      </Callout>
 
-        {/* Status indicator */}
-        <div className="mb-4 p-3 bg-background-secondary-default border border-separator-border rounded">
-          <p className="text-sm text-text-secondary">
-            <strong>Active personas can generate replies.</strong> Only selected personas will be available for AI reply generation.
-          </p>
-        </div>
-
-        {/* Persona grid - always show first 3, then expand */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-          {(expanded ? availablePersonas : availablePersonas.slice(0, 6)).map((persona) => {
-            const isActive = activePersonas.includes(persona.id);
-            
-            return (
-              <div
-                key={persona.id}
-                className={`p-3 border rounded cursor-pointer transition-all ${
-                  isActive
-                    ? 'border-green-500 bg-[var(--color-brand-green)]'
-                    : 'border-border-button-default bg-background-secondary-default hover:bg-background-secondary-hover'
-                }`}
-                onClick={() => onTogglePersona(persona.id)}
-              >
-                <div className="flex items-center gap-3">
-                  <div
-                    className={`w-4 h-4 rounded border flex items-center justify-center ${
-                      isActive
-                        ? 'border-green-500 bg-green-500'
-                        : 'border-border-button-default'
-                    }`}
-                  >
-                    {isActive && (
-                      <svg className="w-3 h-3 text-text-white" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                      </svg>
-                    )}
-                  </div>
-                  <div className="flex-1">
-                    <div className="font-semibold text-sm text-text-primary">
-                      {persona.username}
-                    </div>
-                    <div className="text-xs text-text-secondary">
-                      {persona.description}
-                    </div>
-                    <div className="text-xs text-accent-600 font-medium">
-                      {persona.writingStyle.replace(/_/g, ' ')}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            );
-          })}
-        </div>
-
-        {/* Show more indicator */}
-        {!expanded && availablePersonas.length > 6 && (
-          <div className="mt-3 text-center">
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => setExpanded(true)}
-            >
-              Show {availablePersonas.length - 6} more personas...
-            </Button>
-          </div>
-        )}
-
+      <div className="grid grid-cols-1 gap-3 md:grid-cols-2 lg:grid-cols-3">
+        {visiblePersonas.map((persona) => (
+          <PersonaOption
+            key={persona.id}
+            persona={persona}
+            isActive={activeSet.has(persona.id)}
+            onToggle={onTogglePersona}
+          />
+        ))}
       </div>
-    </div>
+
+      {!expanded && AVAILABLE_PERSONAS.length > COLLAPSED_COUNT && (
+        <div className="flex justify-center">
+          <Button variant="ghost" size="small" onClick={() => setExpanded(true)}>
+            Show {AVAILABLE_PERSONAS.length - COLLAPSED_COUNT} more personas...
+          </Button>
+        </div>
+      )}
+    </SeedingCard>
   );
 }

@@ -12,16 +12,22 @@ export interface ManagementTabContentProps {
   aiModel: string;
   aiApiKey: string;
   temperature: number;
+  activePersonas: string[];
+  repliesPerDiscussion: { min: number; max: number };
+  maxNestingDepth: number;
 }
 
-export default function ManagementTabContent({
+function ManagementTabContent({
   showLoadingToast,
   showSuccessToast,
   showErrorToast,
   aiProvider,
   aiModel,
   aiApiKey,
-  temperature
+  temperature,
+  activePersonas,
+  repliesPerDiscussion,
+  maxNestingDepth
 }: ManagementTabContentProps) {
   return (
     <React.Fragment>
@@ -34,7 +40,14 @@ export default function ManagementTabContent({
         aiModel={aiModel}
         aiApiKey={aiApiKey}
         temperature={temperature}
+        activePersonas={activePersonas}
+        repliesPerDiscussion={repliesPerDiscussion}
+        maxNestingDepth={maxNestingDepth}
       />
     </React.Fragment>
   );
 }
+
+// Memoized: SeedingTab passes stable toast callbacks, so the discussion browser
+// only re-renders when the AI settings it uses actually change.
+export default React.memo(ManagementTabContent);

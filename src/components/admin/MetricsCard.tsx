@@ -1,6 +1,8 @@
+import { memo } from "react";
 import type { ReactNode } from "react";
 import { RiArrowDownLine, RiArrowUpLine } from "@remixicon/react";
-import LoadingSpinner from "../reusable/LoadingSpinner";
+import { Chip } from "@/components/base/badges/chip";
+import { Skeleton } from "@/components/base/skeleton/skeleton";
 import { cx } from "@/utils/cx";
 
 interface MetricsCardProps {
@@ -15,78 +17,76 @@ interface MetricsCardProps {
   isLoading?: boolean;
 }
 
-const brandTint = {
-  blue: "var(--color-brand-sky)",
-  green: "var(--color-brand-green)",
-  purple: "var(--color-brand-pink)",
-  yellow: "var(--color-brand-yellow)",
-  red: "var(--color-brand-pink)",
-  indigo: "var(--color-brand-sky)",
+const ICON_TONE: Record<MetricsCardProps["color"], string> = {
+  blue: "text-chart-4-active",
+  green: "text-chart-2-active",
+  purple: "text-chart-5-active",
+  yellow: "text-chart-8-active",
+  red: "text-chart-3-active",
+  indigo: "text-chart-9-active",
 };
 
-const brandStrong = {
-  blue: "var(--color-brand-sky-strong)",
-  green: "var(--color-brand-green-strong)",
-  purple: "var(--color-brand-pink-strong)",
-  yellow: "var(--color-brand-yellow-strong)",
-  red: "var(--color-brand-pink-strong)",
-  indigo: "var(--color-brand-sky-strong)",
-};
+const numberFormatter = new Intl.NumberFormat("en-US");
 
-export default function MetricsCard({
-  title,
-  value,
-  icon,
-  color,
-  trend,
-  isLoading = false,
-}: MetricsCardProps) {
-  const formatValue = (val: string | number) => {
-    if (typeof val === "number") {
-      return new Intl.NumberFormat("en-US").format(val);
-    }
-    return val;
-  };
+function formatValue(val: string | number) {
+  return typeof val === "number" ? numberFormatter.format(val) : val;
+}
+
+function MetricsCard({ title, value, icon, color, trend, isLoading = false }: MetricsCardProps) {
+  if (isLoading) {
+    return (
+      <section
+        aria-busy="true"
+        className="flex h-full min-w-0 flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5"
+      >
+        <Skeleton className="size-9" />
+        <div className="flex flex-col gap-2">
+          <Skeleton shape="text" className="h-3.5 w-24" />
+          <Skeleton shape="text" className="h-7 w-20" />
+        </div>
+        <Skeleton shape="text" className="h-5 w-28" />
+      </section>
+    );
+  }
 
   const TrendIcon = trend && trend.isPositive ? RiArrowUpLine : RiArrowDownLine;
 
   return (
-    <div className="rounded-2xl border border-border-button-default bg-background-primary-default shadow-xs">
-      <div className="p-5">
-        {isLoading ? (
-          <LoadingSpinner variant="dots" size="sm" subtitle="Loading..." />
-        ) : (
-          <>
-            <div className="flex items-center gap-4">
-              <div
-                className="flex size-12 shrink-0 items-center justify-center rounded-xl text-text-primary"
-                style={{ backgroundColor: brandTint[color] }}
-              >
-                {icon}
-              </div>
-              <div className="min-w-0 flex-1">
-                <dt className="truncate text-body-medium text-text-secondary">{title}</dt>
-                <dd className="text-title-1-semibold text-text-primary">{formatValue(value)}</dd>
-              </div>
-            </div>
-            {trend && (
-              <div className="mt-4 flex items-center justify-center border-t border-separator-border pt-4">
-                <span
-                  className={cx(
-                    "inline-flex items-center gap-1 text-caption-1-medium",
-                    trend.isPositive ? "text-state-success-text" : "text-text-error-primary"
-                  )}
-                >
-                  <TrendIcon aria-hidden="true" className="size-3.5" />
-                  {Math.abs(trend.value)}%
-                </span>
-                <span className="ms-1 text-caption-1-regular text-text-tertiary">vs last month</span>
-              </div>
-            )}
-          </>
+    <section className="flex h-full min-w-0 flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      <span
+        className={cx(
+          "flex size-9 items-center justify-center rounded-xl bg-background-secondary-default [&_svg]:size-5",
+          ICON_TONE[color],
         )}
-      </div>
-      <div className="h-1 rounded-b-2xl" style={{ backgroundColor: brandStrong[color] }} />
-    </div>
+        aria-hidden
+      >
+        {icon}
+      </span>
+      <dl className="flex min-w-0 flex-col gap-0.5">
+        <dt className="truncate text-body-medium text-text-secondary">{title}</dt>
+        <dd className="truncate text-title-1-medium text-text-primary tabular-nums">{formatValue(value)}</dd>
+      </dl>
+      {trend && (
+        <div className="mt-auto flex flex-wrap items-center gap-1.5">
+          <Chip variant="caption" color={trend.value === 0 ? "neutral" : trend.isPositive ? "lime" : "rose"} className="gap-0.5">
+            <TrendIcon aria-hidden className="size-3.5" />
+            {Math.abs(trend.value)}%
+          </Chip>
+          <span className="text-caption-1-regular text-text-tertiary">vs last month</span>
+        </div>
+      )}
+    </section>
   );
 }
+
+export default memo(
+  MetricsCard,
+  (prev, next) =>
+    prev.title === next.title &&
+    prev.value === next.value &&
+    prev.icon === next.icon &&
+    prev.color === next.color &&
+    prev.isLoading === next.isLoading &&
+    prev.trend?.value === next.trend?.value &&
+    prev.trend?.isPositive === next.trend?.isPositive,
+);

@@ -1,26 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { formatDate, getInitials } from '@/utils/userHelpers';
+"use client";
 
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
-}
-
-interface ActivityLevel {
-  level: string;
-  color: string;
-}
+import { memo } from "react";
+import { RiDeleteBinLine, RiEditLine, RiTimeLine, RiUserLine } from "@remixicon/react";
+import { Avatar } from "@/components/base/avatar/avatar";
+import { Chip } from "@/components/base/badges/chip";
+import type { ChipColor } from "@/components/base/badges/chip";
+import { Button } from "@/components/base/buttons/button";
+import { Checkbox } from "@/components/base/checkbox/checkbox";
+import { TableCell, TableRow } from "@/components/base/table/table";
+import { formatDate, getInitials } from "@/utils/userHelpers";
+import type { ActivityLevel, AdminUserData } from "./types";
 
 interface UserRowProps {
   user: AdminUserData;
@@ -34,125 +24,132 @@ interface UserRowProps {
   onDeleteUser: (user: AdminUserData) => void;
 }
 
-export default function UserRow({
+const ACTIVITY_COLORS: Record<string, ChipColor> = {
+  High: "lime",
+  Medium: "yellow",
+  Low: "rose",
+};
+
+function UserRow({
   user,
-  index,
   isSelected,
   useApiData,
   activity,
   onToggleSelection,
   onViewActivity,
   onEditUser,
-  onDeleteUser
+  onDeleteUser,
 }: UserRowProps) {
-  const isAnonymous = user.authProvider === 'anonymous';
+  const isAnonymous = user.authProvider === "anonymous";
+  const displayName = isAnonymous ? "Anonymous User" : user.username;
 
   return (
-    <div key={user.id} className={`px-8 py-4 border-b border-separator-border hover:bg-background-secondary-hover transition-colors ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
-      <div className="flex items-center justify-between">
-        <div className="flex items-center space-x-4">
-          {/* Checkbox - Only show for API data */}
+    <TableRow id={user.id}>
+      <TableCell>
+        <div className="flex min-w-0 items-center gap-3">
           {useApiData && (
-            <input
-              type="checkbox"
-              checked={isSelected}
+            <Checkbox
+              slot={null}
+              aria-label={`Select ${displayName}`}
+              isSelected={isSelected}
               onChange={() => onToggleSelection(user.id)}
-              className="size-4 rounded border border-border-button-default accent-accent-600 focus:ring-2 focus:ring-border-focus-ring"
             />
           )}
-
-          {/* Avatar */}
-          <div className="flex size-12 items-center justify-center rounded-full bg-text-primary text-body-medium text-text-white">
-            {isAnonymous ? (
-              <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
-              </svg>
-            ) : (
-              getInitials(user.username)
-            )}
-          </div>
-
-          {/* User Info */}
-          <div className="flex-1">
-            <div className="flex items-center space-x-2">
-              <h4 className="text-body-medium text-text-primary">
-                {isAnonymous ? 'Anonymous User' : user.username}
-              </h4>
+          {isAnonymous ? (
+            <span className="flex size-8 shrink-0 items-center justify-center rounded-full bg-background-tertiary-default">
+              <RiUserLine aria-hidden className="size-4 text-foreground-icon-secondary" />
+            </span>
+          ) : (
+            <Avatar size="md" initials={getInitials(user.username)} />
+          )}
+          <div className="flex min-w-0 flex-col gap-0.5">
+            <div className="flex flex-wrap items-center gap-1.5">
+              <span className="truncate text-body-medium text-text-primary">{displayName}</span>
               {isAnonymous && (
-                <span className="inline-flex items-center rounded-full bg-text-primary px-2 py-0.5 text-caption-1-medium text-text-white">
+                <Chip variant="caption" color="neutral">
                   Anonymous
-                </span>
+                </Chip>
               )}
-              <span className="inline-flex items-center rounded-full px-2 py-0.5 text-caption-1-medium text-text-primary border border-separator-border" style={{ backgroundColor: activity.color }}>
-                {activity.level}
-              </span>
               {user.hasNatalChart && (
-                <span className="inline-flex items-center rounded-full border border-border-button-default bg-background-secondary-default px-2 py-0.5 text-caption-1-medium text-state-success-text">
+                <Chip variant="caption" color="cyan">
                   Has Chart
-                </span>
+                </Chip>
               )}
             </div>
-            <div className="mt-1 text-sm text-text-tertiary">
+            <div className="flex flex-wrap items-center gap-x-2 text-caption-1-regular text-text-tertiary">
               <span>Joined {formatDate(user.createdAt)}</span>
-              <span className="mx-2">•</span>
+              <span aria-hidden>•</span>
               <span>Last active {formatDate(user.lastActivity)}</span>
               {user.email && (
                 <>
-                  <span className="mx-2">•</span>
-                  <span className="text-text-primary">{user.email}</span>
+                  <span aria-hidden>•</span>
+                  <span className="text-text-secondary">{user.email}</span>
                 </>
               )}
             </div>
           </div>
         </div>
-
-        {/* Stats */}
-        <div className="flex items-center space-x-6 text-sm">
-          <div className="text-center">
-            <div className="font-medium text-text-primary">{user.chartCount}</div>
-            <div className="text-text-tertiary">Charts</div>
-          </div>
-          <div className="text-center">
-            <div className="font-medium text-text-primary">{user.discussionCount}</div>
-            <div className="text-text-tertiary">Posts</div>
-          </div>
-          
-          {/* Actions */}
-          <div className="flex items-center space-x-2">
-            <button 
-              onClick={() => onViewActivity(user.id)}
-              className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
-              title="View Activity Timeline"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path fillRule="evenodd" d="M3 3a1 1 0 000 2v8a2 2 0 002 2h2.586l-1.293 1.293a1 1 0 101.414 1.414L10 15.414l2.293 2.293a1 1 0 001.414-1.414L12.414 15H15a2 2 0 002-2V5a1 1 0 100-2H3zm11.707 4.707a1 1 0 00-1.414-1.414L10 9.586 8.707 8.293a1 1 0 00-1.414 0l-2 2a1 1 0 101.414 1.414L8 10.414l1.293 1.293a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-              </svg>
-            </button>
-            <button 
-              onClick={() => onEditUser(user)}
-              className="p-2 text-text-primary hover:bg-green-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
-              title="Edit User"
-            >
-              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                <path d="M13.586 3.586a2 2 0 112.828 2.828l-.793.793-2.828-2.828.793-.793zM11.379 5.793L3 14.172V17h2.828l8.38-8.379-2.83-2.828z" />
-              </svg>
-            </button>
-            {/* Only show delete button for API data (admin can delete) */}
-            {useApiData && (
-              <button 
-                onClick={() => onDeleteUser(user)}
-                className="p-2 text-text-primary hover:bg-red-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
-                title="Delete User Account"
-              >
-                <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M9 2a1 1 0 000 2h2a1 1 0 100-2H9z" clipRule="evenodd" />
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
-                </svg>
-              </button>
-            )}
-          </div>
+      </TableCell>
+      <TableCell>
+        <Chip variant="caption" color={ACTIVITY_COLORS[activity.level] ?? "neutral"}>
+          {activity.level}
+        </Chip>
+      </TableCell>
+      <TableCell>
+        <span className="text-body-medium text-text-primary tabular-nums">{user.chartCount}</span>
+      </TableCell>
+      <TableCell>
+        <span className="text-body-medium text-text-primary tabular-nums">{user.discussionCount}</span>
+      </TableCell>
+      <TableCell>
+        <div className="flex items-center justify-end gap-1">
+          <Button
+            variant="ghost"
+            size="small"
+            iconOnly
+            leadingIcon={RiTimeLine}
+            aria-label={`View activity timeline for ${displayName}`}
+            title="View Activity Timeline"
+            onClick={() => onViewActivity(user.id)}
+          />
+          <Button
+            variant="ghost"
+            size="small"
+            iconOnly
+            leadingIcon={RiEditLine}
+            aria-label={`Edit ${displayName}`}
+            title="Edit User"
+            onClick={() => onEditUser(user)}
+          />
+          {useApiData && (
+            <Button
+              variant="ghost"
+              size="small"
+              iconOnly
+              leadingIcon={RiDeleteBinLine}
+              aria-label={`Delete ${displayName}`}
+              title="Delete User Account"
+              className="text-text-error-primary"
+              onClick={() => onDeleteUser(user)}
+            />
+          )}
         </div>
-      </div>
-    </div>
+      </TableCell>
+    </TableRow>
   );
 }
+
+function areEqual(prev: UserRowProps, next: UserRowProps) {
+  return (
+    prev.user === next.user &&
+    prev.isSelected === next.isSelected &&
+    prev.useApiData === next.useApiData &&
+    prev.activity.level === next.activity.level &&
+    prev.onToggleSelection === next.onToggleSelection &&
+    prev.onViewActivity === next.onViewActivity &&
+    prev.onEditUser === next.onEditUser &&
+    prev.onDeleteUser === next.onDeleteUser
+  );
+}
+
+export default memo(UserRow, areEqual);

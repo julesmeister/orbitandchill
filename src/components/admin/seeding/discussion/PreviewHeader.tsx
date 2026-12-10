@@ -1,8 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiDeleteBin6Line, RiErrorWarningLine, RiEye2Line } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { StatusDot } from "@/components/base/badges/status-dot";
 import React from 'react';
+import { Callout } from '../seedingUi';
 
 interface PreviewHeaderProps {
   hasReplies: boolean;
@@ -11,40 +15,36 @@ interface PreviewHeaderProps {
 
 const PreviewHeader: React.FC<PreviewHeaderProps> = ({ hasReplies, onClearAllReplies }) => {
   return (
-    <div className="p-4 border-b border-separator-border bg-pink-200">
-      <div className="flex justify-between items-center mb-3">
-        <h2 className=" font-semibold text-text-primary">
-          AI-Processed Content Preview
-        </h2>
-        <div className="flex items-center gap-4">
+    <header className="flex flex-col gap-3 border-b border-separator-border px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div className="flex items-center gap-3">
+          <span className="flex size-9 shrink-0 items-center justify-center rounded-xl bg-background-secondary-default">
+            <RiEye2Line className="size-5 text-foreground-icon-secondary" aria-hidden />
+          </span>
+          <h2 className="text-headline-medium text-text-primary">AI-Processed Content Preview</h2>
+        </div>
+        <div className="flex items-center gap-3">
           {onClearAllReplies && hasReplies && (
             <Button
               variant="danger"
               size="small"
+              leadingIcon={RiDeleteBin6Line}
               onClick={onClearAllReplies}
               title="Clear all accumulated replies"
             >
               Clear Replies
             </Button>
           )}
-          <div className="flex items-center gap-2 text-sm">
-            <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>
-            <span className="text-text-primary font-medium">PREVIEW MODE</span>
-          </div>
+          <Chip variant="caption" color="yellow" className="gap-1.5">
+            <StatusDot color="yellow" halo={false} />
+            Preview mode
+          </Chip>
         </div>
       </div>
-      <div className="p-3 bg-[var(--color-brand-yellow)] border border-border-button-default rounded">
-        <div className="flex items-start gap-2 text-sm text-text-primary">
-          <svg className="w-4 h-4 mt-0.5 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M8.257 3.099c.765-1.36 2.722-1.36 3.486 0l5.58 9.92c.75 1.334-.213 2.98-1.742 2.98H4.42c-1.53 0-2.493-1.646-1.743-2.98l5.58-9.92zM11 13a1 1 0 11-2 0 1 1 0 012 0zm-1-8a1 1 0 00-1 1v3a1 1 0 002 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-          </svg>
-          <div>
-            <div className="font-semibold">This is a temporary workspace</div>
-            <div className="mt-1">• Add/remove replies as needed • Replies scheduled with random delays (1h-7d) • Click "Generate Forum" to save to database</div>
-          </div>
-        </div>
-      </div>
-    </div>
+      <Callout tone="warning" icon={RiErrorWarningLine} title="This is a temporary workspace">
+        Add/remove replies as needed · Replies scheduled with random delays (1h-7d) · Click &quot;Generate Forum&quot; to save to database
+      </Callout>
+    </header>
   );
 };
 

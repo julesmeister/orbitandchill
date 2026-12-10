@@ -3,16 +3,27 @@
 
 import { RiRefreshLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { Select, SelectItem } from "@/components/base/select/select";
 import React from 'react';
+import type { Key } from 'react-aria-components';
+
+type DiscussionFilter = 'all' | 'forum' | 'recent';
 
 interface DiscussionFiltersProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  filter: 'all' | 'forum' | 'recent';
-  setFilter: (filter: 'all' | 'forum' | 'recent') => void;
+  filter: DiscussionFilter;
+  setFilter: (filter: DiscussionFilter) => void;
   filteredCount: number;
   onRefresh: () => void;
 }
+
+const FILTER_OPTIONS: { id: DiscussionFilter; label: string }[] = [
+  { id: 'all', label: 'All Discussions' },
+  { id: 'forum', label: 'Forum Only' },
+  { id: 'recent', label: 'Recent (7 days)' },
+];
 
 export default function DiscussionFilters({
   searchQuery,
@@ -22,28 +33,34 @@ export default function DiscussionFilters({
   filteredCount,
   onRefresh
 }: DiscussionFiltersProps) {
+  const handleFilterChange = (key: Key | null) => {
+    if (key === 'all' || key === 'forum' || key === 'recent') setFilter(key);
+  };
+
   return (
-    <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
-      <div className="flex flex-col lg:flex-row gap-4 mb-4">
-        <div className="flex-1">
-          <input
-            type="text"
-            placeholder="Search discussions..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-          />
-        </div>
-        <div className="flex gap-2">
-          <select
-            value={filter}
-            onChange={(e) => setFilter(e.target.value as 'all' | 'forum' | 'recent')}
-            className="px-4 py-2 border border-separator-border bg-background-primary-default text-text-primary rounded-xl"
+    <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <SearchField
+          aria-label="Search discussions"
+          placeholder="Search discussions..."
+          value={searchQuery}
+          onChange={setSearchQuery}
+          shape="rounded"
+          className="flex-1"
+        />
+        <div className="flex items-center gap-2">
+          <Select
+            aria-label="Filter discussions"
+            selectedKey={filter}
+            onSelectionChange={handleFilterChange}
+            className="min-w-44"
           >
-            <option value="all">All Discussions</option>
-            <option value="forum">Forum Only</option>
-            <option value="recent">Recent (7 days)</option>
-          </select>
+            {FILTER_OPTIONS.map((option) => (
+              <SelectItem key={option.id} id={option.id} textValue={option.label}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
           {filter === 'forum' && (
             <Button
               variant="secondary"
@@ -57,9 +74,9 @@ export default function DiscussionFilters({
         </div>
       </div>
       
-      <div className="text-sm text-text-secondary">
+      <p className="text-body-2-regular text-text-secondary" aria-live="polite">
         Found {filteredCount} discussions
-      </div>
-    </div>
+      </p>
+    </section>
   );
 }

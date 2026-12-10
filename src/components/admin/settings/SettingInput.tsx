@@ -1,9 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
-import { AdminSetting } from '@/types/adminSettings';
-import { getSettingPlaceholder } from '@/utils/adminSettings';
+import React from "react";
+import { Input } from "@/components/base/input/input";
+import { NumberField } from "@/components/base/number-field/number-field";
+import { Switch } from "@/components/base/switch/switch";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { AdminSetting } from "@/types/adminSettings";
+import { getSettingDisplayName, getSettingPlaceholder } from "@/utils/adminSettings";
 
 interface SettingInputProps {
   setting: AdminSetting;
@@ -16,62 +20,53 @@ export default function SettingInput({ setting, value, isEdited, onChange }: Set
   const handleChange = (newValue: any) => {
     onChange(setting.key, newValue, setting.type);
   };
+  const label = getSettingDisplayName(setting.key);
+  const placeholder = getSettingPlaceholder(setting);
 
   switch (setting.type) {
-    case 'boolean':
+    case "boolean":
       return (
-        <div className={`synapsas-checkbox-group ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}>
-          <input
-            type="checkbox"
-            checked={value}
-            onChange={(e) => handleChange(e.target.checked)}
-            className="synapsas-checkbox"
-            id={`setting-${setting.key}`}
-          />
-          <label htmlFor={`setting-${setting.key}`} className="synapsas-checkbox-label">
-            {value ? 'Enabled' : 'Disabled'}
-          </label>
-        </div>
+        <Switch size="sm" aria-label={label} isSelected={!!value} onChange={handleChange}>
+          {value ? "Enabled" : "Disabled"}
+        </Switch>
       );
 
-    case 'number':
+    case "number":
       return (
-        <input
-          type="number"
-          value={value}
-          onChange={(e) => handleChange(Number(e.target.value))}
-          className={`synapsas-input ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
-          placeholder={getSettingPlaceholder(setting)}
+        <NumberField
+          aria-label={label}
+          value={value === "" || value == null ? Number.NaN : Number(value)}
+          onChange={(next) => handleChange(Number.isNaN(next) ? 0 : next)}
+          placeholder={placeholder}
         />
       );
 
-    case 'json':
+    case "json":
       return (
-        <textarea
-          value={typeof value === 'string' ? value : JSON.stringify(value, null, 2)}
-          onChange={(e) => {
+        <Textarea
+          aria-label={label}
+          value={typeof value === "string" ? value : JSON.stringify(value, null, 2)}
+          onChange={(next) => {
             try {
-              const parsed = JSON.parse(e.target.value);
-              handleChange(parsed);
+              handleChange(JSON.parse(next));
             } catch {
-              handleChange(e.target.value);
+              handleChange(next);
             }
           }}
           rows={4}
-          className={`synapsas-input font-mono text-sm ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
-          placeholder={getSettingPlaceholder(setting)}
-          style={{ fontFamily: 'Monaco, Consolas, "Courier New", monospace' }}
+          placeholder={placeholder}
+          fieldClassName="[&_textarea]:font-mono [&_textarea]:text-body-2-regular"
         />
       );
 
     default:
       return (
-        <input
-          type={setting.key.includes('password') ? 'password' : 'text'}
-          value={value}
-          onChange={(e) => handleChange(e.target.value)}
-          className={`synapsas-input ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : ''}`}
-          placeholder={getSettingPlaceholder(setting)}
+        <Input
+          aria-label={label}
+          type={setting.key.includes("password") ? "password" : "text"}
+          value={value == null ? "" : String(value)}
+          onChange={handleChange}
+          placeholder={placeholder}
         />
       );
   }

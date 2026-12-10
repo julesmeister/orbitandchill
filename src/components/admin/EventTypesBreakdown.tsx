@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
+import { AdminPanel, StatRow } from './overview/AdminPanel';
 
 interface EventTypesBreakdownProps {
   analytics: {
@@ -21,60 +23,44 @@ interface EventTypesBreakdownProps {
   } | null;
 }
 
+function RowsSkeleton({ rows }: { rows: number }) {
+  return (
+    <div aria-busy="true" className="flex flex-col gap-2">
+      {Array.from({ length: rows }, (_, index) => (
+        <Skeleton key={index} className="h-11 w-full" />
+      ))}
+      <span className="sr-only">Loading...</span>
+    </div>
+  );
+}
+
 export default function EventTypesBreakdown({ analytics }: EventTypesBreakdownProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-      <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
-        <h3 className=" text-lg font-bold text-text-primary mb-6">Event Types</h3>
+    <div className="grid grid-cols-1 gap-4 sm:gap-6 lg:grid-cols-2">
+      <AdminPanel title="Event Types">
         {analytics ? (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
-              <span className=" text-sm font-medium text-text-primary">Benefic Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.benefic}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: '#ff6b6b' }}>
-              <span className=" text-sm font-medium text-text-primary">Challenging Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.challenging}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-              <span className=" text-sm font-medium text-text-primary">Neutral Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.eventsByType.neutral}</span>
-            </div>
+          <div className="flex flex-col gap-2">
+            <StatRow label="Benefic Events" value={analytics.eventsByType.benefic} dotClassName="bg-chart-2-active" />
+            <StatRow label="Challenging Events" value={analytics.eventsByType.challenging} dotClassName="bg-notification-error-foreground" />
+            <StatRow label="Neutral Events" value={analytics.eventsByType.neutral} dotClassName="bg-chart-4-active" />
           </div>
         ) : (
-          <div className="p-4 border border-separator-border bg-background-secondary-default rounded-2xl">
-            <p className=" text-sm text-text-tertiary">Loading...</p>
-          </div>
+          <RowsSkeleton rows={3} />
         )}
-      </div>
+      </AdminPanel>
 
-      <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
-        <h3 className=" text-lg font-bold text-text-primary mb-6">Generation & Engagement</h3>
+      <AdminPanel title="Generation & Engagement">
         {analytics ? (
-          <div className="space-y-4">
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-              <span className=" text-sm font-medium text-text-primary">Generated Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.generated}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
-              <span className=" text-sm font-medium text-text-primary">Manual Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.generationStats.manual}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-              <span className=" text-sm font-medium text-text-primary">Bookmarked Events</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.engagementStats.bookmarked}</span>
-            </div>
-            <div className="flex items-center justify-between p-4 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
-              <span className=" text-sm font-medium text-text-primary">Events per User</span>
-              <span className=" text-sm font-bold text-text-primary">{analytics.usageStats.eventsPerUser}</span>
-            </div>
+          <div className="flex flex-col gap-2">
+            <StatRow label="Generated Events" value={analytics.generationStats.generated} dotClassName="bg-chart-8-active" />
+            <StatRow label="Manual Events" value={analytics.generationStats.manual} dotClassName="bg-chart-3-active" />
+            <StatRow label="Bookmarked Events" value={analytics.engagementStats.bookmarked} dotClassName="bg-chart-4-active" />
+            <StatRow label="Events per User" value={analytics.usageStats.eventsPerUser} dotClassName="bg-chart-2-active" />
           </div>
         ) : (
-          <div className="p-4 border border-separator-border bg-background-secondary-default rounded-2xl">
-            <p className=" text-sm text-text-tertiary">Loading...</p>
-          </div>
+          <RowsSkeleton rows={4} />
         )}
-      </div>
+      </AdminPanel>
     </div>
   );
 }

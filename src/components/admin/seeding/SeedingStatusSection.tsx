@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCheckboxCircleFill, RiGroupLine, RiImageEditLine, RiUserAddLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { SeedingStatusSectionProps } from '@/types/seeding';
+import { Callout } from './seedingUi';
 
 export default function SeedingStatusSection({
   seedUsersInitialized,
@@ -16,107 +18,78 @@ export default function SeedingStatusSection({
   onCompleteAllPersonas,
   onFixAvatarPaths
 }: SeedingStatusSectionProps) {
+  const showInit = !seedUsersInitialized;
+  const showComplete = seedUsersInitialized && !allPersonasComplete;
+  const showReady = seedUsersInitialized && allPersonasComplete && showPersonasCompleteMessage;
+  const showAvatarFix = seedUsersInitialized && usersNeedingFix > 0;
+
+  if (!showInit && !showComplete && !showReady && !showAvatarFix) return null;
+
   return (
-    <>
-      {/* Seed Users Status */}
-      {!seedUsersInitialized && (
-        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default mb-8 p-6 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className=" font-semibold text-text-primary mb-2">
-                Seed Users Required
-              </h3>
-              <p className="text-text-primary">
-                You need to initialize the 5 AI personas before you can start seeding discussions.
-              </p>
-            </div>
-            <Button
-              variant="primary"
-              onClick={onInitializeSeedUsers}
-              disabled={seedingInProgress}
-            >
+    <div className="mb-6 flex flex-col gap-3">
+      {showInit && (
+        <Callout
+          tone="warning"
+          icon={RiUserAddLine}
+          title="Seed Users Required"
+          actions={
+            <Button variant="primary" size="small" onClick={onInitializeSeedUsers} disabled={seedingInProgress}>
               Initialize Seed Users
             </Button>
-          </div>
-        </div>
+          }
+        >
+          You need to initialize the 5 AI personas before you can start seeding discussions.
+        </Callout>
       )}
 
-      {/* Complete All Personas */}
-      {seedUsersInitialized && !allPersonasComplete && (
-        <div className="bg-accent-50 border border-accent-200 mb-8 p-6 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className=" font-semibold text-accent-800 mb-2">
-                Enable All 20 Personas
-              </h3>
-              <p className="text-accent-700">
-                You currently have basic personas initialized. Create all 20 persona templates to unlock the full variety of reply styles.
-              </p>
-            </div>
-            <Button
-              variant="primary"
-              onClick={onCompleteAllPersonas}
-            >
+      {showComplete && (
+        <Callout
+          tone="info"
+          icon={RiGroupLine}
+          title="Enable All 20 Personas"
+          actions={
+            <Button variant="primary" size="small" onClick={onCompleteAllPersonas}>
               Create All 20 Personas
             </Button>
-          </div>
-        </div>
+          }
+        >
+          You currently have basic personas initialized. Create all 20 persona templates to unlock the full variety of reply styles.
+        </Callout>
       )}
 
-      {/* All Personas Complete Status */}
-      {seedUsersInitialized && allPersonasComplete && showPersonasCompleteMessage && (
-        <div className="bg-[var(--color-brand-green)] border border-border-button-default mb-8 p-6 rounded-2xl">
-          <div className="flex items-center gap-3">
-            <svg className="w-6 h-6 text-state-success-text" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-            </svg>
-            <div>
-              <h3 className=" font-semibold text-state-success-text mb-1">
-                All 20 Personas Ready
-              </h3>
-              <p className="text-state-success-text">
-                All persona templates are created and available for reply generation. Use the persona selector below to choose which ones are active.
-              </p>
-            </div>
-          </div>
-        </div>
+      {showReady && (
+        <Callout tone="success" icon={RiCheckboxCircleFill} title="All 20 Personas Ready">
+          All persona templates are created and available for reply generation. Use the persona selector below to choose which ones are active.
+        </Callout>
       )}
 
-      {/* Fix Avatar Paths */}
-      {seedUsersInitialized && usersNeedingFix > 0 && (
-        <div className="bg-[var(--color-brand-yellow)] border border-border-button-default mb-8 p-6 rounded-2xl">
-          <div className="flex items-center justify-between">
-            <div>
-              <h3 className=" font-semibold text-text-primary mb-2">
-                Fix Avatar Paths
-              </h3>
-              <p className="text-text-primary">
-                Update any existing users with incorrect avatar file names to use the correct Avatar-X.png format from /public/avatars/.
-                {!avatarStatusLoading && (
-                  <span className="block mt-1 text-sm">
-                    {usersNeedingFix > 0 
-                      ? `${usersNeedingFix} out of ${totalUsers} users need fixing.`
-                      : `All ${totalUsers} users have correct avatar paths.`
-                    }
-                  </span>
-                )}
-              </p>
-            </div>
-            <Button
-              variant="primary"
-              onClick={onFixAvatarPaths}
-              disabled={avatarStatusLoading}
-            >
+      {showAvatarFix && (
+        <Callout
+          tone="warning"
+          icon={RiImageEditLine}
+          title="Fix Avatar Paths"
+          actions={
+            <Button variant="primary" size="small" onClick={onFixAvatarPaths} disabled={avatarStatusLoading}>
               {avatarStatusLoading
-              ? 'Checking...'
-              : usersNeedingFix > 0
-              ? `Fix ${usersNeedingFix} Avatar Path${usersNeedingFix === 1 ? '' : 's'}`
-              : 'Check Avatar Paths'
-              }
+                ? 'Checking...'
+                : usersNeedingFix > 0
+                  ? `Fix ${usersNeedingFix} Avatar Path${usersNeedingFix === 1 ? '' : 's'}`
+                  : 'Check Avatar Paths'}
             </Button>
-          </div>
-        </div>
+          }
+        >
+          <p>
+            Update any existing users with incorrect avatar file names to use the correct Avatar-X.png format from /public/avatars/.
+          </p>
+          {!avatarStatusLoading && (
+            <p className="mt-1 text-caption-1-medium">
+              {usersNeedingFix > 0
+                ? `${usersNeedingFix} out of ${totalUsers} users need fixing.`
+                : `All ${totalUsers} users have correct avatar paths.`}
+            </p>
+          )}
+        </Callout>
       )}
-    </>
+    </div>
   );
 }

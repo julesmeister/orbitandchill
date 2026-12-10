@@ -1,7 +1,38 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
-import { useState, useEffect } from 'react';
-import { toast } from "@/components/base/toast/toast";
+import { memo, useEffect, useMemo, useState } from 'react';
+import type { ComponentType } from 'react';
+import {
+  RiBookmarkLine,
+  RiBookmark3Line,
+  RiCalendarEventLine,
+  RiChat3Line,
+  RiChatNewLine,
+  RiClipboardLine,
+  RiCompass3Line,
+  RiEditLine,
+  RiEyeLine,
+  RiFileList3Line,
+  RiFileTextLine,
+  RiLoginBoxLine,
+  RiLogoutBoxRLine,
+  RiPieChartLine,
+  RiReplyLine,
+  RiSearchLine,
+  RiSettings3Line,
+  RiShareForwardLine,
+  RiSparklingLine,
+  RiStarLine,
+  RiThumbUpLine,
+  RiUserAddLine,
+  RiVipCrownLine,
+} from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { Chip } from '@/components/base/badges/chip';
+import { Select, SelectItem } from '@/components/base/select/select';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
+import { toast } from '@/components/base/toast/toast';
+import { ScrollFade, useScrollFade } from '@/components/foundations/scroll-fade/scroll-fade';
+import { cx } from '@/utils/cx';
 import { formatFullTimestamp } from '@/utils/dateFormatting';
 
 interface UserActivity {
@@ -43,21 +74,91 @@ interface UserActivityTimelineProps {
   onClose: () => void;
 }
 
+type IconComponent = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+
+const ACTIVITY_ICONS: Record<string, IconComponent> = {
+  chart_generated: RiPieChartLine,
+  chart_viewed: RiEyeLine,
+  chart_shared: RiShareForwardLine,
+  discussion_created: RiChatNewLine,
+  discussion_viewed: RiEyeLine,
+  discussion_replied: RiReplyLine,
+  discussion_voted: RiThumbUpLine,
+  reply_created: RiChat3Line,
+  reply_voted: RiStarLine,
+  event_created: RiCalendarEventLine,
+  event_bookmarked: RiBookmarkLine,
+  event_unbookmarked: RiBookmark3Line,
+  user_login: RiLoginBoxLine,
+  user_logout: RiLogoutBoxRLine,
+  user_registered: RiUserAddLine,
+  user_updated: RiEditLine,
+  settings_changed: RiSettings3Line,
+  page_view: RiFileTextLine,
+  navigation: RiCompass3Line,
+  search_performed: RiSearchLine,
+  premium_activated: RiVipCrownLine,
+  premium_feature_used: RiSparklingLine
+};
+
+const FILTER_OPTIONS = [
+  { id: 'all', label: 'All' },
+  { id: 'charts', label: 'Charts' },
+  { id: 'discussions', label: 'Discussions' },
+  { id: 'events', label: 'Events' },
+  { id: 'user', label: 'User' },
+] as const;
+
+// Helpers to handle both camelCase and snake_case field names
+const getActivityType = (activity: UserActivity): string => activity.activityType || activity.activity_type || '';
+const getCreatedAt = (activity: UserActivity): string => activity.createdAt || activity.created_at || '';
+
+function getActivityTone(activityType: string) {
+  if (!activityType) return 'text-chart-4-active';
+  if (activityType.includes('chart')) return 'text-chart-4-active';
+  if (activityType.includes('discussion') || activityType.includes('reply')) return 'text-chart-2-active';
+  if (activityType.includes('event')) return 'text-chart-3-active';
+  if (activityType.includes('user')) return 'text-chart-8-active';
+  if (activityType.includes('premium')) return 'text-foreground-icon-primary';
+  return 'text-chart-4-active';
+}
+
+const ActivityRow = memo(function ActivityRow({ activity }: { activity: UserActivity }) {
+  const activityType = getActivityType(activity);
+  const createdAt = getCreatedAt(activity);
+  const Icon = ACTIVITY_ICONS[activityType] ?? RiFileList3Line;
+  return (
+    <li className="flex items-start gap-3 px-4 py-3 transition-colors hover:bg-background-secondary-hover">
+      <span
+        className={cx(
+          'flex size-8 shrink-0 items-center justify-center rounded-lg bg-background-secondary-default',
+          getActivityTone(activityType)
+        )}
+      >
+        <Icon aria-hidden className="size-4" />
+      </span>
+      <div className="flex min-w-0 flex-1 flex-col gap-1">
+        <div className="flex items-start justify-between gap-2">
+          <p className="truncate text-body-2-medium text-text-primary">{activity.description}</p>
+          <p className="shrink-0 text-caption-1-regular text-text-tertiary">
+            {createdAt ? formatFullTimestamp(createdAt) : 'No date'}
+          </p>
+        </div>
+        <Chip variant="caption" color="soft" className="self-start capitalize">
+          {activityType?.replace(/_/g, ' ') || 'Unknown'}
+        </Chip>
+      </div>
+    </li>
+  );
+});
+
 export default function UserActivityTimeline({ userId, isOpen, onClose }: UserActivityTimelineProps) {
   const [activities, setActivities] = useState<UserActivity[]>([]);
   const [summary, setSummary] = useState<ActivitySummary | null>(null);
   const [isLoading, setIsLoading] = useState(false);
   const [filter, setFilter] = useState('all');
   const [showSummary, setShowSummary] = useState(true);
-
-  // Helper functions to handle both camelCase and snake_case field names
-  const getActivityType = (activity: UserActivity): string => {
-    return activity.activityType || activity.activity_type || '';
-  };
-
-  const getCreatedAt = (activity: UserActivity): string => {
-    return activity.createdAt || activity.created_at || '';
-  };
+  const fade = useScrollFade();
 
   // Fetch user activity data
   const fetchUserActivity = async () => {
@@ -92,48 +193,9 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
     }
   }, [isOpen, userId]);
 
-  const getActivityIcon = (activityType: string) => {
-    const iconMap: Record<string, string> = {
-      chart_generated: '📊',
-      chart_viewed: '👁️',
-      chart_shared: '📤',
-      discussion_created: '💬',
-      discussion_viewed: '👀',
-      discussion_replied: '↩️',
-      discussion_voted: '👍',
-      reply_created: '💭',
-      reply_voted: '⭐',
-      event_created: '📅',
-      event_bookmarked: '🔖',
-      event_unbookmarked: '📑',
-      user_login: '🚪',
-      user_logout: '🚶',
-      user_registered: '🎉',
-      user_updated: '✏️',
-      settings_changed: '⚙️',
-      page_view: '📄',
-      navigation: '🧭',
-      search_performed: '🔍',
-      premium_activated: '⭐',
-      premium_feature_used: '✨'
-    };
-    return iconMap[activityType] || '📋';
-  };
-
-  const getActivityColor = (activityType: string) => {
-    if (!activityType) return '#6bdbff'; // Default blue if undefined
-    if (activityType.includes('chart')) return '#6bdbff';      // Synapsas blue
-    if (activityType.includes('discussion') || activityType.includes('reply')) return '#51bd94'; // Synapsas green
-    if (activityType.includes('event')) return '#ff91e9';      // Synapsas purple
-    if (activityType.includes('user')) return '#f2e356';       // Synapsas yellow
-    if (activityType.includes('premium')) return '#19181a';    // Synapsas black
-    return '#6bdbff'; // Default blue
-  };
-
-
-  const getFilteredActivities = () => {
+  const filteredActivities = useMemo(() => {
     if (filter === 'all') return activities;
-    return activities.filter(activity => {
+    return activities.filter((activity) => {
       const activityType = getActivityType(activity);
       if (!activityType) return false;
       switch (filter) {
@@ -149,131 +211,82 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
           return true;
       }
     });
-  };
-
-  const filteredActivities = getFilteredActivities();
+  }, [activities, filter]);
 
   if (!isOpen) return null;
 
   return (
-    <div className="flex flex-col h-full">
-      {/* Compact Header */}
-      <div className="px-4 py-3 border-b border-separator-border bg-background-secondary-default">
-        <h3 className=" text-sm font-bold text-text-primary">User ID: {userId}</h3>
+    <div className="flex h-full flex-col bg-background-primary-default">
+      <div className="border-b border-separator-border bg-background-secondary-default px-4 py-3">
+        <h3 className="truncate text-body-2-semibold text-text-primary">User ID: {userId}</h3>
       </div>
 
-      {/* Compact Summary Section */}
       {showSummary && summary && (
-        <div className="px-3 py-2 border-b border-separator-border bg-[var(--color-brand-yellow)]">
-          <div className="flex items-center justify-between mb-2">
-            <h4 className=" text-xs font-bold text-text-primary">Summary</h4>
-            <Button
-              variant="ghost"
-              size="small"
-              onClick={() => setShowSummary(!showSummary)}
-            >
+        <div className="flex flex-col gap-2 border-b border-separator-border px-4 py-3">
+          <div className="flex items-center justify-between">
+            <h4 className="text-caption-1-semibold text-text-secondary">Summary</h4>
+            <Button variant="ghost" size="xs" onClick={() => setShowSummary(!showSummary)}>
               Hide
             </Button>
           </div>
-          <div className="grid grid-cols-2 gap-2 text-xs">
-            <div className="bg-background-primary-default p-2 text-center border border-separator-border rounded-xl">
-              <div className=" font-bold text-lg text-text-primary">{summary.totalActivities}</div>
-              <div className=" text-xs text-text-secondary">Total</div>
+          <dl className="grid grid-cols-2 gap-2">
+            <div className="flex flex-col-reverse items-center gap-0.5 rounded-xl bg-background-secondary-default p-3">
+              <dt className="text-caption-1-medium text-text-tertiary">Total</dt>
+              <dd className="text-headline-medium text-text-primary tabular-nums">{summary.totalActivities}</dd>
             </div>
-            <div className="p-2 text-center border border-separator-border rounded-xl" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-              <div className=" font-bold text-lg text-text-primary">{summary.chartActivities}</div>
-              <div className=" text-xs text-text-secondary">Charts</div>
+            <div className="flex flex-col-reverse items-center gap-0.5 rounded-xl bg-background-secondary-default p-3">
+              <dt className="text-caption-1-medium text-text-tertiary">Charts</dt>
+              <dd className="text-headline-medium text-text-primary tabular-nums">{summary.chartActivities}</dd>
             </div>
-          </div>
+          </dl>
         </div>
       )}
 
-      {/* Compact Filters */}
-      <div className="px-3 py-2 border-b border-separator-border bg-background-primary-default">
-        <div className="flex items-center space-x-1">
-          <span className=" text-xs font-medium text-text-primary">Filter:</span>
-          <select 
-            value={filter} 
-            onChange={(e) => setFilter(e.target.value)}
-            className=" text-xs bg-background-primary-default border border-separator-border px-2 py-1 rounded-full"
-          >
-            <option value="all">All</option>
-            <option value="charts">Charts</option>
-            <option value="discussions">Discussions</option>
-            <option value="events">Events</option>
-            <option value="user">User</option>
-          </select>
-          <span className="ml-auto text-xs text-text-tertiary">
-            {filteredActivities.length} items
-          </span>
-        </div>
+      <div className="flex items-center gap-2 border-b border-separator-border px-4 py-2">
+        <Select
+          aria-label="Filter activities"
+          size="sm"
+          selectedKey={filter}
+          onSelectionChange={(key) => key != null && setFilter(String(key))}
+        >
+          {FILTER_OPTIONS.map((option) => (
+            <SelectItem key={option.id} id={option.id} textValue={option.label}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+        <span className="ms-auto text-caption-1-regular text-text-tertiary">{filteredActivities.length} items</span>
       </div>
 
-      {/* Activity List */}
-      <div className="flex-1 overflow-y-auto">
-        {isLoading ? (
-          <div className="p-4 text-center">
-            <div className="animate-pulse">
-              <div className="h-3 bg-background-tertiary-default w-1/2 mx-auto mb-3"></div>
-              <div className="space-y-2">
-                {[...Array(3)].map((_, i) => (
-                  <div key={i} className="flex items-center space-x-2 px-2">
-                    <div className="w-6 h-6 bg-background-tertiary-default border border-separator-border"></div>
-                    <div className="flex-1 space-y-1">
-                      <div className="h-3 bg-background-tertiary-default w-3/4"></div>
-                      <div className="h-2 bg-background-tertiary-default w-1/2"></div>
-                    </div>
+      <div className="relative min-h-0 flex-1">
+        <div onScroll={fade.onScroll} className="h-full overflow-y-auto">
+          {isLoading ? (
+            <ul aria-busy="true" className="flex flex-col gap-3 p-4">
+              {Array.from({ length: 3 }, (_, index) => (
+                <li key={index} className="flex items-center gap-3">
+                  <Skeleton className="size-8 shrink-0" />
+                  <div className="flex flex-1 flex-col gap-1.5">
+                    <Skeleton shape="text" className="h-3.5 w-3/4" />
+                    <Skeleton shape="text" className="h-3 w-1/2" />
                   </div>
-                ))}
-              </div>
+                </li>
+              ))}
+            </ul>
+          ) : filteredActivities.length === 0 ? (
+            <div className="flex flex-col items-center gap-1 p-6 text-center">
+              <RiClipboardLine aria-hidden className="size-8 text-foreground-icon-tertiary" />
+              <h4 className="mt-1 text-body-2-semibold text-text-primary">No activities</h4>
+              <p className="text-caption-1-regular text-text-secondary">No activities found for this filter.</p>
             </div>
-          </div>
-        ) : filteredActivities.length === 0 ? (
-          <div className="p-4 text-center">
-            <div className="text-text-primary">
-              <svg className="mx-auto h-8 w-8 text-text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-              <h4 className="mt-2 text-sm font-bold text-text-primary">No activities</h4>
-              <p className="mt-1 text-xs text-text-secondary">No activities found for this filter.</p>
-            </div>
-          </div>
-        ) : (
-          <div className="divide-y divide-gray-200">
-            {filteredActivities.slice(0, 20).map((activity, index) => (
-              <div key={activity.id} className={`px-3 py-2 hover:bg-background-secondary-hover ${index % 2 === 0 ? 'bg-background-primary-default' : 'bg-background-secondary-default'}`}>
-                <div className="flex items-start space-x-2">
-                  {/* Activity Icon */}
-                  <div className="flex-shrink-0">
-                    <div 
-                      className="w-6 h-6 flex items-center justify-center text-xs border border-separator-border"
-                      style={{ backgroundColor: getActivityColor(getActivityType(activity)) }}
-                    >
-                      <span className="text-text-primary">{getActivityIcon(getActivityType(activity))}</span>
-                    </div>
-                  </div>
-
-                  {/* Activity Details */}
-                  <div className="flex-1 min-w-0">
-                    <div className="flex items-center justify-between">
-                      <p className=" text-xs font-medium text-text-primary truncate">
-                        {activity.description}
-                      </p>
-                      <p className=" text-xs text-text-tertiary ml-2">
-                        {getCreatedAt(activity) ? formatFullTimestamp(getCreatedAt(activity)) : 'No date'}
-                      </p>
-                    </div>
-                    <div className="mt-1">
-                      <span className="inline-flex items-center px-2 py-0.5 border border-separator-border text-xs font-medium bg-background-primary-default text-text-primary rounded-full">
-                        {getActivityType(activity)?.replace(/_/g, ' ') || 'Unknown'}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
+          ) : (
+            <ul className="divide-y divide-separator-border">
+              {filteredActivities.slice(0, 20).map((activity) => (
+                <ActivityRow key={activity.id} activity={activity} />
+              ))}
+            </ul>
+          )}
+        </div>
+        <ScrollFade progress={fade.progress} surfaceClassName="from-background-primary-default" />
       </div>
     </div>
   );

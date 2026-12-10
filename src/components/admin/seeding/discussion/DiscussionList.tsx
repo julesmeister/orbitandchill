@@ -1,9 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
-import React from 'react';
+import React, { memo, useEffect, useMemo } from 'react';
+import { RiChat3Line, RiCheckboxCircleFill } from '@remixicon/react';
+import { Chip } from '@/components/base/badges/chip';
+import { Checkbox } from '@/components/base/checkbox/checkbox';
+import { Pagination } from '@/components/base/pagination/pagination';
+import { Skeleton, SkeletonText } from '@/components/base/skeleton/skeleton';
+import { ScrollFade, useScrollFade } from '@/components/foundations/scroll-fade/scroll-fade';
 import { stripHtmlTags } from '@/utils/textUtils';
+import { cx } from '@/utils/cx';
 import { formatRelativeTime } from './utils';
 
 interface DiscussionListProps {
@@ -16,6 +22,107 @@ interface DiscussionListProps {
   totalCount?: number;
   totalPages?: number;
   isLoading?: boolean;
+  /** Enables a checkbox per row for bulk actions. */
+  checkedIds?: ReadonlySet<string>;
+  onToggleChecked?: (discussion: any, checked: boolean) => void;
+  onSetPageChecked?: (discussions: any[], checked: boolean) => void;
+  /** Disables the checkboxes (e.g. while a bulk run is in progress). */
+  isSelectionDisabled?: boolean;
+}
+
+const CARD = 'rounded-3xl border border-border-button-default bg-background-primary-default';
+
+const DiscussionRow = memo(function DiscussionRow({
+  discussion,
+  isSelected,
+  onSelect,
+  isChecked,
+  onToggleChecked,
+  isCheckDisabled,
+}: {
+  discussion: any;
+  isSelected: boolean;
+  onSelect: (discussion: any) => void;
+  isChecked?: boolean;
+  onToggleChecked?: (discussion: any, checked: boolean) => void;
+  isCheckDisabled?: boolean;
+}) {
+  const preview = useMemo(
+    () => stripHtmlTags(discussion.content || '').substring(0, 200),
+    [discussion.content],
+  );
+
+  return (
+    <li className="flex items-stretch">
+      {onToggleChecked && (
+        <div className="flex shrink-0 items-start ps-5 pt-[18px]">
+          <Checkbox
+            aria-label={`Select "${discussion.title}" for bulk seeding`}
+            isSelected={!!isChecked}
+            isDisabled={isCheckDisabled}
+            onChange={(checked) => onToggleChecked(discussion, checked)}
+          />
+        </div>
+      )}
+      <div
+        role="button"
+        tabIndex={0}
+        aria-pressed={isSelected}
+        onClick={() => onSelect(discussion)}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            onSelect(discussion);
+          }
+        }}
+        className={cx(
+          'flex min-w-0 flex-1 cursor-pointer items-start justify-between gap-4 border-s-2 px-5 py-4 transition-colors',
+          'outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring',
+          isSelected
+            ? 'border-accent-600 bg-background-secondary-default'
+            : 'border-transparent hover:bg-background-secondary-hover',
+        )}
+      >
+        <div className="flex min-w-0 flex-1 flex-col gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <h3 className="text-body-semibold text-text-primary">{discussion.title}</h3>
+            {discussion.category && (
+              <Chip variant="caption" color="neutral">{discussion.category}</Chip>
+            )}
+            <Chip variant="caption" color="lime">{discussion.replies} replies</Chip>
+          </div>
+          <p className="line-clamp-2 text-body-2-regular text-text-secondary">{preview}...</p>
+          <div className="flex flex-wrap items-center gap-x-2 gap-y-1 text-caption-1-medium text-text-tertiary">
+            <span>by {discussion.authorName}</span>
+            <span aria-hidden>·</span>
+            <span>{formatRelativeTime(discussion.createdAt)}</span>
+            <span aria-hidden>·</span>
+            <span>{discussion.views} views</span>
+          </div>
+        </div>
+        {isSelected && (
+          <RiCheckboxCircleFill className="size-5 shrink-0 text-accent-600" aria-hidden />
+        )}
+      </div>
+    </li>
+  );
+});
+
+function DiscussionListSkeleton() {
+  return (
+    <div className={cx(CARD, 'divide-y divide-separator-border')} aria-busy="true" aria-label="Loading discussions">
+      {Array.from({ length: 4 }, (_, i) => (
+        <div key={i} className="flex flex-col gap-3 px-5 py-4">
+          <div className="flex items-center gap-2">
+            <Skeleton shape="text" className="h-4 w-2/5" />
+            <Skeleton shape="text" className="h-4 w-20" />
+          </div>
+          <SkeletonText lines={2} />
+          <Skeleton shape="text" className="h-3 w-1/3" />
+        </div>
+      ))}
+    </div>
+  );
 }
 
 export default function DiscussionList({
@@ -27,150 +134,90 @@ export default function DiscussionList({
   discussionsPerPage,
   totalCount = 0,
   totalPages = 0,
-  isLoading = false
+  isLoading = false,
+  checkedIds,
+  onToggleChecked,
+  onSetPageChecked,
+  isSelectionDisabled = false,
 }: DiscussionListProps) {
-  // For server-side pagination, we show all fetched discussions
-  // The API already handles the pagination
-  const currentDiscussions = discussions;
+  const fade = useScrollFade();
+  const resetFade = fade.reset;
 
-  // Show loading state
+  // A new page starts at the top, so the fade starts hidden again.
+  useEffect(() => {
+    resetFade();
+  }, [currentPage, resetFade]);
+
   if (isLoading && discussions.length === 0) {
-    return (
-      <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
-        <div className="flex flex-col items-center">
-          <div className="w-8 h-8 border-4 border-blue-600 border-t-transparent rounded-full animate-spin mb-4"></div>
-          <h3 className=" font-semibold text-text-primary mb-2">Loading discussions...</h3>
-          <p className="text-text-secondary">
-            Fetching the latest forum discussions
-          </p>
-        </div>
-      </div>
-    );
+    return <DiscussionListSkeleton />;
   }
 
-  // Show empty state when not loading and no discussions
   if (discussions.length === 0 && !isLoading && currentPage === 1) {
     return (
-      <div className="bg-background-primary-default border border-separator-border p-12 text-center rounded-2xl">
-        <svg className="w-16 h-16 mx-auto mb-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-        </svg>
-        <h3 className=" font-semibold text-text-primary mb-2">No discussions found</h3>
-        <p className="text-text-secondary">
-          Try adjusting your search terms or filters.
-        </p>
+      <div className={cx(CARD, 'flex flex-col items-center gap-2 p-12 text-center')}>
+        <RiChat3Line className="size-12 text-foreground-icon-quaternary" aria-hidden />
+        <h3 className="text-headline-medium text-text-primary">No discussions found</h3>
+        <p className="text-body-regular text-text-secondary">Try adjusting your search terms or filters.</p>
       </div>
     );
   }
 
-  // Calculate display range for server-side pagination
   const startIndex = (currentPage - 1) * discussionsPerPage + 1;
   const endIndex = Math.min(currentPage * discussionsPerPage, totalCount);
+  const selectedId = selectedDiscussion?.id;
+  const checkedOnPage = checkedIds ? discussions.filter((d) => checkedIds.has(d.id)).length : 0;
 
   return (
-    <div className="bg-background-primary-default border border-separator-border">
-      <div className="divide-y divide-gray-200">
-        {currentDiscussions.map((discussion) => (
-          <div
-            key={discussion.id}
-            className={`p-6 cursor-pointer hover:bg-background-secondary-hover transition-colors ${
-              selectedDiscussion?.id === discussion.id ? 'bg-accent-50 border-l-4 border-l-blue-500' : ''
-            }`}
-            onClick={() => onDiscussionSelect(discussion)}
+    <section className={cx(CARD, 'flex flex-col overflow-hidden')} aria-busy={isLoading || undefined}>
+      {onSetPageChecked && discussions.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-separator-border px-5 py-3">
+          <Checkbox
+            isSelected={checkedOnPage === discussions.length}
+            isIndeterminate={checkedOnPage > 0 && checkedOnPage < discussions.length}
+            isDisabled={isSelectionDisabled}
+            onChange={(checked) => onSetPageChecked(discussions, checked)}
           >
-            <div className="flex justify-between items-start">
-              <div className="flex-1">
-                <div className="flex items-center gap-3 mb-2">
-                  <h3 className=" font-semibold text-text-primary">{discussion.title}</h3>
-                  <span className="px-2 py-1 text-xs bg-background-secondary-default text-text-primary border border-border-button-default rounded-full">
-                    {discussion.category}
-                  </span>
-                  <span className="px-2 py-1 text-xs bg-[var(--color-brand-green)] text-state-success-text border border-border-button-default rounded-full">
-                    {discussion.replies} replies
-                  </span>
-                </div>
-                <p className="text-text-secondary text-sm mb-2 line-clamp-2">
-                  {stripHtmlTags(discussion.content).substring(0, 200)}...
-                </p>
-                <div className="flex items-center gap-4 text-xs text-text-tertiary">
-                  <span>by {discussion.authorName}</span>
-                  <span>•</span>
-                  <span>{formatRelativeTime(discussion.createdAt)}</span>
-                  <span>•</span>
-                  <span>{discussion.views} views</span>
-                </div>
-              </div>
-              {selectedDiscussion?.id === discussion.id && (
-                <div className="ml-4 text-accent-600">
-                  <svg className="w-6 h-6" fill="currentColor" viewBox="0 0 20 20">
-                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                  </svg>
-                </div>
-              )}
-            </div>
-          </div>
-        ))}
+            Select this page
+          </Checkbox>
+          {checkedIds && checkedIds.size > 0 && (
+            <span className="text-body-2-regular text-text-secondary">{checkedIds.size} selected</span>
+          )}
+        </div>
+      )}
+      <div className="relative min-h-0">
+        <ul
+          key={currentPage}
+          onScroll={fade.onScroll}
+          className="max-h-[640px] divide-y divide-separator-border overflow-y-auto overscroll-contain"
+        >
+          {discussions.map((discussion) => (
+            <DiscussionRow
+              key={discussion.id}
+              discussion={discussion}
+              isSelected={selectedId === discussion.id}
+              onSelect={onDiscussionSelect}
+              isChecked={checkedIds?.has(discussion.id)}
+              onToggleChecked={onToggleChecked}
+              isCheckDisabled={isSelectionDisabled}
+            />
+          ))}
+        </ul>
+        <ScrollFade progress={fade.progress} />
       </div>
 
       {totalPages > 1 && (
-        <div className="px-6 py-4 border-t border-separator-border bg-background-secondary-default">
-          <div className="flex justify-between items-center">
-            <div className="text-sm text-text-secondary">
-              {totalCount > 0 ? (
-                <>Showing {startIndex}-{endIndex} of {totalCount}</>
-              ) : (
-                <>No results</>
-              )}
-            </div>
-            <div className="flex gap-2">
-              <Button
-                variant="secondary"
-                size="small"
-                onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
-                disabled={currentPage === 1}
-              >
-                Previous
-              </Button>
-              
-              {/* Page numbers */}
-              <div className="flex gap-1">
-                {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
-                  let pageNum;
-                  if (totalPages <= 5) {
-                    pageNum = i + 1;
-                  } else if (currentPage <= 3) {
-                    pageNum = i + 1;
-                  } else if (currentPage >= totalPages - 2) {
-                    pageNum = totalPages - 4 + i;
-                  } else {
-                    pageNum = currentPage - 2 + i;
-                  }
-                  
-                  return (
-                    <Button
-                      variant={currentPage === pageNum ? "primary" : "ghost"}
-                      size="small"
-                      key={pageNum}
-                      onClick={() => setCurrentPage(pageNum)}
-                    >
-                      {pageNum}
-                    </Button>
-                  );
-                })}
-              </div>
-              
-              <Button
-                variant="secondary"
-                size="small"
-                onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
-                disabled={currentPage === totalPages}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-separator-border px-5 py-3">
+          <p className="text-body-2-regular text-text-secondary">
+            {totalCount > 0 ? <>Showing {startIndex}-{endIndex} of {totalCount}</> : <>No results</>}
+          </p>
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            onChange={setCurrentPage}
+            aria-label="Discussion pages"
+          />
         </div>
       )}
-    </div>
+    </section>
   );
 }

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
 import React from 'react';
+import { Button } from "@/components/base/buttons/button";
+import { Input } from '@/components/base/input/input';
 
 interface CustomModelInputProps {
   customModel: string;
@@ -16,28 +17,21 @@ export default function CustomModelInput({
   onCancel
 }: CustomModelInputProps) {
   return (
-    <div className="flex gap-2">
-      <input
-        type="text"
+    <div className="flex items-end gap-2">
+      <Input
+        label="Add Custom Model"
         value={customModel}
-        onChange={(e) => setCustomModel(e.target.value)}
+        onChange={setCustomModel}
         placeholder="e.g., anthropic/claude-3-sonnet:beta"
-        className="flex-1 p-2 border border-border-button-default text-sm rounded-xl"
-        onKeyPress={(e) => e.key === 'Enter' && onAddModel()}
+        onKeyDown={(e) => {
+          if (e.key === 'Enter') onAddModel();
+        }}
+        className="min-w-0 flex-1"
       />
-      <Button
-        variant="primary"
-        size="small"
-        onClick={onAddModel}
-        disabled={!customModel.trim()}
-      >
+      <Button variant="primary" onClick={onAddModel} disabled={!customModel.trim()}>
         Add
       </Button>
-      <Button
-        variant="primary"
-        size="small"
-        onClick={onCancel}
-      >
+      <Button variant="secondary" onClick={onCancel}>
         Cancel
       </Button>
     </div>

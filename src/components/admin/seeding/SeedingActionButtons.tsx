@@ -1,4 +1,16 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import type { ComponentProps } from 'react';
+import {
+  RiChatNewLine,
+  RiDeleteBinLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiFileTextLine,
+  RiSparkling2Line,
+} from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { cx } from '@/utils/cx';
+import { SpinnerIcon } from './seedingUi';
 
 interface SeedingActionButtonsProps {
   // State props
@@ -23,10 +35,13 @@ interface SeedingActionButtonsProps {
 }
 
 interface ActionButton {
+  key: string;
   onClick: () => void;
   disabled: boolean;
-  className: string;
-  children: React.ReactNode;
+  busy?: boolean;
+  variant: ComponentProps<typeof Button>['variant'];
+  icon: ComponentProps<typeof Button>['leadingIcon'];
+  label: string;
 }
 
 export default function SeedingActionButtons({
@@ -45,53 +60,69 @@ export default function SeedingActionButtons({
   onToggleConfigSections,
   className = ""
 }: SeedingActionButtonsProps) {
-  
-  const baseButtonClass = "px-6 py-3 text-text-white font-semibold disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors";
-  
+  const processing = seedingInProgress && seedingProgress < 60;
+  const transforming = seedingInProgress && seedingProgress >= 60;
+  const generating = seedingInProgress && previewContent.length > 0;
+
   const buttons: ActionButton[] = [
     {
+      key: 'process',
       onClick: onProcessContent,
       disabled: seedingInProgress || !pastedContent.trim() || !seedUsersInitialized,
-      className: `${baseButtonClass} bg-accent-600 hover:bg-accent-700`,
-      children: seedingInProgress && seedingProgress < 60 ? 'Processing Content...' : 'Process Pasted Content'
+      busy: processing,
+      variant: 'primary',
+      icon: RiFileTextLine,
+      label: processing ? 'Processing Content...' : 'Process Pasted Content',
     },
     {
+      key: 'transform',
       onClick: onProcessWithAI,
       disabled: seedingInProgress || scrapedContent.length === 0 || !aiApiKey || !seedUsersInitialized,
-      className: `${baseButtonClass} bg-green-600 hover:bg-green-700`,
-      children: seedingInProgress && seedingProgress >= 60 ? 'AI Transforming...' : 'Transform with AI'
+      busy: transforming,
+      variant: 'primary',
+      icon: RiSparkling2Line,
+      label: transforming ? 'AI Transforming...' : 'Transform with AI',
     },
     {
+      key: 'generate',
       onClick: onExecuteSeeding,
       disabled: seedingInProgress || previewContent.length === 0 || !seedUsersInitialized,
-      className: `${baseButtonClass} bg-purple-600 hover:bg-purple-700`,
-      children: seedingInProgress && previewContent.length > 0 ? 'Creating Forum...' : 'Generate Forum'
+      busy: generating,
+      variant: 'primary',
+      icon: RiChatNewLine,
+      label: generating ? 'Creating Forum...' : 'Generate Forum',
     },
     {
+      key: 'clear',
       onClick: onClearAll,
       disabled: seedingInProgress,
-      className: `${baseButtonClass} bg-gray-600 hover:bg-gray-700`,
-      children: 'Clear All'
+      variant: 'secondary',
+      icon: RiDeleteBinLine,
+      label: 'Clear All',
     },
     {
+      key: 'config',
       onClick: onToggleConfigSections,
       disabled: seedingInProgress,
-      className: `${baseButtonClass} bg-yellow-600 hover:bg-yellow-700`,
-      children: areConfigSectionsHidden ? 'Show Config' : 'Hide Config'
-    }
+      variant: 'ghost',
+      icon: areConfigSectionsHidden ? RiEyeLine : RiEyeOffLine,
+      label: areConfigSectionsHidden ? 'Show Config' : 'Hide Config',
+    },
   ];
 
   return (
-    <div className={`flex flex-wrap gap-4 ${className}`}>
-      {buttons.map((button, index) => (
-        <button
-          key={index}
+    <div className={cx('flex flex-wrap gap-2', className)}>
+      {buttons.map((button) => (
+        <Button
+          key={button.key}
+          variant={button.variant}
+          leadingIcon={button.busy ? SpinnerIcon : button.icon}
           onClick={button.onClick}
           disabled={button.disabled}
-          className={button.className}
+          aria-busy={button.busy || undefined}
         >
-          {button.children}
-        </button>
+          {button.label}
+        </Button>
       ))}
     </div>
   );

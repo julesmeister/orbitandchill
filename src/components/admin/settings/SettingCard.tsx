@@ -1,10 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
-import SettingInput from './SettingInput';
-import { AdminSetting } from '@/types/adminSettings';
-import { isAdvancedSetting, getSettingDisplayName } from '@/utils/adminSettings';
+import React, { memo } from "react";
+import { RiInformationLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import { AdminSetting } from "@/types/adminSettings";
+import { getSettingDisplayName, isAdvancedSetting } from "@/utils/adminSettings";
+import { cx } from "@/utils/cx";
+import SettingInput from "./SettingInput";
 
 interface SettingCardProps {
   setting: AdminSetting;
@@ -14,13 +17,7 @@ interface SettingCardProps {
   onChange: (key: string, value: any, type: string) => void;
 }
 
-export default function SettingCard({ 
-  setting, 
-  value, 
-  isEdited, 
-  showAdvanced, 
-  onChange 
-}: SettingCardProps) {
+function SettingCard({ setting, value, isEdited, showAdvanced, onChange }: SettingCardProps) {
   const isAdvanced = isAdvancedSetting(setting);
 
   if (isAdvanced && !showAdvanced) {
@@ -28,48 +25,50 @@ export default function SettingCard({
   }
 
   return (
-    <div className={`synapsas-input-group p-4 border border-separator-border ${isEdited ? 'bg-[var(--color-brand-yellow)] border-border-button-default' : 'bg-background-primary-default'}`}>
-      <div className="flex items-center gap-2 flex-wrap mb-3">
-        <label className="synapsas-label">
+    <div
+      className={cx(
+        "flex flex-col gap-3 rounded-2xl border p-4",
+        isEdited ? "border-accent-300 bg-accent-50" : "border-border-button-default bg-background-primary-default",
+      )}
+    >
+      <div className="flex flex-wrap items-center gap-2">
+        <span className="text-body-medium text-text-primary">
           {getSettingDisplayName(setting.key)}
-        </label>
-        {setting.isRequired && (
-          <span className="text-text-error-primary text-sm font-bold">*</span>
-        )}
+          {setting.isRequired && (
+            <span aria-hidden className="ms-0.5 text-text-error-primary">
+              *
+            </span>
+          )}
+        </span>
         {isAdvanced && (
-          <span className="text-xs font-medium text-text-white bg-gray-800 px-2 py-1">
+          <Chip variant="caption" color="neutral">
             Advanced
-          </span>
+          </Chip>
         )}
         {isEdited && (
-          <span className="text-xs font-medium text-text-white bg-yellow-600 px-2 py-1">
+          <Chip variant="caption" color="yellow">
             Modified
-          </span>
+          </Chip>
         )}
       </div>
-      
+
       {setting.description && (
-        <div className="flex items-start gap-2 mb-3 text-sm text-text-secondary">
-          <svg className="w-4 h-4 text-text-tertiary flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-          </svg>
+        <div className="flex items-start gap-2 text-body-2-regular text-text-secondary">
+          <RiInformationLine aria-hidden className="mt-0.5 size-4 shrink-0 text-foreground-icon-tertiary" />
           <span>{setting.description}</span>
         </div>
       )}
-      
-      <div className="mb-3">
-        <SettingInput
-          setting={setting}
-          value={value}
-          isEdited={isEdited}
-          onChange={onChange}
-        />
-      </div>
-      
-      <div className="flex items-center justify-between text-xs font-mono text-text-tertiary border-t border-separator-border pt-2">
-        <span className="truncate">{setting.key}</span>
-        <span className="bg-background-secondary-default px-2 py-1 text-text-secondary">{setting.type}</span>
+
+      <SettingInput setting={setting} value={value} isEdited={isEdited} onChange={onChange} />
+
+      <div className="flex items-center justify-between gap-2 border-t border-separator-border pt-2">
+        <span className="truncate font-mono text-caption-1-regular text-text-tertiary">{setting.key}</span>
+        <Chip variant="caption" color="soft" className="font-mono">
+          {setting.type}
+        </Chip>
       </div>
     </div>
   );
 }
+
+export default memo(SettingCard);

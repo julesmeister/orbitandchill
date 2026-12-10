@@ -15,6 +15,7 @@
     "db:test": "tsx src/db/test.ts",
     "db:seed": "tsx src/db/seed-discussions.ts",
     "db:seed-categories": "tsx src/db/seed-categories-tags.ts",
+    "seeding:eval": "tsx src/lib/seeding/eval/cli.ts",
     "migrate": "node scripts/migrate-project.js",
     "migrate:help": "echo 'Usage: npm run migrate [destination-path] [git-repo-url]' && echo 'Examples:' && echo '  npm run migrate' && echo '  npm run migrate https://github.com/user/orbit-and-chill.git'"
   },

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
+import { AdminPanel } from './overview/AdminPanel';
 
 // Analytics helpers removed - using Google Analytics
 // Stub functions for backward compatibility
@@ -11,41 +12,24 @@ interface UsageInsightsProps {
   analytics: any;
 }
 
+const INSIGHTS = [
+  { label: 'Generated Events', hint: 'Users prefer auto-generated optimal timing', getValue: getGeneratedPercentage },
+  { label: 'Benefic Events', hint: 'Users focus on positive timing', getValue: getBeneficPercentage },
+  { label: 'Bookmark Rate', hint: 'Events saved for later reference', getValue: getBookmarkPercentage },
+] as const;
+
 export default function UsageInsights({ analytics }: UsageInsightsProps) {
   return (
-    <div className="bg-background-primary-default border border-separator-border p-8 rounded-2xl">
-      <h3 className=" text-lg font-bold text-text-primary mb-6">Usage Insights</h3>
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="text-center p-6 border border-separator-border rounded-2xl">
-          <div className="text-3xl font-bold text-text-primary mb-2">
-            {getGeneratedPercentage(analytics)}%
+    <AdminPanel title="Usage Insights">
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {INSIGHTS.map((insight) => (
+          <div key={insight.label} className="flex flex-col items-center gap-1 rounded-2xl bg-background-secondary-default p-5 text-center">
+            <span className="text-title-1-medium text-text-primary tabular-nums">{insight.getValue(analytics)}%</span>
+            <span className="text-body-medium text-text-secondary">{insight.label}</span>
+            <span className="text-caption-1-regular text-text-tertiary">{insight.hint}</span>
           </div>
-          <div className=" text-sm text-text-tertiary">Generated Events</div>
-          <div className=" text-xs text-text-tertiary mt-1">
-            Users prefer auto-generated optimal timing
-          </div>
-        </div>
-        
-        <div className="text-center p-6 border border-separator-border rounded-2xl">
-          <div className="text-3xl font-bold text-text-primary mb-2">
-            {getBeneficPercentage(analytics)}%
-          </div>
-          <div className=" text-sm text-text-tertiary">Benefic Events</div>
-          <div className=" text-xs text-text-tertiary mt-1">
-            Users focus on positive timing
-          </div>
-        </div>
-        
-        <div className="text-center p-6 border border-separator-border rounded-2xl">
-          <div className="text-3xl font-bold text-text-primary mb-2">
-            {getBookmarkPercentage(analytics)}%
-          </div>
-          <div className=" text-sm text-text-tertiary">Bookmark Rate</div>
-          <div className=" text-xs text-text-tertiary mt-1">
-            Events saved for later reference
-          </div>
-        </div>
+        ))}
       </div>
-    </div>
+    </AdminPanel>
   );
 }

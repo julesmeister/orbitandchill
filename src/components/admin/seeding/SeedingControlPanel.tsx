@@ -1,10 +1,30 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiArrowDownSLine } from "@remixicon/react";
+import {
+  RiArrowDownSLine,
+  RiCheckboxCircleFill,
+  RiCloseCircleFill,
+  RiHistoryLine,
+} from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { ProgressBar } from "@/components/base/progress/progress";
+import { cx } from "@/utils/cx";
 import SeedingActionButtons from './SeedingActionButtons';
+import { Callout } from './seedingUi';
 import { SeedingControlPanelProps, SeedingResults } from '@/types/seeding';
+
+function ResultStats({ items }: { items: (string | false | null | undefined)[] }) {
+  const visible = items.filter(Boolean) as string[];
+  if (visible.length === 0) return null;
+  return (
+    <ul className="flex list-disc flex-col gap-1 ps-5">
+      {visible.map((item) => (
+        <li key={item}>{item}</li>
+      ))}
+    </ul>
+  );
+}
 
 export default function SeedingControlPanel({
   isControlPanelCollapsed,
@@ -24,135 +44,126 @@ export default function SeedingControlPanel({
   onClearAll,
   onToggleConfigSections
 }: SeedingControlPanelProps) {
+  const toggleLabel = isControlPanelCollapsed ? 'Show progress and results' : 'Hide progress and results';
+  const hasDetails = seedingInProgress || !!seedingResults;
+
   return (
-    <div className="bg-background-primary-default border border-separator-border mb-8">
-      <div className="p-6">
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex-1">
-            <SeedingActionButtons
-              seedingInProgress={seedingInProgress}
-              seedingProgress={seedingProgress}
-              pastedContent={pastedContent}
-              scrapedContent={scrapedContent}
-              previewContent={previewContent}
-              aiApiKey={aiApiKey}
-              seedUsersInitialized={seedUsersInitialized}
-              areConfigSectionsHidden={areConfigSectionsHidden}
-              onProcessContent={onProcessContent}
-              onProcessWithAI={onProcessWithAI}
-              onExecuteSeeding={onExecuteSeeding}
-              onClearAll={onClearAll}
-              onToggleConfigSections={onToggleConfigSections}
-              className=""
-            />
-          </div>
-          <div className="flex items-center gap-2">
-            <Button
-              variant="ghost"
-              iconOnly
-              leadingIcon={RiArrowDownSLine}
-              aria-label={isControlPanelCollapsed ? 'Show progress and results' : 'Hide progress and results'}
-              onClick={onToggleCollapsed}
-              title={isControlPanelCollapsed ? 'Show progress and results' : 'Hide progress and results'}
-            />
-          </div>
-        </div>
-
-        {!isControlPanelCollapsed && (
-          <div>
-            {/* Progress Bar */}
-            {seedingInProgress && (
-              <div className="mb-6">
-                <div className="w-full bg-background-tertiary-default border border-separator-border h-4">
-                  <div 
-                    className="h-full bg-text-primary transition-all duration-300"
-                    style={{ width: `${seedingProgress}%` }}
-                  ></div>
-                </div>
-                <p className="text-sm text-text-secondary mt-2">
-                  Progress: {Math.round(seedingProgress)}%
-                </p>
-              </div>
-            )}
-
-            {/* Results */}
-            {seedingResults && (
-              <div className={`p-4 border border-separator-border mb-6 ${
-                seedingResults.success ? 'bg-[var(--color-brand-green)]' : 'bg-background-tertiary-error'
-              }`}>
-                {seedingResults.restoredFromCache && (
-                  <div className="mb-3 p-3 bg-accent-50 border border-accent-200 rounded">
-                    <p className="text-sm text-accent-800 flex items-center gap-2">
-                      <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
-                        <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
-                      </svg>
-                      {seedingResults.restoredMessage || 'Data restored from previous session'}
-                    </p>
-                  </div>
-                )}
-                {seedingResults.success ? (
-                  <div>
-                    <h3 className=" font-semibold text-state-success-text mb-2">
-                      ✅ {seedingResults.message}
-                    </h3>
-                    {seedingResults.finalStats && (
-                      <ul className="text-sm text-state-success-text space-y-1">
-                        <li>• {seedingResults.finalStats.discussionsCreated} discussions created</li>
-                        <li>• {seedingResults.finalStats.usersCreated} user personas activated</li>
-                        <li>• {seedingResults.finalStats.repliesCreated} replies generated</li>
-                        <li>• {seedingResults.finalStats.votesDistributed} votes distributed</li>
-                      </ul>
-                    )}
-                    {seedingResults.scrapedPosts && (
-                      <p className="text-sm text-state-success-text">
-                        • {seedingResults.scrapedPosts} posts scraped from Reddit
-                      </p>
-                    )}
-                    {seedingResults.processedDiscussions && (
-                      <ul className="text-sm text-state-success-text space-y-1">
-                        <li>• {seedingResults.processedDiscussions} discussions processed by AI</li>
-                        <li>• {seedingResults.totalReplies || seedingResults.estimatedReplies || 0} replies generated</li>
-                      </ul>
-                    )}
-                    {seedingResults.fixedAvatars && (
-                      <ul className="text-sm text-state-success-text space-y-1">
-                        <li>• {seedingResults.fixedCount} users had their avatar paths updated</li>
-                        <li>• {seedingResults.totalUsers} total users checked</li>
-                        {seedingResults.fixedUsers && seedingResults.fixedUsers.length > 0 && (
-                          <li className="mt-2">
-                            <details className="cursor-pointer">
-                              <summary className="text-state-success-text hover:text-state-success-text">View updated users</summary>
-                              <div className="mt-2 ml-4 space-y-1">
-                                {seedingResults.fixedUsers.slice(0, 10).map((user: any) => (
-                                  <div key={user.id} className="text-xs">
-                                    <strong>{user.username}</strong>: {user.oldAvatar} → {user.newAvatar}
-                                  </div>
-                                ))}
-                                {seedingResults.fixedUsers.length > 10 && (
-                                  <div className="text-xs text-state-success-text">
-                                    ...and {seedingResults.fixedUsers.length - 10} more
-                                  </div>
-                                )}
-                              </div>
-                            </details>
-                          </li>
-                        )}
-                      </ul>
-                    )}
-                  </div>
-                ) : (
-                  <div>
-                    <h3 className=" font-semibold text-text-error-primary mb-2">
-                      ❌ Process Failed
-                    </h3>
-                    <p className="text-sm text-text-error-primary">{seedingResults.error}</p>
-                  </div>
-                )}
-              </div>
-            )}
-          </div>
-        )}
+    <section className="mb-6 flex flex-col gap-5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      <div className="flex items-start justify-between gap-4">
+        <SeedingActionButtons
+          seedingInProgress={seedingInProgress}
+          seedingProgress={seedingProgress}
+          pastedContent={pastedContent}
+          scrapedContent={scrapedContent}
+          previewContent={previewContent}
+          aiApiKey={aiApiKey}
+          seedUsersInitialized={seedUsersInitialized}
+          areConfigSectionsHidden={areConfigSectionsHidden}
+          onProcessContent={onProcessContent}
+          onProcessWithAI={onProcessWithAI}
+          onExecuteSeeding={onExecuteSeeding}
+          onClearAll={onClearAll}
+          onToggleConfigSections={onToggleConfigSections}
+          className="flex-1"
+        />
+        <Button
+          variant="ghost"
+          iconOnly
+          leadingIcon={RiArrowDownSLine}
+          aria-label={toggleLabel}
+          aria-expanded={!isControlPanelCollapsed}
+          title={toggleLabel}
+          onClick={onToggleCollapsed}
+          className={cx("transition-transform duration-200", !isControlPanelCollapsed && "rotate-180")}
+        />
       </div>
+
+      {!isControlPanelCollapsed && hasDetails && (
+        <div className="flex flex-col gap-4">
+          {seedingInProgress && (
+            <ProgressBar
+              label="Seeding progress"
+              value={Math.round(seedingProgress)}
+              minValue={0}
+              maxValue={100}
+            />
+          )}
+
+          {seedingResults && (
+            <ResultsSummary results={seedingResults} />
+          )}
+        </div>
+      )}
+    </section>
+  );
+}
+
+function ResultsSummary({ results }: { results: SeedingResults }) {
+  return (
+    <div className="flex flex-col gap-3">
+      {results.restoredFromCache && (
+        <Callout tone="info" icon={RiHistoryLine}>
+          {results.restoredMessage || 'Data restored from previous session'}
+        </Callout>
+      )}
+      {results.success ? (
+        <Callout tone="success" icon={RiCheckboxCircleFill} title={results.message}>
+          <div className="flex flex-col gap-1">
+            {results.finalStats && (
+              <ResultStats
+                items={[
+                  `${results.finalStats.discussionsCreated} discussions created`,
+                  `${results.finalStats.usersCreated} user personas activated`,
+                  `${results.finalStats.repliesCreated} replies generated`,
+                  `${results.finalStats.votesDistributed} votes distributed`,
+                ]}
+              />
+            )}
+            {results.scrapedPosts && (
+              <ResultStats items={[`${results.scrapedPosts} posts scraped from Reddit`]} />
+            )}
+            {results.processedDiscussions && (
+              <ResultStats
+                items={[
+                  `${results.processedDiscussions} discussions processed by AI`,
+                  `${results.totalReplies || results.estimatedReplies || 0} replies generated`,
+                ]}
+              />
+            )}
+            {results.fixedAvatars && (
+              <>
+                <ResultStats
+                  items={[
+                    `${results.fixedCount} users had their avatar paths updated`,
+                    `${results.totalUsers} total users checked`,
+                  ]}
+                />
+                {results.fixedUsers && results.fixedUsers.length > 0 && (
+                  <details className="mt-1">
+                    <summary className="cursor-pointer rounded-md text-body-2-medium outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring">
+                      View updated users
+                    </summary>
+                    <div className="mt-2 flex flex-col gap-1 ps-4 text-caption-1-regular">
+                      {results.fixedUsers.slice(0, 10).map((user: any) => (
+                        <div key={user.id}>
+                          <span className="text-caption-1-semibold">{user.username}</span>: {user.oldAvatar} → {user.newAvatar}
+                        </div>
+                      ))}
+                      {results.fixedUsers.length > 10 && (
+                        <div>...and {results.fixedUsers.length - 10} more</div>
+                      )}
+                    </div>
+                  </details>
+                )}
+              </>
+            )}
+          </div>
+        </Callout>
+      ) : (
+        <Callout tone="error" icon={RiCloseCircleFill} title="Process Failed">
+          {results.error}
+        </Callout>
+      )}
     </div>
   );
 }

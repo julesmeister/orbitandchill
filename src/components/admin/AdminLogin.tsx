@@ -1,32 +1,47 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useState, useEffect } from 'react';
-import { useAdminStore } from '@/store/adminStore';
-import { useUserStore } from '@/store/userStore';
-import { BRAND } from '@/config/brand';
-import LoadingSpinner from '../reusable/LoadingSpinner';
+import { useEffect, useState } from "react";
+import { useShallow } from "zustand/react/shallow";
+import { RiArrowRightLine, RiErrorWarningLine, RiShieldKeyholeLine } from "@remixicon/react";
+import { useAdminStore } from "@/store/adminStore";
+import { useUserStore } from "@/store/userStore";
+import { BRAND } from "@/config/brand";
+import { Avatar } from "@/components/base/avatar/avatar";
+import { Button } from "@/components/base/buttons/button";
+import { Spinner } from "@/components/base/spinner/spinner";
+
+const MASTER_ADMIN_EMAIL = "orbitandchill@gmail.com";
+
+function getInitials(name?: string) {
+  return (name || "?")
+    .split(/\s+/)
+    .map((part) => part[0])
+    .join("")
+    .slice(0, 2)
+    .toUpperCase();
+}
 
 export default function AdminLogin() {
-  const { 
-    login, 
-    checkCurrentUserAdmin, 
-    isAuthenticated, 
-    authLoading 
-  } = useAdminStore();
-  
-  const { user } = useUserStore();
-  const [error, setError] = useState('');
+  const { checkCurrentUserAdmin, isAuthenticated, authLoading } = useAdminStore(
+    useShallow((s) => ({
+      checkCurrentUserAdmin: s.checkCurrentUserAdmin,
+      isAuthenticated: s.isAuthenticated,
+      authLoading: s.authLoading,
+    })),
+  );
+
+  const user = useUserStore((s) => s.user);
+  const [error, setError] = useState("");
   const [checkingUserAdmin, setCheckingUserAdmin] = useState(true);
 
-  // Check if current user is admin on mount
   useEffect(() => {
     const checkAdmin = async () => {
       setCheckingUserAdmin(true);
       try {
         await checkCurrentUserAdmin();
       } catch (error) {
-        console.error('Error checking admin status:', error);
+        console.error("Error checking admin status:", error);
       } finally {
         setCheckingUserAdmin(false);
       }
@@ -41,113 +56,97 @@ export default function AdminLogin() {
 
   const handleAccessAdmin = async () => {
     if (!user?.email) {
-      setError('Please sign in with Google first');
+      setError("Please sign in with Google first");
       return;
     }
 
     const success = await checkCurrentUserAdmin();
     if (!success) {
-      setError('Admin access denied. You do not have admin privileges.');
+      setError("Admin access denied. You do not have admin privileges.");
     }
   };
 
+  const isAdminCandidate =
+    !!user?.email && (user.email === MASTER_ADMIN_EMAIL || user.role === "admin" || user.role === "moderator");
+  const roleLabel =
+    user?.email === MASTER_ADMIN_EMAIL
+      ? "Master admin"
+      : user?.role
+        ? user.role.charAt(0).toUpperCase() + user.role.slice(1)
+        : "Admin";
+
   if (checkingUserAdmin || authLoading) {
     return (
-      <div className="min-h-screen bg-background-primary-default flex items-center justify-center">
-        <div className="p-12 border border-separator-border bg-background-primary-default max-w-md w-full rounded-2xl">
-          <LoadingSpinner
-            variant="dots"
-            size="md"
-            subtitle="Checking admin access..."
-            centered={true}
-          />
+      <div className="flex min-h-[70dvh] items-center justify-center px-4">
+        <div
+          role="status"
+          className="flex items-center gap-3 rounded-full border border-border-button-default bg-background-primary-default px-4 py-2"
+        >
+          <Spinner size="sm" aria-hidden />
+          <span className="text-body-medium text-text-secondary">Checking admin access…</span>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="min-h-screen bg-background-primary-default">
-      {/* Hero Section */}
-      <section className="px-[5%] py-16">
-        <div className="max-w-4xl mx-auto text-center">
-          <h1 className=" text-5xl md:text-6xl font-bold text-text-primary mb-6">
-            Admin Access
-          </h1>
-          <p className=" text-xl text-text-secondary leading-relaxed">
-            Access the {BRAND.name} administration dashboard
-          </p>
+    <div className="flex min-h-[70dvh] items-center justify-center px-4 py-16">
+      <div className="flex w-full max-w-md flex-col gap-6 rounded-3xl border border-border-button-default bg-background-primary-default p-6 sm:p-8">
+        <div className="flex flex-col gap-3">
+          <span className="flex size-10 items-center justify-center rounded-xl border border-border-button-default bg-background-secondary-default">
+            <RiShieldKeyholeLine aria-hidden className="size-5 text-foreground-icon-primary" />
+          </span>
+          <div className="flex flex-col gap-1">
+            <h1 className="text-title-3-semibold text-text-primary">Admin access</h1>
+            <p className="text-body-regular text-text-secondary">
+              Manage content, users and settings for {BRAND.name}.
+            </p>
+          </div>
         </div>
-      </section>
 
-      {/* Main Content Section */}
-      <section className="px-[5%] py-12">
-        <div className="max-w-2xl mx-auto">
-          
-          {error && (
-            <div className="mb-8 rounded-xl border border-border-error-default bg-background-tertiary-error p-6">
-              <p className=" font-semibold text-text-primary text-center">
-                {error}
+        {error && (
+          <div
+            role="alert"
+            className="flex items-start gap-2 rounded-xl border border-border-error-default bg-background-secondary-default p-3"
+          >
+            <RiErrorWarningLine aria-hidden className="mt-0.5 size-4 shrink-0 text-text-error-primary" />
+            <p className="text-body-medium text-text-error-primary">{error}</p>
+          </div>
+        )}
+
+        {user ? (
+          <div className="flex items-center gap-3 rounded-xl border border-separator-border bg-background-secondary-default p-3">
+            <Avatar size="lg" src={user.profilePictureUrl} alt="" initials={getInitials(user.username)} />
+            <div className="min-w-0 flex-1">
+              <p className="truncate text-body-medium text-text-primary">{user.username}</p>
+              <p className="truncate text-caption-1-medium text-text-tertiary">
+                {user.email ? `${user.email} · ` : ""}
+                {isAdminCandidate ? roleLabel : "No admin privileges"}
               </p>
             </div>
-          )}
+          </div>
+        ) : (
+          <p className="rounded-xl border border-separator-border bg-background-secondary-default p-3 text-body-regular text-text-secondary">
+            You are not signed in. Sign in with the Google account that has admin privileges.
+          </p>
+        )}
 
-          {user && user.email && (user.email === 'orbitandchill@gmail.com' || user.role === 'admin' || user.role === 'moderator') ? (
-            // Current user is admin - show ONLY the button as requested
-            <div className="text-center">
-              {/* User Info */}
-              <div className="mb-8 p-8 border border-separator-border rounded-2xl" style={{ backgroundColor: 'var(--color-brand-green)' }}>
-                <p className=" text-lg font-semibold text-text-primary mb-2">
-                  Signed in as {user.username}
-                </p>
-                <p className=" text-text-secondary">
-                  {user.email} • {user.email === 'orbitandchill@gmail.com' ? 'Master Admin' : ((user.role?.charAt(0)?.toUpperCase() || '') + (user.role?.slice(1) || '') || 'Admin')}
-                </p>
-              </div>
-              
-              {/* Just the button as requested */}
-              <button
-                onClick={handleAccessAdmin}
-                disabled={authLoading}
-                className="inline-flex items-center gap-3 px-12 py-6 bg-accent-600 text-text-white font-semibold text-lg border border-separator-border transition-all duration-300 disabled:opacity-50 disabled:hover:translate-y-0 rounded-xl"
-              >
-                {authLoading ? 'Accessing...' : 'Access Admin Dashboard'}
-                <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                </svg>
-              </button>
-            </div>
-          ) : (
-            // Not admin or not signed in - show instructions only
-            <div className="text-center">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-0 border border-separator-border">
-                {/* Left panel - Instructions */}
-                <div className="p-8" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-                  <h3 className=" text-xl font-bold text-text-primary mb-4">
-                    For Admin Users
-                  </h3>
-                  <p className=" text-text-secondary leading-relaxed">
-                    Sign in with your Google account that has admin privileges to access the dashboard.
-                  </p>
-                </div>
-
-                {/* Right panel - Status */}
-                <div className="p-8 border-l border-separator-border bg-background-primary-default">
-                  <h3 className=" text-xl font-bold text-text-primary mb-4">
-                    Current Status
-                  </h3>
-                  <p className=" text-text-secondary leading-relaxed">
-                    {user ? 
-                      `Signed in as ${user.username} (No admin privileges)` : 
-                      'Not signed in'
-                    }
-                  </p>
-                </div>
-              </div>
-            </div>
-          )}
-        </div>
-      </section>
+        {isAdminCandidate ? (
+          <Button
+            variant="primary"
+            trailingIcon={RiArrowRightLine}
+            onClick={handleAccessAdmin}
+            disabled={authLoading}
+            className="w-full"
+          >
+            {authLoading ? "Accessing…" : "Open admin dashboard"}
+          </Button>
+        ) : (
+          <p className="text-caption-1-medium text-text-tertiary">
+            Only accounts with an admin or moderator role can open the dashboard.
+          </p>
+        )}
+      </div>
     </div>
   );
 }

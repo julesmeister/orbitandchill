@@ -1,8 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React, { useState, useEffect, useCallback } from 'react';
-import { stripHtmlTags } from '@/utils/textUtils';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { AlertDialog } from '@/components/base/modal/modal';
+import { RiSparkling2Line } from '@remixicon/react';
+import { discussionRunKey, useThreadGenerator } from '@/hooks/useThreadGenerator';
+import ExistingDiscussionGenerator from './thread/ExistingDiscussionGenerator';
+import BulkGenerateBar from './thread/BulkGenerateBar';
+import BulkRunItems from './thread/BulkRunItems';
+import { defaultReplyCount } from './thread/threadUi';
 import DiscussionFilters from './discussion/DiscussionFilters';
 import DiscussionList from './discussion/DiscussionList';
 import DiscussionActions from './discussion/DiscussionActions';
@@ -23,7 +29,19 @@ interface DiscussionBrowserProps {
   aiModel: string;
   aiApiKey: string;
   temperature: number;
+  activePersonas: string[];
+  repliesPerDiscussion: { min: number; max: number };
+  maxNestingDepth: number;
 }
+
+interface CheckedDiscussion {
+  id: string;
+  title: string;
+}
+
+const DISCUSSIONS_PER_PAGE = 10;
+const EXPANDED_REPLIES = { 0: true };
+const noop = () => {};
 
 export default function DiscussionBrowser({
   showLoadingToast,
@@ -32,18 +50,19 @@ export default function DiscussionBrowser({
   aiProvider,
   aiModel,
   aiApiKey,
-  temperature
+  temperature,
+  activePersonas,
+  repliesPerDiscussion,
+  maxNestingDepth
 }: DiscussionBrowserProps) {
-  const [discussionsPerPage] = useState(10);
+  const [discussionsPerPage] = useState(DISCUSSIONS_PER_PAGE);
 
-  // Toast handlers object for hooks
-  const toastHandlers = {
-    showLoadingToast,
-    showSuccessToast,
-    showErrorToast
-  };
+  // Stable objects keep the hooks' memoized callbacks from churning each render.
+  const toastHandlers = useMemo(
+    () => ({ showLoadingToast, showSuccessToast, showErrorToast }),
+    [showLoadingToast, showSuccessToast, showErrorToast],
+  );
 
-  // Use custom hooks
   const { threads, totalThreads, totalPages, isLoading, fetchDiscussions } = useDiscussionFetching({ 
     discussionsPerPage 
   });
@@ -60,20 +79,15 @@ export default function DiscussionBrowser({
     handleDiscussionSelect
   } = useDiscussionNavigation({ fetchDiscussions });
 
-  // AI config object for comments hook
-  const aiConfig = {
-    provider: aiProvider,
-    model: aiModel,
-    apiKey: aiApiKey,
-    temperature: temperature
-  };
+  const aiConfig = useMemo(
+    () => ({ provider: aiProvider, model: aiModel, apiKey: aiApiKey, temperature }),
+    [aiProvider, aiModel, aiApiKey, temperature],
+  );
 
-  // Load initial data
   useEffect(() => {
     fetchDiscussions({ page: 1, filter: 'forum' });
   }, [fetchDiscussions]);
 
-  // Use replies hook
   const {
     existingReplies,
     loadingReplies,
@@ -82,7 +96,6 @@ export default function DiscussionBrowser({
     randomizeReplyTimes
   } = useDiscussionReplies(toastHandlers);
 
-  // Use comments hook with callback to refresh data
   const commentAddedCallback = useCallback(() => {
     handleRefresh();
     if (selectedDiscussion) {
@@ -96,7 +109,6 @@ export default function DiscussionBrowser({
     addCustomComment
   } = useDiscussionComments(aiConfig, toastHandlers, commentAddedCallback);
 
-  // Use discussion actions hook
   const {
     selectedMoodForIndex,
     handleMoodSelect,
@@ -113,52 +125,15 @@ export default function DiscussionBrowser({
     showErrorToast
   });
 
-  // Load replies when discussion is selected
   const handleDiscussionSelectWithReplies = useCallback((discussion: any) => {
     handleDiscussionSelect(discussion);
     fetchExistingReplies(discussion.id);
   }, [handleDiscussionSelect, fetchExistingReplies]);
 
-  return (
-    <div className="space-y-6">
-      {/* Filters and Search */}
-      <DiscussionFilters
-        searchQuery={searchQuery}
-        setSearchQuery={setSearchQuery}
-        filter={filter}
-        setFilter={handleFilterChange}
-        filteredCount={totalThreads}
-        onRefresh={handleRefresh}
-      />
-
-      {/* Discussion List with server-side pagination */}
-      <DiscussionList
-        discussions={threads}
-        selectedDiscussion={selectedDiscussion}
-        onDiscussionSelect={handleDiscussionSelectWithReplies}
-        currentPage={currentPage}
-        setCurrentPage={handlePageChange}
-        discussionsPerPage={discussionsPerPage}
-        totalCount={totalThreads}
-        totalPages={totalPages}
-        isLoading={isLoading}
-      />
-
-      {/* Selected Discussion Actions */}
-      {selectedDiscussion && (
-        <DiscussionActions
-          selectedDiscussion={selectedDiscussion}
-          onAddCustomComment={handleAddCustomComment}
-          onRandomizeTimes={randomizeReplyTimes}
-          onFixAvatars={fixDiscussionAvatars}
-          isGenerating={isGenerating}
-        />
-      )}
-
-      {/* Discussion Replies Preview using existing PreviewContentDisplay */}
-      {selectedDiscussion && (
-        <PreviewContentDisplay
-          previewContent={[{
+  const previewContent = useMemo(
+    () =>
+      selectedDiscussion
+        ? [{
             transformedTitle: selectedDiscussion.title,
             transformedContent: selectedDiscussion.content,
             summary: selectedDiscussion.excerpt,
@@ -170,17 +145,169 @@ export default function DiscussionBrowser({
             tags: selectedDiscussion.tags || [],
             contentLength: selectedDiscussion.content?.length || 0,
             originalLength: selectedDiscussion.content?.length || 0
-          }]}
+          }]
+        : [],
+    [selectedDiscussion, existingReplies],
+  );
+
+  const threadGenerator = useThreadGenerator({
+    aiConfig,
+    activePersonas,
+    maxDepth: maxNestingDepth,
+    repliesPerDiscussion,
+  });
+  const { bulk, generateBulk, cancel: cancelRun } = threadGenerator;
+  const bulkRunning = !!bulk?.running;
+
+  // Bulk "Seed selected": checked discussions survive paging, so a batch can span pages.
+  const [checked, setChecked] = useState<Map<string, CheckedDiscussion>>(() => new Map());
+  const [lastBulkItems, setLastBulkItems] = useState<CheckedDiscussion[]>([]);
+  const [confirmOpen, setConfirmOpen] = useState(false);
+  const checkedIds = useMemo(() => new Set(checked.keys()), [checked]);
+
+  const handleToggleChecked = useCallback((discussion: any, isChecked: boolean) => {
+    setChecked(prev => {
+      const next = new Map(prev);
+      if (isChecked) next.set(discussion.id, { id: discussion.id, title: discussion.title });
+      else next.delete(discussion.id);
+      return next;
+    });
+  }, []);
+
+  const handleSetPageChecked = useCallback((discussions: any[], isChecked: boolean) => {
+    setChecked(prev => {
+      const next = new Map(prev);
+      for (const d of discussions) {
+        if (isChecked) next.set(d.id, { id: d.id, title: d.title });
+        else next.delete(d.id);
+      }
+      return next;
+    });
+  }, []);
+
+  const startBulkSeed = useCallback(() => {
+    const items = Array.from(checked.values());
+    setLastBulkItems(items);
+    setChecked(new Map());
+    generateBulk(
+      items.map(item => ({ key: discussionRunKey(item.id), discussionId: item.id })),
+      { publish: true },
+    );
+  }, [checked, generateBulk]);
+
+  // Refresh counts and the open discussion once a bulk run has written its replies.
+  const wasBulkRunning = useRef(false);
+  useEffect(() => {
+    if (wasBulkRunning.current && !bulkRunning) {
+      handleRefresh();
+      if (selectedDiscussion) fetchExistingReplies(selectedDiscussion.id);
+    }
+    wasBulkRunning.current = bulkRunning;
+  }, [bulkRunning, handleRefresh, selectedDiscussion, fetchExistingReplies]);
+
+  const handleThreadPublished = useCallback(() => {
+    handleRefresh();
+    if (selectedDiscussion) fetchExistingReplies(selectedDiscussion.id);
+  }, [handleRefresh, selectedDiscussion, fetchExistingReplies]);
+
+  const onDeleteReply = useCallback((_index: number, replyId: string) => handleDeleteReply(replyId), [handleDeleteReply]);
+  const onMoodSelect = useCallback((_index: number, mood: string) => handleMoodSelect(mood), [handleMoodSelect]);
+  const onClearReplies = useCallback((_index: number) => handleClearReplies(), [handleClearReplies]);
+  const onUpdateReply = useCallback(
+    (_index: number, replyId: string, newContent: string) => handleUpdateReply(replyId, newContent),
+    [handleUpdateReply],
+  );
+
+  return (
+    <div className="flex flex-col gap-6">
+      <DiscussionFilters
+        searchQuery={searchQuery}
+        setSearchQuery={setSearchQuery}
+        filter={filter}
+        setFilter={handleFilterChange}
+        filteredCount={totalThreads}
+        onRefresh={handleRefresh}
+      />
+
+      {(checked.size > 0 || bulk) && (
+        <div className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+          <BulkGenerateBar
+            bulk={bulk}
+            itemCount={bulkRunning ? bulk?.total ?? 0 : checked.size}
+            range={repliesPerDiscussion}
+            label={`Seed selected (${checked.size})`}
+            isDisabled={checked.size === 0}
+            showPublished
+            onGenerate={() => setConfirmOpen(true)}
+            onCancel={() => cancelRun('bulk')}
+          />
+          {lastBulkItems.length > 0 && <BulkRunItems items={lastBulkItems} runs={threadGenerator.runs} />}
+        </div>
+      )}
+
+      <AlertDialog
+        isOpen={confirmOpen}
+        onOpenChange={setConfirmOpen}
+        variant="default"
+        icon={RiSparkling2Line}
+        title={`Seed ${checked.size} ${checked.size === 1 ? 'discussion' : 'discussions'}?`}
+        description={`Each selected discussion gets ${repliesPerDiscussion.min}?${repliesPerDiscussion.max} AI persona replies, published to the live forum as they finish.`}
+        confirmLabel="Seed and publish"
+        onConfirm={startBulkSeed}
+      />
+
+      <DiscussionList
+        discussions={threads}
+        selectedDiscussion={selectedDiscussion}
+        onDiscussionSelect={handleDiscussionSelectWithReplies}
+        currentPage={currentPage}
+        setCurrentPage={handlePageChange}
+        discussionsPerPage={discussionsPerPage}
+        totalCount={totalThreads}
+        totalPages={totalPages}
+        isLoading={isLoading}
+        checkedIds={checkedIds}
+        onToggleChecked={handleToggleChecked}
+        onSetPageChecked={handleSetPageChecked}
+        isSelectionDisabled={bulkRunning}
+      />
+
+      {selectedDiscussion && (
+        <DiscussionActions
+          selectedDiscussion={selectedDiscussion}
+          onAddCustomComment={handleAddCustomComment}
+          onRandomizeTimes={randomizeReplyTimes}
+          onFixAvatars={fixDiscussionAvatars}
+          isGenerating={isGenerating}
+        />
+      )}
+
+      {selectedDiscussion && (
+        <ExistingDiscussionGenerator
+          key={selectedDiscussion.id}
+          discussion={selectedDiscussion}
+          generator={threadGenerator}
+          defaultCount={defaultReplyCount(repliesPerDiscussion)}
+          isBulkRunning={bulkRunning}
+          onPublished={handleThreadPublished}
+          showLoadingToast={showLoadingToast}
+          showSuccessToast={showSuccessToast}
+          showErrorToast={showErrorToast}
+        />
+      )}
+
+      {selectedDiscussion && (
+        <PreviewContentDisplay
+          previewContent={previewContent}
           selectedMoodForIndex={selectedMoodForIndex}
           generatingReplyForIndex={isGenerating ? 0 : null}
-          expandedReplies={{ 0: true }}
+          expandedReplies={EXPANDED_REPLIES}
           aiApiKey={aiApiKey}
-          onAddReply={(discussionIndex) => {}}
-          onDeleteReply={(discussionIndex, replyId) => handleDeleteReply(replyId)}
-          onMoodSelect={(discussionIndex, mood) => handleMoodSelect(mood)}
-          onToggleExpandReplies={(discussionIndex) => {}}
-          onClearReplies={(discussionIndex) => handleClearReplies()}
-          onUpdateReply={(discussionIndex, replyId, newContent) => handleUpdateReply(replyId, newContent)}
+          onDeleteReply={onDeleteReply}
+          onMoodSelect={onMoodSelect}
+          onToggleExpandReplies={noop}
+          onClearReplies={onClearReplies}
+          onUpdateReply={onUpdateReply}
         />
       )}
     </div>

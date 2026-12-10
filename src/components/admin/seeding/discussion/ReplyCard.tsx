@@ -1,9 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { RiDeleteBinLine } from "@remixicon/react";
+import { RiArrowDownLine, RiArrowUpLine, RiDeleteBinLine, RiTimeLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
 import React from 'react';
+import { Callout } from '../seedingUi';
+import { StanceChip, TooltipChip } from '../thread/threadUi';
 
 interface ReplyCardProps {
   reply: any;
@@ -16,7 +19,49 @@ interface ReplyCardProps {
   onCancelEdit: () => void;
   onSetEditContent: (content: string) => void;
   onDeleteReply: (discussionIndex: number, replyId: string) => void;
+  /** Harness stance of a generated reply, shown as a chip. */
+  stance?: string;
+  /** Critic findings the harness could not fully fix; shown as a warning chip with a tooltip. */
+  qualityIssues?: string[];
 }
+
+const formatTimestamp = (timestamp: string) => {
+  if (!timestamp) return 'Unknown time';
+
+  // Already human formatted ("2h ago", "Mon at 3pm")
+  if (timestamp.includes('ago') || timestamp.includes('at ')) {
+    return timestamp;
+  }
+
+  try {
+    const date = new Date(timestamp);
+    if (isNaN(date.getTime())) return timestamp;
+
+    const now = new Date();
+    const diffInMinutes = (now.getTime() - date.getTime()) / (1000 * 60);
+    const diffInHours = diffInMinutes / 60;
+    const diffInDays = diffInHours / 24;
+
+    if (diffInMinutes < 1) return 'just now';
+    if (diffInMinutes < 60) return `${Math.floor(diffInMinutes)}m ago`;
+    if (diffInHours < 24) return `${Math.floor(diffInHours)}h ago`;
+    if (diffInDays < 7) {
+      return date.toLocaleDateString('en-US', {
+        weekday: 'short',
+        hour: 'numeric',
+        minute: '2-digit',
+        hour12: true
+      });
+    }
+    return date.toLocaleDateString('en-US', {
+      month: 'short',
+      day: 'numeric',
+      year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
+    });
+  } catch (error) {
+    return timestamp;
+  }
+};
 
 const ReplyCard: React.FC<ReplyCardProps> = ({
   reply,
@@ -29,181 +74,155 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
   onCancelEdit,
   onSetEditContent,
   onDeleteReply,
+  stance,
+  qualityIssues,
 }) => {
   const isExistingReply = reply.isFromDatabase || (reply.timestamp && !reply.scheduledDelay && !reply.aiGenerated);
   const scheduledHours = reply.scheduledDelay ? Math.round(reply.scheduledDelay / 60) : 0;
   const scheduledDate = reply.createdAt ? new Date(reply.createdAt) : new Date();
-
-  // Format the timestamp for display
-  const formatTimestamp = (timestamp: string) => {
-    if (!timestamp) return 'Unknown time';
-    
-    // If it's already formatted (like "2h ago"), use it as is
-    if (timestamp.includes('ago') || timestamp.includes('at ')) {
-      return timestamp;
-    }
-    
-    // If it's an ISO string, format it nicely
-    try {
-      const date = new Date(timestamp);
-      if (isNaN(date.getTime())) return timestamp; // Return original if invalid
-      
-      const now = new Date();
-      const diffInMs = now.getTime() - date.getTime();
-      const diffInMinutes = diffInMs / (1000 * 60);
-      const diffInHours = diffInMinutes / 60;
-      const diffInDays = diffInHours / 24;
-      
-      if (diffInMinutes < 1) {
-        return 'just now';
-      } else if (diffInMinutes < 60) {
-        return `${Math.floor(diffInMinutes)}m ago`;
-      } else if (diffInHours < 24) {
-        return `${Math.floor(diffInHours)}h ago`;
-      } else if (diffInDays < 7) {
-        return date.toLocaleDateString('en-US', {
-          weekday: 'short',
-          hour: 'numeric',
-          minute: '2-digit',
-          hour12: true
-        });
-      } else {
-        return date.toLocaleDateString('en-US', {
-          month: 'short',
-          day: 'numeric',
-          year: date.getFullYear() !== now.getFullYear() ? 'numeric' : undefined
-        });
-      }
-    } catch (error) {
-      return timestamp; // Return original if formatting fails
-    }
-  };
+  const avatarSrc = reply.avatar || reply.authorAvatar;
 
   return (
-    <div className="bg-background-primary-default p-4 rounded border border-accent-200 relative group hover:border-blue-300 transition-colors duration-200">
-      {/* Delete Button */}
+    <article className="relative flex items-start gap-3 rounded-xl border border-border-button-default bg-background-primary-default p-4 transition-colors hover:border-border-button-hover">
+      {avatarSrc ? (
+        <img
+          src={avatarSrc}
+          alt={`${reply.authorName}'s avatar`}
+          className="size-8 shrink-0 rounded-full border border-separator-border object-cover"
+          onError={(e) => {
+            e.currentTarget.style.display = 'none';
+            e.currentTarget.nextElementSibling?.classList.remove('hidden');
+          }}
+        />
+      ) : null}
+      <div
+        className={`flex size-8 shrink-0 items-center justify-center rounded-full bg-accent-50 text-body-2-semibold text-accent-600 ${avatarSrc ? 'hidden' : ''}`}
+        aria-hidden
+      >
+        {reply.authorName ? reply.authorName.charAt(0) : 'A'}
+      </div>
+
+      <div className="flex min-w-0 flex-1 flex-col gap-1.5 pe-10">
+        <div className="text-body-medium text-text-primary">{reply.authorName}</div>
+
+        {isEditing ? (
+          <div className="flex flex-col gap-1">
+            <div
+              contentEditable
+              suppressContentEditableWarning={true}
+              role="textbox"
+              aria-multiline="true"
+              aria-label={`Edit reply by ${reply.authorName}`}
+              className="min-h-5 whitespace-pre-wrap rounded-md bg-background-tertiary-default px-1.5 py-1 text-body-2-regular text-text-primary outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+              onInput={(e) => onSetEditContent(e.currentTarget.textContent || '')}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter' && e.ctrlKey) {
+                  e.preventDefault();
+                  onSaveEdit(index, reply.id);
+                }
+                if (e.key === 'Escape') {
+                  e.preventDefault();
+                  onCancelEdit();
+                }
+              }}
+              onBlur={() => {
+                if (editContent.trim() && editContent !== reply.content) {
+                  onSaveEdit(index, reply.id);
+                } else {
+                  onCancelEdit();
+                }
+              }}
+              ref={(el) => {
+                if (el && isEditing) {
+                  el.textContent = editContent;
+                  el.focus();
+                  const range = document.createRange();
+                  const sel = window.getSelection();
+                  range.selectNodeContents(el);
+                  range.collapse(false);
+                  sel?.removeAllRanges();
+                  sel?.addRange(range);
+                }
+              }}
+            />
+            <div className="text-caption-1-regular text-text-tertiary">
+              Ctrl+Enter to save, Esc to cancel, or click outside to auto-save
+            </div>
+          </div>
+        ) : (
+          <div
+            role="button"
+            tabIndex={0}
+            className="cursor-pointer rounded-md px-1 py-0.5 text-body-2-regular text-text-secondary transition-colors outline-none hover:bg-background-secondary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+            onClick={() => onStartEdit(index, replyIdx, reply.content)}
+            onKeyDown={(e) => {
+              if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                onStartEdit(index, replyIdx, reply.content);
+              }
+            }}
+            title="Click to edit this reply"
+          >
+            {reply.content}
+          </div>
+        )}
+
+        <div className="flex flex-wrap items-center gap-3 text-caption-1-medium text-text-tertiary">
+          <span className="inline-flex items-center gap-0.5">
+            <RiArrowUpLine className="size-3.5" aria-hidden />
+            <span className="sr-only">Upvotes</span>
+            {reply.upvotes || 0}
+          </span>
+          <span className="inline-flex items-center gap-0.5">
+            <RiArrowDownLine className="size-3.5" aria-hidden />
+            <span className="sr-only">Downvotes</span>
+            {reply.downvotes || 0}
+          </span>
+          {reply.addingValue && <span className="italic">{reply.addingValue}</span>}
+          {isExistingReply ? (
+            <Chip variant="caption" color="blue">
+              From Database · {formatTimestamp(reply.timestamp || reply.createdAt)}
+            </Chip>
+          ) : (
+            <Chip variant="caption" color="lime">AI Generated</Chip>
+          )}
+          <StanceChip stance={stance} />
+          {qualityIssues && qualityIssues.length > 0 && (
+            <TooltipChip
+              label={`${qualityIssues.length} quality ${qualityIssues.length === 1 ? 'issue' : 'issues'}`}
+              details={qualityIssues}
+              color="yellow"
+            />
+          )}
+        </div>
+
+        {!isExistingReply && (
+          <Callout tone="warning" icon={RiTimeLine} className="mt-1">
+            <div className="flex flex-col gap-0.5 text-caption-1-medium">
+              <span>
+                <span className="text-caption-1-semibold">Scheduled:</span> {scheduledHours}h after discussion creation
+              </span>
+              <span>
+                Will be posted: {scheduledDate.toLocaleDateString()} at {scheduledDate.toLocaleTimeString()}
+              </span>
+              <span className="italic">Preview only - not saved to database yet</span>
+            </div>
+          </Callout>
+        )}
+      </div>
+
       <Button
         variant="secondary"
         size="small"
+        iconOnly
         leadingIcon={RiDeleteBinLine}
-        className="absolute top-3 right-3"
+        className="absolute end-3 top-3"
         onClick={() => onDeleteReply(index, reply.id)}
+        aria-label="Delete this reply"
         title="Delete this reply"
-      >
-        Delete
-      </Button>
-      
-      <div className="flex items-start gap-3 pr-8">
-        {/* Avatar */}
-        {(reply.avatar || reply.authorAvatar) ? (
-          <img 
-            src={reply.avatar || reply.authorAvatar} 
-            alt={`${reply.authorName}'s avatar`}
-            className="w-8 h-8 rounded-full object-cover border border-separator-border"
-            onError={(e) => {
-              e.currentTarget.style.display = 'none';
-              e.currentTarget.nextElementSibling?.classList.remove('hidden');
-            }}
-          />
-        ) : null}
-        <div className={`w-8 h-8 bg-accent-100 rounded-full flex items-center justify-center text-accent-600 font-semibold text-sm ${(reply.avatar || reply.authorAvatar) ? 'hidden' : ''}`}>
-          {reply.authorName ? reply.authorName.charAt(0) : 'A'}
-        </div>
-        
-        <div className="flex-1">
-          <div className="font-semibold text-accent-800 mb-1 text-sm">{reply.authorName}</div>
-          
-          {isEditing ? (
-            // Editing mode
-            <div>
-              <div
-                contentEditable
-                suppressContentEditableWarning={true}
-                className="text-text-secondary text-sm leading-relaxed outline-none focus:outline-none bg-transparent min-h-[1.25rem] whitespace-pre-wrap"
-                style={{ 
-                  lineHeight: '1.5',
-                  fontFamily: 'inherit'
-                }}
-                onInput={(e) => onSetEditContent(e.currentTarget.textContent || '')}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter' && e.ctrlKey) {
-                    e.preventDefault();
-                    onSaveEdit(index, reply.id);
-                  }
-                  if (e.key === 'Escape') {
-                    e.preventDefault();
-                    onCancelEdit();
-                  }
-                }}
-                onBlur={() => {
-                  if (editContent.trim() && editContent !== reply.content) {
-                    onSaveEdit(index, reply.id);
-                  } else {
-                    onCancelEdit();
-                  }
-                }}
-                ref={(el) => {
-                  if (el && isEditing) {
-                    el.textContent = editContent;
-                    el.focus();
-                    const range = document.createRange();
-                    const sel = window.getSelection();
-                    range.selectNodeContents(el);
-                    range.collapse(false);
-                    sel?.removeAllRanges();
-                    sel?.addRange(range);
-                  }
-                }}
-              />
-              <div className="text-xs text-text-tertiary mt-1 opacity-75">
-                Ctrl+Enter to save, Esc to cancel, or click outside to auto-save
-              </div>
-            </div>
-          ) : (
-            // Display mode
-            <div 
-              className="text-text-secondary text-sm leading-relaxed cursor-pointer hover:bg-background-secondary-hover rounded px-1 py-0.5 transition-colors"
-              onClick={() => onStartEdit(index, replyIdx, reply.content)}
-              title="Click to edit this reply"
-            >
-              {reply.content}
-            </div>
-          )}
-          
-          <div className="flex items-center gap-4 mt-2 text-xs text-text-tertiary">
-            <span>↑ {reply.upvotes || 0}</span>
-            <span>↓ {reply.downvotes || 0}</span>
-            {reply.addingValue && <span className="italic">• {reply.addingValue}</span>}
-            {isExistingReply ? (
-              <span className="text-accent-600">• From Database • {formatTimestamp(reply.timestamp || reply.createdAt)}</span>
-            ) : (
-              <span className="text-state-success-text">• AI Generated</span>
-            )}
-          </div>
-          
-          {/* Scheduling Information */}
-          {!isExistingReply && (
-            <div className="mt-2 p-2 bg-[var(--color-brand-yellow)] border border-border-button-default rounded text-xs">
-              <div className="flex items-center gap-2 text-text-primary">
-                <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
-                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
-                </svg>
-                <span>
-                  <strong>Scheduled:</strong> {scheduledHours}h after discussion creation
-                </span>
-              </div>
-              <div className="text-text-primary mt-1">
-                Will be posted: {scheduledDate.toLocaleDateString()} at {scheduledDate.toLocaleTimeString()}
-              </div>
-              <div className="text-text-primary mt-1 italic">
-                ⚠️ Preview only - not saved to database yet
-              </div>
-            </div>
-          )}
-        </div>
-      </div>
-    </div>
+      />
+    </article>
   );
 };
 
-export default ReplyCard;
+export default React.memo(ReplyCard);

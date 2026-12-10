@@ -7,6 +7,8 @@ import { useTextValidation } from '@/hooks/useTextValidation';
 import EditorToolbar from './editor/EditorToolbar';
 import EditorContent from './editor/EditorContent';
 import EditorStats from './editor/EditorStats';
+import { Spinner } from '@/components/base/spinner/spinner';
+import { cx } from '@/utils/cx';
 
 const ImageUploadModal = lazy(() => import('../editor/ImageUploadModal'));
 
@@ -61,7 +63,7 @@ export default function SimpleRichTextEditor({
 
 
   return (
-    <div className={`border border-separator-border bg-background-primary-default ${className} ${isFullscreen ? 'fixed inset-0 z-50 flex flex-col' : ''}`}>
+    <div className={cx('overflow-hidden rounded-xl border border-border-button-default bg-background-primary-default', className, isFullscreen && 'fixed inset-0 z-50 flex flex-col rounded-none')}>
       <EditorToolbar
         onExecCommand={execCommand}
         onFormatBlock={formatBlock}
@@ -93,7 +95,7 @@ export default function SimpleRichTextEditor({
       )}
       
       {showImageModal && (
-        <Suspense fallback={<div>Loading image uploader...</div>}>
+        <Suspense fallback={<Spinner size="sm" aria-label="Loading image uploader" />}>
           <ImageUploadModal
             isOpen={showImageModal}
             onClose={() => {}}

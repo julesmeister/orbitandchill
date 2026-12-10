@@ -2,16 +2,17 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
+import { RiDeleteBinLine, RiRobot2Line } from '@remixicon/react';
 import { useAIConfiguration, AI_PROVIDERS } from '@/hooks/useAIConfiguration';
 import { useAIFormState } from '@/hooks/useAIFormState';
-import StatusToast from '@/components/reusable/StatusToast';
-import ConfirmationToast from '@/components/reusable/ConfirmationToast';
+import { AlertDialog } from '@/components/base/modal/modal';
 import ModelSelector from './ModelSelector';
 import CustomModelInput from './CustomModelInput';
 import ApiKeyInput from './ApiKeyInput';
 import ProviderSelector from './ProviderSelector';
 import TemperatureControl from './TemperatureControl';
 import AICapabilitiesInfo from './AICapabilitiesInfo';
+import { SeedingCard, useStatusToastBridge } from './seedingUi';
 import { useUserStore } from '@/store/userStore';
 
 interface AIConfigurationFormProps {
@@ -35,8 +36,8 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
   onApiKeyChange,
   onTemperatureChange,
 }) => {
-  const { user } = useUserStore();
-  const { getSelectedAiProvider, customModels, isLoading } = useAIConfiguration(user?.id);
+  const userId = useUserStore((state) => state.user?.id);
+  const { getSelectedAiProvider, customModels, isLoading } = useAIConfiguration(userId);
   const [configurationLoaded, setConfigurationLoaded] = useState(false);
 
   // Track when configuration has been loaded (after first render with values)
@@ -46,12 +47,10 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
     }
   }, [aiProvider, aiModel, configurationLoaded]);
 
-  // Wrapper for provider change that preserves model during initial load
+  // Only reset the model after the saved configuration has loaded, so the
+  // initial load never overwrites a persisted model.
   const handleProviderChange = (newProvider: string) => {
     onProviderChange(newProvider);
-    
-    // Only reset model if configuration has been loaded (user interaction)
-    // This prevents overwriting saved model during initial configuration load
     if (configurationLoaded) {
       const provider = AI_PROVIDERS.find(p => p.id === newProvider);
       if (provider) {
@@ -60,7 +59,6 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
     }
   };
   
-  // Use the custom hook for form state management
   const {
     toast,
     hideToast,
@@ -69,7 +67,7 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
     customModelManager,
     handleSaveToDatabase
   } = useAIFormState({
-    userId: user?.id,
+    userId,
     formState: {
       aiProvider,
       aiModel,
@@ -80,6 +78,15 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
       onApiKeyChange,
       onTemperatureChange,
     }
+  });
+
+  useStatusToastBridge({
+    title: toast.title,
+    message: toast.message,
+    status: toast.status,
+    isVisible: toast.isVisible,
+    onHide: hideToast,
+    duration: toast.status === 'success' ? 3000 : toast.status === 'error' ? 5000 : 0,
   });
 
   const {
@@ -94,82 +101,61 @@ const AIConfigurationForm: React.FC<AIConfigurationFormProps> = ({
   const availableModels = getSelectedAiProvider(aiProvider)?.models || [];
 
   return (
-    <div className="bg-background-primary-default border border-separator-border">
-      <div className="p-4 border-b border-separator-border bg-purple-200">
-        <h2 className=" font-semibold text-text-primary">
-          AI Configuration
-        </h2>
-      </div>
-      <div className="p-4 space-y-4">
-        <ProviderSelector
+    <SeedingCard title="AI Configuration" icon={RiRobot2Line} bodyClassName="flex flex-col gap-5">
+      <ProviderSelector
+        aiProvider={aiProvider}
+        onProviderChange={handleProviderChange}
+        onModelChange={onModelChange}
+      />
+
+      {!showCustomModel ? (
+        <ModelSelector
+          availableModels={availableModels}
+          customModels={customModels}
           aiProvider={aiProvider}
-          onProviderChange={handleProviderChange}
+          aiModel={aiModel}
           onModelChange={onModelChange}
+          onDeleteCustomModel={handleDeleteCustomModel}
+          onShowCustomModel={() => setShowCustomModel(true)}
         />
-        
-        {!showCustomModel ? (
-          <ModelSelector
-            availableModels={availableModels}
-            customModels={customModels}
-            aiProvider={aiProvider}
-            aiModel={aiModel}
-            onModelChange={onModelChange}
-            onDeleteCustomModel={handleDeleteCustomModel}
-            onShowCustomModel={() => setShowCustomModel(true)}
-          />
-        ) : (
-          <div>
-            <div className="flex items-center justify-between mb-2">
-              <label className="block text-sm font-semibold">Add Custom Model</label>
-            </div>
-            <CustomModelInput
-              customModel={customModel}
-              setCustomModel={setCustomModel}
-              onAddModel={handleAddCustomModel}
-              onCancel={() => {
-                setShowCustomModel(false);
-                setCustomModel('');
-              }}
-            />
-          </div>
-        )}
-
-        <ApiKeyInput
-          apiKey={aiApiKey}
-          onApiKeyChange={onApiKeyChange}
-          onSaveToDatabase={handleSaveToDatabase}
+      ) : (
+        <CustomModelInput
+          customModel={customModel}
+          setCustomModel={setCustomModel}
+          onAddModel={handleAddCustomModel}
+          onCancel={() => {
+            setShowCustomModel(false);
+            setCustomModel('');
+          }}
         />
+      )}
 
-        <TemperatureControl
-          temperature={temperature}
-          onTemperatureChange={onTemperatureChange}
-        />
-
-        <AICapabilitiesInfo aiProvider={aiProvider} />
-
-      </div>
-
-      {/* Status Toast */}
-      <StatusToast
-        title={toast.title}
-        message={toast.message}
-        status={toast.status}
-        isVisible={toast.isVisible}
-        onHide={hideToast}
-        duration={toast.status === 'success' ? 3000 : toast.status === 'error' ? 5000 : 0}
+      <ApiKeyInput
+        apiKey={aiApiKey}
+        onApiKeyChange={onApiKeyChange}
+        onSaveToDatabase={handleSaveToDatabase}
       />
 
-      <ConfirmationToast
+      <TemperatureControl
+        temperature={temperature}
+        onTemperatureChange={onTemperatureChange}
+      />
+
+      <AICapabilitiesInfo aiProvider={aiProvider} />
+
+      <AlertDialog
+        isOpen={confirmationState.isVisible}
+        onOpenChange={(open) => {
+          if (!open) hideConfirmation();
+        }}
         title={confirmationState.title}
-        message={confirmationState.message}
-        isVisible={confirmationState.isVisible}
+        description={confirmationState.message}
+        icon={RiDeleteBinLine}
+        confirmLabel="Delete"
+        cancelLabel="Cancel"
         onConfirm={confirmationState.onConfirm}
-        onCancel={hideConfirmation}
-        confirmText="Delete"
-        cancelText="Cancel"
-        confirmButtonColor="red"
       />
-    </div>
+    </SeedingCard>
   );
 };
 

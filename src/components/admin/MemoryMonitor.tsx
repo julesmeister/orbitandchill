@@ -1,10 +1,22 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
-import { Button } from "@/components/base/buttons/button";
-import { RiFlashlightLine, RiPulseLine, RiRefreshLine } from "@remixicon/react";
-import { useState, useEffect } from 'react';
-
+import { useEffect, useState } from 'react';
+import type { ComponentProps, ReactNode } from 'react';
+import {
+  RiArrowRightDownLine,
+  RiArrowRightLine,
+  RiArrowRightUpLine,
+  RiFlashlightLine,
+  RiPulseLine,
+  RiRefreshLine,
+} from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { Chip } from '@/components/base/badges/chip';
+import { Meter } from '@/components/base/meter/meter';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
+import { cx } from '@/utils/cx';
+import { AdminPanel, EmptyPanelState } from './overview/AdminPanel';
 
 interface MemoryStats {
   current: {
@@ -39,6 +51,41 @@ interface MemoryMonitorProps {
   refreshInterval?: number;
 }
 
+function SpinningRefreshIcon({ className, ...props }: ComponentProps<typeof RiRefreshLine>) {
+  return <RiRefreshLine {...props} className={cx(className, 'animate-spin')} />;
+}
+
+const TREND_STYLE = {
+  increasing: { icon: RiArrowRightUpLine, color: 'rose' },
+  decreasing: { icon: RiArrowRightDownLine, color: 'lime' },
+  stable: { icon: RiArrowRightLine, color: 'blue' },
+} as const;
+
+const MonitorTitle = (
+  <span className="flex items-center gap-2">
+    <RiPulseLine aria-hidden className="size-5 text-foreground-icon-secondary" />
+    Memory Monitor
+  </span>
+);
+
+function MetricLine({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    <div className="flex items-center justify-between gap-3">
+      <dt className="text-body-2-regular text-text-secondary">{label}</dt>
+      <dd className="text-body-2-semibold text-text-primary tabular-nums">{children}</dd>
+    </div>
+  );
+}
+
+function MetricGroup({ title, children }: { title: string; children: ReactNode }) {
+  return (
+    <div className="flex flex-col gap-3 rounded-2xl bg-background-secondary-default p-4">
+      <h4 className="text-body-semibold text-text-primary">{title}</h4>
+      <dl className="flex flex-col gap-2">{children}</dl>
+    </div>
+  );
+}
+
 export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitorProps) {
   const [stats, setStats] = useState<MemoryStats | null>(null);
   const [loading, setLoading] = useState(true);
@@ -50,7 +97,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
       setIsRefreshing(true);
       const response = await fetch('/api/monitoring/memory');
       const result = await response.json();
-      
+
       if (result.success) {
         setStats(result.data);
         setError(null);
@@ -74,7 +121,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ action: 'gc' })
       });
-      
+
       const result = await response.json();
       if (result.success) {
         // Refresh stats after GC
@@ -90,188 +137,113 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
 
   useEffect(() => {
     fetchMemoryStats();
-    
+
     const interval = setInterval(fetchMemoryStats, refreshInterval);
     return () => clearInterval(interval);
   }, [refreshInterval]);
 
   if (loading) {
     return (
-      <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
-        <div className="flex items-center space-x-2 mb-4">
-          <RiPulseLine className="h-5 w-5 text-accent-600" />
-          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
+      <AdminPanel title={MonitorTitle}>
+        <div aria-busy="true" className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          <Skeleton className="h-36 w-full" />
+          <Skeleton className="h-36 w-full" />
+          <Skeleton className="h-36 w-full" />
         </div>
-        <div className="text-center text-text-tertiary">Loading memory statistics...</div>
-      </div>
+        <span className="sr-only">Loading memory statistics...</span>
+      </AdminPanel>
     );
   }
 
   if (error) {
     return (
-      <div className="bg-background-primary-default rounded-lg border border-border-error-default p-6">
-        <div className="flex items-center space-x-2 mb-4">
-          <RiPulseLine className="h-5 w-5 text-text-error-primary" />
-          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
-        </div>
-        <div className="text-text-error-primary text-center">{error}</div>
-        <Button
-          variant="danger"
-          className="mt-4 w-full"
-          onClick={fetchMemoryStats}
-        >
+      <AdminPanel title={MonitorTitle} className="border-border-error-default">
+        <p className="text-center text-body-regular text-text-error-primary">{error}</p>
+        <Button variant="danger" leadingIcon={RiRefreshLine} className="w-full" onClick={fetchMemoryStats}>
           Retry
         </Button>
-      </div>
+      </AdminPanel>
     );
   }
 
   if (!stats) {
     return (
-      <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
-        <div className="flex items-center space-x-2 mb-4">
-          <RiPulseLine className="h-5 w-5 text-text-secondary" />
-          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
-        </div>
-        <div className="text-center text-text-tertiary">Memory monitoring not available</div>
-      </div>
+      <AdminPanel title={MonitorTitle}>
+        <EmptyPanelState>Memory monitoring not available</EmptyPanelState>
+      </AdminPanel>
     );
   }
 
-  const heapUsagePercent = ((stats.current.heapUsed / stats.current.heapTotal) * 100).toFixed(1);
-  const getTrendColor = (trend: string) => {
-    switch (trend) {
-      case 'increasing': return 'text-text-error-primary';
-      case 'decreasing': return 'text-state-success-text';
-      default: return 'text-accent-600';
-    }
-  };
-
-  const getTrendIcon = (trend: string) => {
-    switch (trend) {
-      case 'increasing': return '↗️';
-      case 'decreasing': return '↘️';
-      default: return '➡️';
-    }
-  };
+  const heapUsage = (stats.current.heapUsed / stats.current.heapTotal) * 100;
+  const heapUsagePercent = heapUsage.toFixed(1);
+  const trendStyle = TREND_STYLE[stats.trend] ?? TREND_STYLE.stable;
+  const TrendIcon = trendStyle.icon;
 
   return (
-    <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
-      <div className="flex items-center justify-between mb-6">
-        <div className="flex items-center space-x-2">
-          <RiPulseLine className="h-5 w-5 text-accent-600" />
-          <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
-        </div>
-        <div className="flex space-x-2">
+    <AdminPanel
+      title={MonitorTitle}
+      actions={
+        <>
           <Button
-            variant="ghost"
+            variant="secondary"
             size="small"
+            leadingIcon={isRefreshing ? SpinningRefreshIcon : RiRefreshLine}
             onClick={fetchMemoryStats}
             disabled={isRefreshing}
           >
-            <RiRefreshLine className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
-            <span>Refresh</span>
+            Refresh
           </Button>
           <Button
-            variant="ghost"
+            variant="secondary"
             size="small"
+            leadingIcon={RiFlashlightLine}
             onClick={forceGarbageCollection}
             disabled={isRefreshing}
           >
-            <RiFlashlightLine className="h-4 w-4" />
-            <span>Force GC</span>
+            Force GC
           </Button>
-        </div>
+        </>
+      }
+    >
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+        <MetricGroup title="Current Usage">
+          <MetricLine label="Heap Used:">{stats.formatted.currentHeapUsed}</MetricLine>
+          <MetricLine label="Heap Total:">{stats.formatted.currentHeapTotal}</MetricLine>
+          <MetricLine label="RSS:">{stats.formatted.currentRSS}</MetricLine>
+          <MetricLine label="Usage:">
+            <Chip variant="caption" color={heapUsage > 85 ? 'rose' : 'lime'}>
+              {heapUsagePercent}%
+            </Chip>
+          </MetricLine>
+        </MetricGroup>
+
+        <MetricGroup title="Peak Usage">
+          <MetricLine label="Peak Heap:">{stats.formatted.peakHeapUsed}</MetricLine>
+          <MetricLine label="Time:">{new Date(stats.peak.timestamp).toLocaleTimeString()}</MetricLine>
+        </MetricGroup>
+
+        <MetricGroup title="Trends">
+          <MetricLine label="Trend:">
+            <Chip variant="caption" color={trendStyle.color} className="gap-1 capitalize">
+              <TrendIcon aria-hidden className="size-3.5" />
+              {stats.trend}
+            </Chip>
+          </MetricLine>
+          <MetricLine label="Avg Heap:">{stats.formatted.averageHeapUsed}</MetricLine>
+          <MetricLine label="Snapshots:">{stats.snapshotCount}</MetricLine>
+        </MetricGroup>
       </div>
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-        {/* Current Memory Usage */}
-        <div className="space-y-3">
-          <h4 className="font-medium text-text-primary">Current Usage</h4>
-          <div className="space-y-2">
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Heap Used:</span>
-              <span className="text-sm font-medium">{stats.formatted.currentHeapUsed}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Heap Total:</span>
-              <span className="text-sm font-medium">{stats.formatted.currentHeapTotal}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">RSS:</span>
-              <span className="text-sm font-medium">{stats.formatted.currentRSS}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Usage:</span>
-              <span className={`text-sm font-medium ${heapUsagePercent > '85' ? 'text-text-error-primary' : 'text-state-success-text'}`}>
-                {heapUsagePercent}%
-              </span>
-            </div>
-          </div>
-        </div>
+      <Meter
+        label="Heap Usage"
+        value={heapUsage}
+        formatOptions={{ style: 'percent', minimumFractionDigits: 1, maximumFractionDigits: 1 }}
+        tone={heapUsage > 85 ? 'error' : heapUsage > 70 ? 'warning' : 'success'}
+      />
 
-        {/* Peak Usage */}
-        <div className="space-y-3">
-          <h4 className="font-medium text-text-primary">Peak Usage</h4>
-          <div className="space-y-2">
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Peak Heap:</span>
-              <span className="text-sm font-medium">{stats.formatted.peakHeapUsed}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Time:</span>
-              <span className="text-sm font-medium">
-                {new Date(stats.peak.timestamp).toLocaleTimeString()}
-              </span>
-            </div>
-          </div>
-        </div>
-
-        {/* Trends */}
-        <div className="space-y-3">
-          <h4 className="font-medium text-text-primary">Trends</h4>
-          <div className="space-y-2">
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Trend:</span>
-              <span className={`text-sm font-medium ${getTrendColor(stats.trend)}`}>
-                {getTrendIcon(stats.trend)} {stats.trend}
-              </span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Avg Heap:</span>
-              <span className="text-sm font-medium">{stats.formatted.averageHeapUsed}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-sm text-text-secondary">Snapshots:</span>
-              <span className="text-sm font-medium">{stats.snapshotCount}</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      {/* Memory Usage Bar */}
-      <div className="mt-6">
-        <div className="flex justify-between text-sm text-text-secondary mb-2">
-          <span>Heap Usage</span>
-          <span>{heapUsagePercent}%</span>
-        </div>
-        <div className="w-full bg-background-tertiary-default rounded-full h-2">
-          <div
-            className={`h-2 rounded-full transition-all duration-300 ${
-              parseFloat(heapUsagePercent) > 85
-                ? 'bg-red-500'
-                : parseFloat(heapUsagePercent) > 70
-                ? 'bg-yellow-500'
-                : 'bg-green-500'
-            }`}
-            style={{ width: `${heapUsagePercent}%` }}
-          />
-        </div>
-      </div>
-
-      <div className="mt-4 text-xs text-text-tertiary text-center">
+      <p className="text-center text-caption-1-regular text-text-tertiary">
         Last updated: {new Date(stats.current.timestamp).toLocaleString()}
-      </div>
-    </div>
+      </p>
+    </AdminPanel>
   );
 }

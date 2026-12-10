@@ -1,10 +1,11 @@
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { SEED_PERSONA_TEMPLATES } from '@/data/seedPersonas';
+import React, { useEffect, useCallback, useMemo, useRef } from 'react';
+import dynamic from 'next/dynamic';
+import { RiFileList3Line } from '@remixicon/react';
+import { Skeleton, SkeletonText } from '@/components/base/skeleton/skeleton';
 import { useSeedingPersistence } from '@/hooks/useSeedingPersistence';
 import { useSeedingOperations } from '@/hooks/useSeedingOperations';
-import { useAIConfiguration } from '@/hooks/useAIConfiguration';
 import { usePersonaManagement } from '@/hooks/usePersonaManagement';
 import { useSeedingContent } from '@/hooks/useSeedingContent';
 import { useReplyManagement } from '@/hooks/useReplyManagement';
@@ -12,53 +13,90 @@ import { useToastNotifications } from '@/hooks/useToastNotifications';
 import { useAvatarPathsStatus } from '@/hooks/useAvatarPathsStatus';
 import { useSeedingTab } from '@/hooks/useSeedingTab';
 
-// New refactored components
 import SeedingTabHeader from '@/components/admin/seeding/SeedingTabHeader';
 import SeedingTabNavigation from '@/components/admin/seeding/SeedingTabNavigation';
 import SeedingStatusSection from '@/components/admin/seeding/SeedingStatusSection';
 import SeedingControlPanel from '@/components/admin/seeding/SeedingControlPanel';
 import SeedingContentSection from '@/components/admin/seeding/SeedingContentSection';
 import SeedingToastsContainer from '@/components/admin/seeding/SeedingToastsContainer';
-import ManagementTabContent from '@/components/admin/seeding/ManagementTabContent';
 
-// Remaining components
 import PreviewContentDisplay from '@/components/admin/seeding/PreviewContentDisplay';
 import ProcessSteps from '@/components/admin/seeding/ProcessSteps';
 import PersonaSelector from '@/components/admin/seeding/PersonaSelector';
-import LoadingSpinner from '@/components/reusable/LoadingSpinner';
 import StickyScrollButtons from '@/components/reusable/StickyScrollButtons';
 
-// New extracted hooks
 import { useCommentProcessing } from '@/hooks/useCommentProcessing';
 import { useAvatarPathsHandler } from '@/hooks/useAvatarPathsHandler';
 import { useReplyHandlers } from '@/hooks/useReplyHandlers';
+import { useThreadGenerator } from '@/hooks/useThreadGenerator';
+import type { PreviewReply } from '@/lib/seeding/harness/adapters';
 
 import { SeedingTabProps } from '@/types/seeding';
 
-const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
-  // Process steps configuration
-  const processSteps = [
-    {
-      number: 1,
-      title: "Paste Content",
-      description: "Copy and paste Reddit discussions or any content",
-      color: "#3b82f6" // blue-500
-    },
-    {
-      number: 2,
-      title: "AI Transform",
-      description: "AI rephrases, reformats, and makes content unique",
-      color: "#10b981" // green-500
-    },
-    {
-      number: 3,
-      title: "Generate Forum",
-      description: "Create discussions with replies and voting patterns",
-      color: "#8b5cf6" // purple-500
-    }
-  ];
+function ManagementSkeleton() {
+  return (
+    <div className="flex flex-col gap-6" aria-busy="true" aria-label="Loading discussion management">
+      <div className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+        <Skeleton className="h-9 w-full" />
+        <Skeleton shape="text" className="h-3.5 w-32" />
+      </div>
+      <div className="flex flex-col gap-5 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+        {Array.from({ length: 3 }, (_, i) => (
+          <SkeletonText key={i} lines={3} />
+        ))}
+      </div>
+    </div>
+  );
+}
 
-  // Use custom hooks for state management
+// The discussion browser is only shown after switching sub-tabs, so its code
+// (list, filters, actions, reply hooks) loads on demand.
+const ManagementTabContent = dynamic(() => import('@/components/admin/seeding/ManagementTabContent'), {
+  ssr: false,
+  loading: () => <ManagementSkeleton />,
+});
+
+const PROCESS_STEPS = [
+  {
+    number: 1,
+    title: "Paste Content",
+    description: "Copy and paste Reddit discussions or any content",
+  },
+  {
+    number: 2,
+    title: "AI Transform",
+    description: "AI rephrases, reformats, and makes content unique",
+  },
+  {
+    number: 3,
+    title: "Generate Forum",
+    description: "Create discussions with replies and voting patterns",
+  }
+];
+
+function SeedingTabSkeleton() {
+  return (
+    <div className="flex flex-col gap-6 px-6 py-8" aria-busy="true" aria-label="Loading Discussion Seeding Tools">
+      <div className="flex flex-col gap-2">
+        <Skeleton shape="text" className="h-7 w-80" />
+        <Skeleton shape="text" className="h-4 w-full max-w-xl" />
+      </div>
+      <Skeleton className="h-10 w-full" />
+      <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        {PROCESS_STEPS.map((step) => (
+          <Skeleton key={step.number} className="h-28 rounded-3xl" />
+        ))}
+      </div>
+      <Skeleton className="h-24 rounded-3xl" />
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-2">
+        <Skeleton className="h-96 rounded-3xl" />
+        <Skeleton className="h-96 rounded-3xl" />
+      </div>
+    </div>
+  );
+}
+
+const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
   const {
     pastedContent,
     scrapedContent,
@@ -97,8 +135,6 @@ const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
     setExpandedReplies,
   } = useSeedingOperations();
 
-  const { getAiConfig } = useAIConfiguration();
-  
   const { allPersonasComplete, createAllPersonas } = usePersonaManagement(seedUsersInitialized);
   
   const {
@@ -133,6 +169,25 @@ const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
     showErrorToast,
     ...mainToastProps
   } = useToastNotifications();
+
+  // The toast hook returns fresh functions each render. Stable wrappers let the
+  // lazily loaded management view and its memoized hooks skip needless work.
+  const toastFnsRef = useRef({ showLoadingToast, showSuccessToast, showErrorToast });
+  useEffect(() => {
+    toastFnsRef.current = { showLoadingToast, showSuccessToast, showErrorToast };
+  });
+  const stableShowLoadingToast = useCallback(
+    (title: string, message: string) => toastFnsRef.current.showLoadingToast(title, message),
+    [],
+  );
+  const stableShowSuccessToast = useCallback(
+    (title: string, message: string) => toastFnsRef.current.showSuccessToast(title, message),
+    [],
+  );
+  const stableShowErrorToast = useCallback(
+    (title: string, message: string) => toastFnsRef.current.showErrorToast(title, message),
+    [],
+  );
 
   // Avatar paths status
   const { 
@@ -301,149 +356,171 @@ const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
     deleteReplyWithToast
   });
 
+  // Harness thread generator: replies stream into previewContent (persisted by useSeedingPersistence).
+  const threadAiConfig = useMemo(
+    () => ({ provider: aiProvider, model: aiModel, apiKey: aiApiKey, temperature }),
+    [aiProvider, aiModel, aiApiKey, temperature],
+  );
+
+  const handlePreviewReply = useCallback((discussionIndex: number, reply: PreviewReply) => {
+    setPreviewContent(prev => prev.map((item, index) => {
+      if (index !== discussionIndex) return item;
+      const replies = [...(item.replies || []), reply];
+      return { ...item, replies, actualReplyCount: replies.length };
+    }));
+  }, [setPreviewContent]);
+
+  const threadGenerator = useThreadGenerator({
+    aiConfig: threadAiConfig,
+    activePersonas,
+    maxDepth: maxNestingDepth,
+    repliesPerDiscussion,
+    onPreviewReply: handlePreviewReply,
+  });
+  const { runs: threadRuns, cancelAll: cancelAllThreads, clearRun: clearThreadRun } = threadGenerator;
+
+  // Runs are keyed by preview index, so clearing the preview stops and forgets them.
+  const handleClearAll = useCallback(() => {
+    cancelAllThreads();
+    Object.keys(threadRuns).forEach(clearThreadRun);
+    clearAllContent();
+  }, [cancelAllThreads, threadRuns, clearThreadRun, clearAllContent]);
+  const handleMoodSelect = useCallback((index: number, mood: string) => {
+    setSelectedMoodForIndex(prev => ({ ...prev, [index]: mood }));
+  }, [setSelectedMoodForIndex]);
+
+  const handleToggleExpandReplies = useCallback((index: number) => {
+    setExpandedReplies(prev => ({ ...prev, [index]: !prev[index] }));
+  }, [setExpandedReplies]);
 
   if (isLoading) {
-    return (
-      <LoadingSpinner
-        variant="dots"
-        size="lg"
-        title="Loading Discussion Seeding Tools"
-        subtitle="Preparing AI-powered content generation and discussion management interface..."
-      />
-    );
+    return <SeedingTabSkeleton />;
   }
 
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="px-6 py-8">
-        {/* Header */}
+    <div>
+      <div>
         <SeedingTabHeader activeTab={activeTab} />
 
-        {/* Tab Navigation */}
         <SeedingTabNavigation activeTab={activeTab} onTabChange={setActiveTab} />
 
-        {/* Content Generation Tab */}
         {activeTab === 'generation' && (
           <React.Fragment>
-            {/* Process Steps - Can be hidden/shown */}
             {!areConfigSectionsHidden && (
-              <ProcessSteps steps={processSteps} className="mb-8" />
+              <ProcessSteps steps={PROCESS_STEPS} className="mb-6" />
             )}
 
-        {/* Status Sections */}
-        <SeedingStatusSection
-          seedUsersInitialized={seedUsersInitialized}
-          allPersonasComplete={allPersonasComplete}
-          showPersonasCompleteMessage={showPersonasCompleteMessage}
-          usersNeedingFix={usersNeedingFix}
-          totalUsers={totalUsers}
-          avatarStatusLoading={avatarStatusLoading}
-          seedingInProgress={seedingInProgress}
-          onInitializeSeedUsers={handleInitializeSeedUsers}
-          onCompleteAllPersonas={handleCompleteAllPersonas}
-          onFixAvatarPaths={handleFixAvatarPaths}
-        />
+            <SeedingStatusSection
+              seedUsersInitialized={seedUsersInitialized}
+              allPersonasComplete={allPersonasComplete}
+              showPersonasCompleteMessage={showPersonasCompleteMessage}
+              usersNeedingFix={usersNeedingFix}
+              totalUsers={totalUsers}
+              avatarStatusLoading={avatarStatusLoading}
+              seedingInProgress={seedingInProgress}
+              onInitializeSeedUsers={handleInitializeSeedUsers}
+              onCompleteAllPersonas={handleCompleteAllPersonas}
+              onFixAvatarPaths={handleFixAvatarPaths}
+            />
 
-        {/* Control Panel */}
-        <SeedingControlPanel
-          isControlPanelCollapsed={isControlPanelCollapsed}
-          onToggleCollapsed={() => setIsControlPanelCollapsed(!isControlPanelCollapsed)}
-          seedingInProgress={seedingInProgress}
-          seedingProgress={seedingProgress}
-          seedingResults={seedingResults}
-          pastedContent={pastedContent}
-          scrapedContent={scrapedContent}
-          previewContent={previewContent}
-          aiApiKey={aiApiKey}
-          seedUsersInitialized={seedUsersInitialized}
-          areConfigSectionsHidden={areConfigSectionsHidden}
-          onProcessContent={handleProcessContentWrapper}
-          onProcessWithAI={handleProcessWithAIWrapper}
-          onExecuteSeeding={handleExecuteSeedingWrapper}
-          onClearAll={clearAllContent}
-          onToggleConfigSections={() => setAreConfigSectionsHidden(!areConfigSectionsHidden)}
-        />
+            <SeedingControlPanel
+              isControlPanelCollapsed={isControlPanelCollapsed}
+              onToggleCollapsed={() => setIsControlPanelCollapsed(!isControlPanelCollapsed)}
+              seedingInProgress={seedingInProgress}
+              seedingProgress={seedingProgress}
+              seedingResults={seedingResults}
+              pastedContent={pastedContent}
+              scrapedContent={scrapedContent}
+              previewContent={previewContent}
+              aiApiKey={aiApiKey}
+              seedUsersInitialized={seedUsersInitialized}
+              areConfigSectionsHidden={areConfigSectionsHidden}
+              onProcessContent={handleProcessContentWrapper}
+              onProcessWithAI={handleProcessWithAIWrapper}
+              onExecuteSeeding={handleExecuteSeedingWrapper}
+              onClearAll={handleClearAll}
+              onToggleConfigSections={() => setAreConfigSectionsHidden(!areConfigSectionsHidden)}
+            />
 
-        {/* Content Configuration Section */}
-        <SeedingContentSection
-          pastedContent={pastedContent}
-          onContentChange={setPastedContent}
-          onProcessComments={handleProcessComments}
-          aiProvider={aiProvider}
-          aiModel={aiModel}
-          aiApiKey={aiApiKey}
-          temperature={temperature}
-          onProviderChange={handleProviderChange}
-          onModelChange={handleModelChange}
-          onApiKeyChange={handleApiKeyChange}
-          onTemperatureChange={handleTemperatureChange}
-          generationSettings={generationSettings}
-          onUpdateGenerationSetting={updateGenerationSetting}
-          selectedUsers={selectedUsers}
-          personasExpanded={personasExpanded}
-          editingUser={editingUser}
-          onToggleUserSelection={toggleUserSelection}
-          onTogglePersonasExpanded={() => setPersonasExpanded(!personasExpanded)}
-          onEditUser={setEditingUser}
-          areConfigSectionsHidden={areConfigSectionsHidden}
-        />
+            <SeedingContentSection
+              pastedContent={pastedContent}
+              onContentChange={setPastedContent}
+              onProcessComments={handleProcessComments}
+              aiProvider={aiProvider}
+              aiModel={aiModel}
+              aiApiKey={aiApiKey}
+              temperature={temperature}
+              onProviderChange={handleProviderChange}
+              onModelChange={handleModelChange}
+              onApiKeyChange={handleApiKeyChange}
+              onTemperatureChange={handleTemperatureChange}
+              generationSettings={generationSettings}
+              onUpdateGenerationSetting={updateGenerationSetting}
+              selectedUsers={selectedUsers}
+              personasExpanded={personasExpanded}
+              editingUser={editingUser}
+              onToggleUserSelection={toggleUserSelection}
+              onTogglePersonasExpanded={() => setPersonasExpanded(!personasExpanded)}
+              onEditUser={setEditingUser}
+              areConfigSectionsHidden={areConfigSectionsHidden}
+            />
 
-        <PreviewContentDisplay
-          previewContent={previewContent}
-          selectedMoodForIndex={selectedMoodForIndex}
-          generatingReplyForIndex={generatingReplyForIndex}
-          expandedReplies={expandedReplies}
-          aiApiKey={aiApiKey}
-          onAddReply={handleAddReplyWrapper}
-          onDeleteReply={handleDeleteReply}
-          onClearReplies={handleClearReplies}
-          onUpdateReply={handleUpdateReply}
-          onUpdateDiscussion={handleUpdateDiscussion}
-          onMoodSelect={(index, mood) => {
-            setSelectedMoodForIndex(prev => {
-              const newState = { ...prev, [index]: mood };
-              return newState;
-            });
-          }}
-          onToggleExpandReplies={(index) => setExpandedReplies(prev => ({ ...prev, [index]: !prev[index] }))}
-        />
+            <PreviewContentDisplay
+              previewContent={previewContent}
+              selectedMoodForIndex={selectedMoodForIndex}
+              generatingReplyForIndex={generatingReplyForIndex}
+              expandedReplies={expandedReplies}
+              aiApiKey={aiApiKey}
+              onAddReply={handleAddReplyWrapper}
+              onDeleteReply={handleDeleteReply}
+              onClearReplies={handleClearReplies}
+              onUpdateReply={handleUpdateReply}
+              onUpdateDiscussion={handleUpdateDiscussion}
+              onMoodSelect={handleMoodSelect}
+              onToggleExpandReplies={handleToggleExpandReplies}
+              threadGenerator={threadGenerator}
+              repliesRange={repliesPerDiscussion}
+            />
 
-        {/* Active Reply Personas - Placed after content preview for better UX */}
-        {!areConfigSectionsHidden && (
-          <PersonaSelector
-            activePersonas={activePersonas}
-            onTogglePersona={togglePersonaActive}
-            onSetAllActive={setAllPersonasActive}
-            className="mb-8"
-          />
-        )}
+            {/* Placed after the content preview so personas are picked with the replies in view */}
+            {!areConfigSectionsHidden && (
+              <PersonaSelector
+                activePersonas={activePersonas}
+                onTogglePersona={togglePersonaActive}
+                onSetAllActive={setAllPersonasActive}
+                className="mb-6"
+              />
+            )}
+
+            {!areConfigSectionsHidden && (
+              <div className="mt-6 flex items-center gap-2 rounded-xl bg-background-secondary-default p-4 text-body-2-regular text-text-secondary">
+                <RiFileList3Line className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
+                <span>
+                  For detailed technical specifications, see{' '}
+                  <code dir="ltr" className="rounded-md bg-background-tertiary-default px-1.5 py-0.5 text-caption-1-medium text-text-primary">
+                    DISCUSSIONS_SEEDING_PLAN.md
+                  </code>
+                </span>
+              </div>
+            )}
           </React.Fragment>
         )}
 
-        {/* Discussion Management Tab */}
         {activeTab === 'management' && (
           <ManagementTabContent
-            showLoadingToast={showLoadingToast}
-            showSuccessToast={showSuccessToast}
-            showErrorToast={showErrorToast}
+            showLoadingToast={stableShowLoadingToast}
+            showSuccessToast={stableShowSuccessToast}
+            showErrorToast={stableShowErrorToast}
             aiProvider={aiProvider}
             aiModel={aiModel}
             aiApiKey={aiApiKey}
             temperature={temperature}
+            activePersonas={activePersonas}
+            repliesPerDiscussion={repliesPerDiscussion}
+            maxNestingDepth={maxNestingDepth}
           />
         )}
 
-        {/* Documentation Link - Only show in Content Generation tab */}
-        {activeTab === 'generation' && !areConfigSectionsHidden && (
-          <div className="mt-8 p-4 bg-accent-50 border border-accent-200 rounded-2xl">
-            <p className="text-sm text-accent-800">
-              📄 For detailed technical specifications, see{' '}
-              <code className="bg-accent-100 px-1 rounded">DISCUSSIONS_SEEDING_PLAN.md</code>
-            </p>
-          </div>
-        )}
-
-        {/* All Toasts Container */}
         <SeedingToastsContainer
           replyToastTitle={replyToastTitle}
           replyToastMessage={replyToastMessage}
@@ -461,9 +538,7 @@ const SeedingTab: React.FC<SeedingTabProps> = ({ isLoading = false }) => {
           mainToastVisible={mainToastProps.toastVisible}
           onHideMainToast={mainToastProps.hideToast}
         />
-        
 
-        {/* Sticky Scroll Buttons */}
         <StickyScrollButtons />
       </div>
     </div>

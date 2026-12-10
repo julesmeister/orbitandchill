@@ -1,20 +1,46 @@
+/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { useEffect, useState } from 'react';
-import { useAdminStore } from '@/store/adminStore';
-import AdminHeader from './AdminHeader';
-import AdminNavigation from './AdminNavigation';
-import AdminLogin from './AdminLogin';
-import OverviewTab from './OverviewTab';
-import UsersTab from './UsersTab';
-// TrafficTab removed - using Google Analytics instead
-import PostsTab from './PostsTab';
-import SEOTab from './SEOTab';
-import PremiumTab from './PremiumTab';
-import EventsTab from './EventsTab';
-import SeedingTab from './SeedingTab';
-import AuditLogsTab from './AuditLogsTab';
-import SettingsTab from './SettingsTab';
+import dynamic from "next/dynamic";
+import { useCallback, useEffect, useMemo } from "react";
+import { useSearchParams } from "next/navigation";
+import { useShallow } from "zustand/react/shallow";
+import { useAdminStore } from "@/store/adminStore";
+import { Skeleton, SkeletonText } from "@/components/base/skeleton/skeleton";
+import AdminHeader from "./AdminHeader";
+import AdminNavigation from "./AdminNavigation";
+import AdminLogin from "./AdminLogin";
+import { ADMIN_TAB_LOADERS, ADMIN_TABS, isAdminTabId, type AdminTabId } from "./adminTabs";
+
+function TabSkeleton() {
+  return (
+    <div aria-busy="true" aria-label="Loading section" className="flex flex-col gap-6">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        {Array.from({ length: 4 }, (_, i) => (
+          <div key={i} className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+            <Skeleton shape="text" className="h-3.5 w-24" />
+            <Skeleton shape="text" className="h-7 w-16" />
+          </div>
+        ))}
+      </div>
+      <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6">
+        <SkeletonText lines={6} />
+      </div>
+    </div>
+  );
+}
+
+// Each tab ships as its own chunk; only the visited ones are downloaded.
+const loading = () => <TabSkeleton />;
+const OverviewTab = dynamic(() => import("./OverviewTab"), { ssr: false, loading });
+const UsersTab = dynamic(() => import("./UsersTab"), { ssr: false, loading });
+const PostsTab = dynamic(() => import("./PostsTab"), { ssr: false, loading });
+const EventsTab = dynamic(() => import("./EventsTab"), { ssr: false, loading });
+const SEOTab = dynamic(() => import("./SEOTab"), { ssr: false, loading });
+const PremiumTab = dynamic(() => import("./PremiumTab"), { ssr: false, loading });
+const SettingsTab = dynamic(() => import("./SettingsTab"), { ssr: false, loading });
+const SeedingTab = dynamic(() => import("./SeedingTab"), { ssr: false, loading });
+const AuditLogsTab = dynamic(() => import("./AuditLogsTab"), { ssr: false, loading });
 
 export default function AdminDashboard() {
   const {
@@ -25,200 +51,127 @@ export default function AdminDashboard() {
     healthMetrics,
     notifications,
     isLoading,
-    initializeAuth,
-    refreshMetrics,
-    loadHealthMetrics,
-    loadNotifications,
-    loadThreadCounts
-  } = useAdminStore();
+  } = useAdminStore(
+    useShallow((s) => ({
+      isAuthenticated: s.isAuthenticated,
+      adminUser: s.adminUser,
+      siteMetrics: s.siteMetrics,
+      totalThreads: s.totalThreads,
+      healthMetrics: s.healthMetrics,
+      notifications: s.notifications,
+      isLoading: s.isLoading,
+    })),
+  );
 
-  const [activeTab, setActiveTab] = useState('overview');
+  const searchParams = useSearchParams();
+  const requestedTab = searchParams.get("tab");
+  const activeTab: AdminTabId = isAdminTabId(requestedTab) ? requestedTab : "overview";
+  const activeMeta = ADMIN_TABS.find((tab) => tab.id === activeTab) ?? ADMIN_TABS[0];
 
   useEffect(() => {
-    // Initialize auth on mount
-    initializeAuth();
-  }, []); // Empty dependency array - only run once on mount
+    useAdminStore.getState().initializeAuth();
+  }, []);
+
+  const loadDashboardData = useCallback(() => {
+    const { refreshMetrics, loadThreadCounts, loadHealthMetrics, loadNotifications } = useAdminStore.getState();
+    return Promise.all([refreshMetrics(), loadThreadCounts(), loadHealthMetrics(), loadNotifications()]);
+  }, []);
 
   useEffect(() => {
-    // Load all admin data when authenticated
-    if (isAuthenticated) {
-      // AdminDashboard loading data for authenticated admin
-      refreshMetrics();
-      loadThreadCounts(); // Only load counts for dashboard
-      loadHealthMetrics();
-      loadNotifications();
-    }
-  }, [isAuthenticated]); // Only depend on isAuthenticated to avoid function reference loops
+    if (isAuthenticated) loadDashboardData();
+  }, [isAuthenticated, loadDashboardData]);
 
+  // Warm the active tab's chunk as soon as possible, before auth resolves.
+  useEffect(() => {
+    ADMIN_TAB_LOADERS[activeTab]().catch(() => {});
+  }, [activeTab]);
 
-  // Comprehensive refresh function
-  const handleRefresh = async () => {
-    console.log('🔄 Comprehensive admin data refresh initiated...');
+  const handleRefresh = useCallback(async () => {
     try {
-      await Promise.all([
-        refreshMetrics(),
-        loadThreadCounts(), // Only load counts for dashboard
-        loadHealthMetrics(),
-        loadNotifications()
-      ]);
-      console.log('✅ All admin data refreshed successfully');
+      await loadDashboardData();
     } catch (error) {
-      console.error('❌ Error during admin data refresh:', error);
+      console.error("Error during admin data refresh:", error);
     }
-  };
+  }, [loadDashboardData]);
 
-  const tabs = [
-    { 
-      id: 'overview', 
-      label: 'Overview',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      ),
-      count: notifications?.unread || 0,  // Show unread notification count
-      alert: notifications?.hasHigh        // Show alert indicator for high priority
-    },
-    { 
-      id: 'users', 
-      label: 'Users',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z" />
-        </svg>
-      ),
-      count: 0 // Analytics data now in Google Analytics
-    },
-    { 
-      id: 'posts', 
-      label: 'Posts',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      ),
-      count: totalThreads || 0
-    },
-    { 
-      id: 'events', 
-      label: 'Events',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-        </svg>
-      ),
-      count: siteMetrics.events?.totalEvents ?? 0
-    },
-    { 
-      id: 'seo', 
-      label: 'SEO',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-        </svg>
-      )
-    },
-    { 
-      id: 'premium', 
-      label: 'Premium',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" />
-        </svg>
-      )
-    },
-    { 
-      id: 'settings', 
-      label: 'Settings',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-        </svg>
-      )
-    },
-    { 
-      id: 'seeding', 
-      label: 'Data Seeding',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4" />
-        </svg>
-      )
-    },
-    { 
-      id: 'audit', 
-      label: 'Audit Logs',
-      icon: (
-        <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-        </svg>
-      )
-    },
-  ];
+  // Shallow URL update keeps the tab across reloads and shares without a server round-trip.
+  const handleTabChange = useCallback((tabId: AdminTabId) => {
+    const params = new URLSearchParams(window.location.search);
+    if (tabId === "overview") params.delete("tab");
+    else params.set("tab", tabId);
+    const query = params.toString();
+    window.history.replaceState(null, "", `${window.location.pathname}${query ? `?${query}` : ""}`);
+    window.scrollTo({ top: 0 });
+  }, []);
 
-  const renderTabContent = () => {
-    switch (activeTab) {
-      case 'overview':
-        return (
-          <OverviewTab 
-            siteMetrics={siteMetrics} 
-            healthMetrics={healthMetrics}
-            notifications={notifications}
-            isLoading={isLoading} 
-          />
-        );
-      case 'users':
-        return <UsersTab />;
-      case 'posts':
-        return <PostsTab isLoading={isLoading} />;
-      case 'events':
-        return <EventsTab isLoading={isLoading} />;
-      case 'seo':
-        return <SEOTab isLoading={isLoading} />;
-      case 'premium':
-        return <PremiumTab isLoading={isLoading} />;
-      case 'seeding':
-        return <SeedingTab isLoading={isLoading} />;
-      case 'settings':
-        return <SettingsTab isLoading={isLoading} />;
-      case 'audit':
-        return <AuditLogsTab isLoading={isLoading} />;
-      default:
-        return (
-          <OverviewTab 
-            siteMetrics={siteMetrics} 
-            healthMetrics={healthMetrics}
-            notifications={notifications}
-            isLoading={isLoading} 
-          />
-        );
-    }
-  };
+  const openNotifications = useCallback(() => handleTabChange("overview"), [handleTabChange]);
 
-  // Show login form if not authenticated
+  const counts = useMemo<Partial<Record<AdminTabId, number>>>(
+    () => ({
+      overview: notifications?.unread || 0,
+      posts: totalThreads || 0,
+      events: siteMetrics.events?.totalEvents ?? 0,
+    }),
+    [notifications?.unread, totalThreads, siteMetrics.events?.totalEvents],
+  );
+  const alerts = useMemo(() => ({ overview: !!notifications?.hasHigh }), [notifications?.hasHigh]);
+
   if (!isAuthenticated) {
     return <AdminLogin />;
   }
 
+  const renderTabContent = () => {
+    switch (activeTab) {
+      case "users":
+        return <UsersTab />;
+      case "posts":
+        return <PostsTab isLoading={isLoading} />;
+      case "events":
+        return <EventsTab isLoading={isLoading} />;
+      case "seo":
+        return <SEOTab isLoading={isLoading} />;
+      case "premium":
+        return <PremiumTab isLoading={isLoading} />;
+      case "seeding":
+        return <SeedingTab isLoading={isLoading} />;
+      case "settings":
+        return <SettingsTab isLoading={isLoading} />;
+      case "audit":
+        return <AuditLogsTab isLoading={isLoading} />;
+      default:
+        return (
+          <OverviewTab
+            siteMetrics={siteMetrics}
+            healthMetrics={healthMetrics}
+            notifications={notifications}
+            isLoading={isLoading}
+          />
+        );
+    }
+  };
+
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <div className="min-h-screen bg-background-primary-default">
+    <div className="flex min-h-dvh flex-col bg-background-full lg:flex-row">
+      <AdminNavigation activeTab={activeTab} onTabChange={handleTabChange} counts={counts} alerts={alerts} />
+
+      <div className="flex min-w-0 flex-1 flex-col">
         <AdminHeader
-          adminName={adminUser?.username || 'Admin'}
+          adminName={adminUser?.username || "Admin"}
+          tab={activeMeta}
+          health={healthMetrics}
+          unreadNotifications={notifications?.unread || 0}
+          onOpenNotifications={activeTab === "overview" ? undefined : openNotifications}
           onRefresh={handleRefresh}
           isLoading={isLoading}
         />
-        
-        <AdminNavigation
-          activeTab={activeTab}
-          onTabChange={setActiveTab}
-          tabs={tabs}
-        />
 
-        <main className="px-6 md:px-12 lg:px-20 py-12">
+        <section
+          id={`admin-panel-${activeTab}`}
+          aria-label={activeMeta.label}
+          className="flex-1 px-4 py-6 md:px-8 md:py-8"
+        >
           {renderTabContent()}
-        </main>
+        </section>
       </div>
     </div>
   );

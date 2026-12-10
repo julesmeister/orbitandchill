@@ -1,24 +1,10 @@
 "use client";
 
 import { RiDeleteBinLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
 import { Button } from "@/components/base/buttons/button";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
-
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
-}
+import type { AdminUserData } from "../users/types";
 
 interface UserDeletionModalProps {
   user: AdminUserData | null;
@@ -50,16 +36,26 @@ export default function UserDeletionModal({ user, isLoading, onDelete, onClose }
       />
       <ModalBody>
         <p className="mb-3 text-body-regular text-text-secondary">Choose a deletion type:</p>
-        <div className="space-y-3">
-          <div className="rounded-xl border border-border-button-default bg-[var(--color-brand-yellow)] p-3">
-            <h4 className="text-body-medium text-text-primary">Soft Delete (Recommended)</h4>
-            <p className="mt-1 text-caption-1-regular text-text-secondary">
+        <div className="flex flex-col gap-3">
+          <div className="flex flex-col gap-1 rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+            <div className="flex items-center gap-2">
+              <h4 className="text-body-medium text-text-primary">Soft Delete</h4>
+              <Chip variant="caption" color="lime">
+                Recommended
+              </Chip>
+            </div>
+            <p className="text-caption-1-regular text-text-secondary">
               Marks account as deleted and removes sensitive data. Preserves content for recovery.
             </p>
           </div>
-          <div className="rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
-            <h4 className="text-body-medium text-text-primary">Hard Delete (Permanent)</h4>
-            <p className="mt-1 text-caption-1-regular text-text-secondary">
+          <div className="flex flex-col gap-1 rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
+            <div className="flex items-center gap-2">
+              <h4 className="text-body-medium text-text-primary">Hard Delete</h4>
+              <Chip variant="caption" color="rose">
+                Permanent
+              </Chip>
+            </div>
+            <p className="text-caption-1-regular text-text-secondary">
               Permanently removes all user data. Anonymizes forum posts. Cannot be undone.
             </p>
           </div>

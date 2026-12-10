@@ -1,37 +1,15 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { Button } from "@/components/base/buttons/button";
+import { memo, useMemo } from 'react';
+import { RiFileList3Line } from '@remixicon/react';
+import { Checkbox } from '@/components/base/checkbox/checkbox';
+import { Pagination } from '@/components/base/pagination/pagination';
+import { Select, SelectItem } from '@/components/base/select/select';
+import { Skeleton, SkeletonText } from '@/components/base/skeleton/skeleton';
 import PostItem from './PostItem';
 import { formatCurrentTime, formatRelativeTime } from '@/utils/dateFormatting';
-
-interface Thread {
-  id: string;
-  title: string;
-  content: string;
-  excerpt: string;
-  authorId: string;
-  authorName: string;
-  preferredAvatar?: string;
-  slug?: string;
-  isBlogPost: boolean;
-  isPublished: boolean;
-  isPinned: boolean;
-  isLocked: boolean;
-  createdAt: string;
-  updatedAt: string;
-  tags: string[];
-  views: number;
-  likes: number;
-  comments: number;
-  upvotes: number;
-  downvotes: number;
-  replies: number;
-  featuredImage?: string;
-  category: string;
-  embeddedChart?: any;
-  embeddedVideo?: any;
-}
+import type { Thread } from './types';
 
 interface PostsListProps {
   // Data
@@ -62,9 +40,46 @@ interface PostsListProps {
   onTogglePin: (thread: Thread) => void;
   onPageChange: (page: number) => void;
   onPostsPerPageChange: (postsPerPage: number) => void;
+
+  /** Changes periodically so relative times re-render while memoized. */
+  timeTick?: number;
 }
 
-export default function PostsList({
+const POSTS_PER_PAGE_OPTIONS = [5, 10, 20, 50];
+const SKELETON_ROWS = [1, 2, 3, 4, 5];
+
+function PostRowSkeleton() {
+  return (
+    <div className="flex flex-col gap-3 p-3 md:flex-row md:items-start md:justify-between md:gap-4 md:p-4">
+      <div className="flex flex-1 items-start gap-3 md:gap-4">
+        <Skeleton shape="text" className="mt-1 size-4" />
+        <div className="flex flex-1 flex-col gap-3">
+          <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+            <Skeleton shape="text" className="h-5 w-full sm:w-3/4" />
+            <div className="flex gap-1.5">
+              <Skeleton shape="text" className="h-6 w-12" />
+              <Skeleton shape="text" className="h-6 w-16" />
+            </div>
+          </div>
+          <SkeletonText lines={2} lineClassName="h-3" />
+          <div className="flex flex-wrap items-center gap-2 md:gap-4">
+            <Skeleton shape="text" className="h-3 w-20" />
+            <Skeleton shape="text" className="h-3 w-16" />
+            <Skeleton shape="text" className="h-3 w-14" />
+            <Skeleton shape="text" className="h-3 w-12" />
+          </div>
+        </div>
+      </div>
+      <div className="flex gap-1 ps-7 md:ps-0">
+        <Skeleton className="size-8 rounded-lg" />
+        <Skeleton className="size-8 rounded-lg" />
+        <Skeleton className="size-8 rounded-lg" />
+      </div>
+    </div>
+  );
+}
+
+function PostsList({
   filteredThreads,
   currentPosts,
   threads,
@@ -83,100 +98,62 @@ export default function PostsList({
   onDelete,
   onTogglePin,
   onPageChange,
-  onPostsPerPageChange
+  onPostsPerPageChange,
+  timeTick
 }: PostsListProps) {
+  const mostRecentCreatedAt = useMemo(() => {
+    if (threads.length === 0) return null;
+    return threads.reduce((latest, current) =>
+      new Date(current.createdAt) > new Date(latest.createdAt) ? current : latest
+    ).createdAt;
+  }, [threads]);
+  // Formatted on every render so the `timeTick` prop refreshes it
+  const mostRecent = mostRecentCreatedAt ? formatRelativeTime(mostRecentCreatedAt) : null;
+
+  const selectedOnPage = useMemo(
+    () => currentPosts.reduce((count, post) => (selectedPosts.has(post.id) ? count + 1 : count), 0),
+    [currentPosts, selectedPosts]
+  );
+  const allSelected = selectedPosts.size === currentPosts.length && currentPosts.length > 0;
+
+  const heading = filter === 'all' ? 'All Posts' : `${filter.charAt(0).toUpperCase() + filter.slice(1)} Posts`;
 
   return (
-    <div className="bg-background-primary-default border border-separator-border">
-      {/* List Header */}
-      <div className="p-3 md:p-4 border-b border-separator-border">
-        <div className="flex flex-col md:flex-row md:justify-between md:items-center gap-3 md:gap-0">
-          <div className="flex items-center space-x-3 md:space-x-4">
-            {currentPosts.length > 0 && (
-              <label className="flex items-center space-x-2 cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={selectedPosts.size === currentPosts.length && currentPosts.length > 0}
-                  onChange={() => onSelectAll(currentPosts)}
-                  className="w-4 h-4 text-text-primary bg-background-primary-default border border-separator-border rounded focus:ring-black focus:ring-2"
-                />
-                <span className="text-sm text-text-secondary hidden sm:inline">
-                  Select all on page
-                </span>
-                <span className="text-sm text-text-secondary sm:hidden">
-                  Select all
-                </span>
-              </label>
-            )}
-            <h3 className="text-lg md:text-lg font-semibold text-text-primary">
-              {filter === 'all' ? 'All Posts' : `${filter.charAt(0).toUpperCase() + filter.slice(1)} Posts`}
-            </h3>
-          </div>
-          <div className="text-sm md:text-sm text-text-secondary md:text-right">
-            <div>Showing {indexOfFirstPost + 1}-{Math.min(indexOfLastPost, totalThreads)} of {totalThreads} posts</div>
-            {threads.length > 0 && (
-              <div className="text-xs text-text-tertiary mt-1">
-                Most recent: {(() => {
-                  const mostRecentThread = threads.reduce((latest, current) => 
-                    new Date(current.createdAt) > new Date(latest.createdAt) ? current : latest
-                  );
-                  return formatRelativeTime(mostRecentThread.createdAt);
-                })()}
-              </div>
-            )}
-          </div>
+    <section
+      aria-busy={isLoading || undefined}
+      className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default"
+    >
+      <div className="flex flex-col gap-3 border-b border-separator-border p-3 md:flex-row md:items-center md:justify-between md:p-4">
+        <div className="flex items-center gap-3 md:gap-4">
+          {currentPosts.length > 0 && (
+            <Checkbox
+              isSelected={allSelected}
+              isIndeterminate={!allSelected && selectedOnPage > 0}
+              onChange={() => onSelectAll(currentPosts)}
+            >
+              <span className="hidden text-body-2-medium text-text-secondary sm:inline">Select all on page</span>
+              <span className="text-body-2-medium text-text-secondary sm:hidden">Select all</span>
+            </Checkbox>
+          )}
+          <h3 className="text-headline-medium text-text-primary">{heading}</h3>
+        </div>
+        <div className="flex flex-col gap-0.5 text-body-2-regular text-text-secondary md:items-end">
+          <span>Showing {indexOfFirstPost + 1}-{Math.min(indexOfLastPost, totalThreads)} of {totalThreads} posts</span>
+          {mostRecent && (
+            <span className="text-caption-1-medium text-text-tertiary">Most recent: {mostRecent}</span>
+          )}
         </div>
       </div>
 
-      {/* Posts Content */}
       <div className="divide-y divide-separator-border">
         {isLoading ? (
-          <div className="space-y-0">
-            {[1, 2, 3, 4, 5].map((i) => (
-              <div key={i} className="p-3 md:p-4 animate-pulse border-b border-separator-border last:border-b-0">
-                <div className="flex flex-col md:flex-row md:justify-between md:items-start gap-3 md:gap-4">
-                  <div className="flex-1">
-                    <div className="flex flex-col sm:flex-row sm:items-center sm:space-x-3 mb-2 gap-2 sm:gap-0">
-                      {/* Title skeleton */}
-                      <div className="h-5 bg-background-tertiary-default rounded w-full sm:w-3/4"></div>
-                      {/* Status badges skeleton */}
-                      <div className="flex space-x-2">
-                        <div className="h-5 w-12 bg-background-tertiary-default rounded"></div>
-                        <div className="h-5 w-16 bg-background-tertiary-default rounded"></div>
-                      </div>
-                    </div>
-                    
-                    {/* Excerpt skeleton */}
-                    <div className="space-y-2 mb-3">
-                      <div className="h-3 bg-background-tertiary-default rounded w-full"></div>
-                      <div className="h-3 bg-background-tertiary-default rounded w-2/3"></div>
-                    </div>
-                    
-                    {/* Meta info skeleton */}
-                    <div className="flex flex-wrap items-center gap-2 md:gap-4">
-                      <div className="h-3 w-20 bg-background-tertiary-default rounded"></div>
-                      <div className="h-3 w-16 bg-background-tertiary-default rounded"></div>
-                      <div className="h-3 w-14 bg-background-tertiary-default rounded"></div>
-                      <div className="h-3 w-12 bg-background-tertiary-default rounded"></div>
-                    </div>
-                  </div>
-                  
-                  {/* Action buttons skeleton */}
-                  <div className="flex gap-0 md:ml-4">
-                    <div className="w-10 md:w-12 h-8 md:h-10 bg-background-tertiary-default border border-border-button-default"></div>
-                    <div className="w-10 md:w-12 h-8 md:h-10 bg-background-tertiary-default border-l-0 border-r-0 border-t border-b border-border-button-default"></div>
-                    <div className="w-10 md:w-12 h-8 md:h-10 bg-background-tertiary-default border border-border-button-default"></div>
-                  </div>
-                </div>
-              </div>
-            ))}
-          </div>
+          SKELETON_ROWS.map((i) => <PostRowSkeleton key={i} />)
         ) : filteredThreads.length === 0 ? (
-          <div className="p-8 text-center text-text-secondary">
-            <svg className="w-12 h-12 mx-auto mb-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-            </svg>
-            <p className="">No posts found matching the current filter.</p>
+          <div className="flex flex-col items-center gap-3 p-8 text-center">
+            <span className="flex size-12 items-center justify-center rounded-full bg-background-tertiary-default">
+              <RiFileList3Line aria-hidden className="size-6 text-foreground-icon-tertiary" />
+            </span>
+            <p className="text-body-regular text-text-secondary">No posts found matching the current filter.</p>
           </div>
         ) : (
           currentPosts.map((thread: any) => (
@@ -188,121 +165,52 @@ export default function PostsList({
               onEdit={onEdit}
               onDelete={onDelete}
               onTogglePin={onTogglePin}
+              timeTick={timeTick}
             />
           ))
         )}
       </div>
 
-      {/* Time Update Info - Always show when posts exist */}
       {filteredThreads.length > 0 && totalPages <= 1 && (
-        <div className="px-3 md:px-4 py-2 border-t border-separator-border bg-background-secondary-default">
-          <div className="text-xs text-text-tertiary text-center">
-            Times updated {formatCurrentTime()} • Showing all {filteredThreads.length} posts
-          </div>
+        <div className="border-t border-separator-border bg-background-secondary-default px-3 py-2 text-center text-caption-1-medium text-text-tertiary md:px-4">
+          Times updated {formatCurrentTime()} • Showing all {filteredThreads.length} posts
         </div>
       )}
 
-      {/* Pagination */}
       {totalPages > 1 && (
-        <div className="px-3 md:px-4 py-3 border-t border-separator-border bg-background-primary-default">
-          <div className="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 lg:gap-0">
-            {/* Page Info */}
-            <div className="text-sm text-text-primary lg:order-1">
-              <div>Page {currentPage} of {totalPages}</div>
-              <div className="text-xs text-text-tertiary mt-1">
-                Times updated {formatCurrentTime()}
-              </div>
-            </div>
+        <div className="flex flex-col gap-4 border-t border-separator-border px-3 py-3 md:px-4 lg:flex-row lg:items-center lg:justify-between">
+          <div className="flex flex-col gap-0.5">
+            <span className="text-body-2-medium text-text-primary">Page {currentPage} of {totalPages}</span>
+            <span className="text-caption-1-medium text-text-tertiary">Times updated {formatCurrentTime()}</span>
+          </div>
 
-            {/* Pagination Controls */}
-            <div className="flex items-center justify-center flex-wrap gap-2 lg:order-2">
-              {/* Previous Button */}
-              <button
-                onClick={() => onPageChange(Math.max(currentPage - 1, 1))}
-                disabled={currentPage === 1}
-                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
-              >
-                <svg className="w-4 h-4 md:mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-                </svg>
-                <span className="hidden md:inline">Previous</span>
-              </button>
+          <Pagination
+            page={currentPage}
+            totalPages={totalPages}
+            onChange={(page) => onPageChange(Math.min(Math.max(page, 1), totalPages))}
+            aria-label="Posts pagination"
+            className="lg:w-auto lg:flex-1 lg:justify-center"
+          />
 
-              {/* Page Numbers */}
-              <div className="flex items-center space-x-1">
-                {Array.from({ length: totalPages }, (_, i) => i + 1).map((pageNumber) => {
-                  // Show first page, last page, current page, and pages around current
-                  const showPage =
-                    pageNumber === 1 ||
-                    pageNumber === totalPages ||
-                    Math.abs(pageNumber - currentPage) <= 1;
-
-                  if (!showPage) {
-                    // Show ellipsis
-                    if (pageNumber === 2 && currentPage > 4) {
-                      return (
-                        <span key={pageNumber} className="px-2 md:px-3 py-2 text-sm text-text-secondary">
-                          ...
-                        </span>
-                      );
-                    }
-                    if (pageNumber === totalPages - 1 && currentPage < totalPages - 3) {
-                      return (
-                        <span key={pageNumber} className="px-2 md:px-3 py-2 text-sm text-text-secondary">
-                          ...
-                        </span>
-                      );
-                    }
-                    return null;
-                  }
-
-                  return (
-                    <Button
-                      variant="ghost"
-                      size="small"
-                      className="relative inline-flex"
-                      key={pageNumber}
-                      onClick={() => onPageChange(pageNumber)}
-                    >
-                      {pageNumber}
-                    </Button>
-                  );
-                })}
-              </div>
-
-              {/* Next Button */}
-              <button
-                onClick={() => onPageChange(Math.min(currentPage + 1, totalPages))}
-                disabled={currentPage === totalPages}
-                className="relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium text-text-secondary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
-              >
-                <span className="hidden md:inline">Next</span>
-                <svg className="w-4 h-4 md:ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Posts per page selector */}
-            <div className="flex items-center justify-center lg:justify-end space-x-2 lg:order-3">
-              <span className="text-xs md:text-sm text-text-primary">Posts per page:</span>
-              <select
-                value={postsPerPage}
-                onChange={(e) => {
-                  const newPostsPerPage = parseInt(e.target.value, 10);
-                  onPostsPerPageChange(newPostsPerPage);
-                }}
-                className="text-xs md:text-sm border border-separator-border px-1 md:px-2 py-1 bg-background-primary-default hover:bg-background-secondary-hover focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-full"
-              >
-                <option value={5}>5</option>
-                <option value={10}>10</option>
-                <option value={20}>20</option>
-                <option value={50}>50</option>
-              </select>
-            </div>
+          <div className="flex items-center justify-center gap-2 lg:justify-end">
+            <span className="text-body-2-medium text-text-secondary">Posts per page</span>
+            <Select
+              aria-label="Posts per page"
+              size="sm"
+              selectedKey={String(postsPerPage)}
+              onSelectionChange={(key) => {
+                if (key != null) onPostsPerPageChange(parseInt(String(key), 10));
+              }}
+            >
+              {POSTS_PER_PAGE_OPTIONS.map((n) => (
+                <SelectItem key={n} id={String(n)}>{String(n)}</SelectItem>
+              ))}
+            </Select>
           </div>
         </div>
       )}
-    </div>
+    </section>
   );
 }
+
+export default memo(PostsList);

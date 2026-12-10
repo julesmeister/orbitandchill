@@ -1,7 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { RiCloseLine, RiRefreshLine } from "@remixicon/react";
+import {
+  RiCheckboxCircleFill,
+  RiClipboardLine,
+  RiCloseLine,
+  RiErrorWarningLine,
+  RiEyeLine,
+  RiEyeOffLine,
+  RiRefreshLine,
+  RiSaveLine,
+} from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
-import React, { useState, useEffect } from 'react';
+import { Chip } from "@/components/base/badges/chip";
+import { Input } from "@/components/base/input/input";
+import { Spinner } from "@/components/base/spinner/spinner";
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { usePasswordToggle } from '@/hooks/usePasswordToggle';
 
 interface ApiKeyInputProps {
@@ -15,28 +27,12 @@ export default function ApiKeyInput({
   onApiKeyChange,
   onSaveToDatabase
 }: ApiKeyInputProps) {
-  const { isVisible, toggleVisibility, inputType, icon } = usePasswordToggle();
+  const { isVisible, toggleVisibility, inputType } = usePasswordToggle();
   const [showPasteNotification, setShowPasteNotification] = useState(false);
   const [savedApiKey, setSavedApiKey] = useState<string | null>(null);
   const [isCheckingDatabase, setIsCheckingDatabase] = useState(false);
 
-  // Check if the current API key matches the saved one
-  useEffect(() => {
-    checkDatabaseApiKey();
-  }, []);
-
-  // Recheck when API key changes
-  useEffect(() => {
-    if (apiKey) {
-      // Debounce the check to avoid too many API calls while typing
-      const timer = setTimeout(() => {
-        checkDatabaseApiKey();
-      }, 500);
-      return () => clearTimeout(timer);
-    }
-  }, [apiKey]);
-
-  const checkDatabaseApiKey = async () => {
+  const checkDatabaseApiKey = useCallback(async () => {
     setIsCheckingDatabase(true);
     try {
       const response = await fetch('/api/admin/ai-config?type=public');
@@ -53,24 +49,40 @@ export default function ApiKeyInput({
     } finally {
       setIsCheckingDatabase(false);
     }
-  };
+  }, []);
+
+  useEffect(() => {
+    checkDatabaseApiKey();
+  }, [checkDatabaseApiKey]);
+
+  // Debounced re-check while the key changes; the mount check above already
+  // covers the initial value, so the first run is skipped.
+  const skipInitialRecheck = useRef(true);
+  useEffect(() => {
+    if (skipInitialRecheck.current) {
+      skipInitialRecheck.current = false;
+      return;
+    }
+    if (apiKey) {
+      const timer = setTimeout(() => {
+        checkDatabaseApiKey();
+      }, 500);
+      return () => clearTimeout(timer);
+    }
+  }, [apiKey, checkDatabaseApiKey]);
 
   const handleSaveToDatabase = async () => {
-    // First try to create the table if it doesn't exist
     try {
-      const createTableResponse = await fetch('/api/admin/create-ai-config-table', {
+      await fetch('/api/admin/create-ai-config-table', {
         method: 'POST',
       });
-      const createResult = await createTableResponse.json();
-      // Table creation attempt
     } catch (error) {
       // Table might already exist - continue anyway
     }
 
-    // Now save the configuration
     await onSaveToDatabase();
     
-    // Recheck database after saving with a longer delay to ensure save is complete
+    // Recheck after the save has had time to land
     setTimeout(() => {
       checkDatabaseApiKey();
     }, 2000);
@@ -99,101 +111,92 @@ export default function ApiKeyInput({
     }
   };
 
+  const trailingActions = (
+    <div className="flex shrink-0 items-center gap-0.5">
+      <Button
+        variant="ghost"
+        size="xs"
+        iconOnly
+        leadingIcon={RiClipboardLine}
+        onClick={handlePaste}
+        aria-label="Paste from clipboard"
+        title="Paste from clipboard"
+      />
+      {savedApiKey && savedApiKey !== apiKey && (
+        <Button
+          variant="ghost"
+          size="xs"
+          iconOnly
+          leadingIcon={RiRefreshLine}
+          onClick={handleRestore}
+          aria-label="Restore saved API key"
+          title="Restore saved API key from database"
+        />
+      )}
+      {apiKey && (
+        <Button
+          variant="ghost"
+          size="xs"
+          iconOnly
+          leadingIcon={RiCloseLine}
+          onClick={handleClear}
+          aria-label="Clear API key"
+          title="Clear API key"
+        />
+      )}
+      <Button
+        variant="ghost"
+        size="xs"
+        iconOnly
+        leadingIcon={isVisible ? RiEyeOffLine : RiEyeLine}
+        onClick={toggleVisibility}
+        aria-label={isVisible ? "Hide API key" : "Show API key"}
+        title={isVisible ? "Hide API key" : "Show API key"}
+      />
+    </div>
+  );
+
   return (
-    <div>
-      <label className="block text-sm font-semibold mb-2">API Key</label>
+    <div className="flex flex-col gap-1.5">
       <div className="relative">
-        <input
+        <Input
+          label="API Key"
           type={inputType}
           value={apiKey}
-          onChange={(e) => onApiKeyChange(e.target.value)}
+          onChange={onApiKeyChange}
           placeholder="Enter your AI API key..."
-          className="w-full p-2 pr-40 border border-separator-border rounded-xl"
+          inputDir="ltr"
+          autoComplete="off"
+          trailingAddon={trailingActions}
         />
-        <div className="absolute right-2 top-1/2 transform -translate-y-1/2 flex items-center gap-1">
-          {/* Paste Button */}
-          <button
-            type="button"
-            onClick={handlePaste}
-            className="p-1.5 text-text-tertiary hover:text-text-primary hover:bg-background-secondary-hover rounded transition-colors"
-            aria-label="Paste from clipboard"
-            title="Paste from clipboard"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-            </svg>
-          </button>
-
-          {/* Restore Button - only show if savedApiKey exists and it's different from current */}
-          {savedApiKey && savedApiKey !== apiKey && (
-            <Button
-              variant="ghost"
-              size="small"
-              iconOnly
-              leadingIcon={RiRefreshLine}
-              type="button"
-              onClick={handleRestore}
-              aria-label="Restore saved API key"
-              title="Restore saved API key from database"
-            />
-          )}
-          
-          {/* Clear Button */}
-          {apiKey && (
-            <Button
-              variant="ghost"
-              size="small"
-              iconOnly
-              leadingIcon={RiCloseLine}
-              type="button"
-              onClick={handleClear}
-              aria-label="Clear API key"
-              title="Clear API key"
-            />
-          )}
-          
-          {/* Eye Toggle Button */}
-          <Button
-            variant="ghost"
-            size="small"
-            type="button"
-            onClick={toggleVisibility}
-            aria-label={isVisible ? "Hide API key" : "Show API key"}
-            title={isVisible ? "Hide API key" : "Show API key"}
-          >
-            {icon}
-          </Button>
-        </div>
-        
-        {/* Paste Notification */}
         {showPasteNotification && (
-          <div className="absolute -top-8 right-0 bg-green-600 text-text-white text-xs px-2 py-1 rounded shadow-lg animate-fade-in">
+          <Chip variant="caption" color="lime" className="absolute end-0 top-0" role="status">
             API key pasted!
-          </div>
+          </Chip>
         )}
       </div>
       {!apiKey ? (
-        <p className="text-xs text-text-error-primary mt-1">
+        <p className="flex items-center gap-1 text-caption-1-medium text-text-error-primary">
+          <RiErrorWarningLine className="size-3.5 shrink-0" aria-hidden />
           API key required for AI transformation
         </p>
       ) : isCheckingDatabase ? (
-        <p className="text-xs text-text-tertiary mt-1">
+        <p className="flex items-center gap-1.5 text-caption-1-medium text-text-tertiary">
+          <Spinner size="xs" aria-hidden />
           Checking database status...
         </p>
       ) : apiKey === savedApiKey ? (
-        <p className="text-xs text-state-success-text mt-1">
-          ✅ API key saved to database and ready to use
+        <p className="flex items-center gap-1 text-caption-1-medium text-status-lime-text">
+          <RiCheckboxCircleFill className="size-3.5 shrink-0" aria-hidden />
+          API key saved to database and ready to use
         </p>
       ) : (
-        <div className="flex items-center justify-between mt-1">
-          <p className="text-xs text-text-primary">
-            ⚠️ API key entered but not saved to database
+        <div className="flex flex-wrap items-center justify-between gap-2">
+          <p className="flex items-center gap-1 text-caption-1-medium text-status-yellow-text">
+            <RiErrorWarningLine className="size-3.5 shrink-0" aria-hidden />
+            API key entered but not saved to database
           </p>
-          <Button
-            variant="primary"
-            size="small"
-            onClick={handleSaveToDatabase}
-          >
+          <Button variant="primary" size="small" leadingIcon={RiSaveLine} onClick={handleSaveToDatabase}>
             Save to Database
           </Button>
         </div>

@@ -1,77 +1,79 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { memo } from 'react';
+import type { ComponentType } from 'react';
+import { Button, ButtonLink } from '@/components/base/buttons/button';
+import { cx } from '@/utils/cx';
+
+type IconComponent = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
+
 interface ActionButtonProps {
   onClick?: () => void;
   href?: string;
   title: string;
   variant: 'view' | 'pin' | 'edit' | 'delete';
+  icon: IconComponent;
   isActive?: boolean;
-  children: React.ReactNode;
   className?: string;
   label?: string;
 }
 
-const gradientStyles = {
-  view: 'from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%]',
-  pin: 'from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%]',
-  edit: 'from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%]',
-  delete: 'from-transparent via-red-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%]'
+const VARIANT_CLASSES: Record<ActionButtonProps['variant'], string> = {
+  view: '',
+  pin: '',
+  edit: '',
+  delete: 'hover:text-text-error-primary hover:border-border-error-default'
 };
 
-const baseStyles = "group relative px-3 md:px-4 py-2 md:py-3 border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden";
-
-export default function ActionButton({ 
-  onClick, 
-  href, 
-  title, 
-  variant, 
-  isActive = false, 
-  children, 
-  className = "",
+function ActionButton({
+  onClick,
+  href,
+  title,
+  variant,
+  icon,
+  isActive,
+  className,
   label
 }: ActionButtonProps) {
-  const gradientClass = gradientStyles[variant];
-  
-  const buttonContent = (
-    <>
-      <div className={`absolute inset-0 bg-gradient-to-r ${gradientClass} transition-transform duration-700`}></div>
-      <div className="relative flex items-center space-x-2">
-        <div>{children}</div>
-        {label && (
-          <span className="hidden md:inline xl:hidden text-sm font-medium">{label}</span>
-        )}
-      </div>
-    </>
+  const classes = cx(
+    'text-foreground-icon-secondary hover:text-text-primary',
+    VARIANT_CLASSES[variant],
+    isActive && 'border-transparent bg-button-ghost-background text-button-ghost-foreground hover:border-transparent hover:bg-button-ghost-hover hover:text-button-ghost-foreground',
+    className
   );
-
-  const finalClassName = `${baseStyles} ${
-    isActive 
-      ? 'bg-[var(--color-brand-pink)] text-text-primary hover:bg-accent-600 hover:text-text-white' 
-      : 'bg-background-primary-default text-text-primary'
-  } ${className}`;
+  const accessibleName = label && label !== title ? `${label}: ${title}` : title;
 
   if (href) {
     return (
-      <a
+      <ButtonLink
         href={href}
         target="_blank"
         rel="noopener noreferrer"
-        className={finalClassName}
+        variant="secondary"
+        size="small"
+        iconOnly
+        leadingIcon={icon}
+        aria-label={accessibleName}
         title={title}
-      >
-        {buttonContent}
-      </a>
+        className={classes}
+      />
     );
   }
 
   return (
-    <button
-      onClick={onClick}
-      className={finalClassName}
+    <Button
+      variant="secondary"
+      size="small"
+      iconOnly
+      leadingIcon={icon}
+      aria-label={accessibleName}
+      aria-pressed={isActive}
       title={title}
-    >
-      {buttonContent}
-    </button>
+      onClick={onClick}
+      className={classes}
+    />
   );
 }
+
+export default memo(ActionButton);

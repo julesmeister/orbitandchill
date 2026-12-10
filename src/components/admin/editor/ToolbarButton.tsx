@@ -1,41 +1,46 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
+import React, { memo } from 'react';
+import type { ComponentType } from 'react';
+import { Button } from '@/components/base/buttons/button';
+import { cx } from '@/utils/cx';
+
+type IconComponent = ComponentType<{ className?: string; 'aria-hidden'?: boolean | 'true' | 'false' }>;
 
 interface ToolbarButtonProps {
   onClick: () => void;
+  icon: IconComponent;
+  title: string;
+  /** Toggle state; leave undefined for plain actions so no aria-pressed is set. */
   isActive?: boolean;
   disabled?: boolean;
-  children: React.ReactNode;
-  title: string;
 }
 
-const ToolbarButton: React.FC<ToolbarButtonProps> = ({ 
-  onClick, 
-  isActive = false, 
-  disabled = false, 
-  children, 
-  title 
+const ToolbarButton: React.FC<ToolbarButtonProps> = ({
+  onClick,
+  icon,
+  title,
+  isActive,
+  disabled = false
 }) => (
-  <button
-    onClick={onClick}
-    disabled={disabled}
+  <Button
+    variant="ghost"
+    size="small"
+    iconOnly
+    leadingIcon={icon}
+    aria-label={title}
     title={title}
-    onMouseDown={(e) => e.preventDefault()} // Prevent losing focus
-    className={`
-      p-2 transition-all duration-150 border border-separator-border
-      ${isActive 
-        ? 'bg-text-primary text-text-white shadow-inner' 
-        : 'text-text-primary hover:bg-accent-600 hover:text-text-white active:bg-gray-800'
-      }
-      ${disabled ? 'opacity-50 cursor-not-allowed' : 'cursor-pointer hover:shadow-md active:scale-95'}
-      flex items-center justify-center min-w-[32px] sm:min-w-[36px] h-8 sm:h-9 text-xs sm:text-sm
-      focus:outline-none focus:ring-2 focus:ring-border-focus-ring
-    `}
-  >
-    {children}
-  </button>
+    aria-pressed={isActive}
+    disabled={disabled}
+    onClick={onClick}
+    // Keep the editor selection when clicking toolbar buttons
+    onMouseDown={(e) => e.preventDefault()}
+    className={cx(
+      !isActive &&
+        'bg-transparent text-foreground-icon-secondary hover:bg-background-secondary-hover hover:text-text-primary active:bg-background-tertiary-default disabled:bg-transparent disabled:text-text-disabled'
+    )}
+  />
 );
 
-export default ToolbarButton;
+export default memo(ToolbarButton);

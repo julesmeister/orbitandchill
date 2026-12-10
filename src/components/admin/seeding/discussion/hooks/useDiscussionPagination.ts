@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { useState, useEffect, useCallback } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAdminStore } from '@/store/adminStore';
 
 interface UseDiscussionPaginationOptions {
@@ -13,7 +14,14 @@ export function useDiscussionPagination(options: UseDiscussionPaginationOptions 
     itemsPerPage = 10
   } = options;
 
-  const { threads, totalThreads, totalPages, loadThreads } = useAdminStore();
+  const { threads, totalThreads, totalPages, loadThreads } = useAdminStore(
+    useShallow((state) => ({
+      threads: state.threads,
+      totalThreads: state.totalThreads,
+      totalPages: state.totalPages,
+      loadThreads: state.loadThreads,
+    })),
+  );
   const [currentPage, setCurrentPage] = useState(initialPage);
   const [selectedDiscussion, setSelectedDiscussion] = useState<any>(null);
 

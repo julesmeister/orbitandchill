@@ -1,152 +1,103 @@
-import { RiRefreshLine } from "@remixicon/react";
+/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
+
+import { memo } from "react";
+import { RiNotification3Line, RiRefreshLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
+import { Counter } from "@/components/base/badges/counter";
+import { StatusDot } from "@/components/base/badges/status-dot";
+import { cx } from "@/utils/cx";
+import type { HealthMetrics } from "@/store/admin/types";
+import type { AdminTabMeta } from "./adminTabs";
+
 interface AdminHeaderProps {
   adminName: string;
+  tab: AdminTabMeta;
+  health?: HealthMetrics | null;
+  unreadNotifications?: number;
   onRefresh?: () => void;
+  onOpenNotifications?: () => void;
   isLoading?: boolean;
 }
 
-export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHeaderProps) {
+function HealthPill({ health }: { health?: HealthMetrics | null }) {
+  const status = health?.status;
+  const label =
+    status === "healthy" ? "All systems normal" : status === "degraded" ? "Degraded performance" : status === "down" ? "System down" : "Checking status";
 
-  const currentTime = new Date().toLocaleTimeString('en-US', { 
-    hour: '2-digit', 
-    minute: '2-digit',
-    hour12: true 
-  });
-  
-  // Simplified system status - no custom analytics needed
-  const getSystemStatus = () => {
-    return { label: 'System Active', color: 'bg-green-500' };
-  };
-  
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
-      <header className="w-full px-4 md:px-6 lg:px-8 py-4 md:py-6 border-b border-separator-border bg-background-secondary-default">
-        <div>
-          {/* Mobile Header Layout */}
-          <div className="md:hidden">
-            <div className="flex items-center justify-between mb-3">
-              {/* Mobile Logo + Title */}
-              <div className="flex items-center space-x-3">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center">
-                  <svg className="w-4 h-4 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                  </svg>
-                </div>
-                <h1 className=" text-lg font-bold text-text-primary">Admin</h1>
-              </div>
-              
-              {/* Mobile Actions */}
-              <div className="flex items-center space-x-2">
-                <div className="h-8 px-2 bg-background-primary-default border border-separator-border flex items-center rounded-xl" title={getSystemStatus().label}>
-                  <div className={`w-2.5 h-2.5 ${getSystemStatus().color}`}></div>
-                </div>
-                
-                {onRefresh && (
-                  <Button
-                    variant="primary"
-                    size="small"
-                    iconOnly
-                    leadingIcon={RiRefreshLine}
-                    aria-label="Refresh"
-                    onClick={onRefresh}
-                    disabled={isLoading}
-                    title="Refresh"
-                  />
-                )}
-                
-                <button className="h-8 w-8 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white flex items-center justify-center" title="Notifications">
-                  <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-            
-            {/* Mobile Stats Grid - Simplified */}
-            <div className="grid grid-cols-2 gap-0 border border-separator-border">
-              <div className="p-3 text-center border-r border-separator-border bg-background-primary-default">
-                <div className=" text-sm font-bold text-text-primary">Analytics</div>
-                <div className=" text-xs text-text-tertiary">Google</div>
-              </div>
-              <div className="p-3 text-center bg-background-primary-default">
-                <div className=" text-sm font-bold text-text-primary">{currentTime}</div>
-                <div className=" text-xs text-text-tertiary">Time</div>
-              </div>
-            </div>
-          </div>
-          
-          {/* Tablet+ Header Layout */}
-          <div className="hidden md:flex justify-between items-center">
-            <div className="flex items-center space-x-3 lg:space-x-6 min-w-0 flex-1">
-              {/* Logo */}
-              <div className="w-10 h-10 md:w-12 md:h-12 lg:w-14 lg:h-14 bg-text-primary flex items-center justify-center flex-shrink-0">
-                <svg className="w-5 h-5 md:w-6 md:h-6 lg:w-8 lg:h-8 text-text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2-2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                </svg>
-              </div>
-              
-              <div className="min-w-0 flex-1">
-                <h1 className=" text-title-1-semibold text-text-primary">
-                  <span className="hidden lg:inline">Admin Dashboard</span>
-                  <span className="lg:hidden">Admin</span>
-                </h1>
-                <p className=" text-body-regular text-text-secondary mt-1">
-                  <span className="hidden lg:inline">Welcome back, </span>
-                  <span className="font-semibold text-text-primary">{adminName}</span>
-                  <span className="hidden xl:inline mx-3 text-text-tertiary">•</span>
-                  <span className="hidden xl:inline text-text-tertiary">{currentTime}</span>
-                </p>
-              </div>
-            </div>
-            
-            <div className="flex items-center space-x-2 lg:space-x-3 flex-shrink-0">
-              {/* Status Card - Responsive text */}
-              <div className="flex h-12 items-center space-x-2 rounded-xl border border-border-button-default bg-background-primary-default px-3 shadow-xs lg:px-4">
-                <div className={`w-3 h-3 rounded-full ${getSystemStatus().color}`}></div>
-                <span className=" text-caption-1-medium md:text-body-medium text-text-primary hidden md:inline">{getSystemStatus().label}</span>
-              </div>
-
-              {/* Quick Stats - Google Analytics Link */}
-              <div className="hidden h-12 items-center space-x-4 rounded-xl border border-border-button-default bg-background-primary-default px-4 shadow-xs 2xl:flex">
-                <div className="text-center">
-                  <div className=" text-sm font-bold text-text-primary">Google</div>
-                  <div className=" text-xs text-text-tertiary">Analytics</div>
-                </div>
-              </div>
-
-              {/* Essential Action Buttons */}
-              <div className="flex items-center space-x-1 md:space-x-2">
-                {onRefresh && (
-                  <Button
-                    variant="primary"
-                    iconOnly
-                    leadingIcon={RiRefreshLine}
-                    aria-label="Refresh Data"
-                    onClick={onRefresh}
-                    disabled={isLoading}
-                    title="Refresh Data"
-                  />
-                )}
-
-                <button className="flex size-12 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover" title="Notifications">
-                  <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" />
-                  </svg>
-                </button>
-
-
-                <button className="hidden size-12 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover lg:flex" title="Settings">
-                  <svg className="w-4 h-4 lg:w-5 lg:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z" />
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-                  </svg>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-      </header>
+    <div
+      role="status"
+      className="flex h-9 items-center gap-2 rounded-full border border-border-button-default bg-background-primary-default px-3"
+      title={health?.lastChecked ? `Last checked ${new Date(health.lastChecked).toLocaleTimeString()}` : undefined}
+    >
+      {status === "down" ? (
+        <span aria-hidden className="size-1.5 shrink-0 rounded-full bg-foreground-icon-error" />
+      ) : (
+        <StatusDot color={status === "healthy" ? "green" : status === "degraded" ? "yellow" : "indigo"} />
+      )}
+      <span className={cx("text-caption-1-medium", status === "down" ? "text-text-error-primary" : "text-text-secondary")}>
+        {label}
+      </span>
     </div>
   );
 }
+
+function AdminHeader({
+  adminName,
+  tab,
+  health,
+  unreadNotifications = 0,
+  onRefresh,
+  onOpenNotifications,
+  isLoading,
+}: AdminHeaderProps) {
+  const Icon = tab.icon;
+
+  return (
+    <header className="flex flex-col gap-4 border-b border-separator-border px-4 py-5 md:flex-row md:items-center md:justify-between md:px-8 md:py-6">
+      <div className="flex min-w-0 items-center gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-border-button-default bg-background-secondary-default">
+          <Icon aria-hidden className="size-5 text-foreground-icon-primary" />
+        </span>
+        <div className="min-w-0">
+          <h1 className="truncate text-title-3-semibold text-text-primary">{tab.label}</h1>
+          <p className="truncate text-body-regular text-text-secondary">
+            {tab.description}
+            <span className="hidden xl:inline">
+              <span aria-hidden className="mx-2 text-text-tertiary">·</span>
+              Signed in as <span className="text-text-primary">{adminName}</span>
+            </span>
+          </p>
+        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-2">
+        <HealthPill health={health} />
+        {onOpenNotifications && (
+          <div className="relative">
+            <Button
+              variant="secondary"
+              iconOnly
+              leadingIcon={RiNotification3Line}
+              aria-label={unreadNotifications > 0 ? `${unreadNotifications} unread notifications` : "Notifications"}
+              onClick={onOpenNotifications}
+            />
+            {unreadNotifications > 0 && (
+              <Counter color="primary" className="pointer-events-none absolute -end-1.5 -top-1.5">
+                {unreadNotifications > 99 ? "99+" : unreadNotifications}
+              </Counter>
+            )}
+          </div>
+        )}
+        {onRefresh && (
+          <Button variant="primary" leadingIcon={RiRefreshLine} onClick={onRefresh} disabled={isLoading}>
+            {isLoading ? "Refreshing" : "Refresh"}
+          </Button>
+        )}
+      </div>
+    </header>
+  );
+}
+
+export default memo(AdminHeader);

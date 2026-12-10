@@ -3,10 +3,14 @@
 
 import { Button } from "@/components/base/buttons/button";
 import { Counter } from "@/components/base/badges/counter";
-import { RiDeleteBinLine, RiEdit2Line } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import { Input } from "@/components/base/input/input";
+import { Spinner } from "@/components/base/spinner/spinner";
+import { RiAddLine, RiDeleteBinLine, RiEdit2Line, RiEraserLine, RiRefreshLine, RiRestartLine } from "@remixicon/react";
 import { useState } from 'react';
 import { useCategories } from '@/hooks/useCategories';
 import { useAdminStats } from '@/hooks/useAdminStats';
+import { DEFAULT_CATEGORY_DATA } from '@/types/categories';
 
 interface ToastState {
   show: boolean;
@@ -34,9 +38,6 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
   
   const { stats } = useAdminStats();
 
-  // Debug: Log what categories we're receiving
-  console.log('CategoryManager - Categories received:', categories.map(c => ({ id: c.id, name: c.name })));
-
   const [newCategory, setNewCategory] = useState('');
   const [editingCategory, setEditingCategory] = useState<{id: string, value: string} | null>(null);
 
@@ -44,7 +45,7 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
     if (newCategory.trim() && !categories.some(cat => cat.name === newCategory.trim())) {
       const success = await addCategory({
         name: newCategory.trim(),
-        color: '#6bdbff', // Default color
+        color: DEFAULT_CATEGORY_DATA.color,
         description: `Discussion category: ${newCategory.trim()}`
       });
       
@@ -225,124 +226,119 @@ export default function CategoryManager({ isVisible, onToast }: CategoryManagerP
   if (!isVisible) return null;
 
   return (
-    <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
-      <div className="flex justify-between items-center mb-4">
+    <section className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-4">
+      <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <h3 className="text-title-3-semibold text-text-primary">Manage Categories</h3>
-        <div className="flex gap-2">
-          <Button type="button" size="small" variant="secondary" onClick={handleResetCategories}>
+        <div className="flex flex-wrap gap-2">
+          <Button type="button" size="small" variant="secondary" leadingIcon={RiRestartLine} onClick={handleResetCategories}>
             Reset to Defaults
           </Button>
-          <Button type="button" size="small" variant="secondary" onClick={handleRecalculateUsage}>
+          <Button type="button" size="small" variant="secondary" leadingIcon={RiRefreshLine} onClick={handleRecalculateUsage}>
             Fix Usage Counts
           </Button>
-          <Button type="button" size="small" variant="secondary" onClick={handleCleanupCategoryNames}>
+          <Button type="button" size="small" variant="secondary" leadingIcon={RiEraserLine} onClick={handleCleanupCategoryNames}>
             Clean Names
           </Button>
         </div>
       </div>
-      
-      <div className="space-y-4">
-        {/* Add New Category */}
-        <div className="flex gap-2">
-          <input
-            type="text"
-            value={newCategory}
-            onChange={(e) => setNewCategory(e.target.value)}
-            placeholder="Add new category..."
-            className="flex-1 px-3 py-2 border border-separator-border bg-background-primary-default text-text-primary placeholder:text-text-placeholder focus:outline-none focus:ring-2 focus:ring-border-focus-ring rounded-xl"
-            onKeyDown={(e) => {
-              if (e.key === 'Enter') {
-                e.preventDefault();
-                handleAddCategory();
-              }
-            }}
-          />
-          <Button type="button" variant="primary" disabled={!newCategory.trim()} onClick={handleAddCategory}>
-            Add
-          </Button>
-        </div>
-        
-        {/* Categories List */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <p className="text-sm text-text-secondary">
+
+      <div className="flex items-start gap-2">
+        <Input
+          aria-label="New category name"
+          value={newCategory}
+          onChange={setNewCategory}
+          placeholder="Add new category..."
+          className="flex-1"
+          onKeyDown={(e) => {
+            if (e.key === 'Enter') {
+              e.preventDefault();
+              handleAddCategory();
+            }
+          }}
+        />
+        <Button type="button" variant="primary" leadingIcon={RiAddLine} disabled={!newCategory.trim()} onClick={handleAddCategory}>
+          Add
+        </Button>
+      </div>
+
+      <div className="flex flex-col gap-2">
+        <div className="flex items-center justify-between gap-2">
+          <div className="flex flex-wrap items-center gap-2">
+            <span className="text-body-2-medium text-text-secondary">
               Current categories ({categories.length})
-              {categoriesFallback && (
-                <span className="ml-2 text-xs bg-[var(--color-brand-yellow)] text-text-primary px-2 py-1 rounded border border-border-button-default">
-                  Fallback Mode
-                </span>
-              )}
-              {categoriesLoading && (
-                <span className="ml-2 text-xs rounded-full bg-accent-50 px-2 py-0.5 text-accent-700">
-                  Loading...
-                </span>
-              )}
-            </p>
-            {categoriesError && (
-              <Button type="button" size="xs" variant="ghost" onClick={refreshCategories}>
-                Retry
-              </Button>
+            </span>
+            {categoriesFallback && (
+              <Chip variant="caption" color="yellow">Fallback Mode</Chip>
+            )}
+            {categoriesLoading && (
+              <Chip variant="caption" color="blue" className="gap-1">
+                <Spinner size="xs" aria-hidden className="text-current" />
+                Loading...
+              </Chip>
             )}
           </div>
-          
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-2">
-            {categories.map((category) => (
-              <div key={category.id} className="flex items-center gap-2 bg-background-secondary-default border border-separator-border p-2 rounded-xl">
-                {editingCategory?.id === category.id ? (
-                  <input
-                    type="text"
-                    value={editingCategory.value}
-                    onChange={(e) => setEditingCategory({id: category.id, value: e.target.value})}
-                    className="flex-1 px-2 py-1 border border-separator-border bg-background-primary-default text-text-primary text-sm focus:outline-none rounded-full"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleEditCategory(category.id, editingCategory.value);
-                      }
-                      if (e.key === 'Escape') {
-                        setEditingCategory(null);
-                      }
-                    }}
-                    onBlur={() => setEditingCategory(null)}
-                    autoFocus
-                  />
-                ) : (
-                  <div className="flex-1 flex items-center gap-2">
-                    <div 
-                      className="w-3 h-3 rounded-full border border-separator-border"
-                      style={{ backgroundColor: category.color }}
-                      title={`Color: ${category.color}`}
-                    />
-                    <div className="flex items-center gap-3">
-                      <span className="text-sm text-text-primary">
-                        {category.name}
-                        {category.isDefault && (
-                          <span className="ml-1 text-xs text-text-tertiary">(default)</span>
-                        )}
-                      </span>
-                      {(() => {
-                        // Use real count from admin stats instead of stale database usageCount
-                        const realCount = stats.categoryCounts[category.name] || 0;
-                        return (
-                          <Counter color="neutral">{realCount}</Counter>
-                        );
-                      })()}
-                    </div>
-                  </div>
-                )}
-                
-                <div className="flex gap-1">
-                  <Button type="button" size="xs" variant="ghost" iconOnly leadingIcon={RiEdit2Line} aria-label="Edit category" disabled={categoriesLoading} onClick={() => setEditingCategory({ id: category.id, value: category.name })} />
-                  
-                  {!category.isDefault && (
-                    <Button type="button" size="xs" variant="ghost" iconOnly leadingIcon={RiDeleteBinLine} aria-label="Delete category" disabled={categoriesLoading} onClick={() => handleDeleteCategory(category.id)} />
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
+          {categoriesError && (
+            <Button type="button" size="xs" variant="secondary" onClick={refreshCategories}>
+              Retry
+            </Button>
+          )}
         </div>
+
+        <ul className="grid grid-cols-1 gap-2 md:grid-cols-2 lg:grid-cols-3">
+          {categories.map((category) => (
+            <li
+              key={category.id}
+              className="flex min-h-12 items-center gap-2 rounded-xl border border-separator-border bg-background-secondary-default p-2"
+            >
+              {editingCategory?.id === category.id ? (
+                <Input
+                  aria-label={`Rename ${category.name}`}
+                  size="small"
+                  value={editingCategory.value}
+                  onChange={(value) => setEditingCategory({ id: category.id, value })}
+                  className="flex-1"
+                  onKeyDown={(e) => {
+                    if (e.key === 'Enter') {
+                      e.preventDefault();
+                      handleEditCategory(category.id, editingCategory.value);
+                    }
+                    if (e.key === 'Escape') {
+                      setEditingCategory(null);
+                    }
+                  }}
+                  onBlur={() => setEditingCategory(null)}
+                  autoFocus
+                />
+              ) : (
+                <div className="flex min-w-0 flex-1 items-center gap-2">
+                  {/* Swatch shows the category's stored colour value (user data, not a theme colour) */}
+                  <span
+                    aria-hidden
+                    className="size-3 shrink-0 rounded-full border border-separator-border"
+                    style={{ backgroundColor: category.color }}
+                    title={`Color: ${category.color}`}
+                  />
+                  <span className="min-w-0 truncate text-body-2-medium text-text-primary">
+                    {category.name}
+                    {category.isDefault && (
+                      <span className="ms-1 text-caption-1-medium text-text-tertiary">(default)</span>
+                    )}
+                  </span>
+                  {/* Real count from admin stats instead of the stale database usageCount */}
+                  <Counter color="neutral">{stats.categoryCounts[category.name] || 0}</Counter>
+                </div>
+              )}
+
+              <div className="flex shrink-0 gap-1">
+                <Button type="button" size="xs" variant="secondary" iconOnly leadingIcon={RiEdit2Line} aria-label={`Edit ${category.name}`} disabled={categoriesLoading} onClick={() => setEditingCategory({ id: category.id, value: category.name })} />
+                {!category.isDefault && (
+                  <Button type="button" size="xs" variant="secondary" iconOnly leadingIcon={RiDeleteBinLine} aria-label={`Delete ${category.name}`} disabled={categoriesLoading} onClick={() => handleDeleteCategory(category.id)} className="hover:text-text-error-primary" />
+                )}
+              </div>
+            </li>
+          ))}
+        </ul>
       </div>
-    </div>
+    </section>
   );
 }

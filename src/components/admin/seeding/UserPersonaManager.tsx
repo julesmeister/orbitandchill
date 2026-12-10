@@ -1,9 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import React, { memo } from 'react';
+import { RiArrowDownSLine, RiArrowUpSLine, RiEditLine, RiUserSettingsLine } from '@remixicon/react';
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
+import { Checkbox } from '@/components/base/checkbox/checkbox';
+import { Chip } from '@/components/base/badges/chip';
 import { SEED_PERSONA_TEMPLATES } from '@/data/seedPersonas';
+import { cx } from '@/utils/cx';
+import { SeedingCard } from './seedingUi';
 
 interface UserPersonaManagerProps {
   selectedUsers: string[];
@@ -14,6 +19,52 @@ interface UserPersonaManagerProps {
   onEditUser: (userId: string) => void;
 }
 
+type PersonaTemplate = (typeof SEED_PERSONA_TEMPLATES)[number];
+
+const PersonaCard = memo(function PersonaCard({
+  user,
+  isSelected,
+  onToggle,
+  onEdit,
+}: {
+  user: PersonaTemplate;
+  isSelected: boolean;
+  onToggle: (userId: string) => void;
+  onEdit: (userId: string) => void;
+}) {
+  return (
+    <div
+      className={cx(
+        'flex flex-col gap-3 rounded-xl border p-4 transition-colors',
+        isSelected ? 'border-accent-600 bg-background-secondary-default' : 'border-border-button-default bg-background-primary-default',
+      )}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <Checkbox isSelected={isSelected} onChange={() => onToggle(user.id)}>
+          {user.username}
+        </Checkbox>
+        <Chip variant="caption" color={user.subscriptionTier === 'premium' ? 'yellow' : 'neutral'} className="capitalize">
+          {user.subscriptionTier}
+        </Chip>
+      </div>
+      <p className="text-body-2-regular text-text-secondary">{user.description}</p>
+      <dl className="grid grid-cols-[auto_1fr] gap-x-2 gap-y-1 text-caption-1-medium text-text-tertiary">
+        <dt>Style</dt>
+        <dd className="text-text-secondary">{user.writingStyle}</dd>
+        <dt>Reply Rate</dt>
+        <dd className="text-text-secondary">{(user.replyProbability * 100).toFixed(0)}%</dd>
+        <dt>Expertise</dt>
+        <dd className="text-text-secondary">{user.expertiseAreas.join(', ')}</dd>
+      </dl>
+      <div>
+        <Button variant="ghost" size="xs" leadingIcon={RiEditLine} onClick={() => onEdit(user.id)}>
+          Edit Persona
+        </Button>
+      </div>
+    </div>
+  );
+});
+
 const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
   selectedUsers,
   personasExpanded,
@@ -23,88 +74,41 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
   onEditUser,
 }) => {
   return (
-    <div className="bg-background-primary-default border border-separator-border mb-8">
-      <div className="p-4 border-b border-separator-border bg-[var(--color-brand-yellow-strong)]">
-        <div className="flex items-center justify-between">
-          <h2 className=" font-semibold text-text-primary">
-            User Personas ({selectedUsers.length}/{SEED_PERSONA_TEMPLATES.length})
-          </h2>
-          <button
-            onClick={onToggleExpanded}
-            className="flex items-center gap-2 px-3 py-1 bg-yellow-600 text-text-white rounded text-sm font-semibold hover:bg-yellow-700 transition-colors"
-          >
-            {personasExpanded ? (
-              <>
-                <span>Hide Personas</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-                </svg>
-              </>
-            ) : (
-              <>
-                <span>Show Personas</span>
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                </svg>
-              </>
-            )}
-          </button>
+    <SeedingCard
+      title={`User Personas (${selectedUsers.length}/${SEED_PERSONA_TEMPLATES.length})`}
+      description={
+        !personasExpanded
+          ? `Selected: ${selectedUsers.length} users · 3 Experts, 5 Intermediate, 12 Beginners`
+          : undefined
+      }
+      icon={RiUserSettingsLine}
+      className="mb-6"
+      actions={
+        <Button
+          variant="secondary"
+          size="small"
+          trailingIcon={personasExpanded ? RiArrowUpSLine : RiArrowDownSLine}
+          onClick={onToggleExpanded}
+          aria-expanded={personasExpanded}
+        >
+          {personasExpanded ? 'Hide Personas' : 'Show Personas'}
+        </Button>
+      }
+    >
+      {personasExpanded ? (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
+          {SEED_PERSONA_TEMPLATES.map(user => (
+            <PersonaCard
+              key={user.id}
+              user={user}
+              isSelected={selectedUsers.includes(user.id)}
+              onToggle={onToggleUserSelection}
+              onEdit={onEditUser}
+            />
+          ))}
         </div>
-        {!personasExpanded && (
-          <div className="mt-2 text-sm text-text-secondary">
-            <div className="flex items-center gap-4">
-              <span>Selected: {selectedUsers.length} users</span>
-              <span>•</span>
-              <span>3 Experts, 5 Intermediate, 12 Beginners</span>
-            </div>
-          </div>
-        )}
-      </div>
-      {personasExpanded && (
-        <div className="p-4">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {SEED_PERSONA_TEMPLATES.map(user => (
-              <div key={user.id} className="border border-border-button-default p-3 rounded-xl">
-                <label className="flex items-start space-x-3 cursor-pointer">
-                  <input
-                    type="checkbox"
-                    checked={selectedUsers.includes(user.id)}
-                    onChange={() => onToggleUserSelection(user.id)}
-                    className="mt-1"
-                  />
-                  <div className="flex-1">
-                    <div className="flex items-center space-x-2 mb-1">
-                      <span className=" font-semibold">{user.username}</span>
-                      <span className={`px-2 py-1 text-xs font-semibold ${
-                        user.subscriptionTier === 'premium' 
-                          ? 'bg-[var(--color-brand-yellow)] text-text-primary' 
-                          : 'bg-background-secondary-default text-text-primary'
-                      }`}>
-                        {user.subscriptionTier}
-                      </span>
-                    </div>
-                    <p className="text-xs text-text-secondary mb-2">{user.description}</p>
-                    <div className="text-xs text-text-tertiary space-y-1">
-                      <div>Style: {user.writingStyle}</div>
-                      <div>Reply Rate: {(user.replyProbability * 100).toFixed(0)}%</div>
-                      <div>Expertise: {user.expertiseAreas.join(', ')}</div>
-                    </div>
-                    <Button
-                      variant="ghost"
-                      size="small"
-                      className="mt-2"
-                      onClick={() => onEditUser(user.id)}
-                    >
-                      Edit Persona
-                    </Button>
-                  </div>
-                </label>
-              </div>
-            ))}
-          </div>
-        </div>
-      )}
-    </div>
+      ) : null}
+    </SeedingCard>
   );
 };
 
