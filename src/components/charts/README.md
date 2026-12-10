@@ -8,6 +8,11 @@ Chart display
 │   ├── Natal chart header, view controls and chart information
 │   ├── House and stellium interpretation cards
 │   └── Matrix interpretation and scroll-faded section navigation
+├── Reading and transits
+│   ├── Semantic color chips distinguish stellium types and planetary dignities
+│   ├── Responsive reading cards and section controls use BoardUI surfaces
+│   ├── Quick actions and birth details share the same sidebar styling
+│   └── Transit intensity select and expandable activations use BoardUI controls
 ├── Chart artwork
 │   └── Existing visual encoding and interactions remain unchanged
 └── Loading

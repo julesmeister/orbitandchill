@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useMemo } from 'react';
+import { Chip } from '@/components/base/badges/chip';
+import { RiHome4Line, RiSparkling2Line } from '@remixicon/react';
 import { NatalChartData } from '../../../utils/natalChart';
 import { PLANET_MEANINGS, SIGN_MEANINGS, HOUSE_MEANINGS } from '../../../utils/astrocartographyInterpretations';
 
@@ -70,7 +72,7 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
         .slice(0, 3)
         .join(', ');
       
-      return `This ${stellium.planets.length}-planet stellium in the ${house}th house (${planetNames}) creates intense focus on ${planetThemes}. You have ${HOUSE_MEANINGS[house as keyof typeof HOUSE_MEANINGS] || 'concentrated energy in this life area'}, indicating that these themes will be especially prominent throughout your life journey.`;
+      return `This ${stellium.planets.length}-planet stellium in house ${house} (${planetNames}) creates intense focus on ${planetThemes}. You have ${HOUSE_MEANINGS[house as keyof typeof HOUSE_MEANINGS] || 'concentrated energy in this life area'}, indicating that these themes will be especially prominent throughout your life journey.`;
     }
   };
 
@@ -93,96 +95,57 @@ const StelliumsSection: React.FC<StelliumsSectionProps> = ({ chartData }) => {
   };
 
   return (
-    <div className="pb-6">
-      <div className="relative mb-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <div className="min-w-0 flex-1">
-              <h5 className="text-title-3-semibold text-text-primary">
-                Stelliums
-              </h5>
-              <p className="text-body-regular text-text-tertiary">Concentrated planetary energy patterns</p>
-            </div>
-          </div>
-        </div>
+    <section className="flex flex-col gap-5 pb-6">
+      <div className="flex flex-col gap-1">
+        <h5 className="text-title-3-semibold text-text-primary">Stelliums</h5>
+        <p className="text-body-regular text-text-secondary">Concentrated planetary energy patterns</p>
       </div>
 
-      <div className="space-y-4">
-        {/* Sign Stelliums */}
-        {stelliums?.signStelliums?.map((stellium) => (
-          <div key={`sign-${stellium.sign}`} className="rounded-3xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
-            <div className="flex items-center mb-4">
-              <div className="flex-1 min-w-0">
-                <h6 className="text-headline-medium text-text-primary">
-                  {stellium.sign ? stellium.sign.charAt(0).toUpperCase() + stellium.sign.slice(1) : 'Unknown'} Stellium
-                </h6>
-                <p className="text-body-regular text-text-secondary">
-                  {stellium.planets.length} planets concentrated in {stellium.sign}
-                </p>
-              </div>
-            </div>
+      <div className="grid gap-4">
+        {[...stelliums.signStelliums, ...stelliums.houseStelliums].map((stellium) => {
+          const isSign = stellium.type === 'sign';
+          const Icon = isSign ? RiSparkling2Line : RiHome4Line;
+          const title = isSign
+            ? `${stellium.sign ? stellium.sign.charAt(0).toUpperCase() + stellium.sign.slice(1) : 'Unknown'} Stellium`
+            : `House ${stellium.house} Stellium`;
+          const description = isSign
+            ? `Concentrated in ${stellium.sign}`
+            : houseNames[stellium.house];
 
-            {/* Planet Icons */}
-            <div className="mb-4">
-              <span className="mb-2 block text-body-medium text-text-secondary">Planets:</span>
-              <div className="flex flex-wrap items-center gap-2">
-                {stellium.planets.map(planet => (
-                  <div key={planet.name} className="flex items-center gap-1 rounded-full bg-background-primary-default px-2 py-1">
-                    <span className="text-caption-1-medium text-text-primary">
-                      {planetIcons[planet.name] || '●'}
-                    </span>
-                    <span className="text-caption-1-medium capitalize text-text-secondary">
-                      {planet.name}
-                    </span>
+          return (
+            <article key={isSign ? `sign-${stellium.sign}` : `house-${stellium.house}`} className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+              <div className="flex flex-wrap items-start gap-3 border-b border-separator-border bg-background-secondary-default p-4 sm:p-5">
+                <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-primary-default text-foreground-icon-primary">
+                  <Icon aria-hidden="true" className="size-5" />
+                </div>
+                <div className="min-w-0 flex-1">
+                  <h6 className="text-title-3-semibold text-text-primary">{title}</h6>
+                  <p className="text-body-regular text-text-secondary">{description}</p>
+                </div>
+                <Chip color={isSign ? 'purple' : 'cyan'} variant="caption">{stellium.planets.length} planets</Chip>
+              </div>
+              <div className="flex flex-col gap-4 p-4 sm:p-5">
+                <div className="flex flex-col gap-2">
+                  <span className="text-caption-1-semibold text-text-secondary">PLANETS</span>
+                  <div className="flex flex-wrap gap-2">
+                    {stellium.planets.map(planet => (
+                      <Chip key={planet.name} color="gray" variant="caption" className="gap-1.5 capitalize">
+                        <span aria-hidden="true">{planetIcons[planet.name] || '●'}</span>
+                        {planet.name}
+                      </Chip>
+                    ))}
                   </div>
-                ))}
+                </div>
+                <div className="flex flex-col gap-1">
+                  <span className="text-caption-1-semibold text-text-secondary">WHAT IT MEANS</span>
+                  <p className="text-body-regular text-text-primary">{getStelliumInterpretation(stellium)}</p>
+                </div>
               </div>
-            </div>
-
-            <p className="text-body-regular text-text-secondary">
-              {getStelliumInterpretation(stellium)}
-            </p>
-          </div>
-        ))}
-
-        {/* House Stelliums */}
-        {stelliums?.houseStelliums?.map((stellium) => (
-          <div key={`house-${stellium.house}`} className="rounded-3xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
-            <div className="flex items-center mb-4">
-              <div className="flex-1 min-w-0">
-                <h6 className="text-headline-medium text-text-primary">
-                  {stellium.house}th House Stellium
-                </h6>
-                <p className="text-body-regular text-text-secondary">
-                  {stellium.planets.length} planets in {houseNames[stellium.house]}
-                </p>
-              </div>
-            </div>
-
-            {/* Planet Icons */}
-            <div className="mb-4">
-              <span className="mb-2 block text-body-medium text-text-secondary">Planets:</span>
-              <div className="flex flex-wrap items-center gap-2">
-                {stellium.planets.map(planet => (
-                  <div key={planet.name} className="flex items-center gap-1 rounded-full bg-background-primary-default px-2 py-1">
-                    <span className="text-caption-1-medium text-text-primary">
-                      {planetIcons[planet.name] || '●'}
-                    </span>
-                    <span className="text-caption-1-medium capitalize text-text-secondary">
-                      {planet.name}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <p className="text-body-regular text-text-secondary">
-              {getStelliumInterpretation(stellium)}
-            </p>
-          </div>
-        ))}
+            </article>
+          );
+        })}
       </div>
-    </div>
+    </section>
   );
 };
 

@@ -52,13 +52,6 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
     partOfFortune: '⊕'
   };
 
-  const pointColors: Record<string, string> = {
-    lilith: 'from-purple-500 to-purple-700',
-    northNode: 'from-blue-500 to-blue-700',
-    southNode: 'from-gray-500 to-gray-700',
-    partOfFortune: 'from-yellow-500 to-amber-600'
-  };
-
   const displayNames: Record<string, string> = {
     lilith: 'Black Moon Lilith',
     northNode: 'North Node',
@@ -67,16 +60,11 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
   };
 
   return (
-    <div className="bg-background-primary-default sm:border sm:border-separator-border sm:border-b-0">
-      <div className="flex items-center p-2 sm:p-6 sm:border-b sm:border-separator-border">
-        <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center mr-2 sm:mr-3">
-          <svg className="w-3 h-3 sm:w-4 sm:h-4 text-text-white" fill="currentColor" viewBox="0 0 24 24">
-            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-          </svg>
-        </div>
+    <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+      <div className="flex items-center border-b border-separator-border p-4 sm:p-6">
         <div className="flex-1 min-w-0">
-          <h5 className=" text-base sm:text-lg font-bold text-text-primary">Celestial Points & Nodes</h5>
-          <p className=" text-xs sm:text-sm text-text-tertiary">Important astrological points beyond the planets</p>
+          <h5 className="text-title-3-semibold text-text-primary">Celestial Points & Nodes</h5>
+          <p className="text-body-regular text-text-secondary">Important astrological points beyond the planets</p>
         </div>
       </div>
 
@@ -86,11 +74,11 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
           if (!info) return null;
 
           return (
-            <div key={point.name} className="border border-separator-border p-4 hover:bg-background-secondary-hover transition-colors rounded-2xl">
+            <div key={point.name} className="rounded-3xl border border-border-button-default bg-background-secondary-default p-4">
               <div className="flex items-start gap-3">
                 <div className="flex-shrink-0">
-                  <div className="w-10 h-10 bg-text-primary border border-separator-border flex items-center justify-center">
-                    <span className="text-text-white text-lg font-bold">
+                  <div className="flex size-10 items-center justify-center rounded-xl bg-status-purple-background">
+                    <span className="text-title-3-semibold text-status-purple-text">
                       {pointIcons[point.name] || '●'}
                     </span>
                   </div>
@@ -99,30 +87,30 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
                 <div className="flex-1 min-w-0">
                   <div className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-2 sm:gap-4">
                     <div className="flex-1">
-                      <h6 className=" font-bold text-base sm:text-lg text-text-primary">
+                      <h6 className="text-headline-medium text-text-primary">
                         {displayNames[point.name] || point.name}
-                        {point.retrograde && <span className="text-text-error-primary ml-2 text-sm">R</span>}
+                        {point.retrograde && <span className="ms-2 text-body-medium text-text-error-primary">R</span>}
                       </h6>
-                      <div className=" text-sm text-text-secondary mt-1">
+                      <div className="mt-1 text-body-regular text-text-secondary">
                         {point.longitude.toFixed(1)}° {capitalizeFirst(point.sign)} • House {point.house}
                       </div>
                     </div>
                   </div>
                   
                   <div className="mt-3 space-y-2">
-                    <p className=" text-sm text-text-secondary leading-relaxed">
-                      <strong>What it represents:</strong> {info.description}
+                    <p className="text-body-regular text-text-secondary">
+                      <strong className="text-body-medium text-text-primary">What it represents:</strong> {info.description}
                     </p>
-                    <p className=" text-sm text-text-secondary leading-relaxed">
-                      <strong>In your chart:</strong> {info.meaning}
+                    <p className="text-body-regular text-text-secondary">
+                      <strong className="text-body-medium text-text-primary">In your chart:</strong> {info.meaning}
                     </p>
                     
                     {/* Dynamic interpretation based on sign */}
-                    <div className="mt-3 p-3 bg-text-primary border border-separator-border text-text-white rounded-xl">
-                      <p className=" text-sm leading-relaxed">
-                        <strong>{displayNames[point.name] || point.name} in {capitalizeFirst(point.sign)}:</strong>
+                    <div className="mt-3 rounded-xl border border-border-button-default bg-background-primary-default p-3">
+                      <p className="text-body-medium text-text-primary">
+                        {displayNames[point.name] || point.name} in {capitalizeFirst(point.sign)}:
                       </p>
-                      <p className=" text-xs text-white/80 leading-relaxed mt-1">
+                      <p className="mt-1 text-body-regular text-text-secondary">
                         {getSignInterpretation(point.sign, point.name)}
                       </p>
                     </div>
@@ -135,9 +123,9 @@ const CelestialPointsSection: React.FC<CelestialPointsSectionProps> = ({ chartDa
       </div>
 
       <div className="px-3 sm:px-6 pb-3 sm:pb-6">
-        <div className="bg-background-primary-default border border-separator-border p-3 rounded-xl">
-          <p className=" text-xs sm:text-sm text-text-primary">
-            <strong>💡 Note:</strong> These celestial points provide additional layers of meaning to your chart. 
+        <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+          <p className="text-body-regular text-text-secondary">
+            <strong className="text-body-medium text-text-primary">💡 Note:</strong> These celestial points provide additional layers of meaning to your chart. 
             While not planets themselves, they represent important mathematical points and calculated positions 
             that reveal deeper insights about your spiritual path, healing journey, and life purpose.
           </p>

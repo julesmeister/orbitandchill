@@ -2,6 +2,9 @@
 "use client";
 
 import React from "react";
+import { RiEyeLine } from "@remixicon/react";
+import { Chip, type ChipColor } from "@/components/base/badges/chip";
+import { Button } from "@/components/base/buttons/button";
 import { angleAspectCombinations } from "@/utils/astrological/angleAspects";
 import type { NatalChartData } from "@/types/astrology";
 
@@ -95,16 +98,16 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
 
   const angularAspects = calculateAngleAspects();
 
-  const getAspectColor = (aspect: string) => {
-    const colors: Record<string, string> = {
-      conjunction: 'bg-gray-900',
-      sextile: 'bg-accent-600',
-      square: 'bg-red-600',
-      trine: 'bg-green-600',
-      opposition: 'bg-purple-600',
-      quincunx: 'bg-orange-600'
+  const getAspectColor = (aspect: string): ChipColor => {
+    const colors: Record<string, ChipColor> = {
+      conjunction: 'neutral',
+      sextile: 'blue',
+      square: 'rose',
+      trine: 'lime',
+      opposition: 'purple',
+      quincunx: 'orange'
     };
-    return colors[aspect] || 'bg-gray-600';
+    return colors[aspect] || 'soft';
   };
 
   const formatPlanetName = (name: string) => {
@@ -117,18 +120,13 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
 
   return (
     <div className="angular-aspects-section">
-      <div className="bg-background-primary-default border border-separator-border mb-4">
-        <div className="flex items-center p-4 border-b border-separator-border">
-          <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
-            <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 12l3-3 3 3 4-4M8 21l4-4 4 4M3 4h18M4 4h16v12a1 1 0 01-1 1H5a1 1 0 01-1-1V4z" />
-            </svg>
-          </div>
+      <div className="mb-4 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+        <div className="flex items-center border-b border-separator-border p-4 sm:p-6">
           <div>
-            <h3 className=" text-lg font-bold text-text-primary">
+            <h3 className="text-title-3-semibold text-text-primary">
               Angular Aspects
             </h3>
-            <p className=" text-sm text-text-tertiary">
+            <p className="text-body-regular text-text-secondary">
               Planets aspecting the angles (AC, MC, DC, IC, Vertex)
             </p>
           </div>
@@ -136,12 +134,15 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
 
         <div className="p-4 space-y-4">
           {angularAspects.length === 0 ? (
-            <p className="text-text-tertiary">No significant angular aspects found in your chart.</p>
+            <p className="text-body-regular text-text-secondary">No significant angular aspects found in your chart.</p>
           ) : (
             angularAspects.map((item, index) => (
-              <div
+              <Button
                 key={index}
-                className="border border-separator-border hover:border-border-button-hover transition-colors cursor-pointer"
+                variant="ghost"
+                className="h-auto w-full justify-start whitespace-normal rounded-3xl border border-border-button-default bg-background-secondary-default p-4 text-start hover:bg-background-secondary-hover"
+                leadingIcon={openModal ? RiEyeLine : undefined}
+                disabled={!openModal}
                 onClick={() => openModal?.(
                   `${formatPlanetName(item.planet)} ${formatAspectName(item.aspect)} ${item.angleLabel}`,
                   `Orb: ${item.orb}°`,
@@ -150,25 +151,26 @@ const AngularAspectsSection: React.FC<AngularAspectsSectionProps> = ({
                   'from-purple-400 to-blue-500'
                 )}
               >
-                <div className="p-4">
-                  <div className="flex items-center justify-between mb-2">
-                    <div className="flex items-center gap-2">
-                      <span className={`${getAspectColor(item.aspect)} text-text-white text-xs font-bold px-2 py-1`}>
-                        {formatAspectName(item.aspect)}
-                      </span>
-                      <span className=" font-bold text-text-primary">
+                <span className="flex w-full flex-col gap-2">
+                  <span className="flex flex-wrap items-center gap-2">
+                      <Chip color={getAspectColor(item.aspect)} variant="caption">{formatAspectName(item.aspect)}</Chip>
+                      <span className="text-body-medium text-text-primary">
                         {formatPlanetName(item.planet)} → {item.angleLabel}
                       </span>
-                    </div>
-                    <span className="text-xs text-text-tertiary">
+                    <span className="text-caption-1-regular text-text-secondary">
                       {item.orb}° orb
                     </span>
-                  </div>
-                  <p className=" text-sm text-text-secondary line-clamp-2">
+                  </span>
+                  <span className="line-clamp-2 text-body-regular text-text-secondary">
                     {item.interpretation}
-                  </p>
-                </div>
-              </div>
+                  </span>
+                  {openModal && (
+                    <span className="text-caption-1-semibold text-text-primary">
+                      View interpretation
+                    </span>
+                  )}
+                </span>
+              </Button>
             ))
           )}
         </div>

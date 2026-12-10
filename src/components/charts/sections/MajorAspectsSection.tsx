@@ -1,4 +1,5 @@
 import { Button } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
 import { RiCloseLine, RiFilter3Line, RiLockLine, RiCircleLine, RiFlashlightLine, RiHeartLine } from "@remixicon/react";
 import React, { useMemo } from 'react';
 
@@ -6,7 +7,6 @@ import React, { useMemo } from 'react';
 import { NatalChartData, ChartAspect } from '../../../utils/natalChart';
 import { getFullAspectInfo } from '../../../utils/astrologicalInterpretations';
 import { useAspectFilters, AspectCategory, AspectType } from '../../../store/chartStore';
-import { getAspectTypeStyle } from '../../../utils/horary/colorConfigurations';
 
 interface MajorAspectsSectionProps {
   id?: string;
@@ -125,11 +125,11 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
     return counts;
   }, [majorAspects]);
 
-  const typeOptions: { value: AspectType; label: string; color: string; count: number }[] = [
-    { value: 'all', label: 'All Types', color: 'bg-slate-100 text-text-secondary', count: aspectCounts.all },
-    { value: 'harmonious', label: 'Harmonious', color: getAspectTypeStyle('harmonious').badge, count: aspectCounts.harmonious },
-    { value: 'challenging', label: 'Challenging', color: getAspectTypeStyle('challenging').badge, count: aspectCounts.challenging },
-    { value: 'neutral', label: 'Neutral', color: getAspectTypeStyle('neutral').badge, count: aspectCounts.neutral },
+  const typeOptions: { value: AspectType; label: string; count: number }[] = [
+    { value: 'all', label: 'All Types', count: aspectCounts.all },
+    { value: 'harmonious', label: 'Harmonious', count: aspectCounts.harmonious },
+    { value: 'challenging', label: 'Challenging', count: aspectCounts.challenging },
+    { value: 'neutral', label: 'Neutral', count: aspectCounts.neutral },
   ];
 
   if (!chartData?.aspects || majorAspects.length === 0) {
@@ -137,19 +137,14 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
   }
 
   return (
-    <div id={id} className="bg-background-primary-default sm:border sm:border-separator-border">
+    <div id={id} className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
       {/* Mobile-first header */}
-      <div className="p-2 sm:p-6 sm:border-separator-border">
+      <div className="p-4 sm:p-6">
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <div className="flex items-center gap-2 sm:gap-3">
-            <div className="w-6 h-6 sm:w-8 sm:h-8 bg-text-primary flex items-center justify-center">
-              <svg className="w-3 h-3 sm:w-4 sm:h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1" />
-              </svg>
-            </div>
             <div className="flex-1 min-w-0">
-              <h5 className=" text-base sm:text-lg font-bold text-text-primary">Major Aspects</h5>
-              <p className=" text-xs sm:text-sm text-text-tertiary">
+              <h5 className="text-title-3-semibold text-text-primary">Major Aspects</h5>
+              <p className="text-body-regular text-text-secondary">
                 Showing {filteredAspects.length} of {majorAspects.length} aspects
               </p>
             </div>
@@ -161,9 +156,9 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               <Button
                 variant={showFilters || hasActiveFilters ? "primary" : "ghost"}
                 size="small"
+                leadingIcon={RiFilter3Line}
                 onClick={toggleAspectFilters}
               >
-                <RiFilter3Line aria-hidden="true" className={`size-3 sm:size-3.5 transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`} />
                 <span className="hidden sm:inline">Filter Aspects</span>
                 <span className="sm:hidden">Filter</span>
                 {hasActiveFilters && (
@@ -180,9 +175,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 <RiLockLine className="text-xs sm:text-sm size-[1em]" />
                 <span className="hidden sm:inline">Premium Filtering</span>
                 <span className="sm:hidden">Premium</span>
-                <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-text-primary font-bold border border-separator-border rounded-full">
-                  💎
-                </span>
+                <Chip color="purple" variant="caption">PRO</Chip>
               </div>
             )}
             
@@ -190,10 +183,10 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               <Button
                 variant="secondary"
                 size="small"
+                leadingIcon={RiCloseLine}
                 onClick={clearAspectFilters}
               >
-                <RiCloseLine className="text-xs size-[1em]" />
-                <span className="hidden sm:inline">Clear</span>
+                Clear
               </Button>
             )}
           </div>
@@ -269,7 +262,6 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
           <div className="sm:divide-y sm:divide-separator-border">
             {filteredAspects.map((aspect, index) => {
               const aspectInfo = getFullAspectInfo(aspect);
-              const typeStyle = getAspectTypeStyle(aspectInfo.type);
               const getIconComponent = () => {
                 switch (aspectInfo.type) {
                   case 'harmonious':
@@ -285,24 +277,23 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 <div key={index} className="py-3 px-2 sm:py-6 sm:px-10">
                   <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-0 mb-3 sm:mb-2">
                     <div className="flex items-center gap-2">
-                      <div className="w-5 h-5 sm:w-6 sm:h-6 bg-text-primary flex items-center justify-center flex-shrink-0">
-                        {(() => { const AspectIcon = getIconComponent(); return <AspectIcon aria-hidden="true" className="size-3 text-text-white sm:size-3.5" />; })()}
+                      <div className="flex size-8 shrink-0 items-center justify-center rounded-lg bg-background-secondary-default">
+                        {(() => { const AspectIcon = getIconComponent(); return <AspectIcon aria-hidden="true" className="size-4 text-foreground-icon-secondary" />; })()}
                       </div>
-                      <span className=" font-medium capitalize text-text-primary text-sm sm:text-base">
+                      <span className="text-body-medium capitalize text-text-primary">
                         {aspect.planet1} {aspect.aspect} {aspect.planet2}
                       </span>
                     </div>
                     <div className="flex items-center gap-2 sm:gap-3">
-                      <span className={`inline-flex items-center gap-1 sm:gap-1.5 px-2 sm:px-3 py-1 sm:py-1.5 text-xs font-medium ${typeStyle.badge}`}>
-                        <span className={`w-1.5 h-1.5 ${typeStyle.dot}`} />
+                      <Chip color={aspectInfo.type === 'harmonious' ? 'lime' : aspectInfo.type === 'challenging' ? 'rose' : 'soft'} variant="caption">
                         {aspectInfo.type}
-                      </span>
-                      <span className=" text-xs sm:text-sm text-text-tertiary">
+                      </Chip>
+                      <span className="text-caption-1-regular text-text-secondary">
                         {aspect.orb.toFixed(1)}° orb
                       </span>
                     </div>
                   </div>
-                  <p className=" text-sm text-text-primary leading-relaxed">
+                  <p className="text-body-regular text-text-secondary">
                     {aspectInfo.interpretation}
                   </p>
                 </div>
@@ -312,11 +303,11 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
         </div>
       ) : (
         <div className="text-center py-4 sm:py-8 sm:border-t sm:border-separator-border px-2 sm:px-3">
-          <div className="w-10 h-10 sm:w-12 sm:h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
-            <RiFilter3Line className="text-text-white text-sm sm:text-base size-[1em]" />
+          <div className="mx-auto mb-3 flex size-10 items-center justify-center rounded-xl bg-background-secondary-default">
+            <RiFilter3Line aria-hidden="true" className="size-5 text-foreground-icon-secondary" />
           </div>
-          <p className=" text-text-primary font-medium mb-1 text-sm sm:text-base">No aspects match your filters</p>
-          <p className=" text-xs sm:text-sm text-text-tertiary">Try adjusting your filter criteria or clear all filters</p>
+          <p className="mb-1 text-body-medium text-text-primary">No aspects match your filters</p>
+          <p className="text-body-regular text-text-secondary">Try adjusting your filter criteria or clear all filters</p>
         </div>
       )}
     </div>

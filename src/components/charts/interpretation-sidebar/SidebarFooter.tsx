@@ -23,7 +23,7 @@ export const SidebarFooter: React.FC<SidebarFooterProps> = ({
   onCustomize,
 }) => {
   return (
-    <div className="border-t border-separator-border p-4">
+    <div className="border-t border-separator-border bg-background-secondary-default p-4">
       <p className="mb-2 text-caption-1-regular text-text-tertiary">
         {visibleCount} of {totalCount} sections visible
         {!userIsPremium && features.length > 0 && lockedCount > 0 && (

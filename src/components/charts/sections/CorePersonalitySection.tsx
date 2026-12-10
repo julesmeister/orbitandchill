@@ -1,11 +1,17 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
+import React from "react";
 import { RiEyeLine, RiLockLine } from "@remixicon/react";
-import React from 'react';
-
-
-import { NatalChartData, formatAstrologicalDegree } from '../../../utils/natalChart';
-import { getSignInterpretation, getRisingSignInterpretation, getComprehensivePlanetaryInterpretation, getPlanetaryDignity } from '../../../utils/astrologicalInterpretations';
+import { Chip } from "@/components/base/badges/chip";
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
+import { dignityBadges } from "./dignityPresentation";
+import { NatalChartData, formatAstrologicalDegree } from "../../../utils/natalChart";
+import {
+  getSignInterpretation,
+  getRisingSignInterpretation,
+  getComprehensivePlanetaryInterpretation,
+  getPlanetaryDignity,
+} from "../../../utils/astrologicalInterpretations";
 
 interface CorePersonalitySectionProps {
   chartData: NatalChartData;
@@ -14,205 +20,110 @@ interface CorePersonalitySectionProps {
   userIsPremium: boolean;
 }
 
+const firstSentence = (text: string) => {
+  const match = text.match(/^[^.!?]*[.!?]/);
+  return match ? match[0].trim() : text.substring(0, 80) + "...";
+};
+
+const capitalize = (value: string) =>
+  value ? value.charAt(0).toUpperCase() + value.slice(1) : "Unknown";
+
 const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
   chartData,
   openModal,
   isFeaturePremium,
-  userIsPremium
+  userIsPremium,
 }) => {
-  const dignityBadges: Record<string, { label: string; color: string; backgroundColor: string; icon: string }> = {
-    rulership: { label: 'Ruler', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-green-strong)', icon: '👑' },
-    exaltation: { label: 'Exalted', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-lavender)', icon: '⚡' },
-    detriment: { label: 'Detriment', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-yellow)', icon: '⚠️' },
-    fall: { label: 'Fall', color: 'text-text-primary border-separator-border', backgroundColor: 'var(--color-brand-pink)', icon: '📉' }
-  };
+  const sun = chartData?.planets?.find((planet) => planet.name === "sun");
+  const moon = chartData?.planets?.find((planet) => planet.name === "moon");
+  const rising = chartData?.houses?.[0]?.sign;
+  const isLocked = isFeaturePremium("detailed-modals") && !userIsPremium;
 
-  const getFirstSentence = (text: string): string => {
-    const match = text.match(/^[^.!?]*[.!?]/);
-    return match ? match[0].trim() : text.substring(0, 80) + '...';
-  };
+  const cards = ([sun, moon] as const).flatMap((planet) => {
+    if (!planet) return [];
+    const isSun = planet.name === "sun";
+    const dignity = getPlanetaryDignity(planet.name, planet.sign);
+    const badge = dignityBadges[dignity];
+    const label = isSun ? "Sun" : "Moon";
+    const symbol = isSun ? "☉" : "☽";
+    const theme = isSun ? "Your Core Identity" : "Your Emotional Nature";
 
-  const sunPlanet = chartData?.planets?.find(p => p.name === 'sun');
-  const moonPlanet = chartData?.planets?.find(p => p.name === 'moon');
-  const ascendantSign = chartData?.houses?.[0]?.sign;
+    return [{
+      label,
+      symbol,
+      sign: capitalize(planet.sign),
+      detail: `House ${planet.house}`,
+      description: firstSentence(getSignInterpretation(planet.sign, planet.name)),
+      badge,
+      symbolClass: isSun
+        ? "bg-status-yellow-background text-status-yellow-text"
+        : "bg-status-blue-background text-status-blue-text",
+      onOpen: () => openModal(
+        `${label} in ${capitalize(planet.sign)}`,
+        `${planet.house}th House • ${theme}${badge ? ` • ${badge.icon} ${badge.label}` : ""}`,
+        getComprehensivePlanetaryInterpretation(planet.name, planet.sign, planet.house, dignity),
+        symbol,
+        isSun ? "from-yellow-400 to-orange-500" : "from-blue-400 to-indigo-500",
+      ),
+    }];
+  });
+
+  if (rising) {
+    cards.push({
+      label: "Rising",
+      symbol: "↗",
+      sign: capitalize(rising),
+      detail: formatAstrologicalDegree(chartData.ascendant),
+      description: firstSentence(getRisingSignInterpretation(rising)),
+      badge: undefined,
+      symbolClass: "bg-status-purple-background text-status-purple-text",
+      onOpen: () => openModal(
+        `${capitalize(rising)} Rising`,
+        `${formatAstrologicalDegree(chartData.ascendant)} • Your Public Persona`,
+        getRisingSignInterpretation(rising),
+        "↗",
+        "from-pink-400 to-rose-500",
+      ),
+    });
+  }
 
   return (
-    <div className="pb-6">
-      <div className="relative mb-6">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="flex size-10 items-center justify-center rounded-xl bg-text-primary">
-              <span className="text-text-white text-lg">✨</span>
-            </div>
-            <div>
-              <h5 className="text-title-3-semibold text-text-primary">
-                Core Personality
-              </h5>
-              <p className=" text-sm text-text-tertiary">Your fundamental self-expression</p>
-            </div>
-          </div>
-        </div>
+    <section className="flex flex-col gap-5 pb-6">
+      <div className="flex flex-col gap-1">
+        <h5 className="text-title-3-semibold text-text-primary">Core Personality</h5>
+        <p className="text-body-regular text-text-secondary">Your fundamental self-expression</p>
       </div>
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        {/* Sun Sign */}
-        {sunPlanet && (() => {
-          const sunDignity = getPlanetaryDignity('sun', sunPlanet.sign);
-          const dignityBadge = dignityBadges[sunDignity];
-
-          return (
-            <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-yellow)' }}>
-              <div className="flex items-center mb-3">
-                <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
-                  <span className="text-text-white text-sm">☉</span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <h6 className=" text-md font-semibold text-text-primary">Sun</h6>
-                      {sunDignity !== 'neutral' && dignityBadge && (
-                        <span
-                          className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-caption-1-medium border ${dignityBadge.color}`}
-                          style={{ backgroundColor: dignityBadge.backgroundColor }}
-                        >
-                          <span className="text-xs">{dignityBadge.icon}</span>
-                          <span>{dignityBadge.label}</span>
-                        </span>
-                      )}
-                    </div>
-                    <Button
-                      variant="secondary"
-                      size="small"
-                      className="relative"
-                      onClick={() => {
-                        const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
-                          'sun',
-                          sunPlanet.sign,
-                          sunPlanet.house,
-                          sunDignity
-                        );
-
-                        openModal(
-                          `Sun in ${sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'}`,
-                          `${sunPlanet.house}th House • Your Core Identity${sunDignity !== 'neutral' && dignityBadge ? ` • ${dignityBadge.icon} ${dignityBadge.label}` : ''}`,
-                          comprehensiveInterpretation,
-                          '☉',
-                          'from-yellow-400 to-orange-500'
-                        );
-                      }}
-                    >
-                      {/* Animated background gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                      {isFeaturePremium('detailed-modals') && !userIsPremium ? <RiLockLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" /> : <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />}
-                    </Button>
-                  </div>
-                  <p className=" text-xs text-text-tertiary">{sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'} • House {sunPlanet.house}</p>
-                </div>
+      <div className="grid gap-4 lg:grid-cols-3">
+        {cards.map((card) => (
+          <article key={card.label} className="flex flex-col gap-4 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+            <div className="flex items-start gap-3">
+              <span aria-hidden="true" className={cx("flex size-10 shrink-0 items-center justify-center rounded-xl text-title-3-semibold", card.symbolClass)}>
+                {card.symbol}
+              </span>
+              <div className="min-w-0 flex-1">
+                <p className="text-caption-1-semibold text-text-secondary">{card.label.toUpperCase()}</p>
+                <h6 className="text-title-3-semibold text-text-primary">{card.sign}</h6>
+                <p className="text-caption-1-regular text-text-secondary">{card.detail}</p>
               </div>
-              <p className=" text-sm text-text-primary leading-relaxed">
-                {getFirstSentence(getSignInterpretation(sunPlanet.sign, 'sun'))}
-              </p>
+              <Button
+                variant="secondary"
+                size="small"
+                iconOnly
+                leadingIcon={isLocked ? RiLockLine : RiEyeLine}
+                aria-label={`View ${card.label} interpretation`}
+                onClick={card.onOpen}
+              />
             </div>
-          );
-        })()}
-
-        {/* Moon Sign */}
-        {moonPlanet && (() => {
-          const moonDignity = getPlanetaryDignity('moon', moonPlanet.sign);
-          const dignityBadge = dignityBadges[moonDignity];
-
-          return (
-            <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
-              <div className="flex items-center mb-3">
-                <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
-                  <span className="text-text-white text-sm">☽</span>
-                </div>
-                <div className="flex-1">
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-2">
-                      <h6 className=" text-md font-semibold text-text-primary">Moon</h6>
-                      {moonDignity !== 'neutral' && dignityBadge && (
-                        <span
-                          className={`inline-flex items-center gap-0.5 rounded-full px-1.5 py-0.5 text-caption-1-medium border ${dignityBadge.color}`}
-                          style={{ backgroundColor: dignityBadge.backgroundColor }}
-                        >
-                          <span className="text-xs">{dignityBadge.icon}</span>
-                          <span>{dignityBadge.label}</span>
-                        </span>
-                      )}
-                    </div>
-                    <Button
-                      variant="secondary"
-                      size="small"
-                      className="relative"
-                      onClick={() => {
-                        const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
-                          'moon',
-                          moonPlanet.sign,
-                          moonPlanet.house,
-                          moonDignity
-                        );
-
-                        openModal(
-                          `Moon in ${moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'}`,
-                          `${moonPlanet.house}th House • Your Emotional Nature${moonDignity !== 'neutral' && dignityBadge ? ` • ${dignityBadge.icon} ${dignityBadge.label}` : ''}`,
-                          comprehensiveInterpretation,
-                          '☽',
-                          'from-blue-400 to-indigo-500'
-                        );
-                      }}
-                    >
-                      {/* Animated background gradient */}
-                      <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                      <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
-                    </Button>
-                  </div>
-                  <p className=" text-xs text-text-tertiary">{moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'} • House {moonPlanet.house}</p>
-                </div>
+            {card.badge && (
+              <div>
+                <Chip color={card.badge.color} variant="caption">{card.badge.icon} {card.badge.label}</Chip>
               </div>
-              <p className=" text-sm text-text-primary leading-relaxed">
-                {getFirstSentence(getSignInterpretation(moonPlanet.sign, 'moon'))}
-              </p>
-            </div>
-          );
-        })()}
-
-        {/* Rising Sign */}
-        {ascendantSign && (
-          <div className="bg-background-primary-default sm:border sm:border-border-button-default rounded-2xl p-3 sm:p-5" style={{ backgroundColor: 'var(--color-brand-pink)' }}>
-            <div className="flex items-center mb-3">
-              <div className="mr-3 flex size-7 items-center justify-center rounded-lg bg-text-primary">
-                <span className="text-text-white text-sm">↗</span>
-              </div>
-              <div className="flex-1">
-                <div className="flex items-center justify-between">
-                  <h6 className=" text-md font-semibold text-text-primary">Rising</h6>
-                  <Button
-                    variant="secondary"
-                    size="small"
-                    className="relative"
-                    onClick={() => openModal(
-                      `${ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} Rising`,
-                      `${formatAstrologicalDegree(chartData.ascendant)} • Your Public Persona`,
-                      getRisingSignInterpretation(ascendantSign),
-                      '↗',
-                      'from-pink-400 to-rose-500'
-                    )}
-                  >
-                    {/* Animated background gradient */}
-                    <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                    <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
-                  </Button>
-                </div>
-                <p className=" text-xs text-text-tertiary">{ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} • {formatAstrologicalDegree(chartData.ascendant)}</p>
-              </div>
-            </div>
-            <p className=" text-sm text-text-primary leading-relaxed">
-              {getFirstSentence(getRisingSignInterpretation(ascendantSign))}
-            </p>
-          </div>
-        )}
+            )}
+            <p className="text-body-regular text-text-primary">{card.description}</p>
+          </article>
+        ))}
       </div>
-    </div>
+    </section>
   );
 };
 

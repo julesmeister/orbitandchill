@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
 import type { InterpretationSection } from '@/store/chartStore';
-import { DragHandleIcon } from '@/components/icons/DragHandleIcon';
-import { LockIcon } from '@/components/icons/LockIcon';
-import { VisibilityToggleButton } from '@/components/ui/VisibilityToggleButton';
+import { RiDraggable, RiEyeLine, RiEyeOffLine, RiLockLine } from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { Chip } from '@/components/base/badges/chip';
+import { cx } from '@/utils/cx';
 
 interface SidebarSectionItemProps {
   section: InterpretationSection;
@@ -47,73 +48,46 @@ export const SidebarSectionItem: React.FC<SidebarSectionItemProps> = ({
       onDragOver={onDragOver}
       onDragLeave={onDragLeave}
       onDrop={onDrop}
-      onClick={onClick}
-      className={`
-        relative p-3 border border-separator-border bg-background-primary-default transition-all duration-200 cursor-pointer
-        ${isReorderMode ? 'cursor-move' : 'cursor-pointer'}
-        ${isDragging ? 'opacity-50 scale-95' : ''}
-        ${isDragOver ? 'border-separator-border bg-background-secondary-default' : ''}
-        ${!isAccessible ? 'opacity-60' : ''}
-        ${isReorderMode ? 'hover:border-gray-400' : 'hover:border-border-button-hover hover:bg-background-secondary-hover'}
-      `}
+      className={cx(
+        'flex items-center gap-2 rounded-xl border border-border-button-default bg-background-primary-default p-2 transition-colors',
+        isReorderMode && 'cursor-move',
+        isDragging && 'opacity-50',
+        isDragOver && 'border-accent-500 bg-background-secondary-default',
+      )}
     >
-      <div className="flex items-center">
-        {/* Drag Handle */}
-        {isReorderMode && (
-          <div className="w-5 h-5 flex items-center justify-center mr-3 text-text-tertiary">
-            <DragHandleIcon />
-          </div>
-        )}
-
-        {/* Section Info */}
-        <div className="flex items-center flex-1">
-          <span className="text-lg mr-3">{section.icon}</span>
-          <div className="flex-1">
-            <div className="flex items-center gap-2">
-              <h4 className=" text-sm font-semibold text-text-primary">
-                {section.name}
-              </h4>
+      {isReorderMode && <RiDraggable aria-hidden="true" className="size-5 shrink-0 text-foreground-icon-tertiary" />}
+      <Button
+        variant="ghost"
+        className="h-auto min-w-0 flex-1 justify-start whitespace-normal p-2 text-start"
+        onClick={onClick}
+        aria-label={`${section.name}: ${section.description}`}
+        aria-disabled={!isAccessible || isReorderMode}
+      >
+        <span className="flex items-start gap-3">
+          <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-background-secondary-default text-headline-medium">{section.icon}</span>
+          <span className="flex min-w-0 flex-col gap-1">
+            <span className="flex flex-wrap items-center gap-2">
+              <span className="text-body-medium text-text-primary">{section.name}</span>
               {section.isPremium && features.length > 0 && !shouldShowFeature(section.id, userIsPremium) && (
-                <span className="text-xs bg-[var(--color-brand-yellow)] text-text-primary px-1.5 py-0.5 border border-border-button-default rounded-full">
-                  PRO
-                </span>
+                <Chip color="purple" variant="caption">PRO</Chip>
               )}
-              {!isAccessible && features.length > 0 && (
-                <LockIcon className="w-3 h-3 text-text-tertiary" />
-              )}
-            </div>
-            <p className="text-xs text-text-secondary mt-0.5">
-              {section.description}
-            </p>
-          </div>
-        </div>
-
-        {/* Order Number */}
-        {isReorderMode && (
-          <div className="w-6 h-6 bg-background-secondary-default border border-border-button-default flex items-center justify-center ml-3">
-            <span className="text-xs font-mono text-text-secondary">
-              {index + 1}
+              {!isAccessible && features.length > 0 && <RiLockLine aria-label="Locked" className="size-4 text-foreground-icon-tertiary" />}
             </span>
-          </div>
-        )}
-
-        {/* Visibility Toggle */}
-        {!isReorderMode && (
-          <div className="ml-3">
-            <VisibilityToggleButton
-              isVisible={section.isVisible}
-              onToggle={(e) => {
-                e.stopPropagation();
-                onToggleVisibility(section.id);
-              }}
-            />
-          </div>
-        )}
-      </div>
-
-      {/* Drop Indicator */}
-      {isDragOver && isReorderMode && (
-        <div className="absolute inset-0 border border-separator-border bg-black/5 pointer-events-none" />
+            <span className="text-caption-1-regular text-text-secondary">{section.description}</span>
+          </span>
+        </span>
+      </Button>
+      {isReorderMode ? (
+        <Chip color="soft" variant="caption">{index + 1}</Chip>
+      ) : (
+        <Button
+          variant="ghost"
+          size="small"
+          iconOnly
+          leadingIcon={section.isVisible ? RiEyeLine : RiEyeOffLine}
+          aria-label={`${section.isVisible ? 'Hide' : 'Show'} ${section.name}`}
+          onClick={() => onToggleVisibility(section.id)}
+        />
       )}
     </div>
   );

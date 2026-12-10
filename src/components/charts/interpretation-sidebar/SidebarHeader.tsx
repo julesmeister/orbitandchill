@@ -1,7 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 import React from "react";
-import { RiArrowDownSLine, RiArrowLeftSLine, RiRestartLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiArrowUpSLine, RiRestartLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { ReorderToggleButton } from "@/components/ui/ReorderToggleButton";
 
@@ -21,9 +21,12 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   isCollapsed,
 }) => {
   return (
-    <div className="p-4">
-      <div className="mb-3 flex items-center justify-between">
-        <h3 className="text-title-3-semibold text-text-primary">Interpretation Sections</h3>
+    <div className="border-b border-separator-border bg-background-secondary-default p-4">
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h3 className="text-headline-medium text-text-primary">Your reading</h3>
+          <p className="text-caption-1-regular text-text-secondary">Explore interpretation sections</p>
+        </div>
         <div className="flex items-center gap-2">
           <ReorderToggleButton isReorderMode={isReorderMode} onToggle={onReorderToggle} />
           {isReorderMode && (
@@ -32,10 +35,11 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
             </Button>
           )}
           <Button
-            variant="primary"
+            variant="secondary"
             size="small"
             iconOnly
-            leadingIcon={isCollapsed ? RiArrowLeftSLine : RiArrowDownSLine}
+            leadingIcon={isCollapsed ? RiArrowDownSLine : RiArrowUpSLine}
+            aria-expanded={!isCollapsed}
             aria-label={isCollapsed ? "Expand sections" : "Collapse sections"}
             title={isCollapsed ? "Expand sections" : "Collapse sections"}
             onClick={onToggleSidebar}

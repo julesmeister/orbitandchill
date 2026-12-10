@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React, { useEffect, Suspense, lazy } from 'react';
+import { RiFlashlightLine } from '@remixicon/react';
 import { Person } from '../../types/people';
 import StatusToast from '../reusable/StatusToast';
 import { useStatusToast } from '../../hooks/useStatusToast';
@@ -151,16 +152,14 @@ export default function ChartQuickActions({
   return (
     <div className="bg-background-primary-default overflow-visible">
       {/* Header */}
-      <div className="p-6 border-b border-separator-border">
-        <div className="flex items-center">
-          <div className="mr-3 flex size-10 items-center justify-center rounded-xl bg-text-primary">
-            <svg className="w-5 h-5 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 10V3L4 14h7v7l9-11h-7z" />
-            </svg>
+      <div className="border-b border-separator-border bg-background-secondary-default p-6">
+        <div className="flex items-center gap-3">
+          <div className="flex size-10 items-center justify-center rounded-xl bg-background-primary-default">
+            <RiFlashlightLine aria-hidden="true" className="size-5 text-foreground-icon-primary" />
           </div>
           <div>
             <h3 className="text-title-3-semibold text-text-primary">Quick Actions</h3>
-            <p className="text-body-2-regular text-text-tertiary">Manage your chart and explore</p>
+            <p className="text-body-2-regular text-text-secondary">Manage your chart and explore</p>
           </div>
         </div>
       </div>
