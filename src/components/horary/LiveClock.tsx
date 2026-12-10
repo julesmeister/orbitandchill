@@ -1,8 +1,9 @@
 "use client";
 
+import { RiTimeLine } from "@remixicon/react";
 import { useState, useEffect } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClock } from "@fortawesome/free-solid-svg-icons";
+
+
 
 export default function LiveClock() {
   const [currentTime, setCurrentTime] = useState<Date | null>(null);
@@ -28,7 +29,7 @@ export default function LiveClock() {
     return (
       <div className="flex items-center justify-center gap-4">
         <div className="flex items-center gap-2">
-          <FontAwesomeIcon icon={faClock} className="text-indigo-600" />
+          <RiTimeLine className="text-indigo-600 size-[1em]" />
           <span className="text-2xl font-mono font-bold text-text-primary">
             --:--:--
           </span>
@@ -44,7 +45,7 @@ export default function LiveClock() {
   return (
     <div className="flex items-center justify-center gap-4">
       <div className="flex items-center gap-2">
-        <FontAwesomeIcon icon={faClock} className="text-indigo-600" />
+        <RiTimeLine className="text-indigo-600 size-[1em]" />
         <span className="text-2xl font-mono font-bold text-text-primary">
           {currentTime.toLocaleTimeString()}
         </span>

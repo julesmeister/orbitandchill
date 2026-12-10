@@ -4,9 +4,10 @@
 // @ts-nocheck
 "use client";
 
+import { RiQuestionLine } from "@remixicon/react";
 import { useState, useEffect, useMemo } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faQuestion } from "@fortawesome/free-solid-svg-icons";
+
+
 import { useHoraryStore, HoraryQuestion } from "../../store/horaryStore";
 import { useUserStore } from "../../store/userStore";
 import { useHoraryChart } from "../../hooks/useHoraryChart";
@@ -263,7 +264,7 @@ export default function HoraryPageClient() {
                   ) : (
                     <div className="text-center py-12 bg-white/60 backdrop-blur-sm border border-separator-border rounded-2xl">
                       <div className="w-16 h-16 bg-slate-100 rounded-full flex items-center justify-center mx-auto mb-4">
-                        <FontAwesomeIcon icon={faQuestion} className="text-text-tertiary text-xl" />
+                        <RiQuestionLine className="text-text-tertiary text-xl size-[1em]" />
                       </div>
                       <h3 className="text-lg font-semibold text-text-primary mb-2">Chart Not Available</h3>
                       <p className="text-text-secondary mb-4">

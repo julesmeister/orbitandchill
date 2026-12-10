@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiEyeLine } from "@remixicon/react";
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye } from '@fortawesome/free-solid-svg-icons';
+
+
 import { NatalChartData, formatAstrologicalDegree } from '../../../utils/natalChart';
 import { getSignInterpretation, getComprehensivePlanetaryInterpretation, getPlanetaryDignity } from '../../../utils/astrologicalInterpretations';
 
@@ -137,7 +138,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                             className="group relative inline-flex items-center gap-1 overflow-hidden rounded-xl border border-border-button-default bg-background-secondary-default px-3 py-1.5 transition-colors duration-200 hover:bg-text-primary"
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                            <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
+                            <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
                             <span className="relative text-text-primary group-hover:text-text-white text-xs font-medium transition-colors duration-300">View more</span>
                           </button>
                         </div>
@@ -185,7 +186,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                           className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden rounded-xl"
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                          <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-sm group-hover:scale-110 transition-all duration-300" />
+                          <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-sm group-hover:scale-110 transition-all duration-300 size-[1em]" />
                           <span className="relative text-text-primary group-hover:text-text-white text-sm font-medium transition-colors duration-300">View more</span>
                         </button>
                       </div>

@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
+import { RiFlashlightLine, RiPulseLine, RiRefreshLine } from "@remixicon/react";
 import { useState, useEffect } from 'react';
-import { Activity, RefreshCw, Zap } from 'lucide-react';
+
 
 interface MemoryStats {
   current: {
@@ -97,7 +98,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
     return (
       <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-accent-600" />
+          <RiPulseLine className="h-5 w-5 text-accent-600" />
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="text-center text-text-tertiary">Loading memory statistics...</div>
@@ -109,7 +110,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
     return (
       <div className="bg-background-primary-default rounded-lg border border-border-error-default p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-text-error-primary" />
+          <RiPulseLine className="h-5 w-5 text-text-error-primary" />
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="text-text-error-primary text-center">{error}</div>
@@ -127,7 +128,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
     return (
       <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
         <div className="flex items-center space-x-2 mb-4">
-          <Activity className="h-5 w-5 text-text-secondary" />
+          <RiPulseLine className="h-5 w-5 text-text-secondary" />
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="text-center text-text-tertiary">Memory monitoring not available</div>
@@ -156,7 +157,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
     <div className="bg-background-primary-default rounded-lg border border-separator-border p-6">
       <div className="flex items-center justify-between mb-6">
         <div className="flex items-center space-x-2">
-          <Activity className="h-5 w-5 text-accent-600" />
+          <RiPulseLine className="h-5 w-5 text-accent-600" />
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="flex space-x-2">
@@ -165,7 +166,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
             disabled={isRefreshing}
             className="flex items-center space-x-1 px-3 py-1 bg-accent-100 text-accent-700 rounded-md hover:bg-blue-200 transition-colors disabled:opacity-50"
           >
-            <RefreshCw className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
+            <RiRefreshLine className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
           </button>
           <button
@@ -173,7 +174,7 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
             disabled={isRefreshing}
             className="flex items-center space-x-1 px-3 py-1 bg-[var(--color-brand-green)] text-state-success-text rounded-md hover:bg-[var(--color-brand-green-strong)] transition-colors disabled:opacity-50"
           >
-            <Zap className="h-4 w-4" />
+            <RiFlashlightLine className="h-4 w-4" />
             <span>Force GC</span>
           </button>
         </div>

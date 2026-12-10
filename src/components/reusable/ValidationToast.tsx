@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine, RiInformationLine } from "@remixicon/react";
 import React, { useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInfoCircle, faTimes } from '@fortawesome/free-solid-svg-icons';
+
+
 
 interface ValidationToastProps {
   title: string;
@@ -65,10 +66,7 @@ export default function ValidationToast({
           <div className="flex items-center gap-3">
             {/* Info icon */}
             <div className="flex-shrink-0">
-              <FontAwesomeIcon 
-                icon={faInfoCircle} 
-                className="w-5 h-5 text-text-primary" 
-              />
+              <RiInformationLine className="w-5 h-5 text-text-primary" />
             </div>
             
             {/* Title */}
@@ -83,10 +81,7 @@ export default function ValidationToast({
             className="flex-shrink-0 p-1 hover:bg-background-secondary-hover transition-colors duration-200"
             title="Close"
           >
-            <FontAwesomeIcon 
-              icon={faTimes} 
-              className="w-4 h-4 text-text-primary" 
-            />
+            <RiCloseLine className="w-4 h-4 text-text-primary" />
           </button>
         </div>
 

@@ -1,6 +1,7 @@
+import { RiArrowRightSLine } from "@remixicon/react";
 import React from 'react';
 import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+
 
 interface BreadcrumbItem {
   name: string;
@@ -44,7 +45,7 @@ export default function BlogBreadcrumbs({ items, currentPage }: BlogBreadcrumbsP
       <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-text-secondary mb-4">
         {allItems.map((item, index) => (
           <React.Fragment key={item.position}>
-            {index > 0 && <ChevronRight className="w-4 h-4 text-text-tertiary" />}
+            {index > 0 && <RiArrowRightSLine className="w-4 h-4 text-text-tertiary" />}
             {item.href ? (
               <Link 
                 href={item.href}

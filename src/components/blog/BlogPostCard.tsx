@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { RiCalendarLine, RiEyeLine, RiPriceTag3Line, RiTimeLine } from "@remixicon/react";
 import React from 'react';
 import Link from 'next/link';
 import { BlogPost } from '@/types/blog';
-import { Clock, Eye, Calendar, Tag } from 'lucide-react';
+
 import SafeImage from './SafeImage';
 import AnimatedZodiacCard from './AnimatedZodiacCard';
 import { trackBlogPost } from '@/lib/analytics';
@@ -73,16 +74,16 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
         <div className="flex items-center justify-between text-sm text-text-tertiary mb-4">
           <div className="flex items-center space-x-4">
             <span className="flex items-center">
-              <Calendar className="w-4 h-4 mr-1" />
+              <RiCalendarLine className="w-4 h-4 mr-1" />
               {formattedDate}
             </span>
             <span className="flex items-center">
-              <Clock className="w-4 h-4 mr-1" />
+              <RiTimeLine className="w-4 h-4 mr-1" />
               {post.readTime} min read
             </span>
           </div>
           <span className="flex items-center">
-            <Eye className="w-4 h-4 mr-1" />
+            <RiEyeLine className="w-4 h-4 mr-1" />
             {post.viewCount.toLocaleString()}
           </span>
         </div>
@@ -122,7 +123,7 @@ const BlogPostCard: React.FC<BlogPostCardProps> = ({ post }) => {
                 key={tag}
                 className="inline-flex items-center px-2 py-1 text-xs font-medium text-text-secondary bg-background-secondary-default border border-border-button-default rounded-sm hover:bg-background-tertiary-hover transition-colors duration-200"
               >
-                <Tag className="w-3 h-3 mr-1" />
+                <RiPriceTag3Line className="w-3 h-3 mr-1" />
                 {tag}
               </span>
             ))}

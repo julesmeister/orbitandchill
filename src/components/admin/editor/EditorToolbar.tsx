@@ -1,13 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowGoBackLine, RiArrowGoForwardLine, RiBold, RiDoubleQuotesL, RiEditLine, RiEyeLine, RiHeading, RiImageLine, RiItalic, RiLink, RiListOrdered, RiListUnordered, RiStrikethrough } from "@remixicon/react";
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faBold, faItalic, faStrikethrough,
-  faHeading, faListUl, faListOl, faQuoteLeft,
-  faLink, faImage, faUndo, faRedo, faEye, faEdit
-} from '@fortawesome/free-solid-svg-icons';
+
+
 import ToolbarButton from './ToolbarButton';
 
 interface EditorToolbarProps {
@@ -38,21 +35,21 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={() => onExecCommand('bold')}
             title="Bold (Ctrl+B)"
           >
-            <FontAwesomeIcon icon={faBold} className="w-3 h-3" />
+            <RiBold className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={() => onExecCommand('italic')}
             title="Italic (Ctrl+I)"
           >
-            <FontAwesomeIcon icon={faItalic} className="w-3 h-3" />
+            <RiItalic className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={() => onExecCommand('strikethrough')}
             title="Strikethrough"
           >
-            <FontAwesomeIcon icon={faStrikethrough} className="w-3 h-3" />
+            <RiStrikethrough className="w-3 h-3" />
           </ToolbarButton>
         </div>
 
@@ -63,7 +60,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             title="Heading 1"
           >
             <div className="relative">
-              <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+              <RiHeading className="w-3 h-3" />
               <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">1</span>
             </div>
           </ToolbarButton>
@@ -73,7 +70,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             title="Heading 2"
           >
             <div className="relative">
-              <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+              <RiHeading className="w-3 h-3" />
               <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">2</span>
             </div>
           </ToolbarButton>
@@ -83,7 +80,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             title="Heading 3"
           >
             <div className="relative">
-              <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+              <RiHeading className="w-3 h-3" />
               <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">3</span>
             </div>
           </ToolbarButton>
@@ -95,21 +92,21 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={() => onExecCommand('insertUnorderedList')}
             title="Bullet List"
           >
-            <FontAwesomeIcon icon={faListUl} className="w-3 h-3" />
+            <RiListUnordered className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={() => onExecCommand('insertOrderedList')}
             title="Numbered List"
           >
-            <FontAwesomeIcon icon={faListOl} className="w-3 h-3" />
+            <RiListOrdered className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={() => onFormatBlock('blockquote')}
             title="Quote"
           >
-            <FontAwesomeIcon icon={faQuoteLeft} className="w-3 h-3" />
+            <RiDoubleQuotesL className="w-3 h-3" />
           </ToolbarButton>
         </div>
 
@@ -119,14 +116,14 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={onAddLink}
             title="Add Link"
           >
-            <FontAwesomeIcon icon={faLink} className="w-3 h-3" />
+            <RiLink className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={onAddImage}
             title="Add Image"
           >
-            <FontAwesomeIcon icon={faImage} className="w-3 h-3" />
+            <RiImageLine className="w-3 h-3" />
           </ToolbarButton>
         </div>
 
@@ -138,10 +135,7 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
               isActive={isPreviewMode}
               title={isPreviewMode ? "Edit Mode" : "Preview Mode"}
             >
-              <FontAwesomeIcon 
-                icon={isPreviewMode ? faEdit : faEye} 
-                className="w-3 h-3" 
-              />
+              {isPreviewMode ? <RiEditLine className="w-3 h-3" /> : <RiEyeLine className="w-3 h-3" />}
             </ToolbarButton>
           </div>
         )}
@@ -152,14 +146,14 @@ const EditorToolbar: React.FC<EditorToolbarProps> = ({
             onClick={() => onExecCommand('undo')}
             title="Undo (Ctrl+Z)"
           >
-            <FontAwesomeIcon icon={faUndo} className="w-3 h-3" />
+            <RiArrowGoBackLine className="w-3 h-3" />
           </ToolbarButton>
           
           <ToolbarButton
             onClick={() => onExecCommand('redo')}
             title="Redo (Ctrl+Y)"
           >
-            <FontAwesomeIcon icon={faRedo} className="w-3 h-3" />
+            <RiArrowGoForwardLine className="w-3 h-3" />
           </ToolbarButton>
         </div>
       </div>

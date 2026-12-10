@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiInformationLine } from "@remixicon/react";
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInfoCircle } from '@fortawesome/free-solid-svg-icons';
+
+
 
 interface TextStats {
   words: number;
@@ -102,7 +103,7 @@ const EditorStats: React.FC<EditorStatsProps> = ({
         <div className="border-t border-separator-border bg-background-primary-default px-3 sm:px-6 py-3">
           <div className="flex items-center gap-3">
             <div className="w-5 h-5 bg-text-primary flex items-center justify-center flex-shrink-0">
-              <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-text-white" />
+              <RiInformationLine className="w-3 h-3 text-text-white" />
             </div>
             <span className="text-sm text-text-primary">
               {validation.errors.join(' • ')}

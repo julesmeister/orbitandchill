@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { RiCalendarLine, RiEyeLine, RiPriceTag3Line, RiStarFill, RiTimeLine } from "@remixicon/react";
 import React from 'react';
 import Link from 'next/link';
 import { BlogPost } from '@/types/blog';
-import { Clock, Eye, Calendar, Tag, Star } from 'lucide-react';
+
 import SafeImage from './SafeImage';
 import AnimatedZodiacCard from './AnimatedZodiacCard';
 
@@ -22,7 +23,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
     <article className="bg-background-primary-default border border-separator-border rounded-none overflow-hidden transition-shadow duration-300 relative">
       {/* Featured Badge */}
       <div className="absolute top-4 left-4 z-10 bg-yellow-400 border border-separator-border px-3 py-1 flex items-center rounded-xl">
-        <Star className="w-4 h-4 mr-1 fill-black" />
+        <RiStarFill className="w-4 h-4 mr-1 fill-black" />
         <span className="text-sm font-bold uppercase">Featured</span>
       </div>
 
@@ -74,15 +75,15 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
           {/* Meta Information */}
           <div className="flex flex-wrap items-center gap-4 text-sm text-text-tertiary mb-6">
             <span className="flex items-center">
-              <Calendar className="w-4 h-4 mr-1" />
+              <RiCalendarLine className="w-4 h-4 mr-1" />
               {formattedDate}
             </span>
             <span className="flex items-center">
-              <Clock className="w-4 h-4 mr-1" />
+              <RiTimeLine className="w-4 h-4 mr-1" />
               {post.readTime} min read
             </span>
             <span className="flex items-center">
-              <Eye className="w-4 h-4 mr-1" />
+              <RiEyeLine className="w-4 h-4 mr-1" />
               {post.viewCount.toLocaleString()} views
             </span>
           </div>
@@ -127,7 +128,7 @@ const FeaturedPostCard: React.FC<FeaturedPostCardProps> = ({ post }) => {
                   key={tag}
                   className="inline-flex items-center px-3 py-1 text-xs font-medium text-text-secondary bg-background-secondary-default border border-border-button-default rounded-sm hover:bg-background-tertiary-hover transition-colors duration-200"
                 >
-                  <Tag className="w-3 h-3 mr-1" />
+                  <RiPriceTag3Line className="w-3 h-3 mr-1" />
                   {tag}
                 </span>
               ))}

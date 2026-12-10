@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiFacebookCircleFill, RiLink, RiLinkedinBoxFill, RiTwitterXFill, RiWhatsappFill } from "@remixicon/react";
 import { useState } from 'react';
-import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink, FaShare } from 'react-icons/fa';
+
 
 interface SocialShareButtonsProps {
   url?: string;
@@ -71,7 +72,7 @@ export default function SocialShareButtons({
         aria-label="Share on Twitter"
         title="Share on Twitter"
       >
-        <FaTwitter className="w-5 h-5" />
+        <RiTwitterXFill className="w-5 h-5" />
       </button>
 
       <button
@@ -80,7 +81,7 @@ export default function SocialShareButtons({
         aria-label="Share on Facebook"
         title="Share on Facebook"
       >
-        <FaFacebook className="w-5 h-5" />
+        <RiFacebookCircleFill className="w-5 h-5" />
       </button>
 
       <button
@@ -89,7 +90,7 @@ export default function SocialShareButtons({
         aria-label="Share on LinkedIn"
         title="Share on LinkedIn"
       >
-        <FaLinkedin className="w-5 h-5" />
+        <RiLinkedinBoxFill className="w-5 h-5" />
       </button>
 
       <button
@@ -98,7 +99,7 @@ export default function SocialShareButtons({
         aria-label="Share on WhatsApp"
         title="Share on WhatsApp"
       >
-        <FaWhatsapp className="w-5 h-5" />
+        <RiWhatsappFill className="w-5 h-5" />
       </button>
 
       <button
@@ -107,7 +108,7 @@ export default function SocialShareButtons({
         aria-label="Copy link"
         title={copied ? "Copied!" : "Copy link"}
       >
-        <FaLink className="w-5 h-5" />
+        <RiLink className="w-5 h-5" />
       </button>
     </div>
   );

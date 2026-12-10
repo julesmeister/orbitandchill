@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiAddLine, RiDeleteBinLine, RiSearchLine } from "@remixicon/react";
 import React from 'react';
-import { Search, Plus, Trash2 } from 'lucide-react';
+
 import { FilterType, FilterSource } from '@/hooks/useFilterState';
 
 interface EventsActionBarProps {
@@ -38,7 +39,7 @@ export default function EventsActionBar({
           onClick={openCreateForm}
           className="inline-flex items-center gap-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium hover:bg-accent-700 transition-colors rounded-xl"
         >
-          <Plus className="w-4 h-4" />
+          <RiAddLine className="w-4 h-4" />
           Create Event
         </button>
         
@@ -47,7 +48,7 @@ export default function EventsActionBar({
             onClick={() => handleBulkDelete(selectedEvents)}
             className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-text-white border border-red-600 font-medium hover:bg-red-700 transition-colors rounded-xl"
           >
-            <Trash2 className="w-4 h-4" />
+            <RiDeleteBinLine className="w-4 h-4" />
             Delete ({selectedEvents.length})
           </button>
         )}
@@ -55,7 +56,7 @@ export default function EventsActionBar({
       
       <div className="flex items-center gap-4">
         <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-tertiary w-4 h-4" />
+          <RiSearchLine className="absolute left-3 top-1/2 transform -translate-y-1/2 text-text-tertiary w-4 h-4" />
           <input
             type="text"
             placeholder="Search events..."

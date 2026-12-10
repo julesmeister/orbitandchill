@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { RiCalendarLine, RiLineChartLine, RiPriceTag3Line, RiSearchLine } from "@remixicon/react";
 import React from 'react';
 import Link from 'next/link';
 import { useRouter, usePathname } from 'next/navigation';
-import { Search, Tag, TrendingUp, Calendar } from 'lucide-react';
+
 import { BlogCategory, BlogFilters } from '@/types/blog';
 import { POPULAR_TAGS } from '@/constants/blog';
 import { createCategoryUrl, extractCategoryIdFromSlug } from '@/utils/categorySlugUtils';
@@ -75,7 +76,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       {/* Search Box */}
       <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <h3 className="text-lg font-bold mb-4 flex items-center">
-          <Search className="w-5 h-5 mr-2" />
+          <RiSearchLine className="w-5 h-5 mr-2" />
           Search Posts
         </h3>
         <div className="relative">
@@ -86,7 +87,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
             onChange={handleSearchChange}
             className="w-full px-4 py-2 border border-border-button-default rounded-none focus:outline-none focus:border-border-focus-ring transition-colors duration-200"
           />
-          <Search className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
+          <RiSearchLine className="absolute right-3 top-1/2 -translate-y-1/2 w-4 h-4 text-text-tertiary" />
         </div>
       </div>
 
@@ -117,7 +118,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       {/* Popular Tags */}
       <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <h3 className="text-lg font-bold mb-4 flex items-center">
-          <Tag className="w-5 h-5 mr-2" />
+          <RiPriceTag3Line className="w-5 h-5 mr-2" />
           Popular Tags
         </h3>
         <div className="flex flex-wrap gap-2">
@@ -141,7 +142,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       {popularPosts.length > 0 && (
         <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className="text-lg font-bold mb-4 flex items-center">
-            <TrendingUp className="w-5 h-5 mr-2" />
+            <RiLineChartLine className="w-5 h-5 mr-2" />
             Popular Posts
           </h3>
           <ul className="space-y-3">
@@ -171,7 +172,7 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
       {recentPosts.length > 0 && (
         <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
           <h3 className="text-lg font-bold mb-4 flex items-center">
-            <Calendar className="w-5 h-5 mr-2" />
+            <RiCalendarLine className="w-5 h-5 mr-2" />
             Recent Posts
           </h3>
           <ul className="space-y-3">

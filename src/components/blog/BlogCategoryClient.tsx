@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowLeftLine, RiBookOpenLine } from "@remixicon/react";
 import React, { useEffect, use, useCallback, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import BlogBreadcrumbs from '@/components/blog/BlogBreadcrumbs';
@@ -14,7 +15,7 @@ import { useCategories } from '@/hooks/useCategories';
 import { useCarousel } from '@/hooks/useCarousel';
 import { shouldShowCarousel } from '@/utils/blogUtils';
 import { extractCategoryIdFromSlug } from '@/utils/categorySlugUtils';
-import { BookOpen, ArrowLeft } from 'lucide-react';
+
 import Link from 'next/link';
 
 interface BlogCategoryClientProps {
@@ -105,14 +106,14 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
     return (
       <div className="min-h-screen flex items-center justify-center">
         <div className="text-center">
-          <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
+          <RiBookOpenLine className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
           <h1 className="text-xl font-bold text-text-primary mb-2">Category Not Found</h1>
           <p className="text-text-secondary mb-4">The category you're looking for doesn't exist.</p>
           <Link 
             href="/blog"
             className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4 mr-2" />
+            <RiArrowLeftLine className="w-4 h-4 mr-2" />
             Back to Blog
           </Link>
         </div>
@@ -140,7 +141,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                 href="/blog"
                 className="inline-flex items-center text-sm text-text-secondary hover:text-text-primary transition-colors"
               >
-                <ArrowLeft className="w-4 h-4 mr-1" />
+                <RiArrowLeftLine className="w-4 h-4 mr-1" />
                 All Articles
               </Link>
             </div>
@@ -251,7 +252,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                 {/* Empty State */}
                 {!isLoading && !error && posts.length === 0 && (
                   <div className="text-center py-12 px-6 bg-background-secondary-default border border-separator-border rounded-lg">
-                    <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
+                    <RiBookOpenLine className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
                     <h3 className="text-lg font-semibold text-text-primary mb-2">No articles found in this category</h3>
                     <p className="text-text-secondary mb-4">
                       Check back later for new content in {currentCategory?.name}.
@@ -260,7 +261,7 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                       href="/blog"
                       className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
                     >
-                      <ArrowLeft className="w-4 h-4 mr-2" />
+                      <RiArrowLeftLine className="w-4 h-4 mr-2" />
                       Browse All Articles
                     </Link>
                   </div>

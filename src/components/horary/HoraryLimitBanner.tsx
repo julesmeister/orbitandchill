@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiCalendarLine, RiLockLine, RiStarLine, RiTimeLine } from "@remixicon/react";
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faLock, faClock, faCalendarAlt, faStar } from '@fortawesome/free-solid-svg-icons';
+
+
 import { useHoraryLimits, formatTimeUntilReset } from '@/hooks/useHoraryLimits';
 import { useUserStore } from '@/store/userStore';
 
@@ -29,13 +30,13 @@ export default function HoraryLimitBanner() {
       {!limits.canAskQuestion && (
         <div className="bg-[var(--color-brand-yellow)] border border-border-button-default p-4 mb-4 rounded-2xl">
           <div className="flex items-start gap-3">
-            <FontAwesomeIcon icon={faLock} className="text-text-primary mt-1" />
+            <RiLockLine className="text-text-primary mt-1 size-[1em]" />
             <div className="flex-1">
               <h3 className="font-semibold text-text-primary mb-1">Question Limit Reached</h3>
               <p className="text-sm text-text-secondary mb-3">{limits.limitMessage}</p>
               <div className="flex items-center gap-4">
                 <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-text-white font-medium text-sm hover:from-purple-700 hover:to-pink-700 transition-colors">
-                  <FontAwesomeIcon icon={faStar} className="mr-2" />
+                  <RiStarLine className="mr-2 size-[1em]" />
                   Upgrade to Premium
                 </button>
                 <span className="text-sm text-text-secondary">
@@ -59,7 +60,7 @@ export default function HoraryLimitBanner() {
           <div>
             <div className="flex items-center justify-between text-sm mb-1">
               <div className="flex items-center gap-2">
-                <FontAwesomeIcon icon={faClock} className="text-text-tertiary" />
+                <RiTimeLine className="text-text-tertiary size-[1em]" />
                 <span className="text-text-secondary">Daily Questions</span>
               </div>
               <span className="font-medium text-text-primary">
@@ -88,7 +89,7 @@ export default function HoraryLimitBanner() {
           <div>
             <div className="flex items-center justify-between text-sm mb-1">
               <div className="flex items-center gap-2">
-                <FontAwesomeIcon icon={faCalendarAlt} className="text-text-tertiary" />
+                <RiCalendarLine className="text-text-tertiary size-[1em]" />
                 <span className="text-text-secondary">Monthly Questions</span>
               </div>
               <span className="font-medium text-text-primary">

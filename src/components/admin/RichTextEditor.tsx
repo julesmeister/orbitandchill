@@ -1,6 +1,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import { RiArrowGoBackLine, RiArrowGoForwardLine, RiBold, RiCodeLine, RiDoubleQuotesL, RiEditLine, RiEyeLine, RiFullscreenExitLine, RiFullscreenLine, RiHeading, RiImageLine, RiInformationLine, RiItalic, RiLink, RiListOrdered, RiListUnordered, RiMarkPenLine, RiStrikethrough } from "@remixicon/react";
 import { useEditor, EditorContent } from '@tiptap/react';
 import StarterKit from '@tiptap/starter-kit';
 import Heading from '@tiptap/extension-heading';
@@ -14,13 +15,8 @@ import Image from '@tiptap/extension-image';
 import Blockquote from '@tiptap/extension-blockquote';
 import { useCallback, useMemo, useState, useEffect } from 'react';
 import { getTextStats, validateTextLength } from '@/utils/textUtils';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import {
-  faBold, faItalic, faStrikethrough, faHighlighter,
-  faHeading, faListUl, faListOl, faQuoteLeft, faCode,
-  faLink, faImage, faUndo, faRedo, faEye, faEdit,
-  faExpand, faCompress, faInfoCircle
-} from '@fortawesome/free-solid-svg-icons';
+
+
 import ImageUploadModal from '../editor/ImageUploadModal';
 
 interface RichTextEditorProps {
@@ -267,7 +263,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('bold')}
               title="Bold (Ctrl+B)"
             >
-              <FontAwesomeIcon icon={faBold} className="w-3 h-3" />
+              <RiBold className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -278,7 +274,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('italic')}
               title="Italic (Ctrl+I)"
             >
-              <FontAwesomeIcon icon={faItalic} className="w-3 h-3" />
+              <RiItalic className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -289,7 +285,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('strike')}
               title="Strikethrough"
             >
-              <FontAwesomeIcon icon={faStrikethrough} className="w-3 h-3" />
+              <RiStrikethrough className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -300,7 +296,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('highlight')}
               title="Highlight"
             >
-              <FontAwesomeIcon icon={faHighlighter} className="w-3 h-3" />
+              <RiMarkPenLine className="w-3 h-3" />
             </ToolbarButton>
           </div>
 
@@ -319,7 +315,7 @@ export default function RichTextEditor({
               title="Heading 1 (Ctrl+Alt+1)"
             >
               <div className="relative">
-                <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+                <RiHeading className="w-3 h-3" />
                 <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">1</span>
               </div>
             </ToolbarButton>
@@ -337,7 +333,7 @@ export default function RichTextEditor({
               title="Heading 2 (Ctrl+Alt+2)"
             >
               <div className="relative">
-                <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+                <RiHeading className="w-3 h-3" />
                 <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">2</span>
               </div>
             </ToolbarButton>
@@ -355,7 +351,7 @@ export default function RichTextEditor({
               title="Heading 3 (Ctrl+Alt+3)"
             >
               <div className="relative">
-                <FontAwesomeIcon icon={faHeading} className="w-3 h-3" />
+                <RiHeading className="w-3 h-3" />
                 <span className="absolute -bottom-1 -right-1 text-[8px] font-bold">3</span>
               </div>
             </ToolbarButton>
@@ -371,7 +367,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('bulletList')}
               title="Bullet List (Ctrl+Shift+8)"
             >
-              <FontAwesomeIcon icon={faListUl} className="w-3 h-3" />
+              <RiListUnordered className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -382,7 +378,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('orderedList')}
               title="Numbered List (Ctrl+Shift+7)"
             >
-              <FontAwesomeIcon icon={faListOl} className="w-3 h-3" />
+              <RiListOrdered className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -397,7 +393,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('blockquote')}
               title="Quote (Ctrl+Shift+B)"
             >
-              <FontAwesomeIcon icon={faQuoteLeft} className="w-3 h-3" />
+              <RiDoubleQuotesL className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -412,7 +408,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('codeBlock')}
               title="Code Block (Ctrl+Alt+C)"
             >
-              <FontAwesomeIcon icon={faCode} className="w-3 h-3" />
+              <RiCodeLine className="w-3 h-3" />
             </ToolbarButton>
           </div>
 
@@ -426,7 +422,7 @@ export default function RichTextEditor({
               isActive={editor.isActive('link')}
               title="Add Link (Ctrl+K)"
             >
-              <FontAwesomeIcon icon={faLink} className="w-3 h-3" />
+              <RiLink className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -440,7 +436,7 @@ export default function RichTextEditor({
               }}
               title="Add Image"
             >
-              <FontAwesomeIcon icon={faImage} className="w-3 h-3" />
+              <RiImageLine className="w-3 h-3" />
             </ToolbarButton>
           </div>
 
@@ -452,10 +448,7 @@ export default function RichTextEditor({
                 isActive={isPreviewMode}
                 title={isPreviewMode ? "Edit Mode" : "Preview Mode"}
               >
-                <FontAwesomeIcon 
-                  icon={isPreviewMode ? faEdit : faEye} 
-                  className="w-3 h-3" 
-                />
+                {isPreviewMode ? <RiEditLine className="w-3 h-3" /> : <RiEyeLine className="w-3 h-3" />}
               </ToolbarButton>
             )}
             
@@ -465,10 +458,7 @@ export default function RichTextEditor({
                 isActive={isFullscreen}
                 title={isFullscreen ? "Exit Fullscreen" : "Fullscreen"}
               >
-                <FontAwesomeIcon 
-                  icon={isFullscreen ? faCompress : faExpand} 
-                  className="w-3 h-3" 
-                />
+                {isFullscreen ? <RiFullscreenExitLine className="w-3 h-3" /> : <RiFullscreenLine className="w-3 h-3" />}
               </ToolbarButton>
             )}
           </div>
@@ -483,7 +473,7 @@ export default function RichTextEditor({
               disabled={!editor.can().undo()}
               title="Undo (Ctrl+Z)"
             >
-              <FontAwesomeIcon icon={faUndo} className="w-3 h-3" />
+              <RiArrowGoBackLine className="w-3 h-3" />
             </ToolbarButton>
             
             <ToolbarButton
@@ -494,7 +484,7 @@ export default function RichTextEditor({
               disabled={!editor.can().redo()}
               title="Redo (Ctrl+Y)"
             >
-              <FontAwesomeIcon icon={faRedo} className="w-3 h-3" />
+              <RiArrowGoForwardLine className="w-3 h-3" />
             </ToolbarButton>
           </div>
         </div>
@@ -606,7 +596,7 @@ export default function RichTextEditor({
             <div className="border-t border-separator-border bg-background-primary-default px-3 sm:px-6 py-3">
               <div className="flex items-center gap-3">
                 <div className="w-5 h-5 bg-text-primary flex items-center justify-center flex-shrink-0">
-                  <FontAwesomeIcon icon={faInfoCircle} className="w-3 h-3 text-text-white" />
+                  <RiInformationLine className="w-3 h-3 text-text-white" />
                 </div>
                 <span className="text-sm text-text-primary">
                   {validation.errors.join(' • ')}

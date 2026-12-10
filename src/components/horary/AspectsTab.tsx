@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiCloseLine, RiFilter3Line } from "@remixicon/react";
 import React, { useState } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faFilter, faTimes } from '@fortawesome/free-solid-svg-icons';
+import { faFilter } from '@fortawesome/free-solid-svg-icons';
 import { HoraryQuestion } from '@/store/horaryStore';
 import { 
   analyzeChartAspects,
@@ -410,7 +411,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 onClick={clearFilters}
                 className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-xl"
               >
-                <FontAwesomeIcon icon={faTimes} className="text-xs" />
+                <RiCloseLine className="text-xs size-[1em]" />
                 Clear
               </button>
             )}
@@ -657,7 +658,7 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
             ) : (
               <div className="text-center py-8 border border-separator-border bg-background-secondary-default rounded-xl">
                 <div className="w-12 h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
-                  <FontAwesomeIcon icon={faFilter} className="text-text-white" />
+                  <RiFilter3Line className="text-text-white size-[1em]" />
                 </div>
                 <p className=" text-text-primary font-medium mb-1">No aspects match your filters</p>
                 <p className=" text-sm text-text-tertiary mb-4">Try adjusting your filter criteria or clear all filters</p>

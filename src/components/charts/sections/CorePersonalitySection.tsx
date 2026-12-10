@@ -1,7 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiEyeLine, RiLockLine } from "@remixicon/react";
 import React from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEye, faLock } from '@fortawesome/free-solid-svg-icons';
+
+
 import { NatalChartData, formatAstrologicalDegree } from '../../../utils/natalChart';
 import { getSignInterpretation, getRisingSignInterpretation, getComprehensivePlanetaryInterpretation, getPlanetaryDignity } from '../../../utils/astrologicalInterpretations';
 
@@ -98,10 +99,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                      <FontAwesomeIcon 
-                        icon={isFeaturePremium('detailed-modals') && !userIsPremium ? faLock : faEye} 
-                        className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" 
-                      />
+                      {isFeaturePremium('detailed-modals') && !userIsPremium ? <RiLockLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" /> : <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />}
                     </button>
                   </div>
                   <p className=" text-xs text-text-tertiary">{sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'} • House {sunPlanet.house}</p>
@@ -160,7 +158,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                      <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
+                      <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
                     </button>
                   </div>
                   <p className=" text-xs text-text-tertiary">{moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'} • House {moonPlanet.house}</p>
@@ -195,7 +193,7 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                   >
                     {/* Animated background gradient */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-                    <FontAwesomeIcon icon={faEye} className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300" />
+                    <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
                   </button>
                 </div>
                 <p className=" text-xs text-text-tertiary">{ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} • {formatAstrologicalDegree(chartData.ascendant)}</p>

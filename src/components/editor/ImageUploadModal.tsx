@@ -1,9 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine, RiExternalLinkLine } from "@remixicon/react";
 import React, { useState, useRef, useCallback } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faTimes, faLink, faExternalLinkAlt } from '@fortawesome/free-solid-svg-icons';
+
+
 
 interface ImageUploadModalProps {
   isOpen: boolean;
@@ -83,7 +84,7 @@ export default function ImageUploadModal({
             className="p-1 hover:bg-accent-600 hover:text-text-white transition-colors border border-separator-border rounded-xl"
             aria-label="Close"
           >
-            <FontAwesomeIcon icon={faTimes} className="w-4 h-4" />
+            <RiCloseLine className="w-4 h-4" />
           </button>
         </div>
 
@@ -94,7 +95,7 @@ export default function ImageUploadModal({
           <div className="mb-8 p-6 bg-gradient-to-br from-blue-50 to-blue-100 border border-separator-border hover:shadow-lg transition-all duration-300 rounded-2xl">
             <div className="flex items-start space-x-4">
               <div className="flex-shrink-0 w-12 h-12 bg-background-primary-default border border-separator-border flex items-center justify-center">
-                <FontAwesomeIcon icon={faExternalLinkAlt} className="w-5 h-5 text-accent-600" />
+                <RiExternalLinkLine className="w-5 h-5 text-accent-600" />
               </div>
               <div className="flex-1">
                 <h4 className=" text-lg font-bold text-text-primary mb-2">
@@ -110,7 +111,7 @@ export default function ImageUploadModal({
                   className="inline-flex items-center px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 hover:shadow-md transition-all duration-300"
                 >
                   Go to ImgBB.com
-                  <FontAwesomeIcon icon={faExternalLinkAlt} className="w-4 h-4 ml-2" />
+                  <RiExternalLinkLine className="w-4 h-4 ml-2" />
                 </a>
               </div>
             </div>

@@ -1,6 +1,7 @@
+import { RiCloseLine, RiFilter3Line, RiLockLine } from "@remixicon/react";
 import React, { useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faHeart, faBolt, faCircle, faFilter, faTimes, faLock } from '@fortawesome/free-solid-svg-icons';
+import { faHeart, faBolt, faCircle, faFilter } from '@fortawesome/free-solid-svg-icons';
 import { NatalChartData, ChartAspect } from '../../../utils/natalChart';
 import { getFullAspectInfo } from '../../../utils/astrologicalInterpretations';
 import { useAspectFilters, AspectCategory, AspectType } from '../../../store/chartStore';
@@ -180,7 +181,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               </button>
             ) : (
               <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-separator-border bg-background-secondary-default text-text-tertiary rounded-xl">
-                <FontAwesomeIcon icon={faLock} className="text-xs sm:text-sm" />
+                <RiLockLine className="text-xs sm:text-sm size-[1em]" />
                 <span className="hidden sm:inline">Premium Filtering</span>
                 <span className="sm:hidden">Premium</span>
                 <span className="px-1 sm:px-2 py-0.5 text-xs bg-yellow-400 text-text-primary font-bold border border-separator-border rounded-full">
@@ -194,7 +195,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 onClick={clearAspectFilters}
                 className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-full"
               >
-                <FontAwesomeIcon icon={faTimes} className="text-xs" />
+                <RiCloseLine className="text-xs size-[1em]" />
                 <span className="hidden sm:inline">Clear</span>
               </button>
             )}
@@ -319,7 +320,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
       ) : (
         <div className="text-center py-4 sm:py-8 sm:border-t sm:border-separator-border px-2 sm:px-3">
           <div className="w-10 h-10 sm:w-12 sm:h-12 bg-text-primary flex items-center justify-center mx-auto mb-3">
-            <FontAwesomeIcon icon={faFilter} className="text-text-white text-sm sm:text-base" />
+            <RiFilter3Line className="text-text-white text-sm sm:text-base size-[1em]" />
           </div>
           <p className=" text-text-primary font-medium mb-1 text-sm sm:text-base">No aspects match your filters</p>
           <p className=" text-xs sm:text-sm text-text-tertiary">Try adjusting your filter criteria or clear all filters</p>

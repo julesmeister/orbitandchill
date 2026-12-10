@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiBookOpenLine } from "@remixicon/react";
 import React from 'react';
 import BlogPostCard from '@/components/blog/BlogPostCard';
 import FeaturedPostCard from '@/components/blog/FeaturedPostCard';
@@ -10,7 +11,7 @@ import BlogPagination from '@/components/blog/BlogPagination';
 import { useBlogData } from '@/hooks/useBlogData';
 import { useCarousel } from '@/hooks/useCarousel';
 import { getSectionTitle, shouldShowCarousel } from '@/utils/blogUtils';
-import { BookOpen } from 'lucide-react';
+
 
 export default function BlogPageClient() {
   // Get blog data and functionality from custom hook
@@ -140,7 +141,7 @@ export default function BlogPageClient() {
                 {/* Empty State */}
                 {!isLoading && !error && posts.length === 0 && (
                   <div className="text-center py-12 px-6 bg-background-secondary-default border border-separator-border rounded-lg">
-                    <BookOpen className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
+                    <RiBookOpenLine className="w-12 h-12 text-text-tertiary mx-auto mb-4" />
                     <h3 className="text-lg font-semibold text-text-primary mb-2">No articles found</h3>
                     <p className="text-text-secondary mb-4">
                       {filters.searchQuery
