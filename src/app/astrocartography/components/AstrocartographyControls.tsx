@@ -38,11 +38,15 @@ export default function AstrocartographyControls({
   return (
     <>
       {/* Map Controls */}
-      <div className="px-6 md:px-12 lg:px-20 py-4">
-        <div className="flex flex-wrap items-center justify-between gap-4">
-          <div>
-            <h2 className="text-2xl font-bold text-text-primary">Interactive World Map</h2>
-            <p className="text-text-secondary">Click on any country to explore astrological influences</p>
+      <div className="px-6 py-3 md:px-12 lg:px-20">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-3">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 className="text-headline-semibold text-text-primary">Interactive world map</h2>
+            {(hasAstroData || isCalculating) && (
+              <span className="text-caption-1-regular text-text-secondary" role="status">
+                {astroError ? "Error calculating lines" : isCalculating ? "Calculating planetary lines..." : `${astrocartographyLines.length} lines calculated`}
+              </span>
+            )}
           </div>
           <div className="flex flex-wrap items-center gap-4">
             <div className="flex items-center gap-2">
@@ -61,26 +65,6 @@ export default function AstrocartographyControls({
         </div>
       </div>
 
-      {/* Calculation status */}
-      {(hasAstroData || isCalculating) && (
-        <div className="px-6 md:px-12 lg:px-20 py-4 border-t border-separator-border">
-          <div className="flex items-center gap-2 text-sm text-text-secondary" role="status">
-            {astroError ? (
-              <span className="text-text-error-primary">Error calculating lines</span>
-            ) : hasAstroData ? (
-              <>
-                <span aria-hidden="true" className="size-2 rounded-full bg-green-500" />
-                <span>{astrocartographyLines.length} lines calculated</span>
-              </>
-            ) : (
-              <>
-                <span aria-hidden="true" className="size-2 rounded-full bg-yellow-500" />
-                <span>No birth data available</span>
-              </>
-            )}
-          </div>
-        </div>
-      )}
     </>
   );
 }

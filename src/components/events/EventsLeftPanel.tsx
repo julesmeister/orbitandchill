@@ -42,6 +42,7 @@ interface EventsLeftPanelProps {
 
 const SpinIcon = ({ className }: { className?: string }) => <RiLoader4Line aria-hidden="true" className={cx(className, "animate-spin")} />;
 const panel = "rounded-3xl border border-border-button-default bg-background-primary-default p-5 shadow-xs";
+const inactiveView = "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default";
 
 export default function EventsLeftPanel({
   showTimingOptions, showAddForm, setShowTimingOptions, setShowAddForm, timingPriorities, selectedPriorities,
@@ -100,9 +101,9 @@ export default function EventsLeftPanel({
             </div>
             <div className="mt-5 flex flex-col gap-2 border-t border-separator-border pt-4">
               <p className="text-caption-1-semibold text-text-tertiary">CALENDAR VIEWS</p>
-              {sound(<Button variant={selectedTab === "bookmarked" && viewMode === "calendar" ? "secondary" : "ghost"} className="w-full justify-start" aria-pressed={selectedTab === "bookmarked" && viewMode === "calendar"} leadingIcon={RiBookmarkLine} onClick={() => { setSelectedTab("bookmarked"); setViewMode("calendar"); }}>Bookmarked</Button>)}
-              {sound(<Button variant={selectedTab === "manual" && viewMode === "calendar" ? "secondary" : "ghost"} className="w-full justify-start" aria-pressed={selectedTab === "manual" && viewMode === "calendar"} leadingIcon={RiEditLine} onClick={() => { setSelectedTab("manual"); setViewMode("calendar"); }}>Manual events</Button>)}
-              {sound(<Button variant={viewMode === "calendar" ? "secondary" : "ghost"} className="w-full justify-start" leadingIcon={RiCalendarLine} onClick={() => { if (viewMode === "calendar") setViewMode("list"); else { setSelectedTab("generated"); setViewMode("calendar"); } }}>{viewMode === "calendar" ? "Return to list" : "Generated calendar"}</Button>)}
+              {sound(<Button variant={selectedTab === "bookmarked" && viewMode === "calendar" ? "secondary" : "ghost"} className={cx("w-full justify-start", !(selectedTab === "bookmarked" && viewMode === "calendar") && inactiveView)} aria-pressed={selectedTab === "bookmarked" && viewMode === "calendar"} leadingIcon={RiBookmarkLine} onClick={() => { setSelectedTab("bookmarked"); setViewMode("calendar"); }}>Bookmarked</Button>)}
+              {sound(<Button variant={selectedTab === "manual" && viewMode === "calendar" ? "secondary" : "ghost"} className={cx("w-full justify-start", !(selectedTab === "manual" && viewMode === "calendar") && inactiveView)} aria-pressed={selectedTab === "manual" && viewMode === "calendar"} leadingIcon={RiEditLine} onClick={() => { setSelectedTab("manual"); setViewMode("calendar"); }}>Manual events</Button>)}
+              {sound(<Button variant={viewMode === "calendar" ? "secondary" : "ghost"} className={cx("w-full justify-start", viewMode !== "calendar" && inactiveView)} leadingIcon={RiCalendarLine} onClick={() => { if (viewMode === "calendar") setViewMode("list"); else { setSelectedTab("generated"); setViewMode("calendar"); } }}>{viewMode === "calendar" ? "Return to list" : "Generated calendar"}</Button>)}
             </div>
           </section>
         </>

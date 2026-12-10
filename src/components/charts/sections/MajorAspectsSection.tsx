@@ -223,7 +223,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
               </div>
 
               {/* Divider */}
-              <div className="h-px bg-text-primary"></div>
+              <div aria-hidden="true" className="h-px bg-separator-border"></div>
 
               {/* Aspect Types */}
               <div>
@@ -243,10 +243,7 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                       <div className="w-1.5 h-1.5 bg-background-primary-default"></div>
                       )}
                       <span className="truncate">{option.label}</span>
-                      <span className={`ml-1 px-1.5 py-0.5 text-xs font-semibold border border-current ${selectedType === option.value
-                      ? 'bg-background-primary-default text-text-primary'
-                      : 'bg-background-secondary-default text-text-secondary'
-                      }`}>
+                      <span className="ms-1 text-caption-1-medium opacity-75">
                       {option.count}
                       </span>
                     </Button>

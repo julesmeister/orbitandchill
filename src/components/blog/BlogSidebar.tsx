@@ -53,11 +53,14 @@ export default function BlogSidebar({ filters, onFiltersChange, categories, popu
             <li key={category.id}>
               <Button
                 variant={currentCategory === category.id ? "secondary" : "ghost"}
-                className="w-full justify-start [&>span]:w-full"
+                className={cx(
+                  "h-auto min-h-11 w-full justify-start py-2 [&>span]:w-full",
+                  currentCategory !== category.id && "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default",
+                )}
                 aria-current={currentCategory === category.id ? "page" : undefined}
                 onClick={() => router.push(category.id === "all" ? "/blog" : createCategoryUrl(category.id, category.name))}
               >
-                <span className="flex w-full items-center justify-between gap-2"><span className="truncate">{category.name}</span><Counter>{category.postCount}</Counter></span>
+                <span className="flex w-full min-w-0 items-center justify-between gap-3"><span className="whitespace-normal text-start">{category.name}</span><Counter color={currentCategory === category.id ? "primary" : "neutral"}>{category.postCount}</Counter></span>
               </Button>
             </li>
           ))}

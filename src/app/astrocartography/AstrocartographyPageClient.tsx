@@ -225,7 +225,7 @@ export default function AstrocartographyPageClient() {
         </Suspense>
       )}
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 pb-6">
+      <div className="min-h-screen bg-background-full pb-6">
         {/* Header Section */}
         <AstrocartographyHeader
           currentPerson={currentPerson}
@@ -279,34 +279,31 @@ export default function AstrocartographyPageClient() {
           </div>
         )}
 
-        {/* Info Cards */}
+        {/* Map Section */}
+        <div className="px-6 pb-4 md:px-12 lg:px-20">
+          <AstrocartographyMap
+            onCountryClick={handleCountryClick}
+            onMapClick={handleMapClick}
+            astrocartographyLines={astrocartographyLines}
+            parans={parans}
+            onLineHover={handleLineHover}
+            onLineHoverEnd={handleLineHoverEnd}
+            hoveredLine={hoveredLine}
+            showReferencePoints={showReferencePoints}
+            showParans={showParans}
+            visiblePlanets={visiblePlanets}
+            isCalculating={isCalculating}
+            hasAstroData={hasAstroData}
+            onTogglePlanet={togglePlanet}
+          />
+        </div>
+
         <AstrocartographyInfoCards
           hasAstroData={hasAstroData}
           visiblePlanets={visiblePlanets}
           parans={parans || []}
           selectedCountry={selectedCountry}
         />
-
-        {/* Map Section */}
-        <div className="px-6 md:px-12 lg:px-20 mb-8">
-          <div className="bg-white/60 backdrop-blur-sm border border-separator-border overflow-hidden">
-            <AstrocartographyMap
-              onCountryClick={handleCountryClick}
-              onMapClick={handleMapClick}
-              astrocartographyLines={astrocartographyLines}
-              parans={parans}
-              onLineHover={handleLineHover}
-              onLineHoverEnd={handleLineHoverEnd}
-              hoveredLine={hoveredLine}
-              showReferencePoints={showReferencePoints}
-              showParans={showParans}
-              visiblePlanets={visiblePlanets}
-              isCalculating={isCalculating}
-              hasAstroData={hasAstroData}
-              onTogglePlanet={togglePlanet}
-            />
-          </div>
-        </div>
 
         {/* Analysis Modal */}
         {isAnalyzing && astroAnalysis && (

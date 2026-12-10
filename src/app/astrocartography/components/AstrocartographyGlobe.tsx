@@ -695,7 +695,7 @@ export default function AstrocartographyGlobe({
   );
 
   return (
-    <div className={cx("w-full", fill && "flex h-full flex-col")}>
+    <div className={cx("w-full [&_.float-tooltip-kap]:!bg-transparent [&_.float-tooltip-kap]:!p-0", fill && "flex h-full flex-col")}>
       <div className="flex shrink-0 flex-col gap-3 px-4 pt-4 md:px-6 lg:flex-row lg:items-center lg:justify-between">
         {showPlanetToggles ? <PlanetToggles visiblePlanets={visiblePlanets} onTogglePlanet={onTogglePlanet} /> : <span />}
         <div className="flex flex-wrap items-center gap-4">
