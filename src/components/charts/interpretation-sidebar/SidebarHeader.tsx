@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import { ReorderToggleButton } from '@/components/ui/ReorderToggleButton';
-import { ResetIcon } from '@/components/icons/ResetIcon';
-import { ChevronIcon } from '@/components/icons/ChevronIcon';
+"use client";
+import React from "react";
+import { RiArrowDownSLine, RiArrowLeftSLine, RiRestartLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { ReorderToggleButton } from "@/components/ui/ReorderToggleButton";
 
 interface SidebarHeaderProps {
   isReorderMode: boolean;
@@ -17,42 +18,32 @@ export const SidebarHeader: React.FC<SidebarHeaderProps> = ({
   onReorderToggle,
   onReset,
   onToggleSidebar,
-  isCollapsed
+  isCollapsed,
 }) => {
   return (
     <div className="p-4">
-      <div className="flex items-center justify-between mb-3">
-        <h3 className=" text-lg font-bold text-text-primary">
-          Interpretation Sections
-        </h3>
+      <div className="mb-3 flex items-center justify-between">
+        <h3 className="text-title-3-semibold text-text-primary">Interpretation Sections</h3>
         <div className="flex items-center gap-2">
-          <ReorderToggleButton
-            isReorderMode={isReorderMode}
-            onToggle={onReorderToggle}
-          />
+          <ReorderToggleButton isReorderMode={isReorderMode} onToggle={onReorderToggle} />
           {isReorderMode && (
-            <button
-              onClick={onReset}
-              className="flex items-center gap-1.5 h-8 px-3 text-xs font-medium border border-border-button-default bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
-            >
-              <ResetIcon />
+            <Button variant="secondary" size="small" leadingIcon={RiRestartLine} onClick={onReset}>
               Reset
-            </button>
+            </Button>
           )}
-          <button
-            onClick={onToggleSidebar}
-            className="w-8 h-8 flex items-center justify-center bg-accent-600 text-text-white hover:bg-accent-700 transition-colors border border-separator-border"
+          <Button
+            variant="primary"
+            size="small"
+            iconOnly
+            leadingIcon={isCollapsed ? RiArrowLeftSLine : RiArrowDownSLine}
+            aria-label={isCollapsed ? "Expand sections" : "Collapse sections"}
             title={isCollapsed ? "Expand sections" : "Collapse sections"}
-          >
-            <ChevronIcon direction={isCollapsed ? 'left' : 'down'} />
-          </button>
+            onClick={onToggleSidebar}
+          />
         </div>
       </div>
-
       {isReorderMode && (
-        <p className="text-xs text-text-secondary mt-2">
-          Drag sections to reorder them according to your preference
-        </p>
+        <p className="mt-2 text-caption-1-regular text-text-secondary">Drag sections to reorder them according to your preference</p>
       )}
     </div>
   );
