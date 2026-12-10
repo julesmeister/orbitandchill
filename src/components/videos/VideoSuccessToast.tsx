@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import { useEffect, useState } from 'react';
 import { getPlatformIcon } from '../../utils/videoSharing';
 
@@ -65,14 +67,14 @@ export default function VideoSuccessToast({
                 Video Attached!
               </span>
             </div>
-            <button
+            <Button
+              variant="ghost"
+              size="small"
+              iconOnly
+              leadingIcon={RiCloseLine}
+              aria-label="Close"
               onClick={handleClose}
-              className="p-1 hover:bg-green-600 rounded transition-colors"
-            >
-              <svg className="w-3 h-3 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            />
           </div>
         </div>
 

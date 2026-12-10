@@ -1,3 +1,5 @@
+import { RiRefreshLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 interface AdminHeaderProps {
   adminName: string;
   onRefresh?: () => void;
@@ -41,16 +43,16 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
                 </div>
                 
                 {onRefresh && (
-                  <button 
+                  <Button
+                    variant="primary"
+                    size="small"
+                    iconOnly
+                    leadingIcon={RiRefreshLine}
+                    aria-label="Refresh"
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="h-8 w-8 bg-accent-600 text-text-white border border-separator-border transition-all duration-300 disabled:opacity-50 flex items-center justify-center"
                     title="Refresh"
-                  >
-                    <svg className="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                  </button>
+                  />
                 )}
                 
                 <button className="h-8 w-8 bg-background-primary-default text-text-primary border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white flex items-center justify-center" title="Notifications">
@@ -116,16 +118,15 @@ export default function AdminHeader({ adminName, onRefresh, isLoading }: AdminHe
               {/* Essential Action Buttons */}
               <div className="flex items-center space-x-1 md:space-x-2">
                 {onRefresh && (
-                  <button 
+                  <Button
+                    variant="primary"
+                    iconOnly
+                    leadingIcon={RiRefreshLine}
+                    aria-label="Refresh Data"
                     onClick={onRefresh}
                     disabled={isLoading}
-                    className="flex size-12 items-center justify-center rounded-xl bg-accent-600 text-text-white transition-colors hover:bg-accent-700 disabled:opacity-50"
                     title="Refresh Data"
-                  >
-                    <svg className="w-4 h-4 md:w-5 md:h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                    </svg>
-                  </button>
+                  />
                 )}
 
                 <button className="flex size-12 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover" title="Notifications">

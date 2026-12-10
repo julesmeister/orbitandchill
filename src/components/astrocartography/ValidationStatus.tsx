@@ -5,6 +5,8 @@
  * for astrocartography calculations.
  */
 
+import { RiArrowDownSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { ValidationResult } from '../../utils/astrocartographyValidation';
 
@@ -79,20 +81,13 @@ export default function ValidationStatus({
             <p className="text-sm text-text-secondary">{summary}</p>
           </div>
         </div>
-        <button
+        <Button
+          variant="ghost"
+          iconOnly
+          leadingIcon={RiArrowDownSLine}
           onClick={() => setShowDetails(!showDetails)}
-          className="p-2 hover:bg-background-secondary-hover rounded-lg transition-colors"
           aria-label={showDetails ? "Hide validation details" : "Show validation details"}
-        >
-          <svg 
-            className={`w-5 h-5 text-text-tertiary transition-transform ${showDetails ? 'rotate-180' : ''}`} 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
+        />
       </div>
 
       {/* Confidence Level */}

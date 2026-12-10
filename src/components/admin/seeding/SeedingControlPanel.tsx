@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowDownSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import SeedingActionButtons from './SeedingActionButtons';
 import { SeedingControlPanelProps, SeedingResults } from '@/types/seeding';
 
@@ -45,22 +47,14 @@ export default function SeedingControlPanel({
             />
           </div>
           <div className="flex items-center gap-2">
-            <button
+            <Button
+              variant="ghost"
+              iconOnly
+              leadingIcon={RiArrowDownSLine}
+              aria-label={isControlPanelCollapsed ? 'Show progress and results' : 'Hide progress and results'}
               onClick={onToggleCollapsed}
-              className="p-2 hover:bg-background-secondary-hover transition-colors"
               title={isControlPanelCollapsed ? 'Show progress and results' : 'Hide progress and results'}
-            >
-              <svg
-                className={`w-5 h-5 text-text-tertiary transition-transform ${
-                  isControlPanelCollapsed ? 'rotate-180' : ''
-                }`}
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
+            />
           </div>
         </div>
 

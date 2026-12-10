@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useUserStore } from '@/store/userStore';
@@ -229,14 +230,13 @@ export default function LocationRequestToast({
               </h4>
             </div>
 
-            <button
+            <Button
+              variant="ghost"
+              iconOnly
+              leadingIcon={RiCloseLine}
+              aria-label="Close"
               onClick={onHide}
-              className="flex-shrink-0 text-text-primary hover:opacity-70 transition-opacity"
-            >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            />
           </div>
         </div>
 

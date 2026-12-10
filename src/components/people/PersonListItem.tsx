@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { RiCheckLine, RiCloseLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { Person } from '@/types/people';
 import { getRelationshipDisplay, getRelationshipIconPath } from '@/utils/formatters/relationshipFormatters';
@@ -91,30 +93,30 @@ const PersonListItem: React.FC<PersonListItemProps> = ({
                 }}
                 autoFocus
               />
-              <button
+              <Button
+                variant="ghost"
+                size="small"
+                iconOnly
+                leadingIcon={RiCheckLine}
+                aria-label="Confirm"
                 onClick={(e) => {
                   e.stopPropagation();
                   e.preventDefault();
                   onSaveEdit(person.id);
                 }}
-                className="text-state-success-text hover:text-state-success-text p-1"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-                </svg>
-              </button>
-              <button
+              />
+              <Button
+                variant="ghost"
+                size="small"
+                iconOnly
+                leadingIcon={RiCloseLine}
+                aria-label="Close"
                 onClick={(e) => {
                   e.stopPropagation();
                   e.preventDefault();
                   onCancelEdit();
                 }}
-                className="text-text-error-primary hover:text-text-error-primary p-1"
-              >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
+              />
             </div>
           ) : (
             <>

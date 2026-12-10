@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import Link from 'next/link';
 import { Discussion } from '@/types/discussion';
 import { formatTimeAgo, getCategoryColor } from '@/utils/discussionsUtils';
@@ -110,16 +112,18 @@ export default function DiscussionCardSimple({
 
           {/* Quick Actions */}
           <div className="flex flex-col gap-2 ml-4">
-            <button className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border rounded-xl">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-              </svg>
-            </button>
-            <button className="p-2 text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 border border-separator-border rounded-xl">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-              </svg>
-            </button>
+            <Button
+              variant="secondary"
+              iconOnly
+              leadingIcon={RiArrowUpSLine}
+              aria-label="Collapse"
+            />
+            <Button
+              variant="secondary"
+              iconOnly
+              leadingIcon={RiArrowDownSLine}
+              aria-label="Expand"
+            />
           </div>
         </div>
       </div>

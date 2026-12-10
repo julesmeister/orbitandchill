@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCheckLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
@@ -74,19 +75,15 @@ export default function TimeSelectionControls({
           
           {/* All-Day Filter */}
           <div className="border-l border-border-button-default pl-3">
-            <button
+            <Button
+              variant={showOnlyAllDay ? "primary" : "secondary"}
+              size="small"
+              leadingIcon={RiCheckLine}
+              className="inline-flex"
               onClick={() => setShowOnlyAllDay(!showOnlyAllDay)}
-              className={`inline-flex items-center px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                showOnlyAllDay
-                  ? 'bg-indigo-500 text-text-white shadow-sm'
-                  : 'bg-background-primary-default border border-border-button-default text-text-secondary hover:bg-background-secondary-hover'
-              }`}
             >
-              <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
               All-Day Only
-            </button>
+            </Button>
           </div>
         </div>
       </div>

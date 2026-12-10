@@ -5,6 +5,8 @@
  * and provides transparency about the technical approach.
  */
 
+import { RiArrowDownSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { CalculationMethod, CALCULATION_METHODS, getCalculationMethodExplanation } from '../../types/astrocartographyCalculation';
 
@@ -40,20 +42,13 @@ export default function CalculationMethodInfo({
             </p>
           </div>
         </div>
-        <button
+        <Button
+          variant="ghost"
+          iconOnly
+          leadingIcon={RiArrowDownSLine}
           onClick={() => setIsExpanded(!isExpanded)}
-          className="p-2 hover:bg-background-secondary-hover rounded-lg transition-colors"
           aria-label={isExpanded ? "Hide details" : "Show details"}
-        >
-          <svg 
-            className={`w-5 h-5 text-text-tertiary transition-transform ${isExpanded ? 'rotate-180' : ''}`} 
-            fill="none" 
-            stroke="currentColor" 
-            viewBox="0 0 24 24"
-          >
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
+        />
       </div>
 
       {/* Expanded Details */}

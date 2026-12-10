@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiRefreshLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React, { Component, ErrorInfo, ReactNode } from 'react';
 
 interface Props {
@@ -57,15 +59,14 @@ class ChartErrorBoundary extends Component<Props, State> {
           <p className="font-inter text-sm text-text-secondary mb-4 leading-relaxed">
             There was an error loading the chart component. Please try again.
           </p>
-          <button
+          <Button
+            variant="primary"
+            leadingIcon={RiRefreshLine}
+            className="inline-flex"
             onClick={this.handleRetry}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 hover:shadow-lg rounded-xl"
           >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-            </svg>
             Try Again
-          </button>
+          </Button>
           {process.env.NODE_ENV === 'development' && this.state.error && (
             <details className="mt-6 text-left">
               <summary className="text-sm text-text-primary font-semibold cursor-pointer border-b border-separator-border pb-1">Error Details</summary>

@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiDeleteBinLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface ReplyCardProps {
@@ -80,16 +82,16 @@ const ReplyCard: React.FC<ReplyCardProps> = ({
   return (
     <div className="bg-background-primary-default p-4 rounded border border-accent-200 relative group hover:border-blue-300 transition-colors duration-200">
       {/* Delete Button */}
-      <button
+      <Button
+        variant="secondary"
+        size="small"
+        leadingIcon={RiDeleteBinLine}
+        className="absolute top-3 right-3"
         onClick={() => onDeleteReply(index, reply.id)}
-        className="absolute top-3 right-3 opacity-0 group-hover:opacity-100 bg-background-tertiary-error hover:bg-background-tertiary-error text-text-error-primary hover:text-text-error-primary border border-border-error-default hover:border-border-error-default px-2 py-1 text-xs font-medium flex items-center gap-1 transition-all duration-200 hover:shadow-sm rounded-full"
         title="Delete this reply"
       >
-        <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-        </svg>
         Delete
-      </button>
+      </Button>
       
       <div className="flex items-start gap-3 pr-8">
         {/* Avatar */}

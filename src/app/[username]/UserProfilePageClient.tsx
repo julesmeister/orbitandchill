@@ -1,5 +1,6 @@
 "use client";
 
+import { RiArrowDownSLine, RiEditLine } from "@remixicon/react";
 import { cx } from "@/utils/cx";
 import { Button } from "@/components/base/buttons/button";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
@@ -425,15 +426,16 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     />
                   </div>
                   {isOwnProfile && (
-                    <button
+                    <Button
+                      variant="primary"
+                      size="small"
+                      iconOnly
+                      leadingIcon={RiEditLine}
+                      className="absolute"
+                      aria-label="Change avatar"
                       onClick={() => setShowAvatarModal(true)}
-                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors flex items-center justify-center"
                       title="Change avatar"
-                    >
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                    </button>
+                    />
                   )}
                 </div>
                 <div>
@@ -499,20 +501,14 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     <h2 className=" text-lg font-bold text-text-primary mb-1">Account</h2>
                     <p className=" text-xs text-text-tertiary">Personal details</p>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    iconOnly
+                    leadingIcon={RiArrowDownSLine}
                     onClick={() => toggleSection('account')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                     aria-label={collapsedSections.account ? 'Expand section' : 'Collapse section'}
-                  >
-                    <svg 
-                      className={`w-3 h-3 transition-transform duration-200 ${collapsedSections.account ? 'rotate-180' : ''}`} 
-                      fill="none" 
-                      stroke="currentColor" 
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
+                  />
                 </div>
               </div>
               {!collapsedSections.account && (
@@ -606,20 +602,14 @@ export default function UserProfilePageClient({ params }: PageProps) {
                     <h2 className=" text-lg font-bold text-text-primary mb-1">Birth Data</h2>
                     <p className=" text-xs text-text-tertiary">Astrological details</p>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    iconOnly
+                    leadingIcon={RiArrowDownSLine}
                     onClick={() => toggleSection('birthData')}
-                    className="p-1 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
                     aria-label={collapsedSections.birthData ? 'Expand section' : 'Collapse section'}
-                  >
-                    <svg 
-                      className={`w-3 h-3 transition-transform duration-200 ${collapsedSections.birthData ? 'rotate-180' : ''}`} 
-                      fill="none" 
-                      stroke="currentColor" 
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
+                  />
                 </div>
               </div>
               {!collapsedSections.birthData && (

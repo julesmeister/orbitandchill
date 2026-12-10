@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiFullscreenLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { PLANET_COLORS } from '../../../utils/astrocartographyLineRenderer';
 
@@ -78,15 +79,15 @@ export default function AstrocartographyControls({
             </button>
           </div>
           <div className="flex items-center bg-white/60 backdrop-blur-sm border border-separator-border rounded-full p-1">
-            <button
+            <Button
+              variant="ghost"
+              size="small"
+              leadingIcon={RiFullscreenLine}
+              className="inline-flex"
               onClick={onToggleFullscreen}
-              className="inline-flex items-center px-3 py-1.5 rounded-full text-xs font-medium text-text-secondary hover:bg-background-secondary-hover transition-all duration-200"
             >
-              <svg className="w-3 h-3 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2.5} d="M4 8V4m0 0h4M4 4l5 5m11-1V4m0 0h-4m4 0l-5 5M4 16v4m0 0h4m-4 0l5-5m11 5l-5-5m5 5v-4m0 4h-4" />
-              </svg>
               Fullscreen
-            </button>
+            </Button>
           </div>
         </div>
       </div>

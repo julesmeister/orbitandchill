@@ -1,3 +1,4 @@
+import { RiCloseLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Textarea } from "@/components/base/textarea/textarea";
 import { ReplyFormState } from '../../types/threads';
@@ -44,14 +45,13 @@ export default function ReplyForm({
           {replyingTo ? `Reply to ${replyingToAuthor}` : 'Add Your Reply'}
         </h3>
         {replyingTo && (
-          <button
+          <Button
+            variant="ghost"
+            iconOnly
+            leadingIcon={RiCloseLine}
+            aria-label="Close"
             onClick={onCancel}
-            className="rounded-xl p-2 text-text-primary transition-colors hover:bg-background-secondary-hover"
-          >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          />
         )}
       </div>
 

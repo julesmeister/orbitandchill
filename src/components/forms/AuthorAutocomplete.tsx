@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
@@ -287,16 +288,17 @@ export default function AuthorAutocomplete({
         
         {/* Clear Button */}
         {searchTerm && (
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            iconOnly
+            leadingIcon={RiCloseLine}
+            className="absolute right-1 top-1/2"
+            aria-label="Clear"
             type="button"
             onClick={handleClear}
-            className="absolute right-1 top-1/2 -translate-y-1/2 p-1 text-text-tertiary hover:text-text-primary hover:bg-black/5 rounded-full transition-all duration-200 group"
             title="Clear"
-          >
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-            </svg>
-          </button>
+          />
         )}
         
         {/* Helper text when suggestions are available */}

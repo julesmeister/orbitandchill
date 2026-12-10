@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowDownSLine, RiArrowUpSLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { homepageSections } from '@/config/sectionConfigs';
 
@@ -84,25 +86,15 @@ export default function StickyNavigationButtons({ className = "" }: StickyNaviga
   return (
     <div className={`fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-2 ${className}`}>
       {/* Scroll to Top */}
-      <button
+      <Button
+        variant="ghost"
+        iconOnly
+        leadingIcon={RiArrowUpSLine}
+        aria-label="Scroll to top"
         onClick={scrollToTop}
         disabled={isAtTop}
-        className={`
-          w-12 h-12 border border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
-          transition-all duration-200 group
-          ${isAtTop ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}
-        `}
         title="Scroll to top"
-      >
-        <svg 
-          className="w-6 h-6 mx-auto transform group-hover:scale-110 transition-transform" 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-        </svg>
-      </button>
+      />
 
       {/* Section Navigation Buttons */}
       {homepageSections.map((section) => (
@@ -126,25 +118,15 @@ export default function StickyNavigationButtons({ className = "" }: StickyNaviga
       ))}
 
       {/* Scroll to Bottom */}
-      <button
+      <Button
+        variant="ghost"
+        iconOnly
+        leadingIcon={RiArrowDownSLine}
+        aria-label="Scroll to bottom"
         onClick={scrollToBottom}
         disabled={isAtBottom}
-        className={`
-          w-12 h-12 border border-separator-border bg-background-primary-default hover:bg-black hover:text-text-white
-          transition-all duration-200 group
-          ${isAtBottom ? 'opacity-50 cursor-not-allowed' : 'shadow-lg'}
-        `}
         title="Scroll to bottom"
-      >
-        <svg 
-          className="w-6 h-6 mx-auto transform group-hover:scale-110 transition-transform" 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+      />
 
       {/* Current Position Indicator */}
       <div className="w-12 h-1 bg-background-primary-default border border-separator-border mt-2">

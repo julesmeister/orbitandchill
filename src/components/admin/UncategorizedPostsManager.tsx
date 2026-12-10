@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 import { useAdminStore } from '@/store/adminStore';
 import { useCategories } from '@/hooks/useCategories';
@@ -167,15 +169,14 @@ export default function UncategorizedPostsManager({ isVisible, onClose }: Uncate
             Drag them to proper categories below. <strong>Each post can only have one category.</strong>
           </p>
         </div>
-        <button
+        <Button
+          variant="secondary"
+          iconOnly
+          leadingIcon={RiCloseLine}
+          aria-label="Close manager"
           onClick={onClose}
-          className="p-2 text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover border border-transparent hover:border-border-button-hover transition-all duration-200 rounded-xl"
           title="Close manager"
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
+        />
       </div>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">

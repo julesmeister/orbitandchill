@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { RiArrowLeftSLine, RiArrowRightSLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 
 interface DiscussionsPagePaginationProps {
@@ -62,20 +63,16 @@ export default function DiscussionsPagePagination({
 
       <div className="flex items-center justify-center gap-2">
         {/* Previous Button */}
-        <button
+        <Button
+          variant="ghost"
+          size="small"
+          leadingIcon={RiArrowLeftSLine}
+          className="inline-flex"
           onClick={() => onPageChange(currentPage - 1)}
           disabled={!hasPrevPage}
-          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
-            !hasPrevPage
-              ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
-              : "text-text-primary hover:bg-accent-600 hover:text-text-white"
-          }`}
         >
-          <svg className="w-4 h-4 mr-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-          </svg>
           Previous
-        </button>
+        </Button>
 
         {/* Page Numbers */}
         <div className="flex items-center gap-1 mx-4">
@@ -103,20 +100,16 @@ export default function DiscussionsPagePagination({
         </div>
 
         {/* Next Button */}
-        <button
+        <Button
+          variant="ghost"
+          size="small"
+          trailingIcon={RiArrowRightSLine}
+          className="inline-flex"
           onClick={() => onPageChange(currentPage + 1)}
           disabled={!hasNextPage}
-          className={`inline-flex items-center px-4 py-2 text-sm font-medium border border-separator-border transition-all duration-300 ${
-            !hasNextPage
-              ? "text-text-tertiary cursor-not-allowed bg-background-secondary-default"
-              : "text-text-primary hover:bg-accent-600 hover:text-text-white"
-          }`}
         >
           Next
-          <svg className="w-4 h-4 ml-1.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-          </svg>
-        </button>
+        </Button>
       </div>
     </div>
   );
