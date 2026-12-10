@@ -78,6 +78,7 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
             ) : (
               <NatalChartForm
                 onSubmit={onFormSubmit}
+                isSubmitting={isGenerating}
                 submitText={
                   isGenerating
                     ? "Generating Chart..."

@@ -1,15 +1,20 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import React, { useEffect, useRef } from "react";
+import { Time } from "@internationalized/date";
+import { RiCheckLine, RiMapPinLine, RiSparklingLine } from "@remixicon/react";
+import { ComboBox, ComboBoxItem } from "@/components/base/combobox/combobox";
 import { Input } from "@/components/base/input/input";
-import React from 'react';
-import { Person } from '../../types/people';
-import { useFormData } from '../../hooks/dataHooks/useFormData';
-import { useDateTimeInput } from '../../hooks/useDateTimeInput';
-import { useLocationSearch } from '../../hooks/useLocationSearch';
-import { useUserStore } from '../../store/userStore';
+import { TimeField } from "@/components/base/time-field/time-field";
+import { useFormData } from "@/hooks/dataHooks/useFormData";
+import { useLocationSearch } from "@/hooks/useLocationSearch";
+import { useUserStore } from "@/store/userStore";
+import type { Person } from "@/types/people";
+import DateInput, { isValidBirthDate } from "./DateInput";
+import PersonModeFields from "./PersonModeFields";
+import SubmitButton from "./SubmitButton";
 
-// Keep the NatalChartFormData type for backward compatibility
 export interface NatalChartFormData {
   name: string;
   dateOfBirth: string;
@@ -17,187 +22,125 @@ export interface NatalChartFormData {
   locationOfBirth: string;
   coordinates: { lat: string; lon: string };
 }
-import DateInput from './DateInput';
-import TimeInput from './TimeInput';
-import UnifiedLocationInput from './UnifiedLocationInput';
-import PersonModeFields from './PersonModeFields';
-import SubmitButton from './SubmitButton';
 
 interface NatalChartFormProps {
   onSubmit?: (formData: NatalChartFormData) => void;
   submitText?: string;
   showSubmitButton?: boolean;
-  mode?: 'user' | 'person';
+  mode?: "user" | "person";
   editingPerson?: Person | null;
   onPersonSaved?: (person: Person) => void;
+  isSubmitting?: boolean;
+}
+
+function parseBirthTime(value: string): Time | null {
+  const match = /^(\d{2}):(\d{2})$/.exec(value);
+  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) return null;
+  return new Time(Number(match[1]), Number(match[2]));
 }
 
 const NatalChartForm = ({
   onSubmit,
   submitText = "Save Birth Data",
   showSubmitButton = true,
-  mode = 'user',
+  mode = "user",
   editingPerson = null,
-  onPersonSaved
+  onPersonSaved,
+  isSubmitting = false,
 }: NatalChartFormProps) => {
-
-  // Get hasStoredData from userStore
   const { hasStoredData } = useUserStore();
-
-  // Use the new unified form data hook with service architecture
   const {
-    formData,
-    relationship,
-    notes,
-    isDefault,
-    isSaving,
-    isFormValid,
-    handleInputChange,
-    handleRelationshipChange,
-    handleNotesChange,
-    handleIsDefaultChange,
-    handleSubmit
-  } = useFormData({
-    mode,
-    editingPerson,
-    onPersonSaved,
-    onSubmit: onSubmit ? (data) => onSubmit(data as NatalChartFormData) : undefined
-  });
+    formData, relationship, notes, isDefault, isSaving, isFormValid, submitError,
+    handleInputChange, handleRelationshipChange, handleNotesChange,
+    handleIsDefaultChange, handleSubmit,
+  } = useFormData({ mode, editingPerson, onPersonSaved, onSubmit });
 
-  // Date/Time input integration
-  const dateTimeInput = useDateTimeInput({
-    initialDate: formData.dateOfBirth,
-    initialTime: formData.timeOfBirth,
-    onChange: (dateString, timeString) => {
-      handleInputChange('dateOfBirth', dateString);
-      handleInputChange('timeOfBirth', timeString);
+  const selectedLocation = useRef("");
+  useEffect(() => {
+    if (formData.coordinates.lat && formData.coordinates.lon) {
+      selectedLocation.current = formData.locationOfBirth;
     }
-  });
+  }, [formData.coordinates.lat, formData.coordinates.lon, formData.locationOfBirth]);
 
-  // Location search integration with initial value from form data
   const locationSearch = useLocationSearch((location) => {
-    handleInputChange('locationOfBirth', location.display_name);
-    handleInputChange('coordinates', {
-      lat: location.lat,
-      lon: location.lon
-    });
+    selectedLocation.current = location.display_name;
+    handleInputChange("locationOfBirth", location.display_name);
+    handleInputChange("coordinates", { lat: location.lat, lon: location.lon });
   }, formData.locationOfBirth);
-
-  // Location focus state and handlers
-  const [isLocationFocused, setIsLocationFocused] = React.useState(false);
-
-  const handleLocationFocus = () => {
-    setIsLocationFocused(true);
-  };
-
-  const handleLocationBlur = (e: React.FocusEvent<HTMLInputElement>) => {
-    if (!locationSearch.dropdownRef.current?.contains(e.relatedTarget as Node)) {
-      setTimeout(() => setIsLocationFocused(false), 150);
-    }
-  };
+  const birthTime = parseBirthTime(formData.timeOfBirth);
 
   return (
-    <div className="max-w-lg">
-      <div className="mb-8">
-        <h2 className="text-3xl font-bold text-text-primary mb-3">
-          {mode === 'person'
-            ? editingPerson
-              ? `Edit ${editingPerson.name || 'Person'}`
-              : 'Add New Person'
-            : 'Create Your Natal Chart'
-          }
+    <div className="w-full max-w-lg">
+      <div className="mb-6">
+        <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-background-secondary-default px-3 py-1 text-caption-1-semibold text-text-secondary">
+          <RiSparklingLine aria-hidden="true" className="size-4 text-foreground-icon-secondary" />
+          {mode === "person" ? "BIRTH DETAILS" : "YOUR COSMIC BLUEPRINT"}
+        </div>
+        <h2 className="text-title-1-semibold text-text-primary">
+          {mode === "person" ? editingPerson ? `Edit ${editingPerson.name || "Person"}` : "Add a person" : "Create your natal chart"}
         </h2>
-        <p className="text-text-secondary text-base leading-relaxed">
-          {mode === 'person'
-            ? 'Enter birth details for this person'
-            : 'Enter your birth details to discover your cosmic blueprint'
-          }
-          {mode === 'user' && hasStoredData && (
-            <span className="inline-flex items-center gap-2 mt-3 px-3 py-1.5 bg-[var(--color-brand-green)] text-state-success-text text-sm font-medium rounded-lg border border-border-button-default">
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-              </svg>
-              Your data is automatically saved
-            </span>
-          )}
+        <p className="mt-2 text-body-regular text-text-secondary">
+          {mode === "person" ? "Enter their birth details to explore their chart." : "Your birth details map the sky at the moment you arrived."}
         </p>
+        {mode === "user" && hasStoredData && (
+          <p className="mt-3 inline-flex items-center gap-2 text-body-2-medium text-text-secondary">
+            <RiCheckLine aria-hidden="true" className="size-4 text-accent-600" />
+            Your birth details are automatically saved
+          </p>
+        )}
       </div>
 
-      <form onSubmit={handleSubmit} className="space-y-6">
-        {/* Name Field */}
-        <div className="synapsas-input-group">
-          <label className="synapsas-label">
-            {mode === 'person' ? 'Name' : 'Name (Optional)'}
-            {mode === 'person' && <span className="text-text-error-primary ml-1">*</span>}
-          </label>
-          <Input aria-label="Name" value={formData.name} onChange={(v: string) => handleInputChange('name', v)} placeholder={mode === 'person' ? "Enter person's name" : "Enter your name"} isRequired={mode === 'person'} />
-        </div>
+      <form onSubmit={handleSubmit} className="flex flex-col gap-5">
+        <Input label={mode === "person" ? "Name" : "Name (optional)"} value={formData.name} onChange={(value) => handleInputChange("name", value)} placeholder={mode === "person" ? "Enter person's name" : "Enter your name"} isRequired={mode === "person"} />
 
-        {/* Person Mode Fields */}
-        {mode === 'person' && (
-          <PersonModeFields
-            relationship={relationship}
-            setRelationship={handleRelationshipChange}
-            notes={notes}
-            setNotes={handleNotesChange}
-            isDefault={isDefault}
-            setIsDefault={handleIsDefaultChange}
-          />
-        )}
+        {mode === "person" && <PersonModeFields relationship={relationship} setRelationship={handleRelationshipChange} notes={notes} setNotes={handleNotesChange} isDefault={isDefault} setIsDefault={handleIsDefaultChange} />}
 
-        {/* Date and Time of Birth */}
-        <div className="synapsas-input-group">
-          <label className="synapsas-label mb-4">
-            Date & Time of Birth <span className="text-text-error-primary">*</span>
-          </label>
-
-          {/* Date Section */}
-          <div className="synapsas-datetime-section">
-            <DateInput
-              dateInput={dateTimeInput.dateInput}
-              onDateChange={dateTimeInput.handleDateChange}
+        <div className="rounded-2xl border border-border-button-default bg-background-secondary-default p-4 sm:p-5">
+          <h3 className="text-headline-semibold text-text-primary">When were you born?</h3>
+          <p className="mt-1 text-body-2-regular text-text-secondary">Use your local birth date and exact time for the most accurate chart.</p>
+          <div className="mt-4 flex flex-col gap-4">
+            <DateInput value={formData.dateOfBirth} onChange={(value) => handleInputChange("dateOfBirth", value)} />
+            <TimeField
+              label="Time of birth"
+              isRequired
+              hourCycle={12}
+              value={birthTime}
+              onChange={(value) => handleInputChange("timeOfBirth", value ? `${String(value.hour).padStart(2, "0")}:${String(value.minute).padStart(2, "0")}` : "")}
             />
-          </div>
-
-          {/* Time Section */}
-          <div className="synapsas-datetime-section">
-            <TimeInput
-              timeInput={dateTimeInput.timeInput}
-              onTimeChange={dateTimeInput.handleTimeChange}
-            />
-          </div>
-
-          <div className="synapsas-helper-text">
-            <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span>Enter your exact birth date and time for accurate astrological calculations</span>
           </div>
         </div>
 
-        {/* Location of Birth */}
-        <UnifiedLocationInput
-          locationQuery={locationSearch.locationQuery}
-          locationOptions={locationSearch.locationOptions}
-          showLocationDropdown={locationSearch.showLocationDropdown && isLocationFocused}
-          isLoadingLocations={locationSearch.isLoadingLocations}
-          onLocationInputChange={(value) => {
+        <ComboBox
+          label="Place of birth"
+          hint="Search and select a city to use its coordinates."
+          placeholder="Search for a city"
+          leadingIcon={RiMapPinLine}
+          isRequired
+          allowsCustomValue
+          inputValue={locationSearch.locationQuery}
+          onInputChange={(value) => {
             locationSearch.setLocationQuery(value);
-            handleInputChange('locationOfBirth', value);
+            handleInputChange("locationOfBirth", value);
+            if (value !== selectedLocation.current) {
+              handleInputChange("coordinates", { lat: "", lon: "" });
+            }
           }}
-          onLocationSelect={locationSearch.handleLocationSelect}
-          onFocus={handleLocationFocus}
-          onBlur={handleLocationBlur}
-          compact={false}
-          required={true}
-        />
+          items={locationSearch.locationOptions}
+          onSelectionChange={(key) => {
+            const location = locationSearch.locationOptions.find((option) => String(option.place_id) === String(key));
+            if (location) locationSearch.handleLocationSelect(location);
+          }}
+          emptyMessage={locationSearch.isLoadingLocations ? "Searching..." : "No locations found"}
+        >
+          {(location) => <ComboBoxItem id={String(location.place_id)} textValue={location.display_name}>{location.display_name}</ComboBoxItem>}
+        </ComboBox>
 
-        {/* Submit Button */}
+        {submitError && <p role="alert" className="text-body-2-regular text-text-error-primary">{submitError}</p>}
         {showSubmitButton && (
           <SubmitButton
-            isFormValid={isFormValid}
+            isFormValid={isFormValid && isValidBirthDate(formData.dateOfBirth) && birthTime !== null}
             isGenerating={isSaving}
-            isChartGenerating={isSaving}
+            isChartGenerating={isSaving || isSubmitting}
             cachedChart={null}
             hasExistingChart={false}
             isLoadingCache={false}
@@ -207,9 +150,6 @@ const NatalChartForm = ({
           />
         )}
       </form>
-
-
-      {/* Styles moved to global CSS - see globals.css for .synapsas-* classes */}
     </div>
   );
 };

@@ -8,6 +8,7 @@ import { usePeopleAPI } from './usePeopleAPI';
 import { Person } from '../types/people';
 import { trackChartGeneration } from '../lib/analytics'; // Use Google Analytics
 import { BRAND } from '../config/brand';
+import { takePendingChartGeneration } from '@/utils/chartGenerationHandoff';
 
 export const useChartPage = () => {
   const router = useRouter();
@@ -19,6 +20,8 @@ export const useChartPage = () => {
   // Local state
   const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
   const [sharedChartLoaded, setSharedChartLoaded] = useState(false);
+  const [chartError, setChartError] = useState<string | null>(null);
+  const [retryCount, setRetryCount] = useState(0);
   
   // Use people system's selected person, or local state, or default person
   const activeSelectedPerson = peopleSelectedPerson || selectedPerson || defaultPerson;
@@ -31,6 +34,7 @@ export const useChartPage = () => {
     shareChart,
     hasExistingChart,
     clearCache,
+    setChart,
   } = useNatalChart(activeSelectedPerson);
   
   useEffect(() => {
@@ -45,17 +49,27 @@ export const useChartPage = () => {
   
   // Track what charts we've already generated to prevent loops
   const generatedChartsRef = useRef<Set<string>>(new Set());
+  const activeRequestKeyRef = useRef<string | null>(null);
 
   // Load existing charts and generate ONE chart if needed (NO LOOPS)
   useEffect(() => {
-    if (!user?.id || isGenerating) {
+    if (!user?.id) {
+      activeRequestKeyRef.current = null;
+      return;
+    }
+    if (isGenerating) {
       return;
     }
 
     // PRIORITY: Use user.birthData first, as it's always the freshest source
     // Only fall back to activeSelectedPerson.birthData if no user data exists
     const birthDataSource = user?.birthData || activeSelectedPerson?.birthData;
-    const personKey = `${user.id}_${activeSelectedPerson?.id || 'default'}_${birthDataSource?.dateOfBirth}_${birthDataSource?.timeOfBirth}_${birthDataSource?.coordinates?.lat}`;
+    if (!birthDataSource?.dateOfBirth || !birthDataSource.timeOfBirth || !birthDataSource.coordinates?.lat || !birthDataSource.coordinates?.lon) {
+      activeRequestKeyRef.current = null;
+      return;
+    }
+    const personKey = JSON.stringify([user.id, peopleSelectedPerson?.id || selectedPerson?.id || 'default', birthDataSource.dateOfBirth, birthDataSource.timeOfBirth, birthDataSource.locationOfBirth, birthDataSource.coordinates.lat, birthDataSource.coordinates.lon]);
+    activeRequestKeyRef.current = personKey;
 
     // Skip if we've already generated a chart with this exact data
     if (generatedChartsRef.current.has(personKey)) {
@@ -63,48 +77,43 @@ export const useChartPage = () => {
     }
 
     const loadChartsOnce = async () => {
+      generatedChartsRef.current.add(personKey);
+      setChartError(null);
       try {
         // ALWAYS CLEAR CACHE AND GENERATE FRESH FROM API (no cache usage)
         if (cachedChart) {
           clearCache();
         }
 
-        // ALWAYS generate fresh chart from API (ONLY ONCE per person)
-        // PRIORITY: Use user.birthData first (freshest), fallback to person data
-        const birthDataSource = user?.birthData || activeSelectedPerson?.birthData;
-
         if (birthDataSource) {
-          // Mark this person as having a generated chart BEFORE generating
-          generatedChartsRef.current.add(personKey);
-
-          const chartData = await generateChart({
-            name: activeSelectedPerson?.name || user?.username || '',
+          const pending = !peopleSelectedPerson && !selectedPerson
+            ? takePendingChartGeneration(user.id, birthDataSource)
+            : null;
+          const chartData = await (pending || generateChart({
+            name: activeSelectedPerson?.name || user?.username || 'Natal Chart',
             dateOfBirth: birthDataSource.dateOfBirth,
             timeOfBirth: birthDataSource.timeOfBirth,
             locationOfBirth: birthDataSource.locationOfBirth || 'Unknown',
             coordinates: birthDataSource.coordinates
-          }, true); // FORCE REGENERATION to ensure celestial points
+          }, true));
 
-          if (!chartData) {
-            // If generation failed, remove the key so it can be retried
-            generatedChartsRef.current.delete(personKey);
+          if (activeRequestKeyRef.current !== personKey || useUserStore.getState().user?.id !== user.id) return;
+          if (chartData) {
+            if (pending) setChart(chartData);
+          } else {
+            setChartError('Unable to generate your chart. Please try again.');
           }
         }
       } catch (error: any) {
         console.error('Error in controlled chart loading:', error);
-        // Remove key on error so it can be retried
-        generatedChartsRef.current.delete(personKey);
+        if (activeRequestKeyRef.current === personKey) {
+          setChartError('Unable to generate your chart. Please try again.');
+        }
       }
     };
 
     loadChartsOnce();
-  }, [
-    user?.id,
-    activeSelectedPerson?.id,
-    user?.birthData?.dateOfBirth ?? '',
-    user?.birthData?.timeOfBirth ?? '',
-    user?.birthData?.coordinates?.lat ?? ''
-  ]); // Trigger on user/person change or any birth data change
+  }, [user, activeSelectedPerson, peopleSelectedPerson, selectedPerson, isGenerating, generateChart, cachedChart, clearCache, setChart, retryCount]);
   
   // Handle share token from URL
   useEffect(() => {
@@ -206,6 +215,8 @@ export const useChartPage = () => {
   };
   
   const handlePersonChange = async (person: Person | null) => {
+    activeRequestKeyRef.current = null;
+    setChartError(null);
     setSelectedPerson(person);
     setApiSelectedPerson(person?.id || null);
 
@@ -307,7 +318,7 @@ export const useChartPage = () => {
   const isLoading = isUserLoading ||
                     (!user && !cachedChart) ||
                     (isGenerating && !cachedChart && !hasExistingChart) ||
-                    (hasBirthData && !cachedChart && !isGenerating && Boolean(user?.id));
+                    (hasBirthData && !cachedChart && !isGenerating && !chartError && Boolean(user?.id));
 
   const loadingTitle = isUserLoading ? 'Loading Your Profile' :
     isGenerating && !cachedChart ? 'Generating Your Chart' :
@@ -339,6 +350,7 @@ export const useChartPage = () => {
     loadingTitle,
     loadingDescription,
     hasBirthData,
+    chartError,
 
     // Handlers
     handleClearAllCaches,
@@ -346,6 +358,11 @@ export const useChartPage = () => {
     handlePersonChange,
     handleAddPersonClick,
     handleShare,
+    retryChart: () => {
+      generatedChartsRef.current.clear();
+      setChartError(null);
+      setRetryCount((count) => count + 1);
+    },
     setActiveTab,
   };
 };

@@ -20,6 +20,8 @@ function ChartContent() {
     loadingTitle,
     loadingDescription,
     hasBirthData,
+    chartError,
+    retryChart,
     handleClearAllCaches,
     handleRegenerateChart,
     handlePersonChange,
@@ -49,6 +51,8 @@ function ChartContent() {
               activeTab={activeTab}
               isGenerating={isGenerating}
               hasBirthData={hasBirthData}
+              error={chartError}
+              onRetry={retryChart}
               onRegenerateChart={handleRegenerateChart}
               onPersonChange={handlePersonChange}
               onAddPersonClick={handleAddPersonClick}

@@ -1,131 +1,88 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { Button } from "@/components/base/buttons/button";
-import React, { useState, useEffect, useRef, useCallback } from 'react';
+"use client";
 
-interface DateInputProps {
-  dateInput: { month: string; day: string; year: string };
-  onDateChange: (field: 'month' | 'day' | 'year', value: string) => void;
+import React, { useEffect, useRef, useState } from "react";
+import { parseDate } from "@internationalized/date";
+import { Input } from "@/components/base/input/input";
+import { Select, SelectItem } from "@/components/base/select/select";
+
+interface DateParts {
+  month: string;
+  day: string;
+  year: string;
 }
 
-const MONTHS = [
-  { value: '1', label: 'January' },
-  { value: '2', label: 'February' },
-  { value: '3', label: 'March' },
-  { value: '4', label: 'April' },
-  { value: '5', label: 'May' },
-  { value: '6', label: 'June' },
-  { value: '7', label: 'July' },
-  { value: '8', label: 'August' },
-  { value: '9', label: 'September' },
-  { value: '10', label: 'October' },
-  { value: '11', label: 'November' },
-  { value: '12', label: 'December' }
+interface DateInputProps {
+  value: string;
+  onChange: (value: string) => void;
+}
+
+const months = [
+  "January", "February", "March", "April", "May", "June",
+  "July", "August", "September", "October", "November", "December",
 ];
 
-const DateInput = React.memo(({ dateInput, onDateChange }: DateInputProps) => {
-  const [showMonthDropdown, setShowMonthDropdown] = useState(false);
-  const monthDropdownRef = useRef<HTMLDivElement>(null);
+export function isValidBirthDate(date: string): boolean {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(date)) return false;
+  const year = Number(date.slice(0, 4));
+  if (year < 1900 || year > 2030) return false;
+  try {
+    return parseDate(date).toString() === date;
+  } catch {
+    return false;
+  }
+}
 
-  // Close month dropdown when clicking outside
+export function birthDateFromParts({ month, day, year }: DateParts): string {
+  if (!month || !day || !/^\d{4}$/.test(year)) return "";
+  const date = `${year}-${month.padStart(2, "0")}-${day.padStart(2, "0")}`;
+  return isValidBirthDate(date) ? date : "";
+}
+
+function partsFromDate(value: string): DateParts {
+  const match = /^(\d{4})-(\d{2})-(\d{2})$/.exec(value);
+  return match
+    ? { year: match[1], month: String(Number(match[2])), day: String(Number(match[3])) }
+    : { month: "", day: "", year: "" };
+}
+
+export default function DateInput({ value, onChange }: DateInputProps) {
+  const [parts, setParts] = useState(() => partsFromDate(value));
+  const lastEmitted = useRef(value);
+
   useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (monthDropdownRef.current && !monthDropdownRef.current.contains(event.target as Node)) {
-        setShowMonthDropdown(false);
-      }
-    };
-
-    if (showMonthDropdown) {
-      document.addEventListener('mousedown', handleClickOutside);
-      return () => document.removeEventListener('mousedown', handleClickOutside);
+    if (value !== lastEmitted.current) {
+      setParts(partsFromDate(value));
+      lastEmitted.current = value;
     }
-  }, [showMonthDropdown]);
+  }, [value]);
 
-  const handleMonthSelect = useCallback((value: string) => {
-    onDateChange('month', value);
-    setShowMonthDropdown(false);
-  }, [onDateChange]);
-
-  const getMonthLabel = useCallback((value: string) => {
-    if (!value) return 'Month';
-    const month = MONTHS.find(m => m.value === value);
-    return month ? month.label : 'Month';
-  }, []);
+  const update = (field: keyof DateParts, next: string) => {
+    const updated = { ...parts, [field]: next };
+    const date = birthDateFromParts(updated);
+    setParts(updated);
+    lastEmitted.current = date;
+    onChange(date);
+  };
+  const invalid = Boolean(parts.month && parts.day && parts.year.length === 4 && !birthDateFromParts(parts));
 
   return (
-    <div className="grid grid-cols-3 gap-3">
-      <div 
-        className="synapsas-date-field month-field relative" 
-        ref={monthDropdownRef}
-        style={{
-          zIndex: 2000,
-          isolation: 'isolate',
-          transform: 'translateZ(0)'
-        }}
-      >
-        <button
-          type="button"
-          onClick={() => setShowMonthDropdown(!showMonthDropdown)}
-          className="synapsas-date-select"
+    <div className="flex flex-col gap-2">
+      <div className="grid grid-cols-5 gap-2 sm:gap-3">
+        <Select
+          label="Month"
+          placeholder="Month"
+          isRequired
+          className="col-span-2 min-w-0"
+          selectedKey={parts.month || null}
+          onSelectionChange={(key) => update("month", key == null ? "" : String(key))}
         >
-          <span className={dateInput.month ? 'text-text-primary' : 'text-text-tertiary'}>
-            {getMonthLabel(dateInput.month)}
-          </span>
-          <svg className="w-4 h-4 text-text-tertiary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-          </svg>
-        </button>
-        
-        {showMonthDropdown && (
-          <div 
-            className="synapsas-month-dropdown"
-            style={{
-              zIndex: 2001,
-              transform: 'translateZ(0)',
-              isolation: 'isolate',
-              position: 'absolute'
-            }}
-          >
-            {MONTHS.map((month) => (
-              <Button
-                variant="ghost"
-                key={month.value}
-                type="button"
-                onClick={() => handleMonthSelect(month.value)}
-              >
-                {month.label}
-              </Button>
-            ))}
-          </div>
-        )}
+          {months.map((month, index) => <SelectItem key={month} id={String(index + 1)}>{month}</SelectItem>)}
+        </Select>
+        <Input label="Day" placeholder="DD" isRequired inputMode="numeric" maxLength={2} value={parts.day} onChange={(v) => update("day", v.replace(/\D/g, "").slice(0, 2))} />
+        <Input label="Year" placeholder="YYYY" isRequired inputMode="numeric" maxLength={4} className="col-span-2" value={parts.year} onChange={(v) => update("year", v.replace(/\D/g, "").slice(0, 4))} />
       </div>
-      <div className="synapsas-date-field">
-        <input
-          type="number"
-          min="1"
-          max="31"
-          value={dateInput.day}
-          onChange={(e) => onDateChange('day', e.target.value)}
-          placeholder="Day"
-          className="synapsas-date-input"
-          required
-        />
-      </div>
-      <div className="synapsas-date-field">
-        <input
-          type="number"
-          min="1900"
-          max="2030"
-          value={dateInput.year}
-          onChange={(e) => onDateChange('year', e.target.value)}
-          placeholder="Year"
-          className="synapsas-date-input"
-          required
-        />
-      </div>
+      {invalid && <p role="alert" className="text-body-2-regular text-text-error-primary">Enter a valid birth date between 1900 and 2030.</p>}
     </div>
   );
-});
-
-DateInput.displayName = 'DateInput';
-
-export default DateInput;
+}

@@ -36,6 +36,7 @@ const CompactNatalChartForm = ({
     notes,
     isDefault,
     isSaving,
+    submitError,
     isFormValid,
     handleInputChange,
     handleRelationshipChange,
@@ -143,6 +144,7 @@ const CompactNatalChartForm = ({
           <Textarea aria-label="Notes" value={notes} onChange={(v: string) => handleNotesChange(v)} placeholder="Add any notes about this person..." rows={3} />
         </div>
 
+        {submitError && <p role="alert" className="p-4 text-body-2-regular text-text-error-primary">{submitError}</p>}
         {/* Action Buttons */}
         <FormActions
           isFormValid={isFormValid}

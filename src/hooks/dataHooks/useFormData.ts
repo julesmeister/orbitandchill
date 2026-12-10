@@ -12,7 +12,7 @@ export interface FormDataOptions {
   mode?: 'user' | 'person';
   editingPerson?: Person | null;
   onPersonSaved?: (person: Person) => void;
-  onSubmit?: (formData: any) => void;
+  onSubmit?: (formData: NatalChartFormData) => void | Promise<void>;
 }
 
 export interface NatalChartFormData extends BirthData {
@@ -26,6 +26,7 @@ interface UseFormDataReturn {
   notes: string;
   isDefault: boolean;
   isSaving: boolean;
+  submitError: string | null;
 
   // Form handlers
   handleInputChange: (field: keyof NatalChartFormData, value: string | { lat: string; lon: string }) => void;
@@ -67,9 +68,11 @@ export function useFormData({
   const [notes, setNotes] = useState('');
   const [isDefault, setIsDefault] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
+  const [submitError, setSubmitError] = useState<string | null>(null);
 
   // Debounced update ref
   const debouncedUpdateRef = useRef<NodeJS.Timeout | null>(null);
+  const pendingSaveRef = useRef<Promise<void>>(Promise.resolve());
   const hasUserDataInitializedRef = useRef(false);
 
   // Debounced birth data update for user mode
@@ -79,7 +82,12 @@ export function useFormData({
     }
 
     debouncedUpdateRef.current = setTimeout(() => {
-      updateBirthData(birthData);
+      const previous = pendingSaveRef.current;
+      const next = previous.catch((error) => {
+        console.error('Previous birth data save failed:', error);
+      }).then(() => updateBirthData(birthData));
+      pendingSaveRef.current = next;
+      void next.catch((error) => console.error('Birth data save failed:', error));
     }, 1000);
   }, [updateBirthData]);
 
@@ -188,6 +196,7 @@ export function useFormData({
   // Form submission
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
+    setSubmitError(null);
 
     // Clear pending updates FIRST to ensure debounced saves complete
     if (debouncedUpdateRef.current) {
@@ -196,6 +205,7 @@ export function useFormData({
 
     // Validate user exists
     if (!user || !user.id) {
+      setSubmitError("Your profile is still loading. Please wait a moment and try again.");
       showError(
         "Profile Not Ready",
         "Your user profile is still loading. Please wait a moment and try again.",
@@ -207,6 +217,7 @@ export function useFormData({
     // Validate coordinates
     if (!formData.coordinates?.lat || !formData.coordinates?.lon ||
         formData.coordinates.lat === '' || formData.coordinates.lon === '') {
+      setSubmitError("Select a location from the suggestions before continuing.");
       showError(
         "Location Required",
         "Please select a location from the dropdown to ensure accurate chart calculations.",
@@ -267,11 +278,21 @@ export function useFormData({
         // User mode - save data SYNCHRONOUSLY (no debouncing on submit)
         const { name: _name, ...birthData } = formData;
 
-        // Save immediately, not debounced
+        // Finish earlier autosaves before persisting the final submitted values.
+        await pendingSaveRef.current;
         await updateBirthData(birthData);
+        const saved = useUserStore.getState().user?.birthData;
+        if (!saved ||
+            saved.dateOfBirth !== birthData.dateOfBirth ||
+            saved.timeOfBirth !== birthData.timeOfBirth ||
+            saved.locationOfBirth !== birthData.locationOfBirth ||
+            Number(saved.coordinates.lat) !== Number(birthData.coordinates.lat) ||
+            Number(saved.coordinates.lon) !== Number(birthData.coordinates.lon)) {
+          throw new Error('Submitted birth data was not saved');
+        }
 
         if (onSubmit) {
-          onSubmit(formData);
+          await onSubmit(formData);
         } else {
           // Default behavior: navigate to chart page
           router.push('/chart');
@@ -279,6 +300,7 @@ export function useFormData({
       }
     } catch (error) {
       console.error('useFormData: Failed to save:', error);
+      setSubmitError("Unable to save your birth details. Please try again.");
       showError(
         "Save Failed",
         "Failed to save your data. Please check your connection and try again.",
@@ -300,6 +322,7 @@ export function useFormData({
     notes,
     isDefault,
     isSaving,
+    submitError,
 
     // Form handlers
     handleInputChange,

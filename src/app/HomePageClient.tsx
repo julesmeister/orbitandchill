@@ -18,6 +18,7 @@ import StatusToast from '@/components/reusable/StatusToast';
 import { useFeaturedPosts } from '@/hooks/useFeaturedPosts';
 import HomePageStructuredData from '@/components/SEO/HomePageStructuredData';
 import { useProgressiveLoad } from '@/hooks/useProgressiveLoad';
+import { setPendingChartGeneration } from '@/utils/chartGenerationHandoff';
 
 export default function HomePageClient() {
   const router = useRouter();
@@ -48,7 +49,7 @@ export default function HomePageClient() {
   //   }
   // }, [isProfileComplete, cachedChart, isGenerating, user, generateChart]);
 
-  const handleFormSubmit = useCallback(async (formData: NatalChartFormData) => {
+  const handleFormSubmit = useCallback((formData: NatalChartFormData) => {
     showLoading('Generating Chart', 'Creating your personalized natal chart...', true);
 
     if (!user) {
@@ -56,24 +57,13 @@ export default function HomePageClient() {
       return;
     }
 
-    try {
-      const chartData = await generateChart(formData, true); // Force regenerate to ensure latest timezone handling
-
-      if (chartData) {
-        showSuccess('Chart Generated!', '🎉 Your natal chart has been successfully generated!');
-        setShowingForm(false);
-
-        // Redirect to chart page after a short delay
-        setTimeout(() => {
-          router.push('/chart');
-        }, 1500);
-      } else {
-        showError('Generation Failed', 'Failed to generate chart. Please try again.');
-      }
-    } catch (error) {
-      showError('Chart Error', 'An error occurred while generating your chart.');
-    }
-  }, [user, generateChart, showLoading, showError, showSuccess, router]);
+    setPendingChartGeneration({
+      userId: user.id,
+      birthData: formData,
+      result: generateChart({ ...formData, name: formData.name.trim() || user.username || 'Natal Chart' }, true),
+    });
+    router.push('/chart');
+  }, [user, generateChart, showLoading, showError, router]);
 
   // Show chart preview if user has complete data and a cached chart
   const shouldShowChart = useMemo(() => 

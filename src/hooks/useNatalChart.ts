@@ -231,5 +231,6 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
     deleteChart,
     shareChart,
     clearCache: clearChart, // Keep same interface name for compatibility
+    setChart: setCurrentChart,
   };
 };
