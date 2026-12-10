@@ -1,5 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 /* eslint-disable @typescript-eslint/no-explicit-any */
+import { Time } from "@internationalized/date";
+import { TimeField } from "@/components/base/time-field/time-field";
 import React, { useState, useEffect } from "react";
 import { RiCheckLine } from "@remixicon/react";
 import { useUserStore } from "@/store/userStore";
@@ -21,6 +23,15 @@ const DIGEST_OPTIONS = [
   { value: "weekly", label: "Weekly" },
   { value: "never", label: "Never" },
 ];
+
+function toTime(value: string): Time {
+  const parts = value.split(":");
+  return new Time(Number(parts[0]) || 0, Number(parts[1]) || 0);
+}
+
+function fromTime(value: Time): string {
+  return String(value.hour).padStart(2, "0") + ":" + String(value.minute).padStart(2, "0");
+}
 
 const timeInputClass =
   "h-10 rounded-xl border border-border-button-default bg-background-primary-default px-3 text-body-regular text-text-primary shadow-xs outline-none focus-visible:border-border-focus-ring focus-visible:ring-2 focus-visible:ring-border-focus-ring";
@@ -204,21 +215,9 @@ export const NotificationPreferences: React.FC<NotificationPreferencesProps> = (
             <div>
               <span className="mb-1 block text-body-2-regular text-text-secondary">Quiet hours (no notifications)</span>
               <div className="flex items-center gap-2">
-                <input
-                  type="time"
-                  aria-label="Quiet hours start"
-                  value={localPreferences.quietHoursStart || "22:00"}
-                  onChange={(e) => handlePreferenceChange("quietHoursStart", e.target.value)}
-                  className={timeInputClass}
-                />
+                <TimeField aria-label="Quiet hours start" value={toTime(localPreferences.quietHoursStart || "22:00")} onChange={(t) => { if (t) handlePreferenceChange("quietHoursStart", fromTime(t)); }} />
                 <span className="text-body-regular text-text-tertiary">to</span>
-                <input
-                  type="time"
-                  aria-label="Quiet hours end"
-                  value={localPreferences.quietHoursEnd || "08:00"}
-                  onChange={(e) => handlePreferenceChange("quietHoursEnd", e.target.value)}
-                  className={timeInputClass}
-                />
+                <TimeField aria-label="Quiet hours end" value={toTime(localPreferences.quietHoursEnd || "08:00")} onChange={(t) => { if (t) handlePreferenceChange("quietHoursEnd", fromTime(t)); }} />
               </div>
             </div>
           </div>

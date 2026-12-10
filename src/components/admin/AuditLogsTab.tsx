@@ -2,6 +2,9 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import type { CalendarDate } from "@internationalized/date";
+import { parseDate } from "@internationalized/date";
+import { DatePicker } from "@/components/base/date-picker/date-picker";
 import { useState, useEffect } from "react";
 import type { ReactNode } from "react";
 import { RiAddLine, RiAlertLine, RiDeleteBinLine, RiFileList3Line, RiFilter3Line, RiRefreshLine, RiErrorWarningLine } from "@remixicon/react";
@@ -40,6 +43,15 @@ interface AuditLogStatistics {
     startDate: string;
     endDate: string;
   };
+}
+
+function datePart(value: string): CalendarDate | null {
+  if (!value) return null;
+  try {
+    return parseDate(value.slice(0, 10));
+  } catch {
+    return null;
+  }
 }
 
 const EMPTY_FILTERS: AuditLogFilters = {
@@ -279,11 +291,11 @@ export default function AuditLogsTab({ isLoading: parentLoading }: AuditLogsTabP
               </div>
               <div>
                 <span className="mb-2 block text-body-medium text-text-primary">From Date</span>
-                <Input aria-label="From date" type="datetime-local" value={filters.dateFrom} onChange={(v: string) => handleTextFilter("dateFrom", v)} />
+                <DatePicker aria-label="From date" value={datePart(filters.dateFrom)} onChange={(d) => handleTextFilter("dateFrom", d ? d.toString() + "T00:00" : "")} />
               </div>
               <div>
                 <span className="mb-2 block text-body-medium text-text-primary">To Date</span>
-                <Input aria-label="To date" type="datetime-local" value={filters.dateTo} onChange={(v: string) => handleTextFilter("dateTo", v)} />
+                <DatePicker aria-label="To date" value={datePart(filters.dateTo)} onChange={(d) => handleTextFilter("dateTo", d ? d.toString() + "T23:59" : "")} />
               </div>
 
               <FilterGroup label="Actions" scroll>
