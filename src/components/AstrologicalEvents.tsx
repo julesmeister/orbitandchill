@@ -2,6 +2,8 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
+import { Tab, TabList, Tabs } from "@/components/base/tabs/tabs";
+import { RiMapPinLine } from '@remixicon/react';
 import React, { useState } from 'react';
 import { format, addDays } from 'date-fns';
 import { AstrologicalEvent } from '../utils/astrologicalEventDetection';
@@ -81,21 +83,21 @@ export default function AstrologicalEvents() {
   const { countdowns } = useCountdownTimer(upcomingEvents, 60000);
 
   return (
-    <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] py-20 px-[5%]">
+    <section id="astrological-events-section" className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] scroll-mt-20 px-[5%] py-16 lg:py-20">
       <div className="max-w-none mx-auto">
         {/* Header */}
         <div className="text-center mb-12">
-          <h2 className=" text-4xl lg:text-5xl font-bold text-text-primary mb-4">
+          <h2 className="mb-4 text-title-2-medium text-text-primary lg:text-title-1-medium">
             Celestial Events
           </h2>
-          <p className=" text-lg text-text-secondary max-w-3xl mx-auto mb-6">
+          <p className="mx-auto mb-6 max-w-3xl text-body-regular text-text-secondary">
             Track upcoming astrological phenomena, from eclipses and retrogrades to rare planetary alignments.
             Never miss a cosmic moment.
           </p>
 
           {/* Location Display */}
-          <div className="flex items-center justify-center gap-2 text-sm text-text-tertiary">
-            <span>📍</span>
+          <div className="flex items-center justify-center gap-2 text-body-2-regular text-text-tertiary">
+            <RiMapPinLine className="size-4 text-foreground-icon-tertiary" aria-hidden />
             <span>
               {locationDisplay ? (
                 <>Times shown for <strong>{locationDisplay.name}</strong></>
@@ -116,40 +118,25 @@ export default function AstrologicalEvents() {
         </div>
 
         {/* Navigation tabs */}
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-          {/* Primary Tab Navigation */}
-          <div className="flex gap-2">
-            <Button
-              variant={activeTab === 'upcoming' ? "primary" : "ghost"}
-              size="small"
-              onClick={() => setActiveTab('upcoming')}
-            >
-              📅 Upcoming Events
-            </Button>
-            <Button
-              variant={activeTab === 'calendar' ? "primary" : "ghost"}
-              size="small"
-              onClick={() => setActiveTab('calendar')}
-            >
-              🗓️ Calendar View
-            </Button>
-            <Button
-              variant={activeTab === 'planetaryHours' ? "primary" : "ghost"}
-              size="small"
-              onClick={() => setActiveTab('planetaryHours')}
-            >
-              ⏰ Planetary Hours
-            </Button>
-          </div>
-        </div>
+        <Tabs
+          selectedKey={activeTab}
+          onSelectionChange={(key) => setActiveTab(key as typeof activeTab)}
+          className="mb-6"
+        >
+          <TabList aria-label="Astrological events views">
+            <Tab id="upcoming">Upcoming Events</Tab>
+            <Tab id="calendar">Calendar View</Tab>
+            <Tab id="planetaryHours">Planetary Hours</Tab>
+          </TabList>
+        </Tabs>
 
         {/* Secondary Type Filter Tabs */}
         {!isLoading && Object.keys(eventsByType).length > 0 && (
           <div className="mb-8">
-            <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
+            <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-4">
               <div className="flex items-center gap-2 mb-3">
-                <div className="w-1.5 h-1.5 bg-text-primary"></div>
-                <span className=" text-sm font-medium text-text-primary">Filter by Event Type</span>
+                <div className="h-1.5 w-1.5 rounded-full bg-accent-600"></div>
+                <span className="text-body-2-medium text-text-primary">Filter by Event Type</span>
               </div>
               <div className="flex flex-wrap gap-2">
                 <Button
@@ -192,14 +179,14 @@ export default function AstrologicalEvents() {
           {isLoading && (
             <div className="text-center py-20">
               <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-3 h-3 bg-text-primary animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-3 h-3 bg-text-primary animate-bounce"></div>
+                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce"></div>
               </div>
-              <h2 className=" text-2xl font-bold text-text-primary mb-2">
+              <h2 className="mb-2 text-title-3-semibold text-text-primary">
                 Calculating Events
               </h2>
-              <p className=" text-text-secondary">
+              <p className="text-body-regular text-text-secondary">
                 Scanning 90 days of astronomical data for rare celestial phenomena...
               </p>
             </div>
@@ -227,13 +214,13 @@ export default function AstrologicalEvents() {
                   ))
                 ) : (
                   <div className="col-span-full text-center py-12">
-                    <p className=" text-text-tertiary text-lg">
+                    <p className="text-body-regular text-text-tertiary">
                       {selectedType
                         ? `No ${selectedType} events detected in the next 90 days.`
                         : 'No rare astronomical events detected in the next 90 days.'
                       }
                     </p>
-                    <p className=" text-text-tertiary text-sm mt-2">This indicates a relatively stable cosmic period.</p>
+                    <p className="mt-2 text-body-2-regular text-text-tertiary">This indicates a relatively stable cosmic period.</p>
                   </div>
                 );
               })()}
@@ -242,9 +229,9 @@ export default function AstrologicalEvents() {
 
           {/* Calendar View Tab */}
           {!isLoading && activeTab === 'calendar' && (
-            <div className="border border-separator-border bg-background-primary-default p-8 rounded-2xl">
+            <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-4 sm:p-8">
               <div className="space-y-6">
-                <h3 className=" text-2xl font-bold text-text-primary mb-6">
+                <h3 className="mb-6 text-title-3-semibold text-text-primary">
                   Next 30 Days
                 </h3>
 
@@ -293,15 +280,15 @@ export default function AstrologicalEvents() {
 
                         return (
                           <div key={i} className="flex gap-4 items-start">
-                            <div className="flex-shrink-0 w-32 text-right">
-                              <p className=" font-bold text-text-primary">
+                            <div className="w-24 shrink-0 text-end sm:w-32">
+                              <p className="text-body-semibold text-text-primary">
                                 {date.toLocaleDateString('en-US', { 
                                   month: 'short', 
                                   day: 'numeric',
                                   timeZone: 'UTC'
                                 })}
                               </p>
-                              <p className=" text-sm text-text-tertiary">
+                              <p className="text-body-2-regular text-text-tertiary">
                                 {date.toLocaleDateString('en-US', { 
                                   weekday: 'long',
                                   timeZone: 'UTC'
@@ -321,13 +308,13 @@ export default function AstrologicalEvents() {
                       })
                     ) : (
                       <div className="text-center py-12">
-                        <p className=" text-text-tertiary text-lg">
+                        <p className="text-body-regular text-text-tertiary">
                           {selectedType
                             ? `No ${selectedType} events detected in the next 30 days.`
                             : 'No astronomical events detected in the next 30 days.'
                           }
                         </p>
-                        <p className=" text-text-tertiary text-sm mt-2">This indicates a stable cosmic period with gentle planetary movements.</p>
+                        <p className="mt-2 text-body-2-regular text-text-tertiary">This indicates a stable cosmic period with gentle planetary movements.</p>
                       </div>
                     );
                   })()}
@@ -344,20 +331,20 @@ export default function AstrologicalEvents() {
 
         {/* Real-Time Cosmic Weather Report */}
         {!isLoading && (
-          <div className="mt-12 border border-separator-border bg-gradient-to-br from-purple-50 to-blue-50 p-8 rounded-2xl">
-            <h3 className=" text-2xl font-bold text-text-primary mb-4">
-              🌌 Real-Time Cosmic Weather
+          <div className="mt-12 rounded-3xl border border-border-button-default bg-background-secondary-default p-6 sm:p-8">
+            <h3 className="mb-4 text-title-3-semibold text-text-primary">
+              Real-Time Cosmic Weather
             </h3>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div>
-                <h4 className=" font-bold text-text-primary mb-2">Event Count</h4>
-                <p className=" text-text-secondary">
+                <h4 className="mb-2 text-body-semibold text-text-primary">Event Count</h4>
+                <p className="text-body-regular text-text-secondary">
                   {totalEventCount} astronomical events detected in the next 90 days.
                 </p>
               </div>
               <div>
-                <h4 className=" font-bold text-text-primary mb-2">Most Common Event</h4>
-                <p className=" text-text-secondary">
+                <h4 className="mb-2 text-body-semibold text-text-primary">Most Common Event</h4>
+                <p className="text-body-regular text-text-secondary">
                   {mostCommonEventType
                     ? `${mostCommonEventType === 'planetarySigns' 
                         ? 'Planetary Signs' 
@@ -371,8 +358,8 @@ export default function AstrologicalEvents() {
                 </p>
               </div>
               <div>
-                <h4 className=" font-bold text-text-primary mb-2">Next Major Event</h4>
-                <p className=" text-text-secondary">
+                <h4 className="mb-2 text-body-semibold text-text-primary">Next Major Event</h4>
+                <p className="text-body-regular text-text-secondary">
                   {nextMajorEvent
                     ? `${nextMajorEvent.name} on ${nextMajorEvent.date.toLocaleDateString('en-US', { 
                         month: 'short', 

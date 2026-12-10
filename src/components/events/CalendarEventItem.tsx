@@ -26,21 +26,21 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
   return (
     <div className="relative">
       <div
-        className={`flex items-center gap-3 p-3 border border-separator-border bg-background-secondary-default transition-all duration-200 ${
-          hasInterpretation ? 'cursor-pointer hover:bg-background-secondary-hover hover:scale-[1.01]' : ''
+        className={`flex items-center gap-3 rounded-2xl p-3 border border-border-button-default bg-background-secondary-default transition-colors duration-200 ${
+          hasInterpretation ? 'cursor-pointer hover:bg-background-secondary-hover' : ''
         }`}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
       >
         <span className="text-2xl">{event.emoji}</span>
         <div className="flex-1">
-          <p className=" font-semibold text-text-primary">
+          <p className="text-body-2-medium text-text-primary">
             {event.name}
           </p>
-          <p className=" text-sm text-text-tertiary">
+          <p className="text-caption-1-regular text-text-tertiary">
             {RARITY_BADGES[event.rarity].text}
             {event.startDate && event.endDate && (
               <span>
-                {' â€¢ '}
+                {' · '}
                 {formatDurationBetweenDates(event.startDate, event.endDate)}
                 {event.duration?.isOngoing && ' ongoing'}
               </span>
@@ -52,7 +52,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {/* Show "Ends" badge if this is the end date */}
             {event.endDate && 
              new Date(event.endDate).toDateString() === new Date(event.date).toDateString() && (
-              <span className="px-2 py-1 text-xs bg-red-600 text-text-white">
+              <span className="rounded-full px-2 py-1 text-caption-1-semibold bg-background-tertiary-error text-text-error-primary">
                 Ends Today
               </span>
             )}
@@ -61,7 +61,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {event.startDate && 
              new Date(event.startDate).toDateString() !== new Date(event.date).toDateString() &&
              !(event.endDate && new Date(event.endDate).toDateString() === new Date(event.date).toDateString()) && (
-              <span className="px-2 py-1 text-xs bg-text-primary text-text-white">
+              <span className="rounded-full px-2 py-1 text-caption-1-semibold bg-background-tertiary-default text-text-secondary">
                 Started {new Date(event.startDate).toLocaleDateString('en-US', { 
                   month: 'short', 
                   day: 'numeric',

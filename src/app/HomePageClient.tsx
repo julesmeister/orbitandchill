@@ -1,7 +1,9 @@
 "use client";
 
-import { useState, useMemo, useCallback } from 'react';
+import { lazy, Suspense, useState, useMemo, useCallback } from 'react';
 import { NatalChartFormData } from '@/hooks/useNatalChartForm';
+import { useProgressiveLoad } from '@/hooks/useProgressiveLoad';
+import { Skeleton } from '@/components/base/skeleton/skeleton';
 
 import NatalChartSection from '@/components/reusable/NatalChartSection';
 import StickyNavigationButtons from '@/components/reusable/StickyNavigationButtons';
@@ -14,8 +16,14 @@ import StatusToast from '@/components/reusable/StatusToast';
 import HomePageStructuredData from '@/components/SEO/HomePageStructuredData';
 import { setPendingChartGeneration } from '@/utils/chartGenerationHandoff';
 
+const AstrologicalEvents = lazy(() => import('@/components/AstrologicalEvents'));
+
 export default function HomePageClient() {
   const router = useRouter();
+  const { shouldLoad: shouldLoadEvents, ref: eventsRef } = useProgressiveLoad({
+    useIntersection: true,
+    rootMargin: '400px'
+  });
   const { user, hasStoredData, isProfileComplete } = useUserStore();
   const { cachedChart, generateChart, isGenerating } = useNatalChart();
   const [showingForm, setShowingForm] = useState(false);
@@ -61,6 +69,14 @@ export default function HomePageClient() {
         />
       </div>
 
+      {/* Astrological Events Section */}
+      <div ref={eventsRef} className="min-h-[24rem]">
+        {shouldLoadEvents && (
+          <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-5xl rounded-3xl" />}>
+            <AstrologicalEvents />
+          </Suspense>
+        )}
+      </div>
 
       {/* Status Toast */}
       <StatusToast
