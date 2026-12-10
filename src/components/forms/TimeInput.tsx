@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useCallback, useState, useRef, useEffect } from 'react';
 
 interface TimeInputProps {
@@ -135,20 +136,20 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
         )}
       </div>
       <div className="synapsas-period-selector">
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => handleTimeInputChange('period', 'AM')}
-          className={`synapsas-period-button ${timeInput.period === 'AM' ? 'active' : ''}`}
         >
           AM
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => handleTimeInputChange('period', 'PM')}
-          className={`synapsas-period-button ${timeInput.period === 'PM' ? 'active' : ''}`}
         >
           PM
-        </button>
+        </Button>
       </div>
     </div>
   );

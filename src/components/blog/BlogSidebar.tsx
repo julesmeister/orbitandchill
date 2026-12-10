@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { Button } from "@/components/base/buttons/button";
 import { RiCalendarLine, RiLineChartLine, RiPriceTag3Line, RiSearchLine } from "@remixicon/react";
 import React from 'react';
 import Link from 'next/link';
@@ -97,19 +98,16 @@ const BlogSidebar: React.FC<BlogSidebarProps> = ({
         <ul className="space-y-2">
           {categories.map((category) => (
             <li key={category.id}>
-              <button
+              <Button
+                variant={currentCategoryId === category.id ? "primary" : "ghost"}
+                className="w-full"
                 onClick={() => handleCategoryClick(category.id, category.name)}
-                className={`w-full text-left px-3 py-2 rounded-none border transition-colors duration-200 ${
-                  currentCategoryId === category.id
-                    ? 'bg-text-primary text-text-white border-separator-border'
-                    : 'bg-background-primary-default text-text-secondary border-border-button-default hover:border-border-button-hover'
-                }`}
               >
                 <span className="flex justify-between items-center">
-                  <span>{category.name}</span>
-                  <span className="text-sm">({category.postCount})</span>
+                <span>{category.name}</span>
+                <span className="text-sm">({category.postCount})</span>
                 </span>
-              </button>
+              </Button>
             </li>
           ))}
         </ul>

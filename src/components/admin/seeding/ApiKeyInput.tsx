@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { usePasswordToggle } from '@/hooks/usePasswordToggle';
 
@@ -153,15 +154,16 @@ export default function ApiKeyInput({
           )}
           
           {/* Eye Toggle Button */}
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             type="button"
             onClick={toggleVisibility}
-            className="p-1.5 text-text-tertiary hover:text-text-primary hover:bg-background-secondary-hover rounded transition-colors"
             aria-label={isVisible ? "Hide API key" : "Show API key"}
             title={isVisible ? "Hide API key" : "Show API key"}
           >
             {icon}
-          </button>
+          </Button>
         </div>
         
         {/* Paste Notification */}
@@ -188,12 +190,13 @@ export default function ApiKeyInput({
           <p className="text-xs text-text-primary">
             ⚠️ API key entered but not saved to database
           </p>
-          <button
+          <Button
+            variant="primary"
+            size="small"
             onClick={handleSaveToDatabase}
-            className="px-3 py-1 text-xs bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-none transition-colors duration-200"
           >
             Save to Database
-          </button>
+          </Button>
         </div>
       )}
     </div>

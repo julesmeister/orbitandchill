@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useRouter } from 'next/navigation';
 import { Person } from '../../../types/people';
 
@@ -48,16 +49,14 @@ export default function AstrocartographyHeader({
             <div className="mt-6 flex flex-wrap items-center justify-center gap-2">
               <span className="text-sm font-medium text-text-secondary mr-2">Line Types:</span>
               {Object.entries(visibleLineTypes).map(([lineType, isVisible]) => (
-                <button
+                <Button
+                  variant={isVisible ? "primary" : "secondary"}
+                  size="small"
                   key={lineType}
                   onClick={() => onToggleLineType(lineType as 'MC' | 'IC' | 'AC' | 'DC')}
-                  className={`px-3 py-1 rounded-full text-xs font-medium transition-colors ${isVisible
-                    ? 'bg-emerald-100 text-emerald-800 border border-emerald-200'
-                    : 'bg-background-secondary-default text-text-secondary border border-separator-border hover:bg-background-tertiary-hover'
-                    }`}
                 >
                   {lineType} {lineType === 'MC' ? '(Career)' : lineType === 'IC' ? '(Home)' : lineType === 'AC' ? '(Identity)' : '(Relationships)'}
-                </button>
+                </Button>
               ))}
             </div>
           )}

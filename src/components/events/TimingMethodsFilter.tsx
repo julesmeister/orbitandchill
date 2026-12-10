@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import Tooltip from '../reusable/Tooltip';
 import { TIMING_METHODS } from './config/filterConfigs';
@@ -27,17 +28,14 @@ export default function TimingMethodsFilter({
           const isActive = getTimingMethodState(method.key);
           
           return (
-            <button
+            <Button
+              variant={isActive ? "primary" : "secondary"}
+              size="small"
               key={method.key}
               onClick={() => handleTimingMethodClick(method.key)}
-              className={`px-3 py-1 text-xs font-medium transition-all duration-200 rounded ${
-                isActive
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover border border-border-button-default'
-              }`}
             >
               {method.label}
-            </button>
+            </Button>
           );
         })}
       </div>

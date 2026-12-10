@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { useUserStore } from '@/store/userStore';
@@ -308,15 +309,17 @@ export default function AuthorAutocomplete({
       
       {/* Me Button - only show when component is focused/active */}
       {currentUser?.username && autoFocus && (
-        <button
+        <Button
+          variant="secondary"
+          size="small"
+          className="relative"
           type="button"
           onClick={handleSelectMe}
-          className="group relative px-2 py-1 border border-separator-border bg-[var(--color-brand-sky)] text-text-primary hover:bg-[#5ac8ec] transition-all duration-200 font-medium text-xs overflow-hidden whitespace-nowrap rounded-full"
           title={`Set author to: ${currentUser.username}`}
         >
           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
           <span className="relative">Me</span>
-        </button>
+        </Button>
       )}
       {/* Suggestions Dropdown */}
       {isOpen && (

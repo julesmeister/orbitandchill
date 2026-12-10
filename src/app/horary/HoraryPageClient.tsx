@@ -4,6 +4,7 @@
 // @ts-nocheck
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { RiQuestionLine } from "@remixicon/react";
 import { useState, useEffect, useMemo } from "react";
 
@@ -228,13 +229,14 @@ export default function HoraryPageClient() {
                 <div>
                   {/* Ask Another Question Button */}
                   <div className="w-full">
-                    <button
+                    <Button
+                      variant="primary"
+                      className="w-full"
                       onClick={handleAskAnotherQuestion}
-                      className="w-full flex items-center justify-center px-8 py-8 bg-accent-600 text-text-white hover:bg-accent-700 transition-all duration-300 font-bold text-lg"
                     >
                       <span className="mr-3">❓</span>
                       Ask Another Question
-                    </button>
+                    </Button>
                   </div>
 
                   {/* Chart Display */}
@@ -270,7 +272,8 @@ export default function HoraryPageClient() {
                       <p className="text-text-secondary mb-4">
                         This question doesn't have a generated chart yet.
                       </p>
-                      <button
+                      <Button
+                        variant="primary"
                         onClick={async () => {
                           if (selectedQuestion) {
                             setIsAnalyzing(true);
@@ -285,10 +288,9 @@ export default function HoraryPageClient() {
                           }
                         }}
                         disabled={isAnalyzing || !selectedQuestion}
-                        className="bg-purple-600 text-text-white px-6 py-2 rounded-lg hover:bg-purple-700 disabled:opacity-50 transition-colors"
                       >
                         {isAnalyzing ? 'Generating...' : 'Generate Chart'}
-                      </button>
+                      </Button>
                     </div>
                   )}
                 </div>

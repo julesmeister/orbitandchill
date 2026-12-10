@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface CustomModelInputProps {
@@ -24,19 +25,21 @@ export default function CustomModelInput({
         className="flex-1 p-2 border border-border-button-default text-sm rounded-xl"
         onKeyPress={(e) => e.key === 'Enter' && onAddModel()}
       />
-      <button
+      <Button
+        variant="primary"
+        size="small"
         onClick={onAddModel}
         disabled={!customModel.trim()}
-        className="px-3 py-2 bg-accent-600 text-text-white text-sm font-semibold hover:bg-accent-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed"
       >
         Add
-      </button>
-      <button
+      </Button>
+      <Button
+        variant="primary"
+        size="small"
         onClick={onCancel}
-        className="px-3 py-2 bg-gray-500 text-text-white text-sm font-semibold hover:bg-gray-600"
       >
         Cancel
-      </button>
+      </Button>
     </div>
   );
 }

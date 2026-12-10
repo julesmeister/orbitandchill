@@ -1,4 +1,5 @@
 "use client";
+import { Button } from "@/components/base/buttons/button";
 import React, { useEffect, useState } from "react";
 import {
   RiCheckLine,
@@ -88,14 +89,15 @@ export default function StatusToast({
               <p className="mt-0.5 text-body-2-regular text-text-secondary">{message}</p>
             </div>
             {status !== "loading" && (
-              <button
+              <Button
+                variant="ghost"
+                iconOnly
+                leadingIcon={RiCloseLine}
+                className="shrink-0"
                 type="button"
                 onClick={onHide}
                 aria-label="Dismiss"
-                className="shrink-0 rounded-md p-0.5 text-foreground-icon-secondary outline-none transition-colors hover:text-foreground-icon-primary focus-visible:ring-2 focus-visible:ring-border-focus-ring"
-              >
-                <RiCloseLine aria-hidden="true" className="size-4" />
-              </button>
+              />
             )}
           </div>
 

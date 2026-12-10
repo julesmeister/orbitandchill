@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { useUserStore } from '../../store/userStore';
 import PreferencesTab from '../../components/settings/PreferencesTab';
@@ -57,30 +58,30 @@ export default function SettingsPage() {
               Quick Navigation
             </h3>
             <div className="space-y-2">
-              <button
+              <Button
+                variant={activeTab === 'preferences' ? "primary" : "ghost"}
+                size="small"
+                className="w-full"
                 onClick={() => setActiveTab('preferences')}
-                className={`w-full text-left p-3 border border-separator-border text-sm font-semibold transition-colors ${
-                  activeTab === 'preferences' ? 'bg-text-primary text-text-white' : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                }`}
               >
                 Preferences
-              </button>
-              <button
+              </Button>
+              <Button
+                variant={activeTab === 'notifications' ? "primary" : "ghost"}
+                size="small"
+                className="w-full"
                 onClick={() => setActiveTab('notifications')}
-                className={`w-full text-left p-3 border border-separator-border text-sm font-semibold transition-colors ${
-                  activeTab === 'notifications' ? 'bg-text-primary text-text-white' : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                }`}
               >
                 Notifications
-              </button>
-              <button
+              </Button>
+              <Button
+                variant={activeTab === 'account' ? "primary" : "ghost"}
+                size="small"
+                className="w-full"
                 onClick={() => setActiveTab('account')}
-                className={`w-full text-left p-3 border border-separator-border text-sm font-semibold transition-colors ${
-                  activeTab === 'account' ? 'bg-text-primary text-text-white' : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                }`}
               >
                 Account
-              </button>
+              </Button>
             </div>
           </div>
         </div>

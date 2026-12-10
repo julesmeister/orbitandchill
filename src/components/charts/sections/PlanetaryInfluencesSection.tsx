@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { RiEyeLine } from "@remixicon/react";
 import React from 'react';
 
@@ -118,7 +119,10 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                         )}
                         {/* View more button indented with content */}
                         <div className="mt-2">
-                          <button
+                          <Button
+                            variant="secondary"
+                            size="small"
+                            className="relative inline-flex"
                             onClick={() => {
                               const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
                                 planet.name,
@@ -135,12 +139,11 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                                 planetColors[planet.name] || 'from-slate-400 to-gray-500'
                               );
                             }}
-                            className="group relative inline-flex items-center gap-1 overflow-hidden rounded-xl border border-border-button-default bg-background-secondary-default px-3 py-1.5 transition-colors duration-200 hover:bg-text-primary"
                           >
                             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                             <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
                             <span className="relative text-text-primary group-hover:text-text-white text-xs font-medium transition-colors duration-300">View more</span>
-                          </button>
+                          </Button>
                         </div>
                       </div>
 
@@ -166,7 +169,9 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                             )}
                           </div>
                         </div>
-                        <button
+                        <Button
+                          variant="primary"
+                          className="relative"
                           onClick={() => {
                             const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
                               planet.name,
@@ -183,12 +188,11 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
                               planetColors[planet.name] || 'from-slate-400 to-gray-500'
                             );
                           }}
-                          className="group relative flex items-center gap-2 px-3 py-2 bg-black/10 hover:bg-text-primary transition-all duration-300 border border-separator-border overflow-hidden rounded-xl"
                         >
                           <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                           <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-sm group-hover:scale-110 transition-all duration-300 size-[1em]" />
                           <span className="relative text-text-primary group-hover:text-text-white text-sm font-medium transition-colors duration-300">View more</span>
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   </div>

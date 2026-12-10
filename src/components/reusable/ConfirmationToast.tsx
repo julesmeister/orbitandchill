@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useEffect, useState } from 'react';
 
 interface ConfirmationToastProps {
@@ -107,12 +108,13 @@ export default function ConfirmationToast({
 
           {/* Buttons */}
           <div className="flex items-center justify-end gap-3">
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={onCancel}
-              className="px-4 py-2 text-sm font-medium text-text-secondary bg-background-secondary-default border border-border-button-default hover:bg-background-tertiary-hover transition-colors duration-200 rounded-xl"
             >
               {cancelText}
-            </button>
+            </Button>
             <button
               onClick={handleConfirm}
               className={`px-4 py-2 text-sm font-medium transition-colors duration-200 ${getConfirmButtonColors()}`}

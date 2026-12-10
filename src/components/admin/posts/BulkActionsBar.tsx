@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
+import { Button } from "@/components/base/buttons/button";
 
 interface Thread {
   id: string;
@@ -69,49 +70,55 @@ export default function BulkActionsBar({
           <span className="font-medium text-text-primary">
             {selectedCount} post{selectedCount !== 1 ? 's' : ''} selected
           </span>
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             onClick={onClearSelection}
-            className="text-sm text-text-primary hover:underline"
           >
             Clear selection
-          </button>
+          </Button>
         </div>
         
         <div className="flex gap-2">
-          <button
+          <Button
+            variant="secondary"
+            size="small"
             onClick={onBulkPublish}
-            className="bg-[var(--color-brand-green)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#4aa384] transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Publish Selected
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="secondary"
+            size="small"
             onClick={onBulkUnpublish}
-            className="bg-[var(--color-brand-yellow)] text-text-primary px-4 py-2 text-sm font-medium hover:bg-[#e8d650] transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Move to Drafts
-          </button>
+          </Button>
           {showFeatureButton && (
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={onBulkFeature}
-              className="bg-[#a855f7] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#9333ea] transition-colors duration-200 border border-separator-border rounded-xl"
             >
               Feature Selected
-            </button>
+            </Button>
           )}
           {showUnfeatureButton && (
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={onBulkUnfeature}
-              className="bg-[#64748b] text-text-white px-4 py-2 text-sm font-medium hover:bg-[#475569] transition-colors duration-200 border border-separator-border rounded-xl"
             >
               Unfeature Selected
-            </button>
+            </Button>
           )}
-          <button
+          <Button
+            variant="danger"
+            size="small"
             onClick={onBulkDelete}
-            className="bg-red-500 text-text-white px-4 py-2 text-sm font-medium hover:bg-red-600 transition-colors duration-200 border border-separator-border rounded-xl"
           >
             Delete Selected
-          </button>
+          </Button>
         </div>
       </div>
     </div>

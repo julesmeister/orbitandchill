@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useRef } from 'react';
 import DiscussionForm from '../../forms/DiscussionForm';
 import { User } from '@/types/user';
@@ -178,29 +179,32 @@ export default function PostFormModal({
 
         {/* Action Buttons */}
         <div className="flex gap-0 mt-6 border border-separator-border overflow-hidden">
-          <button
+          <Button
+            variant="ghost"
+            className="relative flex-1"
             onClick={onCancel}
-            className="group relative flex-1 p-4 bg-background-primary-default text-text-primary border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden font-semibold"
           >
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-red-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
             <span className="relative">Cancel</span>
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            className="relative flex-1"
             onClick={() => onButtonSubmit(false)}
-            className="group relative flex-1 p-4 bg-background-primary-default text-text-primary border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden font-semibold"
             disabled={isLoading}
           >
             <div className="absolute inset-0 bg-gradient-to-l from-transparent via-yellow-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
             <span className="relative">Save Draft</span>
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="primary"
+            className="relative flex-1"
             onClick={() => onButtonSubmit(true)}
-            className="group relative flex-1 p-4 bg-accent-600 text-text-white hover:bg-accent-700 transition-all duration-300 overflow-hidden font-semibold"
             disabled={isLoading}
           >
             <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
             <span className="relative">{editingPost ? 'Update & Publish' : 'Create & Publish'}</span>
-          </button>
+          </Button>
         </div>
       </div>
     </section>

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface TimeSelectionControlsProps {
@@ -38,28 +39,22 @@ export default function TimeSelectionControls({
           {/* Time of Day Selection */}
           <div className="bg-background-primary-default border border-border-button-default rounded-lg p-1 inline-flex">
             {(['morning', 'noon', 'evening'] as const).map(time => (
-              <button
+              <Button
+                variant={aspectTimeOfDay === time ? "primary" : "ghost"}
+                size="small"
                 key={time}
                 onClick={() => setAspectTimeOfDay(time)}
-                className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                  aspectTimeOfDay === time
-                    ? 'bg-purple-500 text-text-white shadow-sm'
-                    : 'text-text-secondary hover:bg-[var(--color-brand-lavender)]'
-                }`}
               >
                 {time === 'morning' ? '🌅 9 AM' : time === 'noon' ? '☀️ 12 PM' : '🌆 6 PM'}
-              </button>
+              </Button>
             ))}
-            <button
+            <Button
+              variant={aspectTimeOfDay === 'custom' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setAspectTimeOfDay('custom')}
-              className={`px-3 py-1.5 rounded-md text-sm font-medium transition-all duration-200 ${
-                aspectTimeOfDay === 'custom'
-                  ? 'bg-purple-500 text-text-white shadow-sm'
-                  : 'text-text-secondary hover:bg-[var(--color-brand-lavender)]'
-              }`}
             >
               ⚙️ Custom
-            </button>
+            </Button>
           </div>
           
           {/* Custom Hour Input */}

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 import { toast } from "@/components/base/toast/toast";
 import { formatRelativeTime } from '@/utils/dateFormatting';
@@ -195,13 +196,14 @@ export default function UserActivitySection({ userId }: UserActivitySectionProps
             <p className=" text-text-tertiary">Your platform usage and interaction timeline</p>
           </div>
           {recentActivities.length > 5 && (
-            <button
+            <Button
+              variant="secondary"
+              className="relative"
               onClick={() => setShowAll(!showAll)}
-              className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white overflow-hidden rounded-xl"
             >
               <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
               <span className="relative text-sm">{showAll ? 'Show Less' : 'Show All'}</span>
-            </button>
+            </Button>
           )}
         </div>
       </div>

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface VertexCornersProps {
@@ -46,10 +47,14 @@ interface VertexCornersProps {
  * 
  * Usage:
  * ```tsx
- * <button className="relative group overflow-hidden">
- *   <VertexCorners />
- *   <span className="relative z-10">Button Text</span>
- * </button>
+ * <Button
+   variant="ghost"
+   className="relative"
+ >
+   *   <VertexCorners />
+   *   <span className="relative z-10">Button Text</span>
+   *
+ </Button>
  * ```
  */
 const VertexCorners: React.FC<VertexCornersProps> = ({

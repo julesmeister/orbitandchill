@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { TarotCard } from '@/data/tarotCards';
 import { getCardImagePath } from '@/utils/tarotImageMapping';
@@ -444,12 +445,12 @@ export default function TarotMatchingExercise({
                 Match tarot cards with their names to improve recognition
               </p>
             </div>
-            <button
+            <Button
+              variant="ghost"
               onClick={onClose}
-              className="text-text-tertiary hover:text-text-primary text-2xl leading-none"
             >
               ×
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -461,29 +462,26 @@ export default function TarotMatchingExercise({
               {(['easy', 'medium', 'hard'] as const).map(level => {
                 const settings = getDifficultySettings(level);
                 return (
-                  <button
+                  <Button
+                    variant={difficulty === level ? "primary" : "ghost"}
                     key={level}
                     onClick={() => setDifficulty(level)}
-                    className={`p-4 border transition-colors ${
-                      difficulty === level
-                        ? 'border-separator-border bg-text-primary text-text-white'
-                        : 'border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                    }`}
                   >
                     <div className=" font-semibold capitalize">{level}</div>
                     <div className="text-sm mt-1">{settings.cardCount} cards</div>
-                  </button>
+                  </Button>
                 );
               })}
             </div>
             
-            <button
+            <Button
+              variant="primary"
+              className="w-full"
               onClick={initializeGame}
-              className="w-full bg-accent-600 text-text-white py-3 px-6 font-semibold border border-separator-border transition-all duration-300 disabled:bg-background-primary-disabled disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none rounded-xl"
               disabled={filteredCards.length === 0}
             >
               {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
-            </button>
+            </Button>
           </div>
         )}
 
@@ -512,18 +510,20 @@ export default function TarotMatchingExercise({
             </div>
             
             <div className="flex gap-3">
-              <button
+              <Button
+                variant="primary"
+                className="flex-1"
                 onClick={initializeGame}
-                className="flex-1 bg-accent-600 text-text-white py-3 px-6 font-semibold border border-separator-border transition-all duration-300 rounded-xl"
               >
                 Play Again
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="secondary"
+                className="flex-1"
                 onClick={onClose}
-                className="flex-1 bg-background-primary-default border border-separator-border text-text-primary py-3 px-6 font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 rounded-xl"
               >
                 Close
-              </button>
+              </Button>
             </div>
           </div>
         )}
@@ -544,25 +544,26 @@ export default function TarotMatchingExercise({
                     const cardOrientation = currentChallenge?.orientation || 'upright';
                     
                     return (
-                      <button
+                      <Button
+                        variant="ghost"
+                        className="relative"
                         key={card.id}
                         onClick={() => handleCardSelect(card.id)}
-                        className="aspect-[2/3] transition-all duration-200 relative hover:scale-105 hover:shadow-lg"
                       >
                         <div className="w-full h-full relative">
-                          <Image
-                            src={getCachedImageSrc(getCardImagePath(card.id))}
-                            alt={card.name}
-                            fill
-                            className={`object-contain transition-transform ${
-                              cardOrientation === 'reversed' ? 'rotate-180' : ''
-                            }`}
-                            sizes="200px"
-                            loading="lazy"
-                            quality={75}
-                          />
+                        <Image
+                        src={getCachedImageSrc(getCardImagePath(card.id))}
+                        alt={card.name}
+                        fill
+                        className={`object-contain transition-transform ${
+                        cardOrientation === 'reversed' ? 'rotate-180' : ''
+                        }`}
+                        sizes="200px"
+                        loading="lazy"
+                        quality={75}
+                        />
                         </div>
-                      </button>
+                      </Button>
                     );
                   })}
                 </div>

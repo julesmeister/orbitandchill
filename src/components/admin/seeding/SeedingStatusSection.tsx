@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { SeedingStatusSectionProps } from '@/types/seeding';
 
 export default function SeedingStatusSection({
@@ -29,13 +30,13 @@ export default function SeedingStatusSection({
                 You need to initialize the 5 AI personas before you can start seeding discussions.
               </p>
             </div>
-            <button
+            <Button
+              variant="primary"
               onClick={onInitializeSeedUsers}
               disabled={seedingInProgress}
-              className="px-6 py-3 bg-yellow-600 text-text-white font-semibold hover:bg-yellow-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
             >
               Initialize Seed Users
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -52,12 +53,12 @@ export default function SeedingStatusSection({
                 You currently have basic personas initialized. Create all 20 persona templates to unlock the full variety of reply styles.
               </p>
             </div>
-            <button
+            <Button
+              variant="primary"
               onClick={onCompleteAllPersonas}
-              className="px-6 py-3 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-colors"
             >
               Create All 20 Personas
-            </button>
+            </Button>
           </div>
         </div>
       )}
@@ -101,18 +102,18 @@ export default function SeedingStatusSection({
                 )}
               </p>
             </div>
-            <button
+            <Button
+              variant="primary"
               onClick={onFixAvatarPaths}
               disabled={avatarStatusLoading}
-              className="px-6 py-3 bg-orange-600 text-text-white font-semibold hover:bg-orange-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
             >
-              {avatarStatusLoading 
-                ? 'Checking...' 
-                : usersNeedingFix > 0 
-                  ? `Fix ${usersNeedingFix} Avatar Path${usersNeedingFix === 1 ? '' : 's'}`
-                  : 'Check Avatar Paths'
+              {avatarStatusLoading
+              ? 'Checking...'
+              : usersNeedingFix > 0
+              ? `Fix ${usersNeedingFix} Avatar Path${usersNeedingFix === 1 ? '' : 's'}`
+              : 'Check Avatar Paths'
               }
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -1,6 +1,7 @@
  
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { format, addDays } from 'date-fns';
 import { AstrologicalEvent } from '../utils/astrologicalEventDetection';
@@ -101,12 +102,13 @@ export default function AstrologicalEvents() {
               ) : (
                 <>
                   Using default location -
-                  <button
+                  <Button
+                    variant="ghost"
+                    className="ml-1"
                     onClick={showLocationToast}
-                    className="ml-1 underline hover:text-text-primary transition-colors"
                   >
                     set your location
-                  </button> for precise timing
+                  </Button> for precise timing
                 </>
               )}
             </span>
@@ -117,33 +119,27 @@ export default function AstrologicalEvents() {
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
           {/* Primary Tab Navigation */}
           <div className="flex gap-2">
-            <button
+            <Button
+              variant={activeTab === 'upcoming' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setActiveTab('upcoming')}
-              className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'upcoming'
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
-                }`}
             >
               📅 Upcoming Events
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={activeTab === 'calendar' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setActiveTab('calendar')}
-              className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'calendar'
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
-                }`}
             >
               🗓️ Calendar View
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={activeTab === 'planetaryHours' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setActiveTab('planetaryHours')}
-              className={`px-4 py-2 font-bold text-sm transition-colors ${activeTab === 'planetaryHours'
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
-                }`}
             >
               ⏰ Planetary Hours
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -156,38 +152,34 @@ export default function AstrologicalEvents() {
                 <span className=" text-sm font-medium text-text-primary">Filter by Event Type</span>
               </div>
               <div className="flex flex-wrap gap-2">
-                <button
+                <Button
+                  variant={selectedType === null ? "primary" : "ghost"}
+                  size="small"
                   onClick={() => setSelectedType(null)}
-                  className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${selectedType === null
-                      ? 'bg-text-primary text-text-white'
-                      : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                    }`}
                 >
                   All Types
-                </button>
+                </Button>
                 {Object.keys(eventsByType).map((type) => (
-                  <button
+                  <Button
+                    variant={selectedType === type ? "primary" : "ghost"}
+                    size="small"
                     key={type}
                     onClick={() => setSelectedType(type)}
-                    className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${selectedType === type
-                        ? 'bg-text-primary text-text-white'
-                        : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                      }`}
                   >
                     {(() => {
-                      // Handle special cases and convert camelCase to readable text
-                      let readable;
-                      if (type === 'planetarySigns') {
-                        readable = 'Planetary Signs';
-                      } else {
-                        readable = type
-                          .replace(/([A-Z])/g, ' $1') // Add space before capital letters
-                          .replace(/^./, str => str.toUpperCase()) // Capitalize first letter
-                          .trim();
-                      }
-                      return `${readable} (${eventsByType[type]?.length || 0})`;
+                    // Handle special cases and convert camelCase to readable text
+                    let readable;
+                    if (type === 'planetarySigns') {
+                    readable = 'Planetary Signs';
+                    } else {
+                    readable = type
+                    .replace(/([A-Z])/g, ' $1') // Add space before capital letters
+                    .replace(/^./, str => str.toUpperCase()) // Capitalize first letter
+                    .trim();
+                    }
+                    return `${readable} (${eventsByType[type]?.length || 0})`;
                     })()}
-                  </button>
+                  </Button>
                 ))}
               </div>
             </div>

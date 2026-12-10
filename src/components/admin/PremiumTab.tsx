@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useState } from 'react';
 import StatusToast from '../reusable/StatusToast';
 import LoadingSpinner from '../reusable/LoadingSpinner';
@@ -79,18 +80,20 @@ export default function PremiumTab({ isLoading = false }: PremiumTabProps) {
         
         {hasChanges && (
           <div className="flex items-center gap-3">
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={resetToDefaults}
-              className="px-4 py-2 text-sm bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-background-secondary-hover rounded-xl"
             >
               Reset to Defaults
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="primary"
+              size="small"
               onClick={saveChanges}
-              className="px-6 py-2 text-sm bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
             >
               Save Changes
-            </button>
+            </Button>
           </div>
         )}
       </div>

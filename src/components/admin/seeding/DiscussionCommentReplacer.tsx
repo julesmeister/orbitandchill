@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { useAdminStore } from '@/store/adminStore';
 import StatusToast from '@/components/reusable/StatusToast';
@@ -101,13 +102,13 @@ export default function DiscussionCommentReplacer({
             Replace all comments in an existing discussion with the AI-generated comments from your preview.
           </p>
         </div>
-        <button
+        <Button
+          variant="primary"
           onClick={() => setShowSelector(!showSelector)}
           disabled={previewContent.length === 0 || !previewContent[0]?.replies?.length}
-          className="px-6 py-3 bg-purple-600 text-text-white font-semibold hover:bg-purple-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
         >
           {showSelector ? 'Cancel' : 'Replace Comments'}
-        </button>
+        </Button>
       </div>
 
       {showSelector && (
@@ -149,23 +150,23 @@ export default function DiscussionCommentReplacer({
           )}
 
           <div className="flex justify-end gap-3">
-            <button
+            <Button
+              variant="ghost"
               onClick={() => {
                 setShowSelector(false);
                 setSelectedDiscussionId('');
               }}
-              className="px-4 py-2 bg-background-tertiary-default text-text-primary font-medium hover:bg-gray-400 transition-colors"
               disabled={isReplacing}
             >
               Cancel
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="primary"
               onClick={handleReplaceComments}
               disabled={!selectedDiscussionId || isReplacing}
-              className="px-4 py-2 bg-purple-600 text-text-white font-medium hover:bg-purple-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors"
             >
               {isReplacing ? 'Replacing...' : 'Confirm Replace'}
-            </button>
+            </Button>
           </div>
         </div>
       )}

@@ -782,18 +782,15 @@ Sitemap: ${BRAND.domain}/sitemap.xml`,
       <div className="bg-background-primary-default border border-separator-border">
         <div className="flex gap-0 overflow-x-auto">
           {sections.map((section) => (
-            <button
+            <Button
+              variant={activeSection === section.id ? "primary" : "ghost"}
+              size="small"
               key={section.id}
               onClick={() => setActiveSection(section.id)}
-              className={`flex items-center space-x-2 px-6 py-4 font-semibold text-sm transition-all duration-300 border-r border-separator-border last:border-r-0 whitespace-nowrap ${
-                activeSection === section.id
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-              }`}
             >
               <span>{section.icon}</span>
               <span>{section.label}</span>
-            </button>
+            </Button>
           ))}
         </div>
       </div>

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { formatDistanceToNow } from 'date-fns';
@@ -91,26 +92,20 @@ export default function UserDiscussionsSection({ userId }: UserDiscussionsSectio
             <p className=" text-sm text-text-tertiary">Your discussions and replies</p>
           </div>
           <div className="flex space-x-0 border border-separator-border">
-            <button
+            <Button
+              variant={activeTab === 'discussions' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setActiveTab('discussions')}
-              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 ${
-                activeTab === 'discussions'
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-              }`}
             >
               Discussions ({discussions.length})
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={activeTab === 'replies' ? "primary" : "ghost"}
+              size="small"
               onClick={() => setActiveTab('replies')}
-              className={`px-4 py-2 text-sm font-semibold transition-all duration-300 border-l border-separator-border ${
-                activeTab === 'replies'
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-              }`}
             >
               Replies ({replies.length})
-            </button>
+            </Button>
           </div>
         </div>
       </div>

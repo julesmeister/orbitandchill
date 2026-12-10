@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useState } from "react";
 import { HoraryQuestion } from "../../store/horaryStore";
 
@@ -124,13 +125,14 @@ export default function HoraryQuestionsList({
                         </div>
                       </div>
 
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="small"
                         onClick={(e) => onDeleteQuestion(q, e)}
-                        className="opacity-0 group-hover:opacity-100 p-1 text-xs text-text-tertiary hover:text-text-error-primary hover:bg-background-tertiary-error transition-all duration-200"
                         title="Delete question"
                       >
                         🗑️
-                      </button>
+                      </Button>
                     </div>
 
                     {/* Question text */}
@@ -188,39 +190,39 @@ export default function HoraryQuestionsList({
         {totalPages > 1 && (
           <div className="border-t border-separator-border p-4" style={{ backgroundColor: 'var(--color-brand-sky)' }}>
             <div className="flex items-center justify-between">
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default rounded-xl"
               >
                 ← Previous
-              </button>
+              </Button>
 
               <div className="flex items-center gap-2">
                 {[...Array(totalPages)].map((_, index) => {
                   const pageNumber = index + 1;
                   return (
-                    <button
+                    <Button
+                      variant={currentPage === pageNumber ? "primary" : "ghost"}
+                      size="small"
                       key={pageNumber}
                       onClick={() => setCurrentPage(pageNumber)}
-                      className={`w-10 h-10 text-sm font-bold transition-all border border-separator-border ${currentPage === pageNumber
-                        ? 'bg-text-primary text-text-white'
-                        : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                        }`}
                     >
                       {pageNumber}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
 
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="flex items-center gap-2 px-4 py-2 text-sm font-bold text-text-primary hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 border border-separator-border bg-background-primary-default rounded-xl"
               >
                 Next →
-              </button>
+              </Button>
             </div>
           </div>
         )}

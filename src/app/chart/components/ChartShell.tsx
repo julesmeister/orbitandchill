@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { lazy, Suspense } from "react";
 import { ErrorBoundary } from "react-error-boundary";
 import ChartSkeleton from "@/components/charts/components/ChartSkeleton";
@@ -28,12 +29,12 @@ export default function ChartShell({ initialData }: ChartShellProps) {
               <div className="bg-background-tertiary-error border border-border-error-default rounded-lg p-6 m-4">
                 <h2 className="text-text-error-primary font-semibold mb-2">Chart Loading Error</h2>
                 <p className="text-text-error-primary mb-4">{error?.message || 'Something went wrong loading the chart'}</p>
-                <button
+                <Button
+                  variant="danger"
                   onClick={resetErrorBoundary}
-                  className="px-4 py-2 bg-red-600 text-text-white rounded hover:bg-red-700"
                 >
                   Try Again
-                </button>
+                </Button>
               </div>
             )}
             onError={(error, errorInfo) => {

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface PreviewHeaderProps {
@@ -17,13 +18,14 @@ const PreviewHeader: React.FC<PreviewHeaderProps> = ({ hasReplies, onClearAllRep
         </h2>
         <div className="flex items-center gap-4">
           {onClearAllReplies && hasReplies && (
-            <button
+            <Button
+              variant="danger"
+              size="small"
               onClick={onClearAllReplies}
-              className="px-3 py-1 bg-red-600 hover:bg-red-700 text-text-white text-sm font-medium border border-separator-border transition-colors rounded-xl"
               title="Clear all accumulated replies"
             >
               Clear Replies
-            </button>
+            </Button>
           )}
           <div className="flex items-center gap-2 text-sm">
             <div className="w-3 h-3 bg-yellow-400 rounded-full animate-pulse"></div>

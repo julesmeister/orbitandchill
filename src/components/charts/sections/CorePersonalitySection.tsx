@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { RiEyeLine, RiLockLine } from "@remixicon/react";
 import React from 'react';
 
@@ -78,7 +79,10 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                         </span>
                       )}
                     </div>
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="small"
+                      className="relative"
                       onClick={() => {
                         const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
                           'sun',
@@ -95,12 +99,11 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-yellow-400 to-orange-500'
                         );
                       }}
-                      className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                       {isFeaturePremium('detailed-modals') && !userIsPremium ? <RiLockLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" /> : <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />}
-                    </button>
+                    </Button>
                   </div>
                   <p className=" text-xs text-text-tertiary">{sunPlanet.sign ? sunPlanet.sign.charAt(0).toUpperCase() + sunPlanet.sign.slice(1) : 'Unknown'} • House {sunPlanet.house}</p>
                 </div>
@@ -137,7 +140,10 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                         </span>
                       )}
                     </div>
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="small"
+                      className="relative"
                       onClick={() => {
                         const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
                           'moon',
@@ -154,12 +160,11 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                           'from-blue-400 to-indigo-500'
                         );
                       }}
-                      className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                     >
                       {/* Animated background gradient */}
                       <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                       <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
-                    </button>
+                    </Button>
                   </div>
                   <p className=" text-xs text-text-tertiary">{moonPlanet.sign ? moonPlanet.sign.charAt(0).toUpperCase() + moonPlanet.sign.slice(1) : 'Unknown'} • House {moonPlanet.house}</p>
                 </div>
@@ -181,7 +186,10 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
               <div className="flex-1">
                 <div className="flex items-center justify-between">
                   <h6 className=" text-md font-semibold text-text-primary">Rising</h6>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    className="relative"
                     onClick={() => openModal(
                       `${ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} Rising`,
                       `${formatAstrologicalDegree(chartData.ascendant)} • Your Public Persona`,
@@ -189,12 +197,11 @@ const CorePersonalitySection: React.FC<CorePersonalitySectionProps> = ({
                       '↗',
                       'from-pink-400 to-rose-500'
                     )}
-                    className="group relative flex size-6 items-center justify-center overflow-hidden rounded-lg border border-border-button-default bg-background-secondary-default transition-colors duration-200 hover:bg-text-primary"
                   >
                     {/* Animated background gradient */}
                     <div className="absolute inset-0 bg-gradient-to-r from-transparent via-pink-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                     <RiEyeLine className="relative text-text-primary group-hover:text-text-white text-xs group-hover:scale-110 transition-all duration-300 size-[1em]" />
-                  </button>
+                  </Button>
                 </div>
                 <p className=" text-xs text-text-tertiary">{ascendantSign ? ascendantSign.charAt(0).toUpperCase() + ascendantSign.slice(1) : 'Unknown'} • {formatAstrologicalDegree(chartData.ascendant)}</p>
               </div>

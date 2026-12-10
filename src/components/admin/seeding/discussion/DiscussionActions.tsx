@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 
 interface DiscussionActionsProps {
@@ -122,13 +123,13 @@ export default function DiscussionActions({
                   </>
                 )}
               </button>
-              <button
+              <Button
+                variant="ghost"
                 onClick={() => setCommentText('')}
                 disabled={isGenerating || !commentText.trim()}
-                className="px-4 py-2 bg-background-tertiary-default text-text-secondary font-medium hover:bg-gray-400 disabled:opacity-50"
               >
                 Clear
-              </button>
+              </Button>
             </div>
           </div>
         </div>

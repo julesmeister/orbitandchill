@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import Link from "next/link";
 import { useState } from "react";
 import { RiAddLine, RiInboxArchiveLine, RiRefreshLine } from "@remixicon/react";
@@ -72,16 +73,17 @@ export default function DiscussionsSearchFilters({
               <Link href="/guides" className={secondaryButton}>
                 Browse Guides
               </Link>
-              <button
+              <Button
+                variant="secondary"
+                iconOnly
+                leadingIcon={RiRefreshLine}
+                className="inline-flex"
                 type="button"
                 onClick={onRefresh}
                 disabled={loading}
                 title="Refresh discussions"
                 aria-label="Refresh discussions"
-                className="inline-flex size-10 items-center justify-center rounded-xl border border-border-button-default bg-background-primary-default text-text-primary shadow-xs transition-colors hover:bg-background-secondary-hover disabled:cursor-not-allowed disabled:opacity-50"
-              >
-                <RiRefreshLine aria-hidden="true" className={cx("size-4", loading && "animate-spin")} />
-              </button>
+              />
             </div>
           </div>
         </div>

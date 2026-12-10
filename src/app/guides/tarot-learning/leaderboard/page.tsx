@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { useUserStore } from '@/store/userStore';
@@ -328,37 +329,38 @@ export default function TarotLeaderboardPage() {
                   </div>
                   
                   <div className="flex gap-2">
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="small"
                       onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                       disabled={currentPage === 1}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
                     >
                       Previous
-                    </button>
+                    </Button>
                     
                     {/* Page Numbers */}
                     {Array.from({ length: Math.min(5, totalPages) }, (_, i) => {
                       const page = i + 1;
                       return (
-                        <button
+                        <Button
+                          variant={currentPage === page ? "primary" : "ghost"}
+                          size="small"
                           key={page}
                           onClick={() => setCurrentPage(page)}
-                          className={`w-8 h-8 border border-separator-border text-sm transition-colors ${
-                            currentPage === page ? 'bg-text-primary text-text-white' : 'hover:bg-accent-600 hover:text-text-white'
-                          }`}
                         >
                           {page}
-                        </button>
+                        </Button>
                       );
                     })}
                     
-                    <button
+                    <Button
+                      variant="secondary"
+                      size="small"
                       onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                       disabled={currentPage === totalPages}
-                      className="px-3 py-1 border border-separator-border text-sm hover:bg-accent-600 hover:text-text-white disabled:opacity-50 disabled:cursor-not-allowed transition-colors rounded-xl"
                     >
                       Next
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}

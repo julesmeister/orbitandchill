@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import NatalChartForm from '@/components/forms/NatalChartForm';
@@ -48,18 +49,20 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
 
                 {/* Action Buttons - Synapsas Style */}
                 <div className="flex gap-2">
-                  <button
+                  <Button
+                    variant="primary"
+                    className="flex-1"
                     onClick={() => router.push('/chart')}
-                    className="h-11 flex-1 rounded-xl bg-accent-600 px-4 text-body-semibold text-text-white transition-colors hover:bg-accent-700"
                   >
                     {config.actionButtons.viewChart}
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant="secondary"
+                    className="flex-1"
                     onClick={onEditData}
-                    className="h-11 flex-1 rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-semibold text-text-primary transition-colors hover:bg-background-secondary-hover"
                   >
                     {config.actionButtons.editData}
-                  </button>
+                  </Button>
                 </div>
 
                 {/* Quick Stats */}

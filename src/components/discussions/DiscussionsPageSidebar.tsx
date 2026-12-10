@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { Button } from "@/components/base/buttons/button";
 import CommunityStats from '@/components/discussions/CommunityStats';
 import { Discussion } from '@/types/discussion';
 import { categories, getCategoryColor, calculateCategoryCounts } from '@/utils/discussionsUtils';
@@ -30,32 +31,28 @@ export default function DiscussionsPageSidebar({
           const categoryCount = categoryCounts[category] || 0;
           
           return (
-            <button
+            <Button
+              variant={selectedCategory === category ? "primary" : "ghost"}
+              className="w-full relative"
               key={category}
               onClick={() => onCategoryChange(category)}
-              className={`w-full text-left px-6 py-4 transition-all duration-200 flex items-center justify-between group relative ${
-                selectedCategory === category
-                  ? 'bg-text-primary text-text-white'
-                  : 'text-text-primary hover:pl-8'
-              }`}
             >
               {/* Animated accent bar on hover */}
               {selectedCategory !== category && (
-                <div 
-                  className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
-                  style={{ backgroundColor: getCategoryColor(category) }}
-                />
+              <div
+              className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
+              style={{ backgroundColor: getCategoryColor(category) }}
+              />
               )}
-              
               <span className="font-medium">{category}</span>
               <span className={`text-xs px-2 py-1 border ${
-                selectedCategory === category 
-                  ? 'border-white text-text-white' 
-                  : 'border-separator-border text-text-primary'
+              selectedCategory === category
+              ? 'border-white text-text-white'
+              : 'border-separator-border text-text-primary'
               }`}>
-                {categoryCount}
+              {categoryCount}
               </span>
-            </button>
+            </Button>
           );
         })}
       </div>

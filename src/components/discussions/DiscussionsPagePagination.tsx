@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 
 interface DiscussionsPagePaginationProps {
   loading: boolean;
@@ -89,17 +90,14 @@ export default function DiscussionsPagePagination({
 
             const isCurrentPage = pageNumber === currentPage;
             return (
-              <button
+              <Button
+                variant={isCurrentPage ? "primary" : "ghost"}
+                size="small"
                 key={pageNumber}
                 onClick={() => onPageChange(pageNumber as number)}
-                className={`w-10 h-10 text-sm font-medium border border-separator-border transition-all duration-300 ${
-                  isCurrentPage
-                    ? "bg-text-primary text-text-white"
-                    : "text-text-primary hover:bg-accent-600 hover:text-text-white"
-                }`}
               >
                 {pageNumber}
-              </button>
+              </Button>
             );
           })}
         </div>

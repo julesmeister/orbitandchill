@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { TarotCard } from '@/data/tarotCards';
 import { getCardImagePath } from '@/utils/tarotImageMapping';
@@ -158,13 +159,14 @@ export default function TarotGameInterface({
               <div className="bg-blue-200 border border-separator-border p-6 mb-6 rounded-2xl">
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="font-semibold text-text-primary">📖 Situation</h3>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
                     onClick={() => generateNewSituation()}
                     disabled={isGenerating || gameState.isLoading}
-                    className="px-3 py-1 text-sm bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-background-tertiary-default disabled:cursor-not-allowed transition-all duration-300 font-inter rounded-xl"
                   >
                     {isGenerating || gameState.isLoading ? '⏳' : '↻'}
-                  </button>
+                  </Button>
                 </div>
                 <p className="text-text-primary font-inter">{gameState.situation}</p>
               </div>
@@ -182,7 +184,9 @@ export default function TarotGameInterface({
                     className="w-full h-40 p-4 border border-separator-border font-inter resize-none focus:outline-none focus:ring-2 focus:ring-black rounded-2xl"
                   />
                   {gameState.userInterpretation.trim() && (
-                    <button
+                    <Button
+                      variant="secondary"
+                      className="w-full mt-4"
                       onClick={() => {
                         setEvaluationLoadingToast(true);
                         submitInterpretation().finally(() => {
@@ -190,10 +194,9 @@ export default function TarotGameInterface({
                         });
                       }}
                       disabled={gameState.isLoading}
-                      className="w-full mt-4 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-all duration-300 font-inter rounded-xl"
                     >
                       {gameState.isLoading ? 'Evaluating...' : 'Submit Interpretation'}
-                    </button>
+                    </Button>
                   )}
                 </div>
               ) : (
@@ -247,21 +250,22 @@ export default function TarotGameInterface({
 
 
                   <div className="flex gap-3">
-                    <button
+                    <Button
+                      variant="secondary"
+                      className="flex-1"
                       onClick={() => {
                         setSituationLoadingToast(true);
                         nextCard();
                       }}
-                      className="flex-1 bg-background-primary-default text-text-primary px-6 py-3 font-semibold border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter rounded-xl"
                     >
                       Next Card
-                    </button>
-                    <button
+                    </Button>
+                    <Button
+                      variant="secondary"
                       onClick={endGame}
-                      className="px-6 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter rounded-xl"
                     >
                       End Game
-                    </button>
+                    </Button>
                   </div>
                 </div>
               )}
@@ -272,12 +276,13 @@ export default function TarotGameInterface({
               <div className="bg-background-secondary-default border border-separator-border p-6 rounded-2xl">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="text-lg font-bold text-text-primary">Beginner Hints</h3>
-                  <button
+                  <Button
+                    variant="primary"
+                    size="small"
                     onClick={toggleHints}
-                    className="px-3 py-1 text-sm bg-accent-600 text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-inter rounded-xl"
                   >
                     {showHints ? 'Hide' : 'Show'}
-                  </button>
+                  </Button>
                 </div>
 
                 {isFirstTimeCard && (
@@ -400,12 +405,13 @@ export default function TarotGameInterface({
               </div>
 
               {/* End Game Button */}
-              <button
+              <Button
+                variant="secondary"
+                className="w-full mt-6"
                 onClick={endGame}
-                className="w-full mt-6 px-4 py-3 bg-background-primary-default text-text-primary border border-separator-border font-semibold hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-inter rounded-xl"
               >
                 End Game
-              </button>
+              </Button>
             </div>
           </div>
         )}

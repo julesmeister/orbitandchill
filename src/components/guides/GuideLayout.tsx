@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import Link from 'next/link';
 
@@ -187,12 +188,12 @@ export default function GuideLayout({
 
                 <div className="flex items-center space-x-3">
                   {!completedSections.has(currentSection) && (
-                    <button
+                    <Button
+                      variant="primary"
                       onClick={() => onSectionComplete(currentSection)}
-                      className="bg-accent-600 text-text-white px-6 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium rounded-xl"
                     >
                       Mark Complete
-                    </button>
+                    </Button>
                   )}
                   
                   {currentSection < guide.sections.length - 1 ? (

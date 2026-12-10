@@ -352,29 +352,29 @@ function NewDiscussionContent() {
                           : `${category.calculatedCount} discussion${category.calculatedCount !== 1 ? 's' : ''}`;
                         
                         return (
-                          <button 
+                          <Button
+                            variant="secondary"
+                            className="relative w-full"
                             key={category.id}
                             onClick={() => router.push(`/discussions?category=${encodeURIComponent(category.name)}`)}
-                            className="group relative p-4 bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-all duration-300 cursor-pointer w-full rounded-2xl"
                           >
                             {/* Color indicator bar */}
-                            <div 
-                              className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
-                              style={{ backgroundColor: category.color || 'var(--color-brand-sky-strong)' }}
+                            <div
+                            className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
+                            style={{ backgroundColor: category.color || 'var(--color-brand-sky-strong)' }}
                             />
-                            
                             <div className="flex items-center justify-between ml-2">
-                              <div className="text-left">
-                                <p className="text-body-semibold text-text-primary">{category.name}</p>
-                                <p className="text-xs text-text-tertiary">
-                                  {countText}
-                                </p>
-                              </div>
-                              <div className="flex size-6 items-center justify-center rounded-full bg-text-primary">
-                                <div className="size-2 rounded-full bg-background-primary-default"></div>
-                              </div>
+                            <div className="text-left">
+                            <p className="text-body-semibold text-text-primary">{category.name}</p>
+                            <p className="text-xs text-text-tertiary">
+                            {countText}
+                            </p>
                             </div>
-                          </button>
+                            <div className="flex size-6 items-center justify-center rounded-full bg-text-primary">
+                            <div className="size-2 rounded-full bg-background-primary-default"></div>
+                            </div>
+                            </div>
+                          </Button>
                         );
                       })
                   )}

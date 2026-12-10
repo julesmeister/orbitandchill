@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { toast } from "@/components/base/toast/toast";
 import { Person } from '@/types/people';
@@ -109,12 +110,13 @@ const DuplicateManager: React.FC<DuplicateManagerProps> = ({
           <div className="text-xs text-text-primary mb-1">
             {persons.length} entries for "{persons[0].name}"
           </div>
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             onClick={() => handleCleanupDuplicates(name, persons)}
-            className="text-xs bg-[var(--color-brand-yellow-strong)] hover:bg-[var(--color-brand-yellow-strong)] text-text-primary px-2 py-1 rounded transition-colors"
           >
             Clean up duplicates
-          </button>
+          </Button>
         </div>
       ))}
     </div>

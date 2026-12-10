@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface TarotGameGuideProps {
@@ -51,12 +52,13 @@ export default function TarotGameGuide({ startGame }: TarotGameGuideProps) {
       </div>
 
 
-      <button
+      <Button
+        variant="primary"
+        className="w-full mt-8"
         onClick={startGame}
-        className="w-full mt-8 bg-accent-600 text-text-white px-8 py-4 font-semibold text-lg border border-separator-border transition-all duration-300 font-inter rounded-xl"
       >
         Start Learning Journey
-      </button>
+      </Button>
     </div>
   );
 }

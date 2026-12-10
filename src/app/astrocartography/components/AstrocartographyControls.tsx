@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { PLANET_COLORS } from '../../../utils/astrocartographyLineRenderer';
 
 interface AstrocartographyControlsProps {
@@ -101,20 +102,18 @@ export default function AstrocartographyControls({
                 {planets.map(planetName => {
                   const planetColor = PLANET_COLORS[planetName] || '#6B7280';
                   return (
-                    <button
+                    <Button
+                      variant={visiblePlanets.includes(planetName) ? "primary" : "secondary"}
+                      size="small"
                       key={planetName}
                       onClick={() => onTogglePlanet(planetName)}
-                      className={`flex items-center gap-2 px-3 py-1 rounded-full text-xs font-medium transition-colors ${visiblePlanets.includes(planetName)
-                        ? 'bg-accent-100 text-accent-800 border border-accent-200'
-                        : 'bg-background-secondary-default text-text-secondary border border-separator-border hover:bg-background-tertiary-hover'
-                        }`}
                     >
                       <span
-                        className="w-2 h-2 rounded-full"
-                        style={{ backgroundColor: planetColor }}
+                      className="w-2 h-2 rounded-full"
+                      style={{ backgroundColor: planetColor }}
                       />
                       {planetName.charAt(0).toUpperCase() + planetName.slice(1)}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

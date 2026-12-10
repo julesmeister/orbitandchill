@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -219,12 +220,13 @@ export default function SearchPageClient() {
                 className="w-full pl-12 pr-4 py-4 text-text-primary placeholder:text-text-placeholder focus:outline-none border-b-2 border-separator-border bg-transparent font-inter text-lg"
                 placeholder="Search for guides, discussions, FAQ..."
               />
-              <button
+              <Button
+                variant="primary"
+                className="absolute right-2 top-2 bottom-2"
                 type="submit"
-                className="absolute right-2 top-2 bottom-2 px-6 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
               >
                 Search
-              </button>
+              </Button>
             </div>
           </form>
         </div>

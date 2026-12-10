@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useRef, useEffect } from 'react';
 import { getChartAnalysis } from './InteractiveHoraryChart';
 import { HoraryQuestion } from '@/store/horaryStore';
@@ -36,17 +37,15 @@ const TabButton = ({ tab, isActive, onClick }: {
   isActive: boolean;
   onClick: () => void;
 }) => (
-  <button
+  <Button
+    variant="ghost"
+    size="small"
+    className="relative"
     onClick={onClick}
-    className={`flex-shrink-0 flex items-center gap-2 px-4 md:px-6 py-3 h-10 font-bold text-sm transition-all duration-300 relative whitespace-nowrap border-r border-separator-border ${
-      isActive 
-        ? 'bg-background-primary-default text-text-primary hover:bg-background-tertiary-hover' 
-        : 'bg-background-secondary-default text-text-primary hover:bg-background-tertiary-hover'
-    }`}
   >
     <span>{tab.icon}</span>
     <span className="hidden md:inline">{tab.label}</span>
-  </button>
+  </Button>
 );
 
 // Tabs Container Component

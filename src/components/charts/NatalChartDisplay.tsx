@@ -1,4 +1,5 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { Button } from "@/components/base/buttons/button";
 import React, { lazy, Suspense, useMemo } from 'react';
 import NextImage from 'next/image';
 import { useUserStore } from '../../store/userStore';
@@ -249,17 +250,14 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                     {/* Chart System Selector */}
                     <div className="flex border border-separator-border">
                       {(['placidus', 'draconian', 'vedic'] as ChartSystem[]).map((system) => (
-                        <button
+                        <Button
+                          variant={(chartPreferences.chartSystem || 'placidus') === system ? "primary" : "ghost"}
+                          size="small"
                           key={system}
                           onClick={() => updateChartPreferences({ chartSystem: system })}
-                          className={`px-4 py-2 text-sm font-medium transition-colors border-r-2 border-separator-border last:border-r-0 ${
-                            (chartPreferences.chartSystem || 'placidus') === system
-                              ? 'bg-text-primary text-text-white'
-                              : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                          }`}
                         >
                           {system === 'placidus' ? 'Tropical' : system === 'draconian' ? 'Draconian' : 'Vedic'}
-                        </button>
+                        </Button>
                       ))}
                     </div>
 

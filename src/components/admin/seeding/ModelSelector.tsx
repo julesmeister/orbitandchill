@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
 
@@ -54,12 +55,13 @@ export default function ModelSelector({
     <div>
       <div className="flex items-center justify-between mb-2">
         <label className="block text-sm font-semibold">Model</label>
-        <button
+        <Button
+          variant="ghost"
+          size="small"
           onClick={onShowCustomModel}
-          className="text-xs text-accent-600 hover:text-accent-800 font-semibold"
         >
           + Add Custom Model
-        </button>
+        </Button>
       </div>
       
       <SynapsasDropdown

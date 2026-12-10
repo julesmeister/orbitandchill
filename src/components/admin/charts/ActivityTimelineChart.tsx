@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { useState } from 'react';
 import LoadingSpinner from '../../reusable/LoadingSpinner';
 
@@ -168,17 +169,14 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
           {/* Time period selector */}
           <div className="flex items-center space-x-1 border border-separator-border">
             {(['daily', 'monthly', 'yearly'] as const).map((period) => (
-              <button
+              <Button
+                variant={timePeriod === period ? "primary" : "ghost"}
+                size="small"
                 key={period}
                 onClick={() => setTimePeriod(period)}
-                className={`px-4 py-2 text-sm font-medium transition-colors ${
-                  timePeriod === period
-                    ? 'bg-text-primary text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                }`}
               >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>
@@ -253,9 +251,12 @@ export default function ActivityTimelineChart({ activities, isLoading }: Activit
             <div className=" text-sm text-text-tertiary">
               Showing {filteredActivities.length} activities in the last {timePeriod === 'daily' ? '24 hours' : timePeriod === 'monthly' ? '30 days' : 'year'}
             </div>
-            <button className=" text-sm text-text-primary hover:underline font-medium">
+            <Button
+              variant="ghost"
+              size="small"
+            >
               View all activity →
-            </button>
+            </Button>
           </div>
         </div>
       </div>

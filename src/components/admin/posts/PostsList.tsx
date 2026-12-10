@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import PostItem from './PostItem';
 import { formatCurrentTime, formatRelativeTime } from '@/utils/dateFormatting';
 
@@ -256,16 +257,15 @@ export default function PostsList({
                   }
 
                   return (
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="small"
+                      className="relative inline-flex"
                       key={pageNumber}
                       onClick={() => onPageChange(pageNumber)}
-                      className={`relative inline-flex items-center px-2 md:px-3 py-2 text-sm font-medium border transition-colors ${currentPage === pageNumber
-                          ? 'bg-[var(--color-brand-sky)] text-text-primary border-separator-border hover:bg-[#5ac8ec]'
-                          : 'text-text-primary bg-background-primary-default border-separator-border hover:bg-background-secondary-hover'
-                        }`}
                     >
                       {pageNumber}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>

@@ -2,6 +2,7 @@
 /* eslint-disable react-hooks/exhaustive-deps */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { 
   AstrocartographyAnalysis, 
@@ -105,13 +106,15 @@ const AstrocartographyAnalysisComponent: React.FC<AstrocartographyAnalysisProps>
                 </div>
               )}
             </div>
-            <button
+            <Button
+              variant="primary"
+              size="small"
+              className="relative"
               onClick={onClose}
-              className="group relative px-3 py-1.5 bg-slate-700 hover:bg-slate-600 transition-colors border border-slate-500 hover:border-slate-400 rounded-xl"
             >
               <span className="text-xs font-mono text-text-white uppercase tracking-wider">CLOSE</span>
               <div className="absolute inset-0 bg-white/10 opacity-0 group-hover:opacity-100 transition-opacity"></div>
-            </button>
+            </Button>
           </div>
         </div>
 

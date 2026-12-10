@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect, useRef, useCallback } from 'react';
 
 interface DateInputProps {
@@ -85,14 +86,14 @@ const DateInput = React.memo(({ dateInput, onDateChange }: DateInputProps) => {
             }}
           >
             {MONTHS.map((month) => (
-              <button
+              <Button
+                variant="ghost"
                 key={month.value}
                 type="button"
                 onClick={() => handleMonthSelect(month.value)}
-                className={`synapsas-month-option ${dateInput.month === month.value ? 'selected' : ''}`}
               >
                 {month.label}
-              </button>
+              </Button>
             ))}
           </div>
         )}

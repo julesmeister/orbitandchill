@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useState } from "react";
 
 
@@ -100,30 +101,26 @@ export default function HoraryQuestionForm({
               <h4 className=" text-xs font-bold text-text-secondary mb-2">Time Selection</h4>
 
               <div className="grid grid-cols-2 gap-1">
-                <button
+                <Button
+                  variant={!useCustomTime ? "primary" : "ghost"}
+                  size="small"
                   onClick={() => {
                     setUseCustomTime(false);
                     setCustomTimeData(null);
                   }}
-                  className={`px-3 py-2 text-xs font-semibold border border-separator-border transition-all duration-300 ${!useCustomTime
-                    ? 'bg-text-primary text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                    }`}
                 >
                   🕐 Current
-                </button>
+                </Button>
 
-                <button
+                <Button
+                  variant={useCustomTime ? "primary" : "ghost"}
+                  size="small"
                   onClick={() => {
                     setUseCustomTime(true);
                   }}
-                  className={`px-3 py-2 text-xs font-semibold border border-separator-border transition-all duration-300 ${useCustomTime
-                    ? 'bg-text-primary text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                    }`}
                 >
                   ⏰ Custom
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -163,13 +160,15 @@ export default function HoraryQuestionForm({
                         {locationDisplay.source === 'birth' && '🏠'}
                         {locationDisplay.source === 'fallback' && '🏙️'}
                       </span>
-                      <button
+                      <Button
+                        variant="ghost"
+                        size="small"
+                        className="ml-1"
                         onClick={onShowLocationToast}
-                        className="ml-1 px-1 py-0.5 text-xs text-text-tertiary hover:text-text-primary hover:bg-black/5 rounded transition-all duration-200"
                         title="Change location"
                       >
                         ⚙️
-                      </button>
+                      </Button>
                     </div>
                   </div>
                 </div>
@@ -223,27 +222,28 @@ export default function HoraryQuestionForm({
           )}
         </div>
 
-        <button
+        <Button
+          variant="primary"
+          className="w-full"
           onClick={onSubmit}
           disabled={!question.trim() || isAnalyzing || (useCustomTime && !customTimeData)}
-          className="w-full bg-accent-600 text-text-white py-4 px-6 hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-bold text-lg"
         >
           {isAnalyzing ? (
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-1 mr-3">
-                <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-2 h-2 bg-background-primary-default animate-bounce"></div>
-              </div>
-              Casting Horary Chart...
-            </div>
+          <div className="flex items-center justify-center">
+          <div className="flex items-center space-x-1 mr-3">
+          <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+          <div className="w-2 h-2 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+          <div className="w-2 h-2 bg-background-primary-default animate-bounce"></div>
+          </div>
+          Casting Horary Chart...
+          </div>
           ) : (
-            <div className="flex items-center justify-center">
-              <span className="mr-3">✨</span>
-              Cast Horary Chart
-            </div>
+          <div className="flex items-center justify-center">
+          <span className="mr-3">✨</span>
+          Cast Horary Chart
+          </div>
           )}
-        </button>
+        </Button>
       </div>
     </div>
   );

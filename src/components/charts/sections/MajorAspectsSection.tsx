@@ -1,3 +1,4 @@
+import { Button } from "@/components/base/buttons/button";
 import { RiCloseLine, RiFilter3Line, RiLockLine, RiCircleLine, RiFlashlightLine, RiHeartLine } from "@remixicon/react";
 import React, { useMemo } from 'react';
 
@@ -157,25 +158,23 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
           <div className="flex items-center gap-2 sm:gap-3">
             {/* Premium Filter Button or Locked State */}
             {aspectFilteringEnabled ? (
-              <button
+              <Button
+                variant={showFilters || hasActiveFilters ? "primary" : "ghost"}
+                size="small"
                 onClick={toggleAspectFilters}
-                className={`flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${showFilters || hasActiveFilters
-                    ? 'bg-text-primary text-text-white'
-                    : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                  }`}
               >
                 <RiFilter3Line aria-hidden="true" className={`size-3 sm:size-3.5 transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`} />
                 <span className="hidden sm:inline">Filter Aspects</span>
                 <span className="sm:hidden">Filter</span>
                 {hasActiveFilters && (
-                  <div className="flex items-center gap-1">
-                    <span className="text-xs">•</span>
-                    <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1 sm:px-1.5 py-0.5 border border-separator-border rounded-full">
-                      {[selectedCategory !== 'all' ? 1 : 0, selectedType !== 'all' ? 1 : 0].filter(Boolean).length}
-                    </span>
-                  </div>
+                <div className="flex items-center gap-1">
+                <span className="text-xs">•</span>
+                <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1 sm:px-1.5 py-0.5 border border-separator-border rounded-full">
+                {[selectedCategory !== 'all' ? 1 : 0, selectedType !== 'all' ? 1 : 0].filter(Boolean).length}
+                </span>
+                </div>
                 )}
-              </button>
+              </Button>
             ) : (
               <div className="flex items-center gap-1 sm:gap-2 px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium border border-separator-border bg-background-secondary-default text-text-tertiary rounded-xl">
                 <RiLockLine className="text-xs sm:text-sm size-[1em]" />
@@ -188,13 +187,14 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
             )}
             
             {aspectFilteringEnabled && hasActiveFilters && (
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={clearAspectFilters}
-                className="flex items-center gap-1 sm:gap-1.5 px-2 sm:px-2.5 py-1 sm:py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-full"
               >
                 <RiCloseLine className="text-xs size-[1em]" />
                 <span className="hidden sm:inline">Clear</span>
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -213,19 +213,17 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                   {categoryOptions.map((option) => (
-                    <button
+                    <Button
+                      variant={selectedCategory === option.value ? "primary" : "ghost"}
+                      size="small"
                       key={option.value}
                       onClick={() => setAspectCategory(option.value)}
-                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 border border-separator-border ${selectedCategory === option.value
-                          ? 'bg-text-primary text-text-white'
-                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                        }`}
                     >
                       <div className="flex items-center gap-1 sm:gap-2 justify-center sm:justify-start">
-                        <span className="text-xs sm:text-sm">{option.icon}</span>
-                        <span className="truncate">{option.label}</span>
+                      <span className="text-xs sm:text-sm">{option.icon}</span>
+                      <span className="truncate">{option.label}</span>
                       </div>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -241,25 +239,23 @@ const MajorAspectsSection: React.FC<MajorAspectsSectionProps> = ({
                 </div>
                 <div className="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">
                   {typeOptions.map((option) => (
-                    <button
+                    <Button
+                      variant={selectedType === option.value ? "primary" : "ghost"}
+                      size="small"
                       key={option.value}
                       onClick={() => setAspectType(option.value)}
-                      className={`px-2 sm:px-3 py-1.5 sm:py-2 text-xs sm:text-sm font-medium transition-all duration-200 flex items-center gap-1 sm:gap-2 justify-center sm:justify-start border border-separator-border ${selectedType === option.value
-                          ? 'bg-text-primary text-text-white'
-                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                        }`}
                     >
                       {selectedType === option.value && (
-                        <div className="w-1.5 h-1.5 bg-background-primary-default"></div>
+                      <div className="w-1.5 h-1.5 bg-background-primary-default"></div>
                       )}
                       <span className="truncate">{option.label}</span>
                       <span className={`ml-1 px-1.5 py-0.5 text-xs font-semibold border border-current ${selectedType === option.value
-                          ? 'bg-background-primary-default text-text-primary'
-                          : 'bg-background-secondary-default text-text-secondary'
-                        }`}>
-                        {option.count}
+                      ? 'bg-background-primary-default text-text-primary'
+                      : 'bg-background-secondary-default text-text-secondary'
+                      }`}>
+                      {option.count}
                       </span>
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>

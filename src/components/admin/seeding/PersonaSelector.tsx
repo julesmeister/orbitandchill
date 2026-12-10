@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { SEED_PERSONA_TEMPLATES } from '@/data/seedPersonas';
 
@@ -75,18 +76,20 @@ export default function PersonaSelector({
             Active Reply Personas ({activePersonas.length}/{availablePersonas.length})
           </h3>
           <div className="flex items-center gap-3">
-            <button
+            <Button
+              variant="ghost"
+              size="small"
               onClick={handleSelectAll}
-              className="text-sm text-accent-600 hover:text-accent-800 font-semibold"
             >
               {allSelected ? 'Deselect All' : 'Select All'}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="ghost"
+              size="small"
               onClick={() => setExpanded(!expanded)}
-              className="text-sm text-text-secondary hover:text-text-primary font-semibold"
             >
               {expanded ? 'Collapse' : 'Expand'}
-            </button>
+            </Button>
           </div>
         </div>
 
@@ -146,12 +149,13 @@ export default function PersonaSelector({
         {/* Show more indicator */}
         {!expanded && availablePersonas.length > 6 && (
           <div className="mt-3 text-center">
-            <button
+            <Button
+              variant="ghost"
+              size="small"
               onClick={() => setExpanded(true)}
-              className="text-sm text-accent-600 hover:text-accent-800 font-semibold"
             >
               Show {availablePersonas.length - 6} more personas...
-            </button>
+            </Button>
           </div>
         )}
 

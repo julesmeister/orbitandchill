@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { useEventsLimits, formatTimeUntilReset } from '@/hooks/useEventsLimits';
 import { useUserStore } from '@/store/userStore';
@@ -42,9 +43,13 @@ export default function EventsLimitBanner() {
               <h3 className=" text-lg font-bold text-text-primary mb-2">Limit Reached</h3>
               <p className=" text-sm text-text-primary mb-4">{limits.limitMessage}</p>
               <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3">
-                <button className="inline-flex items-center gap-2 px-6 py-3 bg-accent-600 text-text-white font-semibold text-sm border border-separator-border transition-all duration-300 rounded-xl">
+                <Button
+                  variant="primary"
+                  size="small"
+                  className="inline-flex"
+                >
                   🚀 Upgrade to Premium
-                </button>
+                </Button>
                 <span className=" text-sm text-text-primary font-medium">
                   Get unlimited event generation & storage
                 </span>
@@ -218,9 +223,13 @@ export default function EventsLimitBanner() {
               </div>
             )}
           </div>
-          <button className="inline-flex items-center gap-2 px-4 py-2 bg-transparent text-text-primary font-semibold text-sm border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl">
+          <Button
+            variant="secondary"
+            size="small"
+            className="inline-flex"
+          >
             View Premium Benefits →
-          </button>
+          </Button>
         </div>
       </div>
     </div>

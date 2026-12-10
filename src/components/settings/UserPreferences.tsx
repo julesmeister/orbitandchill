@@ -374,18 +374,18 @@ export default function UserPreferences() {
 
                   <div className="flex-shrink-0">
                     {pref.type === 'toggle' ? (
-                      <button
+                      <Button
+                        variant={preferences[pref.key] ? "primary" : "ghost"}
+                        size="small"
+                        className="relative inline-flex"
                         onClick={() => handlePreferenceChange(pref.key, !preferences[pref.key])}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          preferences[pref.key] ? 'bg-text-primary' : 'bg-background-tertiary-default'
-                        }`}
                       >
                         <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-background-primary-default transition-transform ${
-                            preferences[pref.key] ? 'translate-x-6' : 'translate-x-1'
-                          }`}
+                        className={`inline-block h-4 w-4 transform rounded-full bg-background-primary-default transition-transform ${
+                        preferences[pref.key] ? 'translate-x-6' : 'translate-x-1'
+                        }`}
                         />
-                      </button>
+                      </Button>
                     ) : (
                       <select
                         value={preferences[pref.key] as string}
@@ -431,12 +431,13 @@ export default function UserPreferences() {
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <button
+                <Button
+                  variant="secondary"
+                  size="small"
                   onClick={() => toast.info('Data export feature coming soon')}
-                  className="px-4 py-2 text-sm font-medium text-text-primary bg-background-primary-default border border-separator-border hover:bg-background-secondary-hover transition-colors rounded-xl"
                 >
                   Export Data
-                </button>
+                </Button>
               </div>
             </div>
 
@@ -476,12 +477,13 @@ export default function UserPreferences() {
                   </div>
                 </div>
                 <div className="flex-shrink-0">
-                  <button
+                  <Button
+                    variant="danger"
+                    size="small"
                     onClick={() => setShowDeleteModal(true)}
-                    className="px-4 py-2 text-sm font-medium text-text-white bg-red-600 border border-red-600 hover:bg-red-700 transition-colors rounded-xl"
                   >
                     Delete Account
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>

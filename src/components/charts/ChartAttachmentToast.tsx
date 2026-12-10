@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiArrowLeftLine, RiBarChartBoxLine, RiLoader4Line } from "@remixicon/react";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 import { EmbeddedChart } from '../../types/threads';
 import { createEmbeddedChart, ChartShareData } from '../../utils/chartSharing';
@@ -274,345 +277,240 @@ export default function ChartAttachmentToast({
 
   if (!isOpen) return null;
 
+  const unavailableHint = (type: "natal" | "horary" | "event") => {
+    if (type === "natal") return "Complete birth data required";
+    if (type === "horary") {
+      return questions.length === 0 && currentPageType !== "horary" ? "Create horary questions first" : "Create a question first";
+    }
+    return !user?.birthData ? "Birth data required" : "Create events or visit Event Chart page";
+  };
+
+  const chartOptions = [
+    { type: "natal" as const, title: "Natal Chart", description: "Your birth chart", available: !!user?.birthData, icon: "\u{1F31F}" },
+    { type: "horary" as const, title: "Horary Chart", description: "Question-based chart", available: questions.length > 0 || currentPageType === "horary", icon: "\u2753" },
+    { type: "event" as const, title: "Event Chart", description: "Chart for specific event", available: !!user?.birthData, icon: "\u{1F4C5}" },
+  ];
+
+  const previewCard = (icon: string, title: string, text: string) => (
+    <div className="mb-4 rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+      <div className="mb-1 flex items-center gap-2">
+        <span className="text-body-regular">{icon}</span>
+        <span className="text-caption-1-semibold text-text-primary">{title}</span>
+      </div>
+      <p className="truncate text-caption-1-regular text-text-secondary">{text}</p>
+    </div>
+  );
+
   return (
     <>
-      {/* Backdrop overlay for mobile */}
-      <div 
-        className="fixed inset-0 bg-text-primary/30 z-40 md:hidden"
-        onClick={handleClose}
-      />
-
-      {/* Toast container */}
-      <div 
-        className={`
-          fixed bottom-4 right-4 z-50 w-full max-w-md
-          transform transition-all duration-300 ease-out
-          ${isAnimatingIn 
-            ? 'translate-y-0 opacity-100 scale-100' 
-            : 'translate-y-8 opacity-0 scale-95'
-          }
-        `}
+      <Modal
+        isOpen
+        isDismissable={!isGenerating}
+        size="md"
+        onOpenChange={(open) => {
+          if (!open && !isGenerating) handleClose();
+        }}
       >
-        <div className="bg-background-primary-default border border-separator-border shadow-lg">
-          {/* Header */}
-          <div className="p-4 border-b border-separator-border bg-background-secondary-default">
-            <div className="flex items-center justify-between">
-              <div className="flex items-center">
-                <div className="w-8 h-8 bg-text-primary flex items-center justify-center mr-3">
-                  <svg className="w-4 h-4 text-text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 4V2a1 1 0 011-1h8a1 1 0 011 1v2m-9 0h10m-3 4h.01M12 12h.01M9 12h.01M6 20h12a2 2 0 002-2V8a2 2 0 00-2-2H6a2 2 0 00-2 2v10a2 2 0 002 2z" />
-                  </svg>
-                </div>
-                <div>
-                  <h3 className=" font-bold text-text-primary text-lg">Add Chart</h3>
-                  <p className="text-xs text-text-secondary">Attach your astrological chart</p>
-                </div>
-              </div>
-              <button
-                onClick={handleClose}
-                disabled={isGenerating}
-                className="p-1 hover:bg-background-tertiary-hover border border-separator-border transition-colors disabled:opacity-50 rounded-xl"
+        <ModalHeader title="Add Chart" description="Attach your astrological chart" icon={RiBarChartBoxLine} />
+        <ModalBody>
+          <h4 className="mb-3 text-body-semibold text-text-primary">Chart Type</h4>
+          <div className="mb-4 space-y-2">
+            {chartOptions.map((option) => (
+              <Button
+                key={option.type}
+                type="button"
+                variant={selectedChartType === option.type ? "primary" : "secondary"}
+                disabled={!option.available}
+                className="h-auto w-full justify-start whitespace-normal py-3 text-start"
+                onClick={() => setSelectedChartType(option.type)}
               >
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-                </svg>
-              </button>
-            </div>
+                <span className="flex items-center gap-2 text-start">
+                  <span className="text-title-3-regular">{option.icon}</span>
+                  <span className="flex flex-col items-start">
+                    <span className="text-body-semibold">{option.title}</span>
+                    <span className="text-caption-1-regular opacity-80">{option.description}</span>
+                    {!option.available && <span className="mt-1 text-caption-1-regular opacity-70">{unavailableHint(option.type)}</span>}
+                  </span>
+                </span>
+              </Button>
+            ))}
           </div>
 
-          {/* Content */}
-          <div className="p-4">
-            {/* Chart Type Selection */}
-            <div className="mb-4">
-              <h4 className=" font-bold text-text-primary mb-3 text-sm">Chart Type</h4>
-              <div className="space-y-2">
-                {[
-                  { 
-                    type: 'natal' as const, 
-                    title: 'Natal Chart', 
-                    description: 'Your birth chart',
-                    available: !!user?.birthData,
-                    icon: '🌟'
-                  },
-                  { 
-                    type: 'horary' as const, 
-                    title: 'Horary Chart', 
-                    description: 'Question-based chart',
-                    available: questions.length > 0 || currentPageType === 'horary',
-                    icon: '❓'
-                  },
-                  { 
-                    type: 'event' as const, 
-                    title: 'Event Chart', 
-                    description: 'Chart for specific event',
-                    available: !!user?.birthData,
-                    icon: '📅'
-                  }
-                ].map((option) => (
-                  <button
-                    key={option.type}
-                    onClick={() => setSelectedChartType(option.type)}
-                    disabled={!option.available}
-                    className={`w-full p-3 border border-separator-border text-left transition-all duration-300 ${
-                      selectedChartType === option.type
-                        ? 'bg-text-primary text-text-white'
-                        : option.available 
-                          ? 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                          : 'bg-background-secondary-default text-text-tertiary cursor-not-allowed'
-                    }`}
+          {selectedChartType === "natal" && cachedChart && user?.birthData && previewCard("\u{1F31F}", "Current Natal Chart", "Ready to attach your saved natal chart")}
+          {selectedChartType === "horary" && questions.length > 0 && currentPageType === "horary" && previewCard("\u2753", "Current Horary Question", questions[0].question)}
+          {selectedChartType === "event" && currentPageType === "event" && user?.birthData && previewCard("\u{1F4C5}", "Current Event Chart", "Ready to attach chart for current event")}
+
+          {showSelectionList && selectedChartType === "horary" && (
+            <div className="border-t border-separator-border pt-4">
+              <h4 className="mb-3 text-body-semibold text-text-primary">Select Horary Question</h4>
+              <div className="max-h-40 space-y-2 overflow-y-auto">
+                {questions.map((question) => (
+                  <Button
+                    key={question.id}
+                    type="button"
+                    variant="secondary"
+                    className="h-auto w-full justify-start whitespace-normal py-3 text-start"
+                    onClick={() => {
+                      setSelectedHoraryQuestion(question.id);
+                      setShowSelectionList(false);
+                      handleGenerateAndAttach("horary", question);
+                    }}
                   >
-                    <div className="flex items-center">
-                      <span className="text-lg mr-2">{option.icon}</span>
-                      <div className="flex-1">
-                        <div className=" font-bold text-sm">{option.title}</div>
-                        <div className="text-xs opacity-80">{option.description}</div>
-                        {!option.available && option.type === 'natal' && (
-                          <div className="text-xs mt-1 opacity-60">Complete birth data required</div>
-                        )}
-                        {!option.available && option.type === 'horary' && (
-                          <div className="text-xs mt-1 opacity-60">
-                            {questions.length === 0 && currentPageType !== 'horary' 
-                              ? 'Create horary questions first' 
-                              : 'Create a question first'
-                            }
-                          </div>
-                        )}
-                        {!option.available && option.type === 'event' && (
-                          <div className="text-xs mt-1 opacity-60">
-                            {!user?.birthData 
-                              ? 'Birth data required' 
-                              : 'Create events or visit Event Chart page'
-                            }
-                          </div>
-                        )}
-                      </div>
-                      {selectedChartType === option.type && (
-                        <div className="w-4 h-4 border border-current rounded-full flex items-center justify-center">
-                          <div className="w-2 h-2 bg-current rounded-full"></div>
-                        </div>
-                      )}
-                    </div>
-                  </button>
+                    <span className="flex flex-col items-start text-start">
+                      <span className="truncate text-body-semibold">{question.question}</span>
+                      <span className="text-caption-1-regular opacity-70">
+                        {new Date(question.date).toLocaleDateString()}
+                        {question.answer && <span className="ms-2">{"\u2022 " + question.answer}</span>}
+                      </span>
+                    </span>
+                  </Button>
                 ))}
               </div>
             </div>
+          )}
 
-            {/* Current Chart Preview */}
-            {selectedChartType === 'natal' && cachedChart && user?.birthData && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-sm">🌟</span>
-                  <span className=" font-bold text-text-primary text-xs">
-                    Current Natal Chart
+          {showSelectionList && selectedChartType === "event" && (
+            <div className="border-t border-separator-border pt-4">
+              <h4 className="mb-3 text-body-semibold text-text-primary">Select Event Type</h4>
+              <div className="space-y-2">
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="h-auto w-full justify-start whitespace-normal py-3 text-start"
+                  onClick={() => {
+                    setSelectedEventType("bookmarked");
+                  }}
+                >
+                  <span className="flex flex-col items-start text-start">
+                    <span className="text-body-semibold">{"\u{1F4CB} Bookmarked Events"}</span>
+                    <span className="text-caption-1-regular opacity-70">
+                      {bookmarkedEvents.length > 0 ? bookmarkedEvents.length + " saved events" : "No bookmarked events"}
+                    </span>
                   </span>
-                </div>
-                <p className="text-xs text-text-secondary">
-                  Ready to attach your saved natal chart
-                </p>
-              </div>
-            )}
-
-            {selectedChartType === 'horary' && questions.length > 0 && currentPageType === 'horary' && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-sm">❓</span>
-                  <span className=" font-bold text-text-primary text-xs">
-                    Current Horary Question
+                </Button>
+                <Button
+                  type="button"
+                  variant="secondary"
+                  className="h-auto w-full justify-start whitespace-normal py-3 text-start"
+                  onClick={() => {
+                    setSelectedEventType("manual");
+                    setShowSelectionList(false);
+                    const now = new Date();
+                    const eventData = {
+                      title: "Current Moment",
+                      date: now.toISOString().split("T")[0],
+                      time: now.toTimeString().substring(0, 5),
+                      isOptimal: false,
+                      optimalScore: 50,
+                    };
+                    handleGenerateAndAttach("event", eventData);
+                  }}
+                >
+                  <span className="flex flex-col items-start text-start">
+                    <span className="text-body-semibold">{"\u26A1 Current Moment"}</span>
+                    <span className="text-caption-1-regular opacity-70">Generate chart for right now</span>
                   </span>
-                </div>
-                <p className="text-xs text-text-secondary truncate">
-                  "{questions[0].question}"
-                </p>
+                </Button>
               </div>
-            )}
 
-            {selectedChartType === 'event' && currentPageType === 'event' && user?.birthData && (
-              <div className="mb-4 p-3 border border-border-button-default bg-background-secondary-default rounded-xl">
-                <div className="flex items-center gap-2 mb-2">
-                  <span className="text-sm">📅</span>
-                  <span className=" font-bold text-text-primary text-xs">
-                    Current Event Chart
-                  </span>
-                </div>
-                <p className="text-xs text-text-secondary">
-                  Ready to attach chart for current event
-                </p>
-              </div>
-            )}
-
-            {/* Actions */}
-            <div className="flex gap-2">
-              <button
-                type="button"
-                onClick={handleClose}
-                disabled={isGenerating}
-                className="flex-1 px-3 py-2 text-xs border border-separator-border bg-background-primary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold disabled:opacity-50 rounded-xl"
-              >
-                Cancel
-              </button>
-              <button
-                type="button"
-                onClick={() => {
-                  if (selectedChartType === 'horary' && questions.length > 1) {
-                    setShowSelectionList(true);
-                  } else if (selectedChartType === 'event') {
-                    setShowSelectionList(true);
-                  } else {
-                    handleGenerateAndAttach(selectedChartType);
-                  }
-                }}
-                disabled={isGenerating || (selectedChartType === 'natal' && !user?.birthData)}
-                className="flex-1 px-3 py-2 text-xs bg-accent-600 text-text-white hover:bg-accent-700 disabled:bg-background-primary-disabled disabled:cursor-not-allowed transition-colors font-bold"
-              >
-                {isGenerating ? (
-                  <div className="flex items-center justify-center">
-                    <div className="w-3 h-3 border border-white border-t-transparent rounded-full animate-spin mr-1"></div>
-                    Attaching...
+              {selectedEventType === "bookmarked" && (
+                <div className="mt-4 border-t border-separator-border pt-4">
+                  <div className="mb-3 flex items-center justify-between">
+                    <h5 className="text-body-semibold text-text-primary">Your Bookmarked Events</h5>
+                    <Button type="button" variant="ghost" size="small" leadingIcon={RiArrowLeftLine} onClick={() => setSelectedEventType(null)}>
+                      Back
+                    </Button>
                   </div>
-                ) : (
-                  selectedChartType === 'horary' && questions.length > 1 ? 'Select Question' :
-                  selectedChartType === 'event' ? 'Select Event' :
-                  'Attach'
-                )}
-              </button>
-            </div>
-
-            {/* Selection Lists */}
-            {showSelectionList && selectedChartType === 'horary' && (
-              <div className="mt-4 pt-4 border-t border-border-button-default">
-                <h4 className=" font-bold text-text-primary mb-3 text-sm">Select Horary Question</h4>
-                <div className="max-h-40 overflow-y-auto space-y-2">
-                  {questions.map((question) => (
-                    <button
-                      key={question.id}
-                      onClick={() => {
-                        setSelectedHoraryQuestion(question.id);
-                        setShowSelectionList(false);
-                        handleGenerateAndAttach('horary', question);
-                      }}
-                      className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
-                    >
-                      <div className=" font-bold text-sm text-text-primary truncate">
-                        {question.question}
-                      </div>
-                      <div className="text-xs text-text-tertiary mt-1">
-                        {new Date(question.date).toLocaleDateString()}
-                        {question.answer && <span className="ml-2 text-state-success-text">• {question.answer}</span>}
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              </div>
-            )}
-
-            {showSelectionList && selectedChartType === 'event' && (
-              <div className="mt-4 pt-4 border-t border-border-button-default">
-                <h4 className=" font-bold text-text-primary mb-3 text-sm">Select Event Type</h4>
-                <div className="space-y-2">
-                  <button
-                    onClick={() => {
-                      setSelectedEventType('bookmarked');
-                    }}
-                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
-                  >
-                    <div className=" font-bold text-sm text-text-primary">📋 Bookmarked Events</div>
-                    <div className="text-xs text-text-tertiary">
-                      {bookmarkedEvents.length > 0 ? `${bookmarkedEvents.length} saved events` : 'No bookmarked events'}
-                    </div>
-                  </button>
-                  <button
-                    onClick={() => {
-                      setSelectedEventType('manual');
-                      setShowSelectionList(false);
-                      // Create a simple event for "right now"
-                      const now = new Date();
-                      const eventData = {
-                        title: 'Current Moment',
-                        date: now.toISOString().split('T')[0],
-                        time: now.toTimeString().substring(0, 5),
-                        isOptimal: false,
-                        optimalScore: 50
-                      };
-                      handleGenerateAndAttach('event', eventData);
-                    }}
-                    className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
-                  >
-                    <div className=" font-bold text-sm text-text-primary">⚡ Current Moment</div>
-                    <div className="text-xs text-text-tertiary">Generate chart for right now</div>
-                  </button>
-                </div>
-
-                {/* Bookmarked Events List */}
-                {selectedEventType === 'bookmarked' && (
-                  <div className="mt-4 pt-4 border-t border-border-button-default">
-                    <div className="flex items-center justify-between mb-3">
-                      <h5 className=" font-bold text-text-primary text-sm">Your Bookmarked Events</h5>
-                      <button
-                        onClick={() => setSelectedEventType(null)}
-                        className="text-xs text-text-tertiary hover:text-text-primary"
-                      >
-                        ← Back
-                      </button>
-                    </div>
-                    {bookmarkedEvents.length > 0 ? (
-                      <div className="max-h-40 overflow-y-auto space-y-2">
-                        {bookmarkedEvents.map((event) => (
-                          <button
-                            key={event.id}
-                            onClick={() => {
-                              setShowSelectionList(false);
-                              handleGenerateAndAttach('event', event);
-                            }}
-                            className="w-full p-3 text-left border border-border-button-default hover:border-border-button-hover hover:bg-background-secondary-hover transition-colors rounded-xl"
-                          >
-                            <div className=" font-bold text-sm text-text-primary truncate">
-                              {event.title}
-                            </div>
-                            <div className="text-xs text-text-tertiary mt-1">
-                              📅 {event.date} {event.time && `at ${event.time}`}
-                              <span className={`ml-2 px-1 rounded text-text-white ${
-                                event.type === 'benefic' ? 'bg-green-500' : 
-                                event.type === 'challenging' ? 'bg-red-500' : 'bg-gray-500'
-                              }`}>
+                  {bookmarkedEvents.length > 0 ? (
+                    <div className="max-h-40 space-y-2 overflow-y-auto">
+                      {bookmarkedEvents.map((event) => (
+                        <Button
+                          key={event.id}
+                          type="button"
+                          variant="secondary"
+                          className="h-auto w-full justify-start whitespace-normal py-3 text-start"
+                          onClick={() => {
+                            setShowSelectionList(false);
+                            handleGenerateAndAttach("event", event);
+                          }}
+                        >
+                          <span className="flex flex-col items-start text-start">
+                            <span className="truncate text-body-semibold">{event.title}</span>
+                            <span className="text-caption-1-regular opacity-70">
+                              {"\u{1F4C5} " + event.date + (event.time ? " at " + event.time : "")}
+                              <span
+                                className="ms-2 rounded px-1 text-text-primary"
+                                style={{ backgroundColor: event.type === "benefic" ? "var(--color-brand-green-strong)" : event.type === "challenging" ? "var(--color-brand-pink-strong)" : "var(--color-background-tertiary-default)" }}
+                              >
                                 {event.type}
                               </span>
-                            </div>
-                          </button>
-                        ))}
-                      </div>
-                    ) : (
-                      <div className="text-center py-4 text-text-tertiary text-sm">
-                        No bookmarked events found.
-                        <br />
-                        <span className="text-xs">Visit the Events page to bookmark some events first.</span>
-                      </div>
-                    )}
-                  </div>
-                )}
-              </div>
+                            </span>
+                          </span>
+                        </Button>
+                      ))}
+                    </div>
+                  ) : (
+                    <div className="py-4 text-center text-body-2-regular text-text-tertiary">
+                      No bookmarked events found.
+                      <br />
+                      <span className="text-caption-1-regular">Visit the Events page to bookmark some events first.</span>
+                    </div>
+                  )}
+                </div>
+              )}
+            </div>
+          )}
+        </ModalBody>
+        <ModalFooter>
+          <Button type="button" variant="secondary" disabled={isGenerating} onClick={handleClose}>
+            Cancel
+          </Button>
+          <Button
+            type="button"
+            variant="primary"
+            disabled={isGenerating || (selectedChartType === "natal" && !user?.birthData)}
+            onClick={() => {
+              if (selectedChartType === "horary" && questions.length > 1) {
+                setShowSelectionList(true);
+              } else if (selectedChartType === "event") {
+                setShowSelectionList(true);
+              } else {
+                handleGenerateAndAttach(selectedChartType);
+              }
+            }}
+          >
+            {isGenerating ? (
+              <span className="flex items-center gap-2">
+                <RiLoader4Line aria-hidden="true" className="size-4 animate-spin" />
+                Attaching...
+              </span>
+            ) : selectedChartType === "horary" && questions.length > 1 ? (
+              "Select Question"
+            ) : selectedChartType === "event" ? (
+              "Select Event"
+            ) : (
+              "Attach"
             )}
-          </div>
-        </div>
-      </div>
+          </Button>
+        </ModalFooter>
+      </Modal>
 
-      {/* Status Toast from useHoraryChart */}
       <StatusToast
         title={toast.title}
         message={toast.message}
         status={toast.status}
         isVisible={toast.isVisible}
         onHide={toast.hide}
-        duration={toast.status === 'success' ? 3000 : toast.status === 'error' ? 5000 : 0}
+        duration={toast.status === "success" ? 3000 : toast.status === "error" ? 5000 : 0}
       />
 
-      {/* Component Status Toast */}
       <StatusToast
         title={componentToast.title}
         message={componentToast.message}
         status={componentToast.status}
         isVisible={componentToast.isVisible}
         onHide={hideComponentToast}
-        duration={componentToast.status === 'success' ? 3000 : componentToast.status === 'error' ? 5000 : 0}
+        duration={componentToast.status === "success" ? 3000 : componentToast.status === "error" ? 5000 : 0}
       />
     </>
   );

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { stripHtmlTags } from '@/utils/textUtils';
 import { formatRelativeTime } from './utils';
@@ -122,13 +123,14 @@ export default function DiscussionList({
               )}
             </div>
             <div className="flex gap-2">
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={() => setCurrentPage(Math.max(1, currentPage - 1))}
                 disabled={currentPage === 1}
-                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
               >
                 Previous
-              </button>
+              </Button>
               
               {/* Page numbers */}
               <div className="flex gap-1">
@@ -145,28 +147,26 @@ export default function DiscussionList({
                   }
                   
                   return (
-                    <button
+                    <Button
+                      variant={currentPage === pageNum ? "primary" : "ghost"}
+                      size="small"
                       key={pageNum}
                       onClick={() => setCurrentPage(pageNum)}
-                      className={`px-3 py-1 text-sm border ${
-                        currentPage === pageNum
-                          ? 'border-blue-500 bg-accent-500 text-text-white'
-                          : 'border-separator-border bg-background-primary-default hover:bg-background-secondary-hover'
-                      }`}
                     >
                       {pageNum}
-                    </button>
+                    </Button>
                   );
                 })}
               </div>
               
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={() => setCurrentPage(Math.min(totalPages, currentPage + 1))}
                 disabled={currentPage === totalPages}
-                className="px-3 py-1 text-sm border border-separator-border bg-background-primary-default hover:bg-background-secondary-hover disabled:opacity-50 disabled:cursor-not-allowed rounded-xl"
               >
                 Next
-              </button>
+              </Button>
             </div>
           </div>
         </div>

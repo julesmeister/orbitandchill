@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { RiCloseLine, RiFilter3Line } from "@remixicon/react";
 import React, { useState } from 'react';
 
@@ -242,12 +243,12 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
             {aspect.planet1} {aspect.aspect} {aspect.planet2}
           </h3>
         </div>
-        <button 
+        <Button
+          variant="ghost"
           onClick={() => setSelectedAspect(null)}
-          className="text-text-tertiary hover:text-text-primary"
         >
           ✕
-        </button>
+        </Button>
       </div>
       
       <div className="grid md:grid-cols-2 gap-6">
@@ -369,48 +370,43 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
             { id: 'patterns', label: 'Advanced Patterns', icon: '🔗' },
             { id: 'context', label: 'Context', icon: '🎯' }
           ] as TabConfig[]).map((tab) => (
-            <button
+            <Button
+              variant={activeSection === tab.id ? "primary" : "ghost"}
+              size="small"
               key={tab.id}
               onClick={() => setActiveSection(tab.id as any)}
-              className={`px-4 py-2 font-bold text-sm transition-colors ${
-                activeSection === tab.id 
-                  ? 'bg-text-primary text-text-white' 
-                  : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
-              }`}
             >
               {tab.icon} {tab.label}
-            </button>
+            </Button>
           ))}
         </div>
 
         {/* Filter Controls - Only show for major aspects tab */}
         {activeSection === 'major' && (
           <div className="flex items-center gap-3">
-            <button
+            <Button
+              variant={showFilters || hasActiveFilters ? "primary" : "ghost"}
+              size="small"
               onClick={() => setShowFilters(!showFilters)}
-              className={`flex items-center gap-2 px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
-                showFilters || hasActiveFilters
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-              }`}
             >
               <RiFilter3Line aria-hidden="true" className={`size-3.5 transition-transform duration-200 ${showFilters ? 'rotate-12' : ''}`} />
               <span>Filter Aspects</span>
               {hasActiveFilters && (
-                <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1.5 py-0.5 border border-separator-border rounded-full">
-                  {[selectedRelevance !== 'all' ? 1 : 0, selectedOutcome !== 'all' ? 1 : 0, selectedAspectType !== 'all' ? 1 : 0].filter(Boolean).length}
-                </span>
+              <span className="text-xs font-semibold bg-background-primary-default text-text-primary px-1.5 py-0.5 border border-separator-border rounded-full">
+              {[selectedRelevance !== 'all' ? 1 : 0, selectedOutcome !== 'all' ? 1 : 0, selectedAspectType !== 'all' ? 1 : 0].filter(Boolean).length}
+              </span>
               )}
-            </button>
+            </Button>
             
             {hasActiveFilters && (
-              <button
+              <Button
+                variant="secondary"
+                size="small"
+                leadingIcon={RiCloseLine}
                 onClick={clearFilters}
-                className="flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-medium text-text-primary bg-background-primary-default hover:bg-background-secondary-hover transition-colors duration-200 border border-separator-border rounded-xl"
               >
-                <RiCloseLine className="text-xs size-[1em]" />
                 Clear
-              </button>
+              </Button>
             )}
           </div>
         )}
@@ -434,17 +430,14 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                     { value: 'medium', label: 'Medium', color: getAspectTypeStyle('medium').badge },
                     { value: 'low', label: 'Low', color: getAspectTypeStyle('low').badge }
                   ].map((option) => (
-                    <button
+                    <Button
+                      variant={selectedRelevance === option.value ? "primary" : "ghost"}
+                      size="small"
                       key={option.value}
                       onClick={() => setSelectedRelevance(option.value as any)}
-                      className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
-                        selectedRelevance === option.value
-                          ? 'bg-text-primary text-text-white'
-                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                      }`}
                     >
                       {option.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -465,17 +458,14 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                     { value: 'challenging', label: 'Challenging', color: getAspectTypeStyle('challenging').badge },
                     { value: 'neutral', label: 'Neutral', color: getAspectTypeStyle('neutral').badge }
                   ].map((option) => (
-                    <button
+                    <Button
+                      variant={selectedOutcome === option.value ? "primary" : "ghost"}
+                      size="small"
                       key={option.value}
                       onClick={() => setSelectedOutcome(option.value as any)}
-                      className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
-                        selectedOutcome === option.value
-                          ? 'bg-text-primary text-text-white'
-                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                      }`}
                     >
                       {option.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -499,17 +489,14 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                     { value: 'opposition', label: 'Opposition' },
                     { value: 'quincunx', label: 'Quincunx' }
                   ].map((option) => (
-                    <button
+                    <Button
+                      variant={selectedAspectType === option.value ? "primary" : "ghost"}
+                      size="small"
                       key={option.value}
                       onClick={() => setSelectedAspectType(option.value as any)}
-                      className={`px-3 py-2 text-sm font-medium transition-all duration-200 border border-separator-border ${
-                        selectedAspectType === option.value
-                          ? 'bg-text-primary text-text-white'
-                          : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                      }`}
                     >
                       {option.label}
-                    </button>
+                    </Button>
                   ))}
                 </div>
               </div>
@@ -628,12 +615,13 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                       {selectedAspectType}
                     </span>
                   )}
-                  <button
+                  <Button
+                    variant="primary"
+                    size="small"
                     onClick={clearFilters}
-                    className="px-2 py-1 text-xs bg-accent-600 text-text-white hover:bg-accent-700 transition-colors"
                   >
                     Clear All
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -659,12 +647,12 @@ export default function AspectsTab({ chartData, analysisData, question }: Aspect
                 </div>
                 <p className=" text-text-primary font-medium mb-1">No aspects match your filters</p>
                 <p className=" text-sm text-text-tertiary mb-4">Try adjusting your filter criteria or clear all filters</p>
-                <button
+                <Button
+                  variant="primary"
                   onClick={clearFilters}
-                  className="px-4 py-2 bg-accent-600 text-text-white font-medium border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
                 >
                   Clear All Filters
-                </button>
+                </Button>
               </div>
             )}
           </div>

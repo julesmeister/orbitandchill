@@ -2,6 +2,7 @@
 /* eslint-disable react/no-unescaped-entities */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from "react";
 
 
@@ -154,23 +155,23 @@ export default function HoraryChartDisplay({
 
           {/* Action Buttons */}
           <div className="flex gap-3">
-            <button
+            <Button
+              variant="secondary"
               onClick={handleDownload}
-              className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium rounded-xl"
               title="Download Chart"
             >
               <span className="mr-2">💾</span>
               Download
-            </button>
+            </Button>
             {onShare && (
-              <button
+              <Button
+                variant="secondary"
                 onClick={onShare}
-                className="px-6 py-3 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-all duration-300 font-medium rounded-xl"
                 title="Share Chart"
               >
                 <span className="mr-2">📤</span>
                 Share
-              </button>
+              </Button>
             )}
           </div>
         </div>
@@ -187,12 +188,14 @@ export default function HoraryChartDisplay({
             "{question.question}"
           </p>
           {question.question.length > 150 && (
-            <button
+            <Button
+              variant="secondary"
+              size="small"
+              className="mt-3"
               onClick={() => setShowFullQuestion(!showFullQuestion)}
-              className="text-text-primary text-sm mt-3 hover:bg-accent-600 hover:text-text-white px-3 py-1 border border-separator-border transition-all duration-300 font-medium rounded-xl"
             >
               {showFullQuestion ? 'Show less' : 'Show more'}
-            </button>
+            </Button>
           )}
         </div>
 

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 import { toast } from "@/components/base/toast/toast";
 import { formatFullTimestamp } from '@/utils/dateFormatting';
@@ -166,12 +167,13 @@ export default function UserActivityTimeline({ userId, isOpen, onClose }: UserAc
         <div className="px-3 py-2 border-b border-separator-border bg-[var(--color-brand-yellow)]">
           <div className="flex items-center justify-between mb-2">
             <h4 className=" text-xs font-bold text-text-primary">Summary</h4>
-            <button
+            <Button
+              variant="ghost"
+              size="small"
               onClick={() => setShowSummary(!showSummary)}
-              className=" text-xs text-text-primary hover:underline"
             >
               Hide
-            </button>
+            </Button>
           </div>
           <div className="grid grid-cols-2 gap-2 text-xs">
             <div className="bg-background-primary-default p-2 text-center border border-separator-border rounded-xl">

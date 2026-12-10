@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { calculateLevelProgress, getPointsToNextLevel } from './LevelBadge';
 
@@ -225,12 +226,13 @@ export default function LevelDetailsModal({ level, totalPoints, onClose }: Level
 
         {/* Footer */}
         <div className="p-4 border-t border-separator-border bg-background-secondary-default">
-          <button
+          <Button
+            variant="primary"
+            className="w-full"
             onClick={handleClose}
-            className="w-full px-4 py-2 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors font-bold"
           >
             Close
-          </button>
+          </Button>
         </div>
       </div>
     </div>

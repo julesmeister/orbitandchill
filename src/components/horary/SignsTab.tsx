@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { HoraryQuestion } from '@/store/horaryStore';
 import { 
@@ -158,12 +159,12 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
               <div className="text-text-secondary">{signData.elementalQualities}</div>
             </div>
           </div>
-          <button 
+          <Button
+            variant="ghost"
             onClick={() => setSelectedSign(null)}
-            className="text-text-tertiary hover:text-text-primary"
           >
             ✕
-          </button>
+          </Button>
         </div>
         
         <div className="grid md:grid-cols-2 gap-6">
@@ -397,17 +398,14 @@ export default function SignsTab({ chartData, analysisData, question }: SignsTab
           { id: 'search', label: 'Search', icon: '🔍' },
           { id: 'context', label: 'Context', icon: '🎯' }
         ].map((tab) => (
-          <button
+          <Button
+            variant={activeSection === tab.id ? "primary" : "ghost"}
+            size="small"
             key={tab.id}
             onClick={() => setActiveSection(tab.id as any)}
-            className={`px-4 py-2 font-bold text-sm transition-colors ${
-              activeSection === tab.id 
-                ? 'bg-text-primary text-text-white' 
-                : 'bg-background-tertiary-default text-text-primary hover:bg-background-tertiary-hover'
-            }`}
           >
             {tab.icon} {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 

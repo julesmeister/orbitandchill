@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { NatalChartData } from '../../../utils/natalChart';
 import { getComprehensivePlanetaryInterpretation, getPlanetaryDignity } from '../../../utils/astrologicalInterpretations';
@@ -174,7 +175,9 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                     )}
                   </td>
                   <td className="py-3 px-4">
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="small"
                       onClick={() => {
                         const comprehensiveInterpretation = getComprehensivePlanetaryInterpretation(
                           planet.name,
@@ -191,10 +194,9 @@ const PlanetaryDignitiesSection: React.FC<PlanetaryDignitiesSectionProps> = ({
                           'from-purple-400 to-pink-500'
                         );
                       }}
-                      className="text-sm text-text-secondary hover:text-text-primary font-medium hover:underline"
                     >
                       {getDignityDescription(dignity)}
-                    </button>
+                    </Button>
                   </td>
                 </tr>
               );

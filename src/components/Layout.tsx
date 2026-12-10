@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import Link from 'next/link';
 import Navbar from './Navbar';
@@ -233,9 +234,11 @@ const NewsletterSection: React.FC<{
               placeholder={settings.placeholderText}
               className="h-11 flex-1 rounded-xl border border-border-button-default bg-background-primary-default px-4 text-body-regular text-text-primary shadow-xs outline-none placeholder:text-text-placeholder focus-visible:ring-2 focus-visible:ring-border-focus-ring"
             />
-            <button className="h-11 rounded-xl bg-accent-600 px-6 text-body-semibold text-text-white transition-colors hover:bg-accent-700">
+            <Button
+              variant="primary"
+            >
               {settings.buttonText}
-            </button>
+            </Button>
           </div>
           <p className="text-body-regular text-text-tertiary mt-4">
             {settings.privacyText}

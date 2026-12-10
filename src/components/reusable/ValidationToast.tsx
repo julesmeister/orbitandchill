@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { RiCloseLine, RiInformationLine } from "@remixicon/react";
 import React, { useEffect, useState } from 'react';
 
@@ -76,13 +77,15 @@ export default function ValidationToast({
           </div>
           
           {/* Close button */}
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            iconOnly
+            leadingIcon={RiCloseLine}
+            aria-label="Close"
             onClick={onClose}
-            className="flex-shrink-0 p-1 hover:bg-background-secondary-hover transition-colors duration-200"
             title="Close"
-          >
-            <RiCloseLine className="w-4 h-4 text-text-primary" />
-          </button>
+          />
         </div>
 
         {/* Error list */}

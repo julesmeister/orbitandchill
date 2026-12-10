@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { ChartMetadata } from '../../types/threads';
 import { formatPlanetDisplay, formatHouseDisplay } from '../../utils/chartSharing';
 
@@ -176,12 +177,14 @@ export default function ChartSummaryCard({
 
         {/* View More Button */}
         {isPreview && onViewMore && (
-          <button
+          <Button
+            variant="secondary"
+            size="small"
+            className="w-full mt-4"
             onClick={onViewMore}
-            className="w-full mt-4 py-2 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
           >
             View Full Chart Details
-          </button>
+          </Button>
         )}
       </div>
     </div>

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { formatReplyDate } from './utils';
 
@@ -38,12 +39,13 @@ export default function ExistingReplies({
           Existing Replies ({replies.length})
         </h3>
         {replies.length > 3 && (
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             onClick={() => setExpandedReplies(!expandedReplies)}
-            className="text-sm text-accent-600 hover:text-accent-800 font-medium"
           >
             {expandedReplies ? 'Show Less' : 'Show All'}
-          </button>
+          </Button>
         )}
       </div>
       

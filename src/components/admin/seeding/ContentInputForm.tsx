@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface ContentInputFormProps {
@@ -37,22 +38,20 @@ const ContentInputForm: React.FC<ContentInputFormProps> = ({
           </h2>
           {onProcessComments && (
             <div className="flex bg-background-primary-default border border-separator-border">
-              <button
+              <Button
+                variant={!commentsMode ? "primary" : "secondary"}
+                size="small"
                 onClick={() => setCommentsMode(false)}
-                className={`px-3 py-1 text-sm font-semibold transition-colors ${
-                  !commentsMode ? 'bg-accent-100 text-accent-800' : 'text-text-secondary hover:bg-background-secondary-hover'
-                }`}
               >
                 Full Content
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="ghost"
+                size="small"
                 onClick={() => setCommentsMode(true)}
-                className={`px-3 py-1 text-sm font-semibold transition-colors border-l border-separator-border ${
-                  commentsMode ? 'bg-[var(--color-brand-green)] text-state-success-text' : 'text-text-secondary hover:bg-background-secondary-hover'
-                }`}
               >
                 Comments Only
-              </button>
+              </Button>
             </div>
           )}
         </div>
@@ -126,24 +125,24 @@ Can confirm - lost my job, ended a toxic relationship, and moved cities all duri
             </div>
             
             <div className="flex items-center gap-4">
-              <button
+              <Button
+                variant="primary"
                 onClick={handleProcessComments}
                 disabled={!commentsText.trim() || processingComments}
-                className="bg-green-600 hover:bg-green-700 disabled:bg-background-primary-disabled text-text-white px-4 py-2 font-semibold transition-colors flex items-center gap-2"
               >
                 {processingComments ? (
-                  <>
-                    <div className="flex items-center space-x-1">
-                      <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
-                      <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
-                      <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
-                    </div>
-                    Processing...
-                  </>
+                <>
+                <div className="flex items-center space-x-1">
+                <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+                <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+                <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
+                </div>
+                Processing...
+                </>
                 ) : (
-                  'Process Comments'
+                'Process Comments'
                 )}
-              </button>
+              </Button>
               <div className="text-xs text-text-tertiary">
                 Character count: {commentsText.length}
               </div>

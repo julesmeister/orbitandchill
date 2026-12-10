@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import DiscussionContent from '@/components/discussions/DiscussionContent';
 import { DiscussionTemp } from '@/types/threads';
@@ -145,27 +146,28 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
                   <div className="text-sm text-text-secondary">
                     <strong>Preview:</strong> This is how the discussion will appear on the forum
                   </div>
-                  <button
+                  <Button
+                    variant="primary"
+                    size="small"
                     onClick={() => onAddReply(index)}
                     disabled={generatingReplyForIndex === index || !aiApiKey.trim()}
-                    className="bg-accent-600 hover:bg-accent-700 disabled:bg-background-primary-disabled text-text-white text-sm px-4 py-2 rounded font-semibold transition-colors duration-200 flex items-center gap-2"
                   >
                     {generatingReplyForIndex === index ? (
-                      <>
-                        <div className="flex items-center space-x-1">
-                          <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
-                          <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
-                          <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
-                        </div>
-                        Generating Reply...
-                      </>
+                    <>
+                    <div className="flex items-center space-x-1">
+                    <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.3s]"></div>
+                    <div className="w-1 h-1 bg-background-primary-default animate-bounce [animation-delay:-0.15s]"></div>
+                    <div className="w-1 h-1 bg-background-primary-default animate-bounce"></div>
+                    </div>
+                    Generating Reply...
+                    </>
                     ) : (
-                      <>
-                        <span>+</span>
-                        Add AI Reply
-                      </>
+                    <>
+                    <span>+</span>
+                    Add AI Reply
+                    </>
                     )}
-                  </button>
+                  </Button>
                 </div>
                 
                 <MoodSelector
@@ -182,20 +184,22 @@ const PreviewContentDisplay: React.FC<PreviewContentDisplayProps> = ({
                     <h4 className=" font-semibold text-sm text-accent-800">Generated Replies ({item.replies.length}):</h4>
                     <div className="flex items-center gap-2">
                       {item.replies.length > 0 && onClearReplies && (
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="small"
                           onClick={() => onClearReplies(index)}
-                          className="text-xs text-text-error-primary hover:text-text-error-primary font-semibold"
                         >
                           Clear All
-                        </button>
+                        </Button>
                       )}
                       {item.replies.length > 3 && (
-                        <button
+                        <Button
+                          variant="ghost"
+                          size="small"
                           onClick={() => onToggleExpandReplies(index)}
-                          className="text-xs text-accent-600 hover:text-accent-800 font-semibold"
                         >
                           {expandedReplies[index] ? 'Show Less' : 'Show All'}
-                        </button>
+                        </Button>
                       )}
                     </div>
                   </div>

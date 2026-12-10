@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface FilterHeaderProps {
@@ -33,12 +34,13 @@ export default function FilterHeader({ activeFiltersCount, onResetAllFilters }: 
           </div>
         )}
         
-        <button
+        <Button
+          variant="secondary"
+          size="small"
           onClick={onResetAllFilters}
-          className="px-4 py-2 bg-transparent text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 text-xs font-medium rounded-xl"
         >
           🔄 Reset All
-        </button>
+        </Button>
       </div>
     </div>
   );

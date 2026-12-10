@@ -522,15 +522,16 @@ export default function UserProfilePageClient({ params }: PageProps) {
                   <div className="flex items-center justify-between mb-1">
                     <div className="text-xs font-semibold text-text-primary">USERNAME</div>
                     {isOwnProfile && !editingUsername && (
-                      <button
+                      <Button
+                        variant="secondary"
+                        size="small"
                         onClick={() => {
                           setEditingUsername(true);
                           setUsernameInput(profileUser.username);
                         }}
-                        className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs rounded-full"
                       >
                         Edit
-                      </button>
+                      </Button>
                     )}
                   </div>
                   {isOwnProfile && editingUsername ? (
@@ -547,18 +548,20 @@ export default function UserProfilePageClient({ params }: PageProps) {
                         autoFocus
                       />
                       <div className="flex space-x-0 border border-separator-border">
-                        <button
+                        <Button
+                          variant="primary"
+                          size="small"
                           onClick={handleUsernameUpdate}
-                          className="px-2 py-1 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 border-r border-separator-border text-xs"
                         >
                           Save
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="small"
                           onClick={() => setEditingUsername(false)}
-                          className="px-2 py-1 bg-background-primary-default text-text-primary font-semibold hover:bg-accent-600 hover:text-text-white text-xs"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ) : (
@@ -630,20 +633,22 @@ export default function UserProfilePageClient({ params }: PageProps) {
                       )}
                       {isOwnProfile && (
                         <div className="flex space-x-2">
-                          <button
+                          <Button
+                            variant="secondary"
+                            size="small"
                             onClick={() => setEditingBirthData(!editingBirthData)}
-                            className="px-3 py-1 bg-background-primary-default text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white text-xs rounded-xl"
                           >
                             {editingBirthData ? 'Cancel' : 'Edit'}
-                          </button>
+                          </Button>
                           {profileUser?.birthData && (
-                            <button
+                            <Button
+                              variant="secondary"
+                              size="small"
                               onClick={forceRecalculateStelliums}
-                              className="px-3 py-1 bg-yellow-400 text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-yellow-500 text-xs rounded-xl"
                               title="Force recalculate sun sign and stelliums"
                             >
                               Recalc
-                            </button>
+                            </Button>
                           )}
                         </div>
                       )}
@@ -764,26 +769,20 @@ export default function UserProfilePageClient({ params }: PageProps) {
               </div>
               <div className="border-b border-separator-border">
                 <div className="flex">
-                  <button
+                  <Button
+                    variant={activeActivityTab === 'forum' ? "primary" : "ghost"}
+                    size="small"
                     onClick={() => setActiveActivityTab('forum')}
-                    className={`px-6 py-3 font-semibold border-r border-separator-border transition-colors text-sm ${
-                      activeActivityTab === 'forum' 
-                        ? 'bg-text-primary text-text-white' 
-                        : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                    }`}
                   >
                     Forum Posts
-                  </button>
-                  <button
+                  </Button>
+                  <Button
+                    variant={activeActivityTab === 'recent' ? "primary" : "ghost"}
+                    size="small"
                     onClick={() => setActiveActivityTab('recent')}
-                    className={`px-6 py-3 font-semibold transition-colors text-sm ${
-                      activeActivityTab === 'recent'
-                        ? 'bg-text-primary text-text-white'
-                        : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                    }`}
                   >
                     Recent Activity
-                  </button>
+                  </Button>
                 </div>
               </div>
               <div className="p-6">

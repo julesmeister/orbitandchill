@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { RiAddLine, RiDeleteBinLine, RiSearchLine } from "@remixicon/react";
 import React from 'react';
 
@@ -35,22 +36,24 @@ export default function EventsActionBar({
   return (
     <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
       <div className="flex items-center gap-4">
-        <button
+        <Button
+          variant="primary"
+          leadingIcon={RiAddLine}
+          className="inline-flex"
           onClick={openCreateForm}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-accent-600 text-text-white border border-separator-border font-medium hover:bg-accent-700 transition-colors rounded-xl"
         >
-          <RiAddLine className="w-4 h-4" />
           Create Event
-        </button>
+        </Button>
         
         {selectedEvents.length > 0 && (
-          <button
+          <Button
+            variant="danger"
+            leadingIcon={RiDeleteBinLine}
+            className="inline-flex"
             onClick={() => handleBulkDelete(selectedEvents)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-text-white border border-red-600 font-medium hover:bg-red-700 transition-colors rounded-xl"
           >
-            <RiDeleteBinLine className="w-4 h-4" />
             Delete ({selectedEvents.length})
-          </button>
+          </Button>
         )}
       </div>
       

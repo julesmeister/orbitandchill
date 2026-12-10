@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { RiBookOpenLine } from "@remixicon/react";
 import React from 'react';
 import BlogPostCard from '@/components/blog/BlogPostCard';
@@ -49,17 +50,15 @@ export default function BlogPageClient() {
                 {featuredPosts.length > 1 && (
                   <div className="flex items-center gap-1">
                     {featuredPosts.map((_, index) => (
-                      <button
+                      <Button
+                        variant={index === currentFeaturedIndex ? "primary" : "ghost"}
+                        size="small"
                         key={index}
                         onClick={() => goToFeaturedPost(index)}
-                        className={`w-6 h-6 border border-separator-border transition-all duration-300 font-semibold text-xs ${index === currentFeaturedIndex
-                            ? 'bg-text-primary text-text-white'
-                            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                          }`}
                         aria-label={`Go to featured article ${index + 1}`}
                       >
                         {index + 1}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 )}
@@ -149,12 +148,12 @@ export default function BlogPageClient() {
                         : "Try selecting a different category"
                       }
                     </p>
-                    <button
+                    <Button
+                      variant="primary"
                       onClick={() => setFilters({})}
-                      className="px-4 py-2 bg-accent-600 text-text-white font-medium hover:bg-accent-700 transition-colors"
                     >
                       Clear Filters
-                    </button>
+                    </Button>
                   </div>
                 )}
 

@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
+import { Button } from "@/components/base/buttons/button";
 
 interface DiscussionsErrorStateProps {
   error: string;
@@ -18,12 +19,13 @@ export default function DiscussionsErrorState({ error, onRetry }: DiscussionsErr
             Error loading discussions: {error}
           </p>
           {onRetry && (
-            <button 
+            <Button
+              variant="primary"
+              className="mt-4"
               onClick={onRetry}
-              className="mt-4 px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border hover:bg-accent-700 transition-colors rounded-xl"
             >
               Try Again
-            </button>
+            </Button>
           )}
         </div>
       </section>

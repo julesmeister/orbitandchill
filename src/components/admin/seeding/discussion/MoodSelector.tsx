@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { MOOD_OPTIONS } from '@/hooks/useAIConfiguration';
 
@@ -20,19 +21,16 @@ const MoodSelector: React.FC<MoodSelectorProps> = ({
       <span className="text-xs text-text-secondary font-semibold mr-2">Reply Mood:</span>
       <div className="flex gap-1">
         {MOOD_OPTIONS.map((mood) => (
-          <button
+          <Button
+            variant={selectedMood === mood.name || (!selectedMood && mood.name === 'supportive') ? "primary" : "secondary"}
+            size="small"
             key={mood.name}
             onClick={() => onMoodSelect(discussionIndex, mood.name)}
-            className={`px-3 py-1.5 text-sm rounded-full border transition-all duration-200 flex items-center gap-1.5 ${
-              selectedMood === mood.name || (!selectedMood && mood.name === 'supportive')
-                ? 'bg-accent-100 border-blue-300 text-accent-800'
-                : 'bg-background-primary-default border-border-button-default text-text-secondary hover:bg-background-secondary-hover'
-            }`}
             title={mood.description}
           >
             <span className="text-base">{mood.emoji}</span>
             <span className="font-medium capitalize">{mood.name}</span>
-          </button>
+          </Button>
         ))}
       </div>
     </div>

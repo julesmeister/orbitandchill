@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
+import { Button } from "@/components/base/buttons/button";
 
 interface Thread {
   id: string;
@@ -33,17 +34,14 @@ export default function PostsFilters({ threads, currentFilter, onFilterChange }:
     <div className="bg-background-primary-default border border-separator-border p-4 rounded-2xl">
       <div className="flex flex-wrap gap-2">
         {filterOptions.map(({ key, label, count }) => (
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             key={key}
             onClick={() => onFilterChange(key)}
-            className={`px-4 py-2 text-sm font-medium transition-colors duration-200 border ${
-              currentFilter === key
-                ? 'bg-[var(--color-brand-yellow)] text-text-primary border-separator-border'
-                : 'bg-background-primary-default text-text-secondary hover:bg-background-secondary-hover border-separator-border'
-            }`}
           >
             {label} ({count})
-          </button>
+          </Button>
         ))}
       </div>
     </div>

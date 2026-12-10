@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { PremiumFeatureCardProps } from '@/types/premium';
 import { getCategoryIcon, getCategoryColor } from '@/utils/premiumHelpers';
 
@@ -45,35 +46,35 @@ export default function PremiumFeatureCard({ feature, onToggle }: PremiumFeature
           {/* Enable/Disable Toggle */}
           <div className="flex items-center gap-2">
             <span className=" text-sm text-text-primary">Enabled</span>
-            <button
+            <Button
+              variant={feature.isEnabled ? "primary" : "ghost"}
+              size="small"
+              className="relative"
               onClick={() => onToggle(feature.id, 'isEnabled')}
-              className={`relative w-12 h-6 border border-separator-border transition-colors ${
-                feature.isEnabled ? 'bg-text-primary' : 'bg-background-primary-default'
-              }`}
             >
               <div
-                className={`absolute top-0.5 w-4 h-4 bg-background-primary-default border border-separator-border transition-transform ${
-                  feature.isEnabled ? 'translate-x-5' : 'translate-x-0.5'
-                }`}
+              className={`absolute top-0.5 w-4 h-4 bg-background-primary-default border border-separator-border transition-transform ${
+              feature.isEnabled ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
               />
-            </button>
+            </Button>
           </div>
           
           {/* Premium Toggle */}
           <div className="flex items-center gap-2">
             <span className=" text-sm text-text-primary">Premium</span>
-            <button
+            <Button
+              variant={feature.isPremium ? "primary" : "ghost"}
+              size="small"
+              className="relative"
               onClick={() => onToggle(feature.id, 'isPremium')}
-              className={`relative w-12 h-6 border border-separator-border transition-colors ${
-                feature.isPremium ? 'bg-text-primary' : 'bg-background-primary-default'
-              }`}
             >
               <div
-                className={`absolute top-0.5 w-4 h-4 bg-background-primary-default border border-separator-border transition-transform ${
-                  feature.isPremium ? 'translate-x-5' : 'translate-x-0.5'
-                }`}
+              className={`absolute top-0.5 w-4 h-4 bg-background-primary-default border border-separator-border transition-transform ${
+              feature.isPremium ? 'translate-x-5' : 'translate-x-0.5'
+              }`}
               />
-            </button>
+            </Button>
           </div>
         </div>
       </div>

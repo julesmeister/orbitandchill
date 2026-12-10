@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { tarotCards, TarotCard } from '@/data/tarotCards';
 import { getCardImagePath } from '@/utils/tarotImageMapping';
@@ -251,22 +252,24 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
           Showing <span className="font-semibold text-text-primary">{getFilteredCards().length}</span> of {tarotCards.length} cards
         </p>
         <div className="flex gap-2">
-          <button
+          <Button
+            variant="primary"
+            size="small"
             onClick={() => setShowMatchingExercise(true)}
-            className="text-sm px-4 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-colors rounded-xl"
           >
             🎯 Practice Matching
-          </button>
+          </Button>
           {(suitFilter !== 'all' || masteryFilter !== 'all') && (
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={() => {
                 setSuitFilter('all');
                 setMasteryFilter('all');
               }}
-              className="text-xs px-3 py-1 bg-background-primary-default border border-separator-border text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors rounded-xl"
             >
               Clear Filters
-            </button>
+            </Button>
           )}
         </div>
       </div>
@@ -379,12 +382,12 @@ export default function CardMasteryGrid({ userId, onMatchingComplete }: CardMast
                 <h3 className="text-xl font-bold text-text-primary">{selectedCard.name}</h3>
                 <p className="text-text-secondary text-sm font-inter">{selectedCard.type}{selectedCard.suit && ` • ${selectedCard.suit}`}</p>
               </div>
-              <button
+              <Button
+                variant="ghost"
                 onClick={() => setSelectedCard(null)}
-                className="text-text-tertiary hover:text-text-primary text-2xl leading-none"
               >
                 ×
-              </button>
+              </Button>
             </div>
 
             {/* Card Icon */}

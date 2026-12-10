@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { useChartData, type ChartDataPoint } from '@/hooks/useChartData';
 import ChartLoadingAnimation from '@/components/reusable/ChartLoadingAnimation';
 
@@ -177,16 +178,14 @@ export default function GrowthChart({ data, isLoading }: GrowthChartProps) {
 
           <div className="flex items-center space-x-1 border border-separator-border">
             {(['daily', 'monthly', 'yearly'] as const).map((period) => (
-              <button
+              <Button
+                variant={timePeriod === period ? "primary" : "ghost"}
+                size="small"
                 key={period}
                 onClick={() => setTimePeriod(period)}
-                className={`px-4 py-2 text-sm font-medium transition-colors ${timePeriod === period
-                  ? 'bg-text-primary text-text-white'
-                  : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
-                  }`}
               >
                 {period.charAt(0).toUpperCase() + period.slice(1)}
-              </button>
+              </Button>
             ))}
           </div>
         </div>

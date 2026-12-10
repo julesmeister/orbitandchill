@@ -2,6 +2,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { RiArrowLeftLine, RiBookOpenLine } from "@remixicon/react";
 import React, { useEffect, use, useCallback, useRef, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
@@ -175,17 +176,15 @@ export default function BlogCategoryClient({ params }: BlogCategoryClientProps) 
                 {categoryFeaturedPosts.length > 1 && (
                   <div className="flex items-center gap-1">
                     {categoryFeaturedPosts.map((_, index) => (
-                      <button
+                      <Button
+                        variant={index === currentFeaturedIndex ? "primary" : "ghost"}
+                        size="small"
                         key={index}
                         onClick={() => goToFeaturedPost(index)}
-                        className={`w-6 h-6 border border-separator-border transition-all duration-300 font-semibold text-xs ${index === currentFeaturedIndex
-                            ? 'bg-text-primary text-text-white'
-                            : 'bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white'
-                          }`}
                         aria-label={`Go to featured article ${index + 1}`}
                       >
                         {index + 1}
-                      </button>
+                      </Button>
                     ))}
                   </div>
                 )}

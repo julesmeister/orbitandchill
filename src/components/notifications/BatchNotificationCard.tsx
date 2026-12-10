@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import Link from 'next/link';
 import type { NotificationRecord } from '@/db/services/notificationService';
@@ -119,15 +120,16 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
           {/* Batched notification details */}
           {isBatched && (
             <div className="mb-3">
-              <button
+              <Button
+                variant="ghost"
+                size="small"
                 onClick={handleToggleDetails}
-                className="text-sm text-accent-600 hover:text-accent-800 flex items-center space-x-1"
               >
                 <span>{showDetails ? 'Hide details' : 'Show details'}</span>
                 <span className={`transform transition-transform ${showDetails ? 'rotate-180' : ''}`}>
-                  ▼
+                ▼
                 </span>
-              </button>
+              </Button>
 
               {showDetails && (
                 <div className="mt-2 p-3 bg-background-secondary-default rounded-md">
@@ -170,20 +172,22 @@ export const BatchNotificationCard: React.FC<BatchNotificationCardProps> = ({
             {/* Action buttons */}
             <div className="flex items-center space-x-2">
               {!notification.isRead && (
-                <button
+                <Button
+                  variant="ghost"
+                  size="small"
                   onClick={handleMarkAsRead}
-                  className="text-xs text-text-tertiary hover:text-text-primary px-2 py-1 rounded hover:bg-background-secondary-hover"
                 >
                   Mark read
-                </button>
+                </Button>
               )}
               
-              <button
+              <Button
+                variant="ghost"
+                size="small"
                 onClick={handleArchive}
-                className="text-xs text-text-tertiary hover:text-text-primary px-2 py-1 rounded hover:bg-background-secondary-hover"
               >
                 Archive
-              </button>
+              </Button>
             </div>
           </div>
         </div>

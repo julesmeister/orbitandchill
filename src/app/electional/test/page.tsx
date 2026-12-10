@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useEffect, useState } from 'react';
 import { useUnifiedEventsStore } from '../../../store/unifiedEventsStore';
 import { useEventsCompat } from '../../../hooks/useEventsCompat';
@@ -134,18 +135,18 @@ export default function EventsTestPage() {
 
         {/* Test Controls */}
         <div className="flex gap-4 mb-6">
-          <button
+          <Button
+            variant="primary"
             onClick={runTests}
-            className="px-6 py-3 bg-accent-600 text-text-white font-semibold hover:bg-accent-700 transition-colors"
           >
             Run Tests
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="secondary"
             onClick={clearTests}
-            className="px-6 py-3 border border-separator-border text-text-primary font-semibold hover:bg-background-secondary-hover transition-colors rounded-xl"
           >
             Clear Results
-          </button>
+          </Button>
         </div>
 
         {/* Test Results */}
@@ -191,16 +192,13 @@ export default function EventsTestPage() {
                       Persisted: {event.metadata.isPersisted ? '✅' : '❌'}
                     </div>
                   </div>
-                  <button
+                  <Button
+                    variant="ghost"
+                    size="small"
                     onClick={() => unifiedStore.toggleBookmark(event.id)}
-                    className={`px-2 py-1 text-xs font-semibold rounded ${
-                      event.metadata.isBookmarked
-                        ? 'bg-[var(--color-brand-yellow-strong)] text-text-primary'
-                        : 'bg-background-tertiary-default text-text-primary'
-                    }`}
                   >
                     {event.metadata.isBookmarked ? 'Bookmarked' : 'Bookmark'}
-                  </button>
+                  </Button>
                 </div>
               </div>
             ))}

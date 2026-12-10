@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { useUserStore } from '../../store/userStore';
 import SettingsSection from './SettingsSection';
@@ -146,12 +147,13 @@ export default function AccountTab() {
               title="Export Your Data"
               description="Download a copy of all your account data"
             >
-              <button
+              <Button
+                variant="secondary"
+                size="small"
                 onClick={handleDataExport}
-                className="px-4 py-2 bg-background-primary-default text-text-primary border border-separator-border hover:bg-accent-600 hover:text-text-white transition-colors text-sm font-semibold rounded-xl"
               >
                 Export Data
-              </button>
+              </Button>
             </SettingsItem>
           </div>
         </SettingsSection>
@@ -181,12 +183,12 @@ export default function AccountTab() {
             </div>
           </div>
           <div className="pt-2">
-            <button
+            <Button
+              variant="danger"
               onClick={handleDeleteAccount}
-              className="px-6 py-3 bg-red-600 text-text-white border border-red-600 hover:bg-red-700 transition-colors font-semibold rounded-xl"
             >
               Delete Account
-            </button>
+            </Button>
           </div>
         </div>
       </SettingsSection>

@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { HoraryQuestion } from '@/store/horaryStore';
 import { 
@@ -154,12 +155,12 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
           <h3 className=" font-bold text-xl">
             {house.houseNumber}th House: {house.name}
           </h3>
-          <button 
+          <Button
+            variant="ghost"
             onClick={() => setSelectedHouse(null)}
-            className="text-text-tertiary hover:text-text-primary"
           >
             ✕
-          </button>
+          </Button>
         </div>
         
         <div className="grid md:grid-cols-2 gap-6">
@@ -223,12 +224,12 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
     <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
       <div className="flex items-center justify-between mb-4">
         <h3 className=" font-bold text-xl">Chart Turning Guide</h3>
-        <button 
+        <Button
+          variant="ghost"
           onClick={() => setShowChartTurning(false)}
-          className="text-text-tertiary hover:text-text-primary"
         >
           ✕
-        </button>
+        </Button>
       </div>
       
       <div className="mb-6">
@@ -268,18 +269,20 @@ export default function HousesTab({ chartData, analysisData, question }: HousesT
       
       {/* Control buttons */}
       <div className="flex gap-4 mb-6">
-        <button
+        <Button
+          variant="primary"
+          size="small"
           onClick={() => setShowChartTurning(true)}
-          className="px-4 py-2 bg-accent-600 text-text-white font-bold text-sm hover:bg-accent-700 transition-colors"
         >
           Chart Turning Guide
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="primary"
+          size="small"
           onClick={() => setSelectedHouse(null)}
-          className="px-4 py-2 bg-gray-600 text-text-white font-bold text-sm hover:bg-gray-700 transition-colors"
         >
           Clear Selection
-        </button>
+        </Button>
       </div>
 
       {/* Chart turning panel */}

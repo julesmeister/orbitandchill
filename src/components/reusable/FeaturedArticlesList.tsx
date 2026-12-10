@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { useRouter } from 'next/navigation';
 import { BlogPost } from '@/types/blog';
@@ -91,12 +92,13 @@ const FeaturedArticlesList: React.FC<FeaturedArticlesListProps> = React.memo(({
 
       {/* View All Articles Button */}
       <div className="pt-4">
-        <button
+        <Button
+          variant="primary"
+          className="w-full"
           onClick={() => router.push(config.viewAllRoute)}
-          className="w-full rounded-xl bg-accent-600 p-3 text-body-semibold text-text-white transition-colors hover:bg-accent-700"
         >
           {config.viewAllButtonText}
-        </button>
+        </Button>
       </div>
     </div>
   );

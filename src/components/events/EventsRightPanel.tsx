@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { AstrologicalEvent } from '../../store/eventsStore';
 import { DailyAspect } from '../../hooks/useDailyAspects';
@@ -161,12 +162,12 @@ export default function EventsRightPanel({
             <p className="text-text-secondary mb-6">
               Click "Generate Optimal Times" in the left panel to create astrological recommendations based on your priorities.
             </p>
-            <button
+            <Button
+              variant="primary"
               onClick={() => setShowTimingOptions(true)}
-              className="px-6 py-3 bg-accent-600 text-text-white font-semibold border border-separator-border transition-all duration-300 rounded-xl"
             >
               Generate Recommendations
-            </button>
+            </Button>
           </div>
         </div>
       )}

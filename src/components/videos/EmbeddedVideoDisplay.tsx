@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { RiExternalLinkLine } from "@remixicon/react";
 import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
 import { useState } from 'react';
@@ -119,12 +120,14 @@ export default function EmbeddedVideoDisplay({
               </div>
 
               {/* View More Button */}
-              <button
+              <Button
+                variant="secondary"
+                size="small"
+                className="w-full"
                 onClick={handleViewMore}
-                className="w-full py-3 border border-separator-border bg-background-primary-default text-text-primary hover:bg-accent-600 hover:text-text-white transition-colors font-bold text-sm rounded-xl"
               >
                 Watch Video
-              </button>
+              </Button>
             </div>
           ) : (
             /* Full Display Mode - Embedded Video */
@@ -203,12 +206,14 @@ export default function EmbeddedVideoDisplay({
 
           {/* Collapse Button for expanded preview */}
           {isPreview && isExpanded && (
-            <button
+            <Button
+              variant="secondary"
+              size="small"
+              className="w-full mt-4"
               onClick={() => setIsExpanded(false)}
-              className="w-full mt-4 py-2 border border-separator-border bg-background-secondary-default text-text-primary hover:bg-background-secondary-hover transition-colors font-bold text-sm rounded-xl"
             >
               Show Less
-            </button>
+            </Button>
           )}
         </div>
 

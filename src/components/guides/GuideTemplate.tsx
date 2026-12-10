@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import { BRAND } from '../../config/brand';
@@ -263,12 +264,12 @@ export default function GuideTemplate({ guide, quickActions }: GuideTemplateProp
 
                   <div className="flex items-center gap-3">
                     {!completedSections.has(currentSection) && (
-                      <button
+                      <Button
+                        variant="secondary"
                         onClick={() => handleSectionComplete(currentSection)}
-                        className="px-6 py-3 bg-transparent text-text-primary font-semibold border border-separator-border transition-all duration-300 hover:bg-accent-600 hover:text-text-white rounded-xl"
                       >
                         Mark Complete
-                      </button>
+                      </Button>
                     )}
                     
                     {currentSection < guide.sections.length - 1 ? (

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import AdminDropdown from '@/components/reusable/AdminDropdown';
 import { PremiumFiltersProps } from '@/types/premium';
 
@@ -72,35 +73,39 @@ export default function PremiumFilters({
             {/* Enable/Disable All */}
             <div className="flex items-center gap-1">
               <span className=" text-xs text-text-primary font-medium">Enable:</span>
-              <button
+              <Button
+                variant="primary"
+                size="small"
                 onClick={() => onToggleAll('isEnabled', true)}
-                className="px-3 py-2 bg-green-500 text-text-white text-xs font-medium border border-separator-border hover:bg-green-600 transition-colors rounded-xl"
               >
                 All
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="danger"
+                size="small"
                 onClick={() => onToggleAll('isEnabled', false)}
-                className="px-3 py-2 bg-red-500 text-text-white text-xs font-medium border border-separator-border hover:bg-red-600 transition-colors rounded-xl"
               >
                 None
-              </button>
+              </Button>
             </div>
             
             {/* Premium All/None */}
             <div className="flex items-center gap-1">
               <span className=" text-xs text-text-primary font-medium">Premium:</span>
-              <button
+              <Button
+                variant="primary"
+                size="small"
                 onClick={() => onToggleAll('isPremium', true)}
-                className="px-3 py-2 bg-purple-500 text-text-white text-xs font-medium border border-separator-border hover:bg-purple-600 transition-colors rounded-xl"
               >
                 All
-              </button>
-              <button
+              </Button>
+              <Button
+                variant="primary"
+                size="small"
                 onClick={() => onToggleAll('isPremium', false)}
-                className="px-3 py-2 bg-accent-500 text-text-white text-xs font-medium border border-separator-border hover:bg-accent-600 transition-colors rounded-xl"
               >
                 None
-              </button>
+              </Button>
             </div>
           </div>
         </div>

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import { useState, useEffect } from 'react';
 
 interface AnalyticsConsentBannerProps {
@@ -67,29 +68,35 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
 
               {/* Button Group - Connected */}
               <div className="flex gap-0 border border-separator-border ml-4">
-                <button
+                <Button
+                  variant="primary"
+                  size="small"
+                  className="relative"
                   onClick={handleAccept}
-                  className="group relative px-4 py-2 bg-accent-600 text-text-white font-semibold text-sm border-r border-separator-border hover:bg-accent-700 transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-green-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Accept</span>
-                </button>
+                </Button>
                 
-                <button
+                <Button
+                  variant="ghost"
+                  size="small"
+                  className="relative"
                   onClick={handleDecline}
-                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm border-r border-separator-border hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-l from-transparent via-red-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
                   <span className="relative">Decline</span>
-                </button>
+                </Button>
                 
-                <button
+                <Button
+                  variant="ghost"
+                  size="small"
+                  className="relative"
                   onClick={handleDismiss}
-                  className="group relative px-4 py-2 bg-background-primary-default text-text-primary font-semibold text-sm hover:bg-accent-600 hover:text-text-white transition-all duration-300 overflow-hidden"
                 >
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
                   <span className="relative">Later</span>
-                </button>
+                </Button>
               </div>
             </div>
           </div>
@@ -149,13 +156,13 @@ export default function AnalyticsConsentBanner({ onAccept, onDecline }: Analytic
           </div>
 
           {/* Dismiss Button */}
-          <button
+          <Button
+            variant="primary"
             onClick={handleDismiss}
-            className="w-12 p-4 bg-accent-600 text-text-white hover:bg-accent-700 transition-colors flex items-center justify-center"
             aria-label="Dismiss"
           >
             <span className="text-lg leading-none">×</span>
-          </button>
+          </Button>
         </div>
       </div>
     </div>

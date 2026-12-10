@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import { RiCalendarLine, RiLockLine, RiStarLine, RiTimeLine } from "@remixicon/react";
 import React from 'react';
 
@@ -35,10 +36,13 @@ export default function HoraryLimitBanner() {
               <h3 className="font-semibold text-text-primary mb-1">Question Limit Reached</h3>
               <p className="text-sm text-text-secondary mb-3">{limits.limitMessage}</p>
               <div className="flex items-center gap-4">
-                <button className="px-4 py-2 bg-gradient-to-r from-purple-600 to-pink-600 text-text-white font-medium text-sm hover:from-purple-700 hover:to-pink-700 transition-colors">
-                  <RiStarLine className="mr-2 size-[1em]" />
+                <Button
+                  variant="ghost"
+                  size="small"
+                  leadingIcon={RiStarLine}
+                >
                   Upgrade to Premium
-                </button>
+                </Button>
                 <span className="text-sm text-text-secondary">
                   Get unlimited horary questions
                 </span>
@@ -121,9 +125,12 @@ export default function HoraryLimitBanner() {
             <p className="text-xs text-text-secondary mb-2">
               Running low on questions? Upgrade for unlimited access.
             </p>
-            <button className="text-sm font-medium text-text-primary hover:text-text-primary">
+            <Button
+              variant="ghost"
+              size="small"
+            >
               View Premium Benefits →
-            </button>
+            </Button>
           </div>
         )}
       </div>

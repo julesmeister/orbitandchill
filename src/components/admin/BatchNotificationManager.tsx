@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect } from 'react';
 import { useBatchNotifications, useBatchPreferences } from '@/hooks/useBatchNotifications';
 
@@ -83,13 +84,14 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
         <h3 className="text-lg font-semibold text-text-primary">Batch Notification Manager</h3>
         
         <div className="flex items-center space-x-2">
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             onClick={getBatchStats}
             disabled={isLoading}
-            className="px-3 py-1 text-sm bg-background-secondary-default text-text-secondary rounded hover:bg-background-tertiary-hover disabled:opacity-50"
           >
             {isLoading ? 'Refreshing...' : 'Refresh'}
-          </button>
+          </Button>
           
           {hasPendingBatches && (
             <span className="px-2 py-1 text-xs bg-[var(--color-brand-yellow)] text-text-primary rounded-full">
@@ -196,21 +198,21 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
         <div className="flex items-center space-x-3">
           {hasPendingBatches && (
             <>
-              <button
+              <Button
+                variant="primary"
                 onClick={handleProcessAll}
                 disabled={isProcessing}
-                className="px-4 py-2 bg-accent-600 text-text-white rounded hover:bg-accent-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 {isProcessing ? 'Processing...' : 'Process All Batches'}
-              </button>
+              </Button>
               
-              <button
+              <Button
+                variant="danger"
                 onClick={handleClearAll}
                 disabled={isProcessing}
-                className="px-4 py-2 bg-red-600 text-text-white rounded hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
               >
                 Clear All
-              </button>
+              </Button>
             </>
           )}
         </div>

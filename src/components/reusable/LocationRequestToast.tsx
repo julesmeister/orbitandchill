@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useUserStore } from '@/store/userStore';
 import { approximateTimeZoneFromCoordinates } from '@/utils/timeZoneHandler';
@@ -303,15 +304,17 @@ export default function LocationRequestToast({
           {showResults && searchResults.length > 0 && (
             <div className="mt-2 border border-separator-border bg-background-primary-default max-h-48 overflow-y-auto">
               {searchResults.map((result) => (
-                <button
+                <Button
+                  variant="ghost"
+                  size="small"
+                  className="w-full"
                   key={result.place_id}
                   onClick={() => handleLocationSelect(result)}
-                  className="w-full text-left px-3 py-2 text-sm hover:bg-background-secondary-hover border-b border-separator-border last:border-b-0 transition-colors"
                 >
                   <div className="text-text-primary truncate">
-                    {result.display_name}
+                  {result.display_name}
                   </div>
-                </button>
+                </Button>
               ))}
             </div>
           )}
@@ -324,15 +327,17 @@ export default function LocationRequestToast({
           )}
 
           {/* Skip Option */}
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            className="w-full mt-3"
             onClick={onHide}
-            className="w-full mt-3 px-4 py-2 text-sm text-text-secondary hover:text-text-primary transition-colors"
           >
-            {gpsStatus === 'failed' 
-              ? 'Skip and use New York as fallback' 
-              : 'Skip for now (uses New York as fallback)'
+            {gpsStatus === 'failed'
+            ? 'Skip and use New York as fallback'
+            : 'Skip for now (uses New York as fallback)'
             }
-          </button>
+          </Button>
         </div>
       </div>
     </div>

@@ -1,5 +1,6 @@
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useEffect, useState } from 'react';
 
 interface CountryTooltipProps {
@@ -169,12 +170,14 @@ export default function CountryTooltip({ countryId, position, onClose }: Country
           <div className="absolute top-2 left-3 w-4 h-4 bg-white/30 rounded-full"></div>
           
           {/* Close button */}
-          <button
+          <Button
+            variant="danger"
+            size="small"
+            className="absolute"
             onClick={onClose}
-            className="absolute -top-2 -right-2 w-6 h-6 bg-red-500 text-text-white rounded-full text-xs font-bold hover:bg-red-600 transition-colors shadow-lg"
           >
             ×
-          </button>
+          </Button>
 
           {/* Content */}
           <div className="text-center">

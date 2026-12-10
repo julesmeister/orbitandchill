@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useEffect, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUserStore } from '@/store/userStore';
@@ -137,12 +138,13 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
           ) : error ? (
             <div className="text-center py-4">
               <div className="text-text-error-primary mb-3 text-sm">{error}</div>
-              <button 
+              <Button
+                variant="primary"
+                size="small"
                 onClick={fetchDrafts}
-                className="px-3 py-2 bg-accent-600 text-text-white border border-separator-border hover:bg-accent-700 transition-colors text-sm rounded-xl"
               >
                 Retry
-              </button>
+              </Button>
             </div>
           ) : drafts.length === 0 ? (
             <div className="text-center py-4">
@@ -155,15 +157,17 @@ export default function DraftsToast({ isVisible, onHide }: DraftsToastProps) {
               <p className="text-text-secondary mb-3 text-xs">
                 Save a draft to see it here.
               </p>
-              <button 
+              <Button
+                variant="primary"
+                size="small"
+                className="inline-flex"
                 onClick={() => {
                   router.push('/discussions/new');
                   onHide();
                 }}
-                className="inline-flex items-center gap-1 px-3 py-2 bg-accent-600 text-text-white font-medium border border-separator-border transition-all duration-300 hover:bg-accent-700 text-xs rounded-xl"
               >
                 Start Writing
-              </button>
+              </Button>
             </div>
           ) : (
             <div className="space-y-3">

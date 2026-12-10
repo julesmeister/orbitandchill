@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
+import { Button } from "@/components/base/buttons/button";
 import { RiFlashlightLine, RiPulseLine, RiRefreshLine } from "@remixicon/react";
 import { useState, useEffect } from 'react';
 
@@ -114,12 +115,13 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="text-text-error-primary text-center">{error}</div>
-        <button
+        <Button
+          variant="danger"
+          className="mt-4 w-full"
           onClick={fetchMemoryStats}
-          className="mt-4 w-full bg-red-600 text-text-white px-4 py-2 rounded-md hover:bg-red-700 transition-colors"
         >
           Retry
-        </button>
+        </Button>
       </div>
     );
   }
@@ -161,22 +163,24 @@ export default function MemoryMonitor({ refreshInterval = 30000 }: MemoryMonitor
           <h3 className="text-lg font-semibold text-text-primary">Memory Monitor</h3>
         </div>
         <div className="flex space-x-2">
-          <button
+          <Button
+            variant="ghost"
+            size="small"
             onClick={fetchMemoryStats}
             disabled={isRefreshing}
-            className="flex items-center space-x-1 px-3 py-1 bg-accent-100 text-accent-700 rounded-md hover:bg-blue-200 transition-colors disabled:opacity-50"
           >
             <RiRefreshLine className={`h-4 w-4 ${isRefreshing ? 'animate-spin' : ''}`} />
             <span>Refresh</span>
-          </button>
-          <button
+          </Button>
+          <Button
+            variant="ghost"
+            size="small"
             onClick={forceGarbageCollection}
             disabled={isRefreshing}
-            className="flex items-center space-x-1 px-3 py-1 bg-[var(--color-brand-green)] text-state-success-text rounded-md hover:bg-[var(--color-brand-green-strong)] transition-colors disabled:opacity-50"
           >
             <RiFlashlightLine className="h-4 w-4" />
             <span>Force GC</span>
-          </button>
+          </Button>
         </div>
       </div>
 

@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import { SEED_PERSONA_TEMPLATES } from '@/data/seedPersonas';
 
@@ -88,12 +89,14 @@ const UserPersonaManager: React.FC<UserPersonaManagerProps> = ({
                       <div>Reply Rate: {(user.replyProbability * 100).toFixed(0)}%</div>
                       <div>Expertise: {user.expertiseAreas.join(', ')}</div>
                     </div>
-                    <button
+                    <Button
+                      variant="ghost"
+                      size="small"
+                      className="mt-2"
                       onClick={() => onEditUser(user.id)}
-                      className="mt-2 text-xs text-accent-600 hover:text-accent-800"
                     >
                       Edit Persona
-                    </button>
+                    </Button>
                   </div>
                 </label>
               </div>

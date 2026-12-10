@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React, { useState } from 'react';
 import { AstrologicalEvent } from '../../store/eventsStore';
 import { DailyAspect } from '../../hooks/useDailyAspects';
@@ -116,16 +117,18 @@ export default function CalendarDay({
         
         {/* Show More Events Button */}
         {day.events.length > EVENT_LIMIT && (
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            className="w-full mt-1"
             onClick={() => setShowAllEvents(!showAllEvents)}
-            className="w-full text-xs text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover py-1 px-2 transition-colors duration-200 mt-1"
           >
             {showAllEvents ? (
-              <>Show Less ({day.events.length - EVENT_LIMIT} hidden)</>
+            <>Show Less ({day.events.length - EVENT_LIMIT} hidden)</>
             ) : (
-              <>Show More ({day.events.length - EVENT_LIMIT} more)</>
+            <>Show More ({day.events.length - EVENT_LIMIT} more)</>
             )}
-          </button>
+          </Button>
         )}
         
         {/* Daily Aspects as Event Entries */}
@@ -140,16 +143,18 @@ export default function CalendarDay({
         
         {/* Show More Aspects Button */}
         {showAspects && day.dailyAspects.length > ASPECT_LIMIT && (
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            className="w-full mt-1"
             onClick={() => setShowAllAspects(!showAllAspects)}
-            className="w-full text-xs text-text-secondary hover:text-text-primary hover:bg-background-secondary-hover py-1 px-2 transition-colors duration-200 mt-1"
           >
             {showAllAspects ? (
-              <>Show Less ({day.dailyAspects.length - ASPECT_LIMIT} hidden)</>
+            <>Show Less ({day.dailyAspects.length - ASPECT_LIMIT} hidden)</>
             ) : (
-              <>Show More ({day.dailyAspects.length - ASPECT_LIMIT} more)</>
+            <>Show More ({day.dailyAspects.length - ASPECT_LIMIT} more)</>
             )}
-          </button>
+          </Button>
         )}
       </div>
     </DayTooltip>
