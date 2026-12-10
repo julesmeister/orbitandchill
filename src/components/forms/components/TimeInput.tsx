@@ -1,58 +1,54 @@
 "use client";
 
 import React from "react";
-import { Input } from "@/components/base/input/input";
-import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import { Time } from "@internationalized/date";
+import { TimeField } from "@/components/base/time-field/time-field";
+import { useSequentialChanges } from "./useSequentialChanges";
+
+type TimePart = "hours" | "minutes" | "period";
 
 interface TimeInputProps {
   timeInput: { hours: string; minutes: string; period: "AM" | "PM" };
-  onTimeChange: (field: "hours" | "minutes" | "period", value: string) => void;
+  onTimeChange: (field: TimePart, value: string) => void;
   required?: boolean;
 }
 
-const digitsOnly = (value: string, max: number) => value.replace(/\D/g, "").slice(0, max);
+const PART_ORDER: TimePart[] = ["period", "hours", "minutes"];
+
+function toTime(input: { hours: string; minutes: string; period: "AM" | "PM" }): Time | null {
+  if (input.hours === "" || input.minutes === "") return null;
+  const h = Number(input.hours);
+  const m = Number(input.minutes);
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 1 || h > 12 || m < 0 || m > 59) return null;
+  return new Time((h % 12) + (input.period === "PM" ? 12 : 0), m);
+}
 
 export const TimeInput: React.FC<TimeInputProps> = ({ timeInput, onTimeChange, required = false }) => {
-  const handleMinutes = (value: string) => {
-    const digits = digitsOnly(value, 2);
-    if (digits === "" || parseInt(digits, 10) <= 59) {
-      onTimeChange("minutes", digits);
-    }
-  };
+  const enqueue = useSequentialChanges<TimePart>(onTimeChange);
+  const value = toTime(timeInput);
 
-  const padMinutes = () => {
-    if (timeInput.minutes.length === 1) {
-      onTimeChange("minutes", timeInput.minutes.padStart(2, "0"));
-    }
+  const handleChange = (next: { hour: number; minute: number } | null) => {
+    const target: Record<TimePart, string> = next
+      ? {
+          period: next.hour >= 12 ? "PM" : "AM",
+          hours: String(next.hour % 12 || 12),
+          minutes: String(next.minute).padStart(2, "0"),
+        }
+      : { period: timeInput.period, hours: "", minutes: "" };
+    const changes = PART_ORDER.filter((part) => timeInput[part] !== target[part]).map((part) => ({ field: part, value: target[part] }));
+    enqueue(changes);
   };
 
   return (
     <div className="border-b border-separator-border p-4">
-      <span className="mb-3 block text-body-medium text-text-primary">
-        Time of Birth{required ? " *" : ""}
-      </span>
-      <div className="flex items-end gap-3">
-        <div className="w-20">
-          <Input label="Hour" placeholder="12" isRequired={required} maxLength={2} value={timeInput.hours} onChange={(v: string) => onTimeChange("hours", digitsOnly(v, 2))} />
-        </div>
-        <span className="pb-2 text-title-3-semibold text-text-tertiary">:</span>
-        <div className="w-20">
-          <Input label="Minute" placeholder="00" isRequired={required} maxLength={2} value={timeInput.minutes} onChange={handleMinutes} onBlur={padMinutes} />
-        </div>
-        <SegmentedControl
-          aria-label="AM or PM"
-          selectedKeys={[timeInput.period]}
-          onSelectionChange={(keys) => {
-            const next = Array.from(keys)[0];
-            if (next === "AM" || next === "PM") {
-              onTimeChange("period", next);
-            }
-          }}
-        >
-          <SegmentedControlItem id="AM">AM</SegmentedControlItem>
-          <SegmentedControlItem id="PM">PM</SegmentedControlItem>
-        </SegmentedControl>
-      </div>
+      <TimeField
+        label={"Time of Birth" + (required ? " *" : "")}
+        hourCycle={12}
+        isRequired={required}
+        value={value}
+        onChange={(next) => handleChange(next)}
+        hint="Type the hour and minutes, then A or P."
+      />
     </div>
   );
 };
