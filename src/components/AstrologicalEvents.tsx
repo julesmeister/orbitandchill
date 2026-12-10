@@ -2,15 +2,14 @@
 "use client";
 
 import { Button } from "@/components/base/buttons/button";
-import { Tab, TabList, Tabs } from "@/components/base/tabs/tabs";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import { Spinner } from "@/components/base/spinner/spinner";
 import { RiMapPinLine } from '@remixicon/react';
 import React, { useState } from 'react';
-import { format, addDays } from 'date-fns';
-import { AstrologicalEvent } from '../utils/astrologicalEventDetection';
+import { addDays } from 'date-fns';
 import { useAstrologicalEvents } from '../hooks/useAstrologicalEvents';
 import { useCountdownTimer } from '../hooks/useCountdownTimer';
 import { useSharedLocation } from '../hooks/useSharedLocation';
-import { useVoidMoonStatus } from '../hooks/useVoidMoonStatus';
 import EventCard from './events/EventCard';
 import CalendarEventItem from './events/CalendarEventItem';
 import LocationRequestToast from './reusable/LocationRequestToast';
@@ -27,7 +26,6 @@ export default function AstrologicalEvents() {
   const [selectedType, setSelectedType] = useState<string | null>(null);
 
   // Location management hooks
-  const { voidStatus } = useVoidMoonStatus();
   const {
     isLocationToastVisible,
     showLocationToast,
@@ -54,7 +52,7 @@ export default function AstrologicalEvents() {
   };
 
   // Location setting with feedback
-  const handleLocationSetWithFeedback = (location: any) => {
+  const handleLocationSetWithFeedback = (location: { name: string }) => {
     showToast(
       'Location Updated',
       `Using ${location.name} for precise astronomical timing`,
@@ -70,7 +68,6 @@ export default function AstrologicalEvents() {
   } : undefined;
 
   const {
-    allEvents,
     isLoading,
     upcomingEvents,
     eventsByType,
@@ -106,7 +103,7 @@ export default function AstrologicalEvents() {
                   Using default location -
                   <Button
                     variant="ghost"
-                    className="ml-1"
+                    className="ms-1"
                     onClick={showLocationToast}
                   >
                     set your location
@@ -118,20 +115,23 @@ export default function AstrologicalEvents() {
         </div>
 
         {/* Navigation tabs */}
-        <Tabs
-          selectedKey={activeTab}
-          onSelectionChange={(key) => setActiveTab(key as typeof activeTab)}
-          className="mb-6"
-        >
-          <TabList aria-label="Astrological events views">
-            <Tab id="upcoming">Upcoming Events</Tab>
-            <Tab id="calendar">Calendar View</Tab>
-            <Tab id="planetaryHours">Planetary Hours</Tab>
-          </TabList>
-        </Tabs>
+        <div className="mb-6 overflow-x-auto">
+          <SegmentedControl
+            aria-label="Astrological events views"
+            selectedKeys={[activeTab]}
+            onSelectionChange={(keys) => {
+              const selected = Array.from(keys)[0];
+              if (selected === 'upcoming' || selected === 'calendar' || selected === 'planetaryHours') setActiveTab(selected);
+            }}
+          >
+            <SegmentedControlItem id="upcoming">Upcoming Events</SegmentedControlItem>
+            <SegmentedControlItem id="calendar">Calendar View</SegmentedControlItem>
+            <SegmentedControlItem id="planetaryHours">Planetary Hours</SegmentedControlItem>
+          </SegmentedControl>
+        </div>
 
         {/* Secondary Type Filter Tabs */}
-        {!isLoading && Object.keys(eventsByType).length > 0 && (
+        {!isLoading && activeTab !== 'planetaryHours' && Object.keys(eventsByType).length > 0 && (
           <div className="mb-8">
             <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-4">
               <div className="flex items-center gap-2 mb-3">
@@ -142,6 +142,7 @@ export default function AstrologicalEvents() {
                 <Button
                   variant={selectedType === null ? "primary" : "ghost"}
                   size="small"
+                  aria-pressed={selectedType === null}
                   onClick={() => setSelectedType(null)}
                 >
                   All Types
@@ -150,6 +151,7 @@ export default function AstrologicalEvents() {
                   <Button
                     variant={selectedType === type ? "primary" : "ghost"}
                     size="small"
+                    aria-pressed={selectedType === type}
                     key={type}
                     onClick={() => setSelectedType(type)}
                   >
@@ -178,10 +180,8 @@ export default function AstrologicalEvents() {
           {/* Loading State */}
           {isLoading && (
             <div className="text-center py-20">
-              <div className="flex items-center justify-center space-x-2 mb-4">
-                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-3 h-3 rounded-full bg-accent-600 animate-bounce"></div>
+              <div className="mb-4 flex justify-center">
+                <Spinner aria-label="Calculating events" />
               </div>
               <h2 className="mb-2 text-title-3-semibold text-text-primary">
                 Calculating Events

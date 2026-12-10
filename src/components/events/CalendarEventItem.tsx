@@ -7,6 +7,7 @@
 
 import * as React from 'react';
 import { useState } from 'react';
+import { cx } from '@/utils/cx';
 import { RARITY_BADGES } from '../../utils/astrological/eventData';
 import { AstrologicalEvent } from '../../utils/astrologicalEventDetection';
 import { hasEventInterpretation } from '../../utils/astrological/eventInterpretations';
@@ -26,12 +27,21 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
   return (
     <div className="relative">
       <div
-        className={`flex items-center gap-3 rounded-2xl p-3 border border-border-button-default bg-background-secondary-default transition-colors duration-200 ${
-          hasInterpretation ? 'cursor-pointer hover:bg-background-secondary-hover' : ''
-        }`}
+        className={cx(
+          'flex items-center gap-3 rounded-2xl p-3 border border-border-button-default bg-background-secondary-default transition-colors duration-200',
+          hasInterpretation && 'cursor-pointer hover:bg-background-secondary-hover outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring'
+        )}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
+        role={hasInterpretation ? 'button' : undefined}
+        tabIndex={hasInterpretation ? 0 : undefined}
+        onKeyDown={hasInterpretation ? (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setIsModalOpen(true);
+          }
+        } : undefined}
       >
-        <span className="text-2xl">{event.emoji}</span>
+        <span className="text-title-3-semibold" aria-hidden>{event.emoji}</span>
         <div className="flex-1">
           <p className="text-body-2-medium text-text-primary">
             {event.name}
@@ -40,7 +50,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
             {RARITY_BADGES[event.rarity].text}
             {event.startDate && event.endDate && (
               <span>
-                {' · '}
+                {' \u2022 '}
                 {formatDurationBetweenDates(event.startDate, event.endDate)}
                 {event.duration?.isOngoing && ' ongoing'}
               </span>

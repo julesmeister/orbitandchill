@@ -8,8 +8,9 @@
 
 import * as React from 'react';
 import { useState } from 'react';
-import { format } from 'date-fns';
-import { EVENT_TYPE_COLORS, RARITY_BADGES } from '../../utils/astrological/eventData';
+import { Chip, type ChipColor } from '@/components/base/badges/chip';
+import { cx } from '@/utils/cx';
+import { RARITY_BADGES } from '../../utils/astrological/eventData';
 import { AstrologicalEvent } from '../../utils/astrologicalEventDetection';
 import { hasEventInterpretation } from '../../utils/astrological/eventInterpretations';
 import EventModal from './EventModal';
@@ -20,6 +21,13 @@ interface EventCardProps {
   showCountdown?: boolean;
   countdown?: string;
 }
+
+const rarityColors: Record<AstrologicalEvent['rarity'], ChipColor> = {
+  common: 'neutral',
+  uncommon: 'blue',
+  rare: 'purple',
+  veryRare: 'rose',
+};
 
 export default function EventCard({ event, showCountdown = false, countdown }: EventCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -36,19 +44,25 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
   return (
     <div className="relative">
       <div
-        className={`rounded-3xl border border-border-button-default bg-background-primary-default transition-all duration-300 overflow-hidden ${
-          hasInterpretation ? 'cursor-pointer hover:border-border-button-hover' : ''
-        }`}
+        className={cx(
+          'rounded-3xl border border-border-button-default bg-background-primary-default transition-all duration-300 overflow-hidden',
+          hasInterpretation && 'cursor-pointer hover:border-border-button-hover outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring'
+        )}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
+        role={hasInterpretation ? 'button' : undefined}
+        tabIndex={hasInterpretation ? 0 : undefined}
+        onKeyDown={hasInterpretation ? (event) => {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            setIsModalOpen(true);
+          }
+        } : undefined}
       >
-        <div 
-          className="h-2" 
-          style={{ backgroundColor: isPastEvent ? '#6b7280' : EVENT_TYPE_COLORS[event.type] }}
-        />
+        <div className={cx('h-2', isPastEvent ? 'bg-background-tertiary-default' : 'bg-accent-600')} />
         <div className="p-6">
           <div className="flex items-start justify-between mb-4">
             <div className="flex items-center gap-3">
-              <span className="text-3xl">{event.emoji}</span>
+              <span className="text-title-1-medium" aria-hidden>{event.emoji}</span>
               <div>
                 <h3 className="text-headline-medium text-text-primary">
                   {event.name}
@@ -73,12 +87,9 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
                 </p>
               </div>
             </div>
-            <span 
-              className="rounded-full px-3 py-1 text-caption-1-semibold text-text-white"
-              style={{ backgroundColor: RARITY_BADGES[event.rarity].color }}
-            >
+            <Chip variant="caption" color={rarityColors[event.rarity]}>
               {RARITY_BADGES[event.rarity].text}
-            </span>
+            </Chip>
           </div>
           
           <p className="mb-4 text-body-regular text-text-secondary">

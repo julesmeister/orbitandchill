@@ -5,7 +5,7 @@ import { Button } from "@/components/base/buttons/button";
 import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import { AstrologicalEvent } from "../../utils/astrologicalEventDetection";
 import { getEventInterpretation } from "../../utils/astrological/eventInterpretations";
-import { EVENT_TYPE_COLORS } from "../../utils/astrological/eventData";
+import { cx } from "@/utils/cx";
 
 interface EventModalProps {
   event: AstrologicalEvent;
@@ -30,25 +30,23 @@ const formatDuration = (duration?: AstrologicalEvent["duration"]) => {
 function AdviceCard({
   title,
   items,
-  tint,
-  className = "border-border-button-default",
+  className = "border-border-button-default bg-background-secondary-default",
   titleClass = "text-text-primary",
   bulletClass = "text-text-primary",
 }: {
   title: string;
   items: ReadonlyArray<string>;
-  tint?: string;
   className?: string;
   titleClass?: string;
   bulletClass?: string;
 }) {
   return (
-    <div className={"rounded-2xl border p-4 " + className} style={tint ? { backgroundColor: tint } : undefined}>
-      <h4 className={"mb-3 text-body-semibold " + titleClass}>{title}</h4>
+    <div className={cx("rounded-2xl border p-4", className)}>
+      <h4 className={cx("mb-3 text-body-semibold", titleClass)}>{title}</h4>
       <ul className="space-y-2">
         {items.map((item, index) => (
           <li key={index} className="flex items-start text-body-2-regular text-text-secondary">
-            <span className={"me-2 " + bulletClass}>&bull;</span>
+            <span className={cx("me-2", bulletClass)}>&bull;</span>
             {item}
           </li>
         ))}
@@ -57,9 +55,9 @@ function AdviceCard({
   );
 }
 
-function TextCard({ title, text, tint }: { title: string; text: string; tint: string }) {
+function TextCard({ title, text }: { title: string; text: string }) {
   return (
-    <div className="rounded-2xl border border-border-button-default p-4" style={{ backgroundColor: tint }}>
+    <div className="rounded-2xl border border-border-button-default bg-background-secondary-default p-4">
       <h4 className="mb-2 text-body-semibold text-text-primary">{title}</h4>
       <p className="text-body-2-regular text-text-secondary">{text}</p>
     </div>
@@ -82,7 +80,7 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
     >
       <ModalHeader title={(event.emoji ? event.emoji + " " : "") + event.name} description={event.description} />
       <ModalBody>
-        <div className="mb-4 h-1.5 rounded-full" style={{ backgroundColor: EVENT_TYPE_COLORS[event.type] }} />
+        <div className="mb-4 h-1.5 rounded-full bg-accent-600" />
 
         <div className="grid grid-cols-2 gap-4 border-b border-separator-border pb-6 md:grid-cols-4">
           <div>
@@ -124,28 +122,28 @@ export default function EventModal({ event, isOpen, onClose }: EventModalProps) 
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <TextCard title="Overview" text={interpretation.advice.overview} tint="var(--color-brand-sky)" />
-              <TextCard title="Energy" text={interpretation.advice.energy} tint="var(--color-brand-lavender)" />
+              <TextCard title="Overview" text={interpretation.advice.overview} />
+              <TextCard title="Energy" text={interpretation.advice.energy} />
             </div>
-            <TextCard title="Timing" text={interpretation.advice.timing} tint="var(--color-brand-yellow)" />
+            <TextCard title="Timing" text={interpretation.advice.timing} />
 
             <div className="grid gap-4 md:grid-cols-2">
-              <AdviceCard title="What To Do" items={interpretation.advice.dos} tint="var(--color-brand-green)" titleClass="text-state-success-text" bulletClass="text-state-success-text" />
+              <AdviceCard title="What To Do" items={interpretation.advice.dos} titleClass="text-state-success-text" bulletClass="text-state-success-text" />
               <AdviceCard title="What To Avoid" items={interpretation.advice.donts} className="border-border-error-default bg-background-tertiary-error" titleClass="text-text-error-primary" bulletClass="text-text-error-primary" />
             </div>
 
             <div className="grid gap-4 md:grid-cols-2">
-              <AdviceCard title="Opportunities" items={interpretation.advice.opportunities} tint="var(--color-brand-green)" />
-              <AdviceCard title="Warnings" items={interpretation.advice.warnings} tint="var(--color-brand-yellow)" />
+              <AdviceCard title="Opportunities" items={interpretation.advice.opportunities} />
+              <AdviceCard title="Warnings" items={interpretation.advice.warnings} />
             </div>
 
             {(interpretation.advice.rituals || interpretation.advice.affirmations) && (
               <div className="grid gap-4 md:grid-cols-2">
                 {interpretation.advice.rituals && (
-                  <AdviceCard title="Rituals & Practices" items={interpretation.advice.rituals} tint="var(--color-brand-lavender)" />
+                  <AdviceCard title="Rituals & Practices" items={interpretation.advice.rituals} />
                 )}
                 {interpretation.advice.affirmations && (
-                  <AdviceCard title="Affirmations" items={interpretation.advice.affirmations} tint="var(--color-brand-pink)" />
+                  <AdviceCard title="Affirmations" items={interpretation.advice.affirmations} />
                 )}
               </div>
             )}
