@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import NatalChartDisplay from './NatalChartDisplay';
+import ChartPanelLayout from './ChartPanelLayout';
 import ChartQuickActions from './ChartQuickActions';
 import BirthDataSummary from './BirthDataSummary';
 import InterpretationSidebar from './InterpretationSidebar';
@@ -61,34 +62,8 @@ export default function ChartDisplayContainer({
   onShare
 }: ChartDisplayContainerProps) {
   return (
-    <div className="grid grid-cols-1 items-start gap-5 lg:grid-cols-6">
-      {/* Main Chart */}
-      <div className="min-w-0 lg:col-span-4">
-        <NatalChartDisplay
-          svgContent={cachedChart.svg}
-          chartName={
-            cachedChart.metadata?.name ||
-            personToShow?.name ||
-            "Natal Chart"
-          }
-          birthData={
-            birthDataToShow ||
-            {
-              dateOfBirth: "",
-              timeOfBirth: "",
-              locationOfBirth: "",
-              coordinates: { lat: "", lon: "" }
-            }
-          }
-          chartData={cachedChart.metadata?.chartData}
-          personName={cachedChart.metadata?.name || personToShow?.name}
-          personAvatar={chartSubjectAvatar}
-          onShare={onShare}
-        />
-      </div>
-
-      {/* Sidebar with Actions */}
-      <div className="flex min-w-0 flex-col gap-5 lg:col-span-2">
+    <ChartPanelLayout sidebar={
+      <>
         {/* Quick Actions */}
         <div className="rounded-3xl border border-border-button-default bg-background-primary-default">
           <ChartQuickActions
@@ -127,7 +102,29 @@ export default function ChartDisplayContainer({
           </div>
         )}
         
-      </div>
-    </div>
+      </>
+    }>
+      <NatalChartDisplay
+        svgContent={cachedChart.svg}
+        chartName={
+          cachedChart.metadata?.name ||
+          personToShow?.name ||
+          "Natal Chart"
+        }
+        birthData={
+          birthDataToShow ||
+          {
+            dateOfBirth: "",
+            timeOfBirth: "",
+            locationOfBirth: "",
+            coordinates: { lat: "", lon: "" }
+          }
+        }
+        chartData={cachedChart.metadata?.chartData}
+        personName={cachedChart.metadata?.name || personToShow?.name}
+        personAvatar={chartSubjectAvatar}
+        onShare={onShare}
+      />
+    </ChartPanelLayout>
   );
 }

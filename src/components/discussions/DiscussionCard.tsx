@@ -100,7 +100,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
   };
 
   return (
-    <article className="group relative p-4 transition-colors hover:bg-background-secondary-hover focus-within:bg-background-secondary-hover md:p-6">
+    <article className="group relative p-4 transition-colors hover:bg-background-primary-hover focus-within:bg-background-primary-hover md:p-6">
       <div>
         <div className="flex flex-col gap-3 md:flex-row md:items-start md:gap-4">
           {thumbnailImage && (
@@ -125,14 +125,14 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
               {Boolean(discussion.isLocked) && (
                 <RiLockLine aria-label="Locked" className="mt-1 size-4 shrink-0 text-text-primary" />
               )}
-              <Link href={href} className="min-w-0 flex-1" onClick={() => handleDiscussionClick(discussion)}>
-                <h3 className="text-body-semibold text-text-primary transition-colors group-hover:text-accent-600 group-focus-within:text-accent-600 lg:text-title-3-semibold">
+              <Link href={href} className="min-w-0 flex-1 rounded-md outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring" onClick={() => handleDiscussionClick(discussion)}>
+                <h3 className="text-body-semibold text-text-primary group-hover:underline group-focus-within:underline lg:text-title-3-semibold">
                   {discussion.title}
                 </h3>
               </Link>
             </div>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption-1-regular text-text-secondary">
+            <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1 text-caption-1-regular text-text-secondary transition-colors group-hover:text-text-primary group-focus-within:text-text-primary">
               <span className="text-caption-1-medium">{discussion.author}</span>
               <span className="flex items-center gap-1.5">
                 <span
@@ -157,13 +157,13 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                     key={tag}
                     color="soft"
                     variant="caption"
-                    className="transition-colors group-hover:bg-background-primary-default group-focus-within:bg-background-primary-default"
+                    className="transition-colors group-hover:bg-background-primary-default group-hover:text-text-primary group-focus-within:bg-background-primary-default group-focus-within:text-text-primary"
                   >
                     #{tag}
                   </Chip>
                 ))}
                 {extraTags > 0 && (
-                  <Chip color="soft" variant="caption" className="transition-colors group-hover:bg-background-primary-default group-focus-within:bg-background-primary-default">
+                  <Chip color="soft" variant="caption" className="transition-colors group-hover:bg-background-primary-default group-hover:text-text-primary group-focus-within:bg-background-primary-default group-focus-within:text-text-primary">
                     +{extraTags}
                   </Chip>
                 )}
@@ -171,7 +171,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
             )}
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption-1-regular text-text-tertiary transition-colors group-hover:text-text-secondary group-focus-within:text-text-secondary">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-caption-1-regular text-text-tertiary transition-colors group-hover:text-text-primary group-focus-within:text-text-primary">
                 <span className="flex items-center gap-1">
                   <RiChat3Line aria-hidden="true" className="size-4" />
                   <span>
@@ -202,6 +202,7 @@ export default function DiscussionCard({ discussion, onVoteSuccess }: Discussion
                   layout="horizontal"
                   showCount={true}
                   size="sm"
+                  className="[&>span]:text-text-primary"
                   onVoteSuccess={(newUpvotes, newDownvotes) => handleVote(newUpvotes, newDownvotes)}
                 />
               </div>
