@@ -37,7 +37,7 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
         <h5 className="text-title-3-semibold text-text-primary">Planetary Influences</h5>
         <p className="text-body-regular text-text-secondary">How different areas of life are expressed</p>
       </div>
-      <div className="grid gap-3 p-4 sm:p-6">
+      <div className="grid grid-cols-1 gap-3 p-4 sm:p-6">
         {chartData.planets.filter((planet) => !["sun", "moon"].includes(planet.name)).map((planet) => {
           const dignity = getPlanetaryDignity(planet.name, planet.sign);
           const badge = dignityBadges[dignity];
@@ -48,17 +48,19 @@ const PlanetaryInfluencesSection: React.FC<PlanetaryInfluencesSectionProps> = ({
 
           return (
             <InterpretationCard key={planet.name}>
-              <div className="flex flex-wrap items-start gap-3">
-                <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-status-blue-background text-headline-medium text-status-blue-text">
-                  {planetIcons[planet.name] || "●"}
-                </span>
-                <div className="min-w-0 flex-1">
-                  <h6 className="text-headline-medium capitalize text-text-primary">{planet.name} in {sign}</h6>
-                  <p className="text-caption-1-regular text-text-secondary">
-                    House {planet.house} • {formatAstrologicalDegree(planet.longitude)}
-                    {planet.retrograde && <span className="text-text-error-primary"> • Retrograde</span>}
-                  </p>
-                  {badge && <div className="mt-2"><Chip color={badge.color} variant="caption">{badge.icon} {badge.label}</Chip></div>}
+              <div className="flex min-w-0 flex-col items-start gap-3 sm:flex-row sm:flex-wrap">
+                <div className="flex min-w-0 items-start gap-3 sm:flex-1">
+                  <span aria-hidden="true" className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-status-blue-background text-headline-medium text-status-blue-text">
+                    {planetIcons[planet.name] || "●"}
+                  </span>
+                  <div className="min-w-0 flex-1">
+                    <h6 className="break-words text-headline-medium capitalize text-text-primary">{planet.name} in {sign}</h6>
+                    <p className="break-words text-caption-1-regular text-text-secondary">
+                      House {planet.house} • {formatAstrologicalDegree(planet.longitude)}
+                      {planet.retrograde && <span className="text-text-error-primary"> • Retrograde</span>}
+                    </p>
+                    {badge && <div className="mt-2"><Chip color={badge.color} variant="caption">{badge.icon} {badge.label}</Chip></div>}
+                  </div>
                 </div>
                 <Button
                   variant="secondary"

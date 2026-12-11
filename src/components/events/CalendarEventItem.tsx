@@ -28,7 +28,7 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
     <div className="relative">
       <div
         className={cx(
-          'flex items-center gap-3 rounded-2xl p-3 border border-border-button-default bg-background-secondary-default transition-colors duration-200',
+          'flex min-w-0 flex-wrap items-center gap-3 rounded-2xl p-3 border border-border-button-default bg-background-secondary-default transition-colors duration-200',
           hasInterpretation && 'cursor-pointer hover:bg-background-secondary-hover outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring'
         )}
         onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
@@ -42,8 +42,8 @@ export default function CalendarEventItem({ event }: CalendarEventItemProps) {
         } : undefined}
       >
         <span className="text-title-3-semibold" aria-hidden>{event.emoji}</span>
-        <div className="flex-1">
-          <p className="text-body-2-medium text-text-primary">
+        <div className="min-w-0 flex-1">
+          <p className="break-words text-body-2-medium text-text-primary">
             {event.name}
           </p>
           <p className="text-caption-1-regular text-text-tertiary">

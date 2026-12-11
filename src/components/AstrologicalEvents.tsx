@@ -4,6 +4,7 @@
 import { Button } from "@/components/base/buttons/button";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 import { Spinner } from "@/components/base/spinner/spinner";
+import { Pagination } from "@/components/base/pagination/pagination";
 import { RiMapPinLine } from '@remixicon/react';
 import React, { useState } from 'react';
 import { addDays } from 'date-fns';
@@ -24,6 +25,7 @@ export default function AstrologicalEvents() {
   // Component state
   const [activeTab, setActiveTab] = useState<'upcoming' | 'calendar' | 'planetaryHours'>('upcoming');
   const [selectedType, setSelectedType] = useState<string | null>(null);
+  const [page, setPage] = useState(1);
 
   // Location management hooks
   const {
@@ -31,6 +33,7 @@ export default function AstrologicalEvents() {
     showLocationToast,
     hideLocationToast,
     requestLocationPermission,
+    setLocation,
     locationDisplay
   } = useSharedLocation();
 
@@ -52,7 +55,8 @@ export default function AstrologicalEvents() {
   };
 
   // Location setting with feedback
-  const handleLocationSetWithFeedback = (location: { name: string }) => {
+  const handleLocationSetWithFeedback = (location: { name: string; coordinates: { lat: string; lon: string }; timezone?: string }) => {
+    void setLocation(location);
     showToast(
       'Location Updated',
       `Using ${location.name} for precise astronomical timing`,
@@ -69,6 +73,9 @@ export default function AstrologicalEvents() {
 
   const {
     isLoading,
+    isUpdating,
+    error,
+    refreshEvents,
     upcomingEvents,
     eventsByType,
     totalEventCount,
@@ -114,6 +121,20 @@ export default function AstrologicalEvents() {
           </div>
         </div>
 
+        {error && (
+          <div role="alert" className="mb-6 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border-error-default bg-background-tertiary-error p-4">
+            <p className="text-body-regular text-text-error-primary">{error}</p>
+            <Button variant="secondary" size="small" onClick={refreshEvents}>Try again</Button>
+          </div>
+        )}
+
+        {isUpdating && !isLoading && activeTab !== 'planetaryHours' && (
+          <div role="status" className="mb-4 flex items-center gap-2 text-body-2-regular text-text-secondary">
+            <Spinner size="sm" aria-hidden />
+            More events are being calculated.
+          </div>
+        )}
+
         {/* Navigation tabs */}
         <div className="mb-6 overflow-x-auto">
           <SegmentedControl
@@ -143,7 +164,7 @@ export default function AstrologicalEvents() {
                   variant={selectedType === null ? "primary" : "ghost"}
                   size="small"
                   aria-pressed={selectedType === null}
-                  onClick={() => setSelectedType(null)}
+                  onClick={() => { setSelectedType(null); setPage(1); }}
                 >
                   All Types
                 </Button>
@@ -153,7 +174,7 @@ export default function AstrologicalEvents() {
                     size="small"
                     aria-pressed={selectedType === type}
                     key={type}
-                    onClick={() => setSelectedType(type)}
+                    onClick={() => { setSelectedType(type); setPage(1); }}
                   >
                     {(() => {
                     // Handle special cases and convert camelCase to readable text
@@ -178,7 +199,7 @@ export default function AstrologicalEvents() {
         {/* Tab Content */}
         <div className="min-h-[400px]">
           {/* Loading State */}
-          {isLoading && (
+          {isLoading && activeTab !== 'planetaryHours' && (
             <div className="text-center py-20">
               <div className="mb-4 flex justify-center">
                 <Spinner aria-label="Calculating events" />
@@ -193,8 +214,8 @@ export default function AstrologicalEvents() {
           )}
 
           {/* Upcoming Events Tab */}
-          {!isLoading && activeTab === 'upcoming' && (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {!isLoading && (!error || upcomingEvents.length > 0) && activeTab === 'upcoming' && (
+            <div className="space-y-6">
               {/* Filter events based on selectedType */}
               {(() => {
                 const eventsToShow = selectedType
@@ -203,24 +224,31 @@ export default function AstrologicalEvents() {
                     : upcomingEvents.filter(event => event.type === selectedType)
                   : upcomingEvents;
 
+                const totalPages = Math.ceil(eventsToShow.length / 12);
+                const currentPage = Math.min(page, Math.max(totalPages, 1));
                 return eventsToShow.length > 0 ? (
-                  eventsToShow.map(event => (
+                  <>
+                    <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+                      {eventsToShow.slice((currentPage - 1) * 12, currentPage * 12).map(event => (
                     <EventCard
                       key={event.id}
                       event={event}
                       showCountdown={true}
                       countdown={countdowns[event.id]}
                     />
-                  ))
+                      ))}
+                    </div>
+                    <Pagination page={currentPage} totalPages={totalPages} onChange={setPage} aria-label="Upcoming events pages" />
+                  </>
                 ) : (
-                  <div className="col-span-full text-center py-12">
+                  <div className="text-center py-12">
                     <p className="text-body-regular text-text-tertiary">
-                      {selectedType
+                      {isUpdating ? 'Looking for upcoming events...' : selectedType
                         ? `No ${selectedType} events detected in the next 90 days.`
                         : 'No rare astronomical events detected in the next 90 days.'
                       }
                     </p>
-                    <p className="mt-2 text-body-2-regular text-text-tertiary">This indicates a relatively stable cosmic period.</p>
+                    <p className="mt-2 text-body-2-regular text-text-tertiary">{isUpdating ? 'More events are still being calculated.' : 'This indicates a relatively stable cosmic period.'}</p>
                   </div>
                 );
               })()}
@@ -228,7 +256,7 @@ export default function AstrologicalEvents() {
           )}
 
           {/* Calendar View Tab */}
-          {!isLoading && activeTab === 'calendar' && (
+          {!isLoading && (!error || upcomingEvents.length > 0) && activeTab === 'calendar' && (
             <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-4 sm:p-8">
               <div className="space-y-6">
                 <h3 className="mb-6 text-title-3-semibold text-text-primary">
@@ -244,8 +272,7 @@ export default function AstrologicalEvents() {
                         : upcomingEvents.filter(event => event.type === selectedType)
                       : upcomingEvents;
 
-                    return eventsToShow.length > 0 ? (
-                      Array.from({ length: 30 }, (_, i) => {
+                    const days = Array.from({ length: 30 }, (_, i) => {
                         const date = addDays(new Date(), i);
                         const dayEvents = eventsToShow.filter(event => {
                           const eventDateUTC = event.date.toISOString().split('T')[0];
@@ -279,8 +306,8 @@ export default function AstrologicalEvents() {
                         if (dayEvents.length === 0) return null;
 
                         return (
-                          <div key={i} className="flex gap-4 items-start">
-                            <div className="w-24 shrink-0 text-end sm:w-32">
+                          <div key={i} className="flex min-w-0 flex-col gap-2 sm:flex-row sm:items-start sm:gap-4">
+                            <div className="flex shrink-0 items-baseline gap-2 text-start sm:w-32 sm:flex-col sm:items-end sm:gap-0 sm:text-end">
                               <p className="text-body-semibold text-text-primary">
                                 {date.toLocaleDateString('en-US', { 
                                   month: 'short', 
@@ -295,7 +322,7 @@ export default function AstrologicalEvents() {
                                 })}
                               </p>
                             </div>
-                            <div className="flex-1 space-y-2">
+                            <div className="w-full min-w-0 flex-1 space-y-2">
                               {dayEvents.map(event => (
                                 <CalendarEventItem
                                   key={event.id}
@@ -305,16 +332,17 @@ export default function AstrologicalEvents() {
                             </div>
                           </div>
                         );
-                      })
-                    ) : (
+                      }).filter(day => day !== null);
+
+                    return days.length > 0 ? days : (
                       <div className="text-center py-12">
                         <p className="text-body-regular text-text-tertiary">
-                          {selectedType
+                          {isUpdating ? 'Looking for events in the next 30 days...' : selectedType
                             ? `No ${selectedType} events detected in the next 30 days.`
                             : 'No astronomical events detected in the next 30 days.'
                           }
                         </p>
-                        <p className="mt-2 text-body-2-regular text-text-tertiary">This indicates a stable cosmic period with gentle planetary movements.</p>
+                        <p className="mt-2 text-body-2-regular text-text-tertiary">{isUpdating ? 'More events are still being calculated.' : 'This indicates a stable cosmic period with gentle planetary movements.'}</p>
                       </div>
                     );
                   })()}
@@ -324,13 +352,13 @@ export default function AstrologicalEvents() {
           )}
 
           {/* Planetary Hours Tab */}
-          {!isLoading && activeTab === 'planetaryHours' && (
-            <PlanetaryHours />
+          {activeTab === 'planetaryHours' && (
+            <PlanetaryHours location={locationDisplay} />
           )}
         </div>
 
         {/* Real-Time Cosmic Weather Report */}
-        {!isLoading && (
+        {!isUpdating && !error && (
           <div className="mt-12 rounded-3xl border border-border-button-default bg-background-secondary-default p-6 sm:p-8">
             <h3 className="mb-4 text-title-3-semibold text-text-primary">
               Real-Time Cosmic Weather

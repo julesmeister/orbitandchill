@@ -5,8 +5,32 @@ import { useEffect, useMemo, useState } from 'react';
 import { format } from 'date-fns';
 import { Chip } from '@/components/base/badges/chip';
 import { calculatePlanetaryHours, getTimeUntilNextHour, type PlanetaryHour } from '@/utils/planetaryHours';
-import { useSharedLocation } from '@/hooks/useSharedLocation';
 import { cx } from '@/utils/cx';
+
+const planetTones: Record<string, string> = {
+  Sun: 'bg-status-yellow-background text-status-yellow-text',
+  Moon: 'bg-status-blue-background text-status-blue-text',
+  Mars: 'bg-status-rose-background text-status-rose-text',
+  Mercury: 'bg-status-cyan-background text-status-cyan-text',
+  Jupiter: 'bg-status-orange-background text-status-orange-text',
+  Venus: 'bg-status-purple-background text-status-purple-text',
+  Saturn: 'bg-background-tertiary-default text-text-primary',
+};
+
+function PlanetSymbol({ hour, large = false }: { hour: PlanetaryHour; large?: boolean }) {
+  return (
+    <span
+      className={cx(
+        'flex shrink-0 items-center justify-center rounded-full',
+        large ? 'size-16 text-title-1-medium' : 'size-10 text-headline-medium',
+        planetTones[hour.planet] || 'bg-background-tertiary-default text-text-primary'
+      )}
+      aria-hidden
+    >
+      {hour.symbol}
+    </span>
+  );
+}
 
 function HourSchedule({ hours, title }: { hours: PlanetaryHour[]; title: string }) {
   return (
@@ -18,12 +42,10 @@ function HourSchedule({ hours, title }: { hours: PlanetaryHour[]; title: string 
             key={hour.hour}
             className={cx(
               'flex items-center gap-3 rounded-xl border border-border-button-default p-4',
-              hour.isCurrent ? 'bg-background-secondary-default' : 'bg-background-primary-default'
+              hour.isCurrent ? 'border-accent-500 bg-background-secondary-default' : 'bg-background-primary-default'
             )}
           >
-            <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-background-tertiary-default text-headline-medium text-text-primary" aria-hidden>
-              {hour.symbol}
-            </span>
+            <PlanetSymbol hour={hour} />
             <div className="min-w-0 flex-1">
               <div className="flex items-center justify-between gap-2">
                 <span className="text-body-medium text-text-primary">{hour.planet}</span>
@@ -39,15 +61,16 @@ function HourSchedule({ hours, title }: { hours: PlanetaryHour[]; title: string 
   );
 }
 
-export default function PlanetaryHours() {
+export default function PlanetaryHours({ location }: {
+  location: { name: string; coordinates: { lat: string; lon: string } };
+}) {
   const [currentTime, setCurrentTime] = useState(() => new Date());
-  const { locationDisplay } = useSharedLocation();
 
   const locationData = useMemo(() => ({
-    lat: locationDisplay?.coordinates?.lat ? parseFloat(locationDisplay.coordinates.lat) : 14.5995,
-    lon: locationDisplay?.coordinates?.lon ? parseFloat(locationDisplay.coordinates.lon) : 120.9842,
-    name: locationDisplay?.name || 'Manila, Philippines'
-  }), [locationDisplay?.coordinates?.lat, locationDisplay?.coordinates?.lon, locationDisplay?.name]);
+    lat: parseFloat(location.coordinates.lat),
+    lon: parseFloat(location.coordinates.lon),
+    name: location.name
+  }), [location.coordinates.lat, location.coordinates.lon, location.name]);
 
   const result = useMemo(() => {
     try {
@@ -72,17 +95,17 @@ export default function PlanetaryHours() {
     );
   }
 
-  const { hours, sunrise, sunset, currentHour, nextHour, dayRuler, location } = result.data;
+  const { hours, sunrise, sunset, currentHour, nextHour, dayRuler, location: calculatedLocation } = result.data;
   return (
     <div className="space-y-6">
-      <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6">
+      <div className="rounded-3xl border border-accent-500 bg-background-primary-default p-6">
         <h3 className="mb-4 text-title-3-semibold text-text-primary">
           Planetary Hours for {format(currentTime, 'EEEE, MMMM d, yyyy')}
         </h3>
         <div className="grid gap-4 md:grid-cols-3">
           <div>
             <h4 className="text-body-medium text-text-primary">Location</h4>
-            <p className="text-body-2-regular text-text-secondary">{location.name || `${location.lat.toFixed(4)}°, ${location.lon.toFixed(4)}°`}</p>
+            <p className="text-body-2-regular text-text-secondary">{calculatedLocation.name || `${calculatedLocation.lat.toFixed(4)}°, ${calculatedLocation.lon.toFixed(4)}°`}</p>
           </div>
           <div>
             <h4 className="text-body-medium text-text-primary">Day Ruler</h4>
@@ -100,7 +123,7 @@ export default function PlanetaryHours() {
           <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6">
             <h3 className="mb-4 text-title-3-semibold text-text-primary">Current Planetary Hour</h3>
             <div className="flex items-center gap-4">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-background-tertiary-default text-title-1-medium text-text-primary" aria-hidden>{currentHour.symbol}</span>
+              <PlanetSymbol hour={currentHour} large />
               <div>
                 <h4 className="text-headline-medium text-text-primary">Hour of {currentHour.planet}</h4>
                 <p className="text-body-2-regular text-text-secondary">{currentHour.timeRange} &middot; {currentHour.isDayHour ? 'Day' : 'Night'} Hour</p>
@@ -114,7 +137,7 @@ export default function PlanetaryHours() {
           <div className="rounded-3xl border border-border-button-default bg-background-secondary-default p-6">
             <h3 className="mb-4 text-title-3-semibold text-text-primary">Next: Hour of {nextHour.planet}</h3>
             <div className="flex items-center gap-4">
-              <span className="flex size-16 shrink-0 items-center justify-center rounded-full bg-background-tertiary-default text-title-1-medium text-text-primary" aria-hidden>{nextHour.symbol}</span>
+              <PlanetSymbol hour={nextHour} large />
               <div>
                 <p className="text-body-2-regular text-text-secondary">{nextHour.timeRange} &middot; {nextHour.isDayHour ? 'Day' : 'Night'} Hour</p>
                 <p className="text-body-2-regular text-text-secondary">{nextHour.influence}</p>
