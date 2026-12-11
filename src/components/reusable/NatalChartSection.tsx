@@ -1,14 +1,26 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import React from "react";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/base/buttons/button";
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import NatalChartForm from '@/components/forms/NatalChartForm';
-import { NatalChartFormData } from '@/hooks/useNatalChartForm';
-import ChartPreview from '@/components/charts/ChartPreview';
-import { NatalChartSectionConfig } from '@/config/sectionConfigs';
-import { User } from '@/types/user';
+import { Skeleton } from "@/components/base/skeleton/skeleton";
+import NatalChartForm from "@/components/forms/NatalChartForm";
+import { NatalChartFormData } from "@/hooks/useNatalChartForm";
+import ChartPreview from "@/components/charts/ChartPreview";
+import { NatalChartSectionConfig } from "@/config/sectionConfigs";
+import { User } from "@/types/user";
+import "@/components/home/natalHero.css";
+
+const NatalHeroScene = dynamic(() => import("@/components/home/NatalHeroScene"), {
+  ssr: false,
+  loading: () => (
+    <div className="natal-hero__scene" aria-hidden="true">
+      <Skeleton className="absolute inset-0 rounded-none" />
+    </div>
+  ),
+});
 
 interface NatalChartSectionProps {
   config: NatalChartSectionConfig;
@@ -29,53 +41,44 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
   isGenerating,
   onFormSubmit,
   onEditData,
-  className = ''
+  className = "",
 }) => {
   const router = useRouter();
+  const hasPreview = !!(shouldShowChart && cachedChart && cachedChart.svg && cachedChart.metadata?.birthData);
 
   return (
-    <section className={`px-[5%] py-20 min-h-screen flex items-center ${className}`}>
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 gap-0 overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-card lg:grid-cols-2">
-          {/* Left Side - Form */}
-          <div className="p-8 lg:border-e lg:border-separator-border">
-            {shouldShowChart && cachedChart && cachedChart.svg && cachedChart.metadata?.birthData ? (
-              <div className="space-y-6">
-                <ChartPreview
-                  svgContent={cachedChart.svg}
-                  userName={user?.username || 'Your'}
-                  birthData={cachedChart.metadata.birthData}
-                />
-
-                {/* Action Buttons - Synapsas Style */}
-                <div className="flex gap-2">
-                  <Button
-                    variant="primary"
-                    className="flex-1"
-                    onClick={() => router.push('/chart')}
-                  >
-                    {config.actionButtons.viewChart}
-                  </Button>
-                  <Button
-                    variant="secondary"
-                    className="flex-1"
-                    onClick={onEditData}
-                  >
-                    {config.actionButtons.editData}
-                  </Button>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="rounded-2xl border border-border-button-default p-6" style={{ backgroundColor: config.quickInsights.backgroundColor }}>
-                  <h4 className="text-body-semibold text-text-primary mb-4">{config.quickInsights.title}</h4>
-                  <div className="text-body-regular text-text-primary space-y-2">
-                    {config.quickInsights.items.map((item, index) => (
-                      <p key={index}>{item}</p>
-                    ))}
-                  </div>
+    <section className={`natal-hero ${className}`} aria-label="Create your natal chart">
+      <div className="natal-hero__frame overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-card">
+        <div className="natal-hero__panel natal-hero__panel--form">
+          {hasPreview ? (
+            <div className="natal-hero__preview">
+              <ChartPreview
+                svgContent={cachedChart.svg}
+                userName={user?.username || "Your"}
+                birthData={cachedChart.metadata.birthData}
+              />
+              <div className="flex gap-2">
+                <Button variant="primary" className="flex-1" onClick={() => router.push("/chart")}>
+                  {config.actionButtons.viewChart}
+                </Button>
+                <Button variant="secondary" className="flex-1" onClick={onEditData}>
+                  {config.actionButtons.editData}
+                </Button>
+              </div>
+              <div
+                className="natal-hero__insights rounded-2xl border border-border-button-default p-5"
+                style={{ backgroundColor: config.quickInsights.backgroundColor }}
+              >
+                <h4 className="mb-3 text-body-semibold text-text-primary">{config.quickInsights.title}</h4>
+                <div className="space-y-1 text-body-regular text-text-primary">
+                  {config.quickInsights.items.map((item, index) => (
+                    <p key={index}>{item}</p>
+                  ))}
                 </div>
               </div>
-            ) : (
+            </div>
+          ) : (
+            <div className="natal-hero__form">
               <NatalChartForm
                 onSubmit={onFormSubmit}
                 isSubmitting={isGenerating}
@@ -88,39 +91,27 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
                 }
                 showSubmitButton={true}
               />
-            )}
-          </div>
-
-          {/* Right Side - Natal Chart Information */}
-          <div className="flex flex-col justify-center bg-background-secondary-default p-8">
-            <div className="text-left mb-8">
-              <h2 className="text-display-4-semibold text-text-primary mb-4">
-                {config.title}
-              </h2>
-              <p className="text-body-regular text-text-secondary mb-4">
-                {config.description}
-              </p>
             </div>
+          )}
+        </div>
 
-            <div className="space-y-6">
-              {config.features.map((feature, index) => (
-                <div key={index} className="flex items-start space-x-4">
-                  <div className="flex size-12 shrink-0 items-center justify-center rounded-xl bg-background-primary-default shadow-xs">
-                    <span className="text-2xl">{feature.icon}</span>
-                  </div>
-                  <div>
-                    <h3 className="text-body-semibold text-text-primary mb-2">{feature.title}</h3>
-                    <p className="text-body-2-regular text-text-secondary mb-2">
-                      {feature.description}
-                    </p>
-                    <p className="text-caption-1-regular text-text-tertiary">
-                      {feature.details}
-                    </p>
-                  </div>
+        <div className="natal-hero__panel natal-hero__panel--visual bg-background-secondary-default">
+          <NatalHeroScene />
+          <ol className="natal-hero__features bg-background-primary-default">
+            {config.features.map((feature, index) => (
+              <li key={feature.title}>
+                <span className="natal-hero__feature-index text-text-secondary">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <div className="min-w-0">
+                  <h3 className="text-body-2-medium text-text-primary">{feature.title}</h3>
+                  <p className="natal-hero__feature-text text-caption-1-regular text-text-secondary">
+                    {feature.description}
+                  </p>
                 </div>
-              ))}
-            </div>
-          </div>
+              </li>
+            ))}
+          </ol>
         </div>
       </div>
     </section>
