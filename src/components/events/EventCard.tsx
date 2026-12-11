@@ -37,16 +37,16 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
   return (
     <>
       <article className="flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
-        <div className="flex items-start justify-between gap-3 p-5 pb-0">
-          <div className="flex size-12 shrink-0 items-center justify-center rounded-2xl bg-status-blue-background text-title-2-medium text-status-blue-text" aria-hidden>
-            {event.emoji}
-          </div>
-          <Chip variant="caption" color={rarityColors[event.rarity]}>{RARITY_BADGES[event.rarity].text}</Chip>
-        </div>
         <div className="flex flex-1 flex-col gap-4 p-5">
           <div className="space-y-1">
-            <p className="text-caption-1-semibold text-text-tertiary">{typeLabel}</p>
-            <h3 className="break-words text-title-3-semibold text-text-primary">{event.name}</h3>
+            <div className="flex items-center justify-between gap-3">
+              <p className="min-w-0 text-caption-1-semibold text-text-tertiary">{typeLabel}</p>
+              <Chip variant="caption" color={rarityColors[event.rarity]}>{RARITY_BADGES[event.rarity].text}</Chip>
+            </div>
+            <div className="flex items-start justify-between gap-3">
+              <h3 className="min-w-0 break-words text-title-3-semibold text-text-primary">{event.name}</h3>
+              <span className="shrink-0 text-title-2-medium" aria-hidden>{event.emoji}</span>
+            </div>
             <p className="flex items-center gap-1.5 text-body-2-regular text-text-secondary">
               <RiCalendarEventLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
               <time dateTime={date.toISOString()}>{dateLabel}</time>

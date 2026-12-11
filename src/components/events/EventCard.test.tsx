@@ -27,6 +27,13 @@ test('upcoming card retains event details and countdown in a semantic card', () 
   assert.match(html, /Ends Mar 20/);
 });
 
+test('upcoming card places the unboxed symbol beside the event title', () => {
+  const html = renderToStaticMarkup(<EventCard event={{ ...event, type: 'grandTrine', name: 'Grand Fire Trine', emoji: '🔺' }} />);
+  assert.match(html, /Grand Trine/);
+  assert.match(html, /Grand Fire Trine<\/h3><span[^>]*>🔺<\/span>/);
+  assert.doesNotMatch(html, /bg-status-blue-background/);
+});
+
 test('calendar item keeps long names and duration available', () => {
   const html = renderToStaticMarkup(<CalendarEventItem event={{ ...event, name: 'An exceptionally long celestial event name' }} />);
   assert.match(html, /An exceptionally long celestial event name/);
