@@ -5,7 +5,6 @@ import React from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/base/buttons/button";
-import { Skeleton } from "@/components/base/skeleton/skeleton";
 import NatalChartForm from "@/components/forms/NatalChartForm";
 import { NatalChartFormData } from "@/hooks/useNatalChartForm";
 import ChartPreview from "@/components/charts/ChartPreview";
@@ -15,11 +14,7 @@ import "@/components/home/natalHero.css";
 
 const NatalHeroScene = dynamic(() => import("@/components/home/NatalHeroScene"), {
   ssr: false,
-  loading: () => (
-    <div className="natal-hero__scene" aria-hidden="true">
-      <Skeleton className="absolute inset-0 rounded-none" />
-    </div>
-  ),
+  loading: () => <div className="natal-hero__scene--loading" aria-hidden="true" />,
 });
 
 interface NatalChartSectionProps {
@@ -95,9 +90,9 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
           )}
         </div>
 
-        <div className="natal-hero__panel natal-hero__panel--visual bg-background-secondary-default">
+        <div className="natal-hero__panel natal-hero__panel--visual">
           <NatalHeroScene />
-          <ol className="natal-hero__features bg-background-primary-default">
+          <ol className="natal-hero__features">
             {config.features.map((feature, index) => (
               <li key={feature.title}>
                 <span className="natal-hero__feature-index text-text-secondary">

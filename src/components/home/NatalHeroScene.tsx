@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
-import { Chip } from "@/components/base/badges/chip";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 
 type Mode = "natal" | "matrix";
@@ -15,9 +14,10 @@ interface Engine {
   show: (mode: Mode, pin: boolean) => void;
 }
 
-const INK = "#19181a";
+const DARK = "#141317";
+const LINE = "#f5f2ec";
 const DEG = Math.PI / 180;
-const VIEW = 1.24;
+const VIEW = 1.2;
 const NATAL_SECONDS = 11;
 const MATRIX_SECONDS = 9;
 
@@ -43,23 +43,23 @@ interface PlanetDef {
 }
 
 const PLANETS: PlanetDef[] = [
-  { glyph: "\u2609", color: "#e8a200", lon: 316, speed: 0.35 },
-  { glyph: "\u263D", color: "#868e96", lon: 191, speed: 2.2 },
-  { glyph: "\u263F", color: "#f08c00", lon: 333, speed: 0.6 },
-  { glyph: "\u2640", color: "#e64980", lon: 305, speed: 0.45 },
-  { glyph: "\u2642", color: "#e8590c", lon: 294, speed: 0.25 },
-  { glyph: "\u2643", color: "#7048e8", lon: 223, speed: 0.08 },
-  { glyph: "\u2644", color: "#a0522d", lon: 357, speed: 0.05 },
-  { glyph: "\u2645", color: "#1c7ed6", lon: 283, speed: 0.03 },
-  { glyph: "\u2646", color: "#0c8599", lon: 270, speed: 0.02 },
-  { glyph: "\u2647", color: "#c92a2a", lon: 237, speed: 0.015 },
+  { glyph: "\u2609", color: "#ffd43b", lon: 316, speed: 0.35 },
+  { glyph: "\u263D", color: "#e9ecef", lon: 191, speed: 2.2 },
+  { glyph: "\u263F", color: "#ffa94d", lon: 333, speed: 0.6 },
+  { glyph: "\u2640", color: "#f783ac", lon: 305, speed: 0.45 },
+  { glyph: "\u2642", color: "#ff6b6b", lon: 294, speed: 0.25 },
+  { glyph: "\u2643", color: "#b197fc", lon: 223, speed: 0.08 },
+  { glyph: "\u2644", color: "#e8c39e", lon: 357, speed: 0.05 },
+  { glyph: "\u2645", color: "#74c0fc", lon: 283, speed: 0.03 },
+  { glyph: "\u2646", color: "#66d9e8", lon: 270, speed: 0.02 },
+  { glyph: "\u2647", color: "#ff8787", lon: 237, speed: 0.015 },
 ];
 
 const ASPECTS = [
-  { angle: 60, color: "#1c7ed6" },
-  { angle: 90, color: "#e03131" },
-  { angle: 120, color: "#2f9e44" },
-  { angle: 180, color: "#e03131" },
+  { angle: 60, color: "#74c0fc" },
+  { angle: 90, color: "#ff6b6b" },
+  { angle: 120, color: "#8ce99a" },
+  { angle: 180, color: "#ff6b6b" },
 ];
 const ORB = 6;
 
@@ -101,14 +101,14 @@ const CAPTIONS: Record<Mode, { kicker: string; title: string; text: string }> = 
 
 const LEGENDS: Record<Mode, { label: string; color: string }[]> = {
   natal: [
-    { label: "Trine", color: "#2f9e44" },
-    { label: "Square", color: "#e03131" },
-    { label: "Sextile", color: "#1c7ed6" },
+    { label: "Trine", color: "#8ce99a" },
+    { label: "Square", color: "#ff6b6b" },
+    { label: "Sextile", color: "#74c0fc" },
   ],
   matrix: [
-    { label: "Male line", color: "#3b5bdb" },
-    { label: "Female line", color: "#e03131" },
-    { label: "Ancestral axes", color: "#f06595" },
+    { label: "Male line", color: "#748ffc" },
+    { label: "Female line", color: "#ff6b6b" },
+    { label: "Ancestral axes", color: "#f783ac" },
   ],
 };
 
@@ -246,6 +246,43 @@ function setPolar(obj: THREE.Object3D, r: number, deg: number) {
   obj.position.set(Math.cos(deg * DEG) * r, Math.sin(deg * DEG) * r, 0);
 }
 
+function buildStars(scene: THREE.Scene) {
+  const group = new THREE.Group();
+  const layers: { mat: THREE.PointsMaterial; phase: number; base: number }[] = [];
+  for (let l = 0; l < 2; l++) {
+    const count = 90;
+    const arr = new Float32Array(count * 3);
+    for (let i = 0; i < count; i++) {
+      arr[i * 3] = (Math.random() * 2 - 1) * 3.2;
+      arr[i * 3 + 1] = (Math.random() * 2 - 1) * 2.4;
+      arr[i * 3 + 2] = -1;
+    }
+    const geo = new THREE.BufferGeometry();
+    geo.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+    const mat = new THREE.PointsMaterial({
+      color: new THREE.Color(l === 0 ? "#ffffff" : "#cdd7ff"),
+      size: l === 0 ? 1.6 : 2.4,
+      sizeAttenuation: false,
+      transparent: true,
+      opacity: 0.5,
+      depthTest: false,
+      depthWrite: false,
+    });
+    const pts = new THREE.Points(geo, mat);
+    pts.renderOrder = 0;
+    pts.frustumCulled = false;
+    group.add(pts);
+    layers.push({ mat, phase: l * Math.PI, base: l === 0 ? 0.55 : 0.4 });
+  }
+  scene.add(group);
+  return {
+    update(t: number) {
+      group.rotation.z = t * 0.004;
+      for (const s of layers) s.mat.opacity = s.base * (0.6 + 0.4 * Math.sin(t * 0.9 + s.phase));
+    },
+  };
+}
+
 function buildNatal(layer: FadeLayer) {
   const root = layer.group;
   const zodiac = new THREE.Group();
@@ -253,11 +290,11 @@ function buildNatal(layer: FadeLayer) {
 
   for (let i = 0; i < 12; i++) {
     const start = 180 + i * 30;
-    addRingSegment(layer, zodiac, 0.84, 1.0, start, 30, SIGN_COLORS[i], 0.55, 1);
+    addRingSegment(layer, zodiac, 0.84, 1.0, start, 30, SIGN_COLORS[i], 0.92, 1);
     const [x1, y1] = polar(0.84, start);
     const [x2, y2] = polar(1.0, start);
-    addBar(layer, zodiac, x1, y1, x2, y2, 0.004, INK, 0.5, 4);
-    const glyph = makeLabel(layer, SIGN_GLYPHS[i] + "\uFE0E", INK, 0.12, 500, 20);
+    addBar(layer, zodiac, x1, y1, x2, y2, 0.004, DARK, 0.35, 4);
+    const glyph = makeLabel(layer, SIGN_GLYPHS[i] + "\uFE0E", DARK, 0.12, 600, 20);
     setPolar(glyph, 0.92, start + 15);
     zodiac.add(glyph);
   }
@@ -269,30 +306,30 @@ function buildNatal(layer: FadeLayer) {
     const [bx, by] = polar(0.84 + len, d);
     tickPts.push(new THREE.Vector3(ax, ay, 0), new THREE.Vector3(bx, by, 0));
   }
-  const ticks = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tickPts), lineMat(layer, INK, 0.4));
+  const ticks = new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(tickPts), lineMat(layer, DARK, 0.3));
   ticks.renderOrder = 4;
   zodiac.add(ticks);
-  addCircleLine(layer, zodiac, 1.0, INK, 0.6, 5);
-  addCircleLine(layer, zodiac, 0.84, INK, 0.6, 5);
+  addCircleLine(layer, zodiac, 1.0, LINE, 0.45, 5);
+  addCircleLine(layer, zodiac, 0.84, LINE, 0.25, 5);
 
   const houses = new THREE.Group();
   root.add(houses);
   for (let i = 0; i < 12; i++) {
     const start = HOUSE_CUSPS[i];
     const end = i === 11 ? 360 : HOUSE_CUSPS[i + 1];
-    addRingSegment(layer, houses, 0.4, 0.5, 180 + start, end - start, HOUSE_COLORS[i], 0.95, 1);
+    addRingSegment(layer, houses, 0.4, 0.5, 180 + start, end - start, HOUSE_COLORS[i], 0.9, 1);
     const angular = i === 0 || i === 3 || i === 6 || i === 9;
     if (!angular) {
-      const [a1, b1] = polar(0.4, 180 + start);
+      const [a1, b1] = polar(0.5, 180 + start);
       const [a2, b2] = polar(0.84, 180 + start);
-      addBar(layer, houses, a1, b1, a2, b2, 0.003, "#6b7280", 0.45, 3);
+      addBar(layer, houses, a1, b1, a2, b2, 0.003, LINE, 0.16, 3);
     }
-    const num = makeLabel(layer, String(i + 1), "#374151", 0.055, 600, 20);
+    const num = makeLabel(layer, String(i + 1), DARK, 0.055, 700, 20);
     setPolar(num, 0.45, 180 + start + (end - start) / 2);
     houses.add(num);
   }
-  addCircleLine(layer, houses, 0.5, INK, 0.5, 5);
-  addCircleLine(layer, houses, 0.4, INK, 0.5, 5);
+  addCircleLine(layer, houses, 0.5, LINE, 0.3, 5);
+  addCircleLine(layer, houses, 0.4, LINE, 0.3, 5);
 
   const angles = [
     { cusp: HOUSE_CUSPS[0], label: "AC" },
@@ -302,14 +339,14 @@ function buildNatal(layer: FadeLayer) {
   ];
   for (const a of angles) {
     const d = 180 + a.cusp;
-    const [x1, y1] = polar(0.4, d);
-    const [x2, y2] = polar(1.0, d);
-    addBar(layer, houses, x1, y1, x2, y2, 0.007, INK, 0.85, 6);
+    const [x1, y1] = polar(0.5, d);
+    const [x2, y2] = polar(0.84, d);
+    addBar(layer, houses, x1, y1, x2, y2, 0.007, LINE, 0.75, 6);
     const [t1, u1] = polar(1.0, d);
     const [t2, u2] = polar(1.07, d);
-    addBar(layer, houses, t1, u1, t2, u2, 0.006, "#e03131", 1, 6);
-    const lbl = makeLabel(layer, a.label, "#e03131", 0.07, 700, 20);
-    setPolar(lbl, 1.15, d);
+    addBar(layer, houses, t1, u1, t2, u2, 0.006, "#ff8787", 1, 6);
+    const lbl = makeLabel(layer, a.label, "#ff8787", 0.07, 700, 20);
+    setPolar(lbl, 1.14, d);
     houses.add(lbl);
   }
 
@@ -319,7 +356,7 @@ function buildNatal(layer: FadeLayer) {
   const sprites: THREE.Sprite[] = [];
   const dots: THREE.Mesh[] = [];
   for (const p of PLANETS) {
-    const sprite = makeLabel(layer, p.glyph + "\uFE0E", p.color, 0.1, 500, 22);
+    const sprite = makeLabel(layer, p.glyph + "\uFE0E", p.color, 0.1, 600, 22);
     planetGroup.add(sprite);
     sprites.push(sprite);
     const dot = new THREE.Mesh(dotGeo, meshMat(layer, p.color, 1));
@@ -427,7 +464,7 @@ function buildMatrix(layer: FadeLayer) {
   for (let i = 0; i < 8; i++) {
     const [x1, y1] = pts[i];
     const [x2, y2] = pts[(i + 1) % 8];
-    reg(addBar(layer, root, x1, y1, x2, y2, 0.003, "#9ca3af", 0.9, 2), 0.05 * i, "bar");
+    reg(addBar(layer, root, x1, y1, x2, y2, 0.003, "#8b8794", 0.9, 2), 0.05 * i, "bar");
   }
 
   const square = [1, 3, 5, 7];
@@ -435,10 +472,10 @@ function buildMatrix(layer: FadeLayer) {
   for (let i = 0; i < 4; i++) {
     const [sx1, sy1] = pts[square[i]];
     const [sx2, sy2] = pts[square[(i + 1) % 4]];
-    reg(addBar(layer, root, sx1, sy1, sx2, sy2, 0.004, "#adb5bd", 0.9, 2), 0.35 + i * 0.06, "bar");
+    reg(addBar(layer, root, sx1, sy1, sx2, sy2, 0.004, "#8b8794", 0.55, 2), 0.35 + i * 0.06, "bar");
     const [dx1, dy1] = pts[diamond[i]];
     const [dx2, dy2] = pts[diamond[(i + 1) % 4]];
-    reg(addBar(layer, root, dx1, dy1, dx2, dy2, 0.004, "#adb5bd", 0.9, 2), 0.4 + i * 0.06, "bar");
+    reg(addBar(layer, root, dx1, dy1, dx2, dy2, 0.004, "#8b8794", 0.55, 2), 0.4 + i * 0.06, "bar");
   }
 
   const dashed = (x1: number, y1: number, x2: number, y2: number, color: string, start: number) => {
@@ -456,11 +493,11 @@ function buildMatrix(layer: FadeLayer) {
       reg(bar, start + k * 0.012, "bar");
     }
   };
-  dashed(pts[0][0], pts[0][1], pts[4][0], pts[4][1], "#f06595", 0.6);
-  dashed(pts[2][0], pts[2][1], pts[6][0], pts[6][1], "#a0522d", 0.65);
+  dashed(pts[0][0], pts[0][1], pts[4][0], pts[4][1], "#f783ac", 0.6);
+  dashed(pts[2][0], pts[2][1], pts[6][0], pts[6][1], "#e8c39e", 0.65);
 
-  reg(addBar(layer, root, pts[1][0], pts[1][1], pts[5][0], pts[5][1], 0.008, "#3b5bdb", 1, 4), 0.75, "bar");
-  reg(addBar(layer, root, pts[3][0], pts[3][1], pts[7][0], pts[7][1], 0.008, "#e03131", 1, 4), 0.8, "bar");
+  reg(addBar(layer, root, pts[1][0], pts[1][1], pts[5][0], pts[5][1], 0.008, "#748ffc", 1, 4), 0.75, "bar");
+  reg(addBar(layer, root, pts[3][0], pts[3][1], pts[7][0], pts[7][1], 0.008, "#ff6b6b", 1, 4), 0.8, "bar");
 
   const ageGeo = new THREE.CircleGeometry(0.011, 16);
   for (let e = 0; e < 8; e++) {
@@ -480,8 +517,8 @@ function buildMatrix(layer: FadeLayer) {
     MATRIX_RADII.forEach((r, level) => {
       const [x, y] = polar(r, MATRIX_ANGLES[s]);
       const start = 1.0 + level * 0.12 + s * 0.03;
-      reg(addDisc(layer, root, x, y, MATRIX_DISC[level], spoke.colors[level], INK, 10), start, "pop");
-      const lbl = makeLabel(layer, String(spoke.nums[level]), INK, MATRIX_LABEL[level], 700, 30);
+      reg(addDisc(layer, root, x, y, MATRIX_DISC[level], spoke.colors[level], DARK, 10), start, "pop");
+      const lbl = makeLabel(layer, String(spoke.nums[level]), DARK, MATRIX_LABEL[level], 700, 30);
       lbl.position.set(x, y, 0);
       root.add(lbl);
       reg(lbl, start + 0.05, "pop");
@@ -490,18 +527,18 @@ function buildMatrix(layer: FadeLayer) {
 
   MATRIX_INNER.forEach((node, i) => {
     const start = 1.3 + i * 0.05;
-    reg(addDisc(layer, root, node.x, node.y, 0.058, node.c, INK, 10), start, "pop");
-    const lbl = makeLabel(layer, String(node.n), INK, 0.065, 700, 30);
+    reg(addDisc(layer, root, node.x, node.y, 0.058, node.c, DARK, 10), start, "pop");
+    const lbl = makeLabel(layer, String(node.n), DARK, 0.065, 700, 30);
     lbl.position.set(node.x, node.y, 0);
     root.add(lbl);
     reg(lbl, start + 0.05, "pop");
   });
 
-  const center = addDisc(layer, root, 0, 0, 0.15, "#ff91e9", INK, 12);
-  const centerLabel = makeLabel(layer, "16", INK, 0.17, 700, 32);
+  const center = addDisc(layer, root, 0, 0, 0.15, "#ff91e9", DARK, 12);
+  const centerLabel = makeLabel(layer, "16", DARK, 0.17, 700, 32);
   root.add(centerLabel);
 
-  const traveler = new THREE.Mesh(new THREE.CircleGeometry(0.022, 24), meshMat(layer, INK, 0.9));
+  const traveler = new THREE.Mesh(new THREE.CircleGeometry(0.022, 24), meshMat(layer, LINE, 0.95));
   traveler.renderOrder = 40;
   root.add(traveler);
 
@@ -562,6 +599,7 @@ export default function NatalHeroScene({ className = "" }: NatalHeroSceneProps) 
     const camera = new THREE.OrthographicCamera(-VIEW, VIEW, VIEW, -VIEW, 0.1, 10);
     camera.position.set(0, 0, 5);
 
+    const stars = buildStars(scene);
     const natalLayer = new FadeLayer();
     const matrixLayer = new FadeLayer();
     scene.add(natalLayer.group, matrixLayer.group);
@@ -580,6 +618,7 @@ export default function NatalHeroScene({ className = "" }: NatalHeroSceneProps) 
     natalLayer.target = 1;
 
     const renderFrame = (dt: number, instant: boolean) => {
+      stars.update(instant ? 0 : clock);
       natalLayer.step(dt, instant);
       matrixLayer.step(dt, instant);
       const since = instant ? 99 : clock - shownAt;
@@ -700,12 +739,11 @@ export default function NatalHeroScene({ className = "" }: NatalHeroSceneProps) 
 
   return (
     <div className={`natal-hero__scene ${className}`}>
-      <div ref={hostRef} className="natal-hero__canvas" aria-hidden="true" />
-      <div className="natal-hero__overlay">
-        <div className="natal-hero__caption">
-          <span className="text-caption-1-semibold uppercase tracking-wider text-text-tertiary">{caption.kicker}</span>
-          <strong className="text-title-3-semibold text-text-primary">{caption.title}</strong>
-          <span className="natal-hero__caption-text text-body-2-regular text-text-secondary">{caption.text}</span>
+      <div className="natal-hero__scene-head">
+        <div className="natal-hero__caption" aria-live="polite">
+          <span className="natal-hero__kicker">{caption.kicker}</span>
+          <strong className="natal-hero__title">{caption.title}</strong>
+          <span className="natal-hero__caption-text">{caption.text}</span>
         </div>
         <SegmentedControl
           aria-label="Preview type"
@@ -720,21 +758,18 @@ export default function NatalHeroScene({ className = "" }: NatalHeroSceneProps) 
           <SegmentedControlItem id="matrix">Matrix</SegmentedControlItem>
         </SegmentedControl>
       </div>
+      <div className="natal-hero__stage">
+        <div ref={hostRef} className="natal-hero__canvas" aria-hidden="true" />
+        {failed && <div className="natal-hero__fallback">Preview unavailable on this device.</div>}
+      </div>
       <ul className="natal-hero__legend">
         {LEGENDS[mode].map((item) => (
           <li key={item.label}>
-            <Chip variant="caption" color="soft" className="gap-1.5">
-              <span aria-hidden="true" className="inline-block h-0.5 w-3.5" style={{ background: item.color }} />
-              {item.label}
-            </Chip>
+            <span className="natal-hero__swatch" style={{ background: item.color }} aria-hidden="true" />
+            {item.label}
           </li>
         ))}
       </ul>
-      {failed && (
-        <div className="natal-hero__fallback text-body-2-regular text-text-secondary">
-          Preview unavailable on this device.
-        </div>
-      )}
     </div>
   );
 }
