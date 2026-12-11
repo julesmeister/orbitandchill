@@ -11,6 +11,7 @@ import { addDays } from 'date-fns';
 import { useAstrologicalEvents } from '../hooks/useAstrologicalEvents';
 import { useCountdownTimer } from '../hooks/useCountdownTimer';
 import { useSharedLocation } from '../hooks/useSharedLocation';
+import { cx } from '@/utils/cx';
 import EventCard from './events/EventCard';
 import CalendarEventItem from './events/CalendarEventItem';
 import LocationRequestToast from './reusable/LocationRequestToast';
@@ -164,6 +165,7 @@ export default function AstrologicalEvents() {
                   variant={selectedType === null ? "primary" : "ghost"}
                   size="small"
                   aria-pressed={selectedType === null}
+                  className={cx(selectedType !== null && "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default")}
                   onClick={() => { setSelectedType(null); setPage(1); }}
                 >
                   All Types
@@ -173,6 +175,7 @@ export default function AstrologicalEvents() {
                     variant={selectedType === type ? "primary" : "ghost"}
                     size="small"
                     aria-pressed={selectedType === type}
+                    className={cx(selectedType !== type && "bg-transparent text-text-primary hover:bg-background-secondary-hover active:bg-background-tertiary-default")}
                     key={type}
                     onClick={() => { setSelectedType(type); setPage(1); }}
                   >
