@@ -88,7 +88,7 @@ export default function AstrologicalEvents() {
   const { countdowns } = useCountdownTimer(upcomingEvents, 60000);
 
   return (
-    <section id="astrological-events-section" className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] scroll-mt-20 px-[5%] py-16 lg:py-20">
+    <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] px-[5%] py-16 lg:py-20">
       <div className="max-w-none mx-auto">
         {/* Header */}
         <div className="text-center mb-12">

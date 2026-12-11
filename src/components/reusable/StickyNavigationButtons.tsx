@@ -3,7 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { Focusable } from "react-aria-components";
-import { RiArrowDownSLine, RiArrowUpSLine, RiSparklingLine } from "@remixicon/react";
+import { RiArrowDownSLine, RiArrowUpSLine, RiCalendarEventLine, RiSparklingLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { ProgressBar } from "@/components/base/progress/progress";
 import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
@@ -14,6 +14,11 @@ import { cx } from "@/utils/cx";
 interface StickyNavigationButtonsProps {
   className?: string;
 }
+
+const navigationSections = [
+  ...homepageSections.map(({ id, sectionId, title }) => ({ id, sectionId, title, icon: RiSparklingLine })),
+  { id: "astrological-events", sectionId: "astrological-events-section", title: "Celestial Events", icon: RiCalendarEventLine },
+];
 
 export default function StickyNavigationButtons({ className }: StickyNavigationButtonsProps) {
   const [showButtons, setShowButtons] = useState(false);
@@ -30,7 +35,7 @@ export default function StickyNavigationButtons({ className }: StickyNavigationB
       setIsAtBottom(scrollTop + clientHeight >= scrollHeight - 50);
       setProgress(scrollableHeight ? Math.min(100, Math.max(0, Math.round((scrollTop / scrollableHeight) * 100))) : 0);
 
-      const current = homepageSections.find((section) => {
+      const current = navigationSections.find((section) => {
         const rect = document.getElementById(section.sectionId)?.getBoundingClientRect();
         return rect && rect.top <= 200 && rect.bottom >= 200;
       });
@@ -70,13 +75,13 @@ export default function StickyNavigationButtons({ className }: StickyNavigationB
 
       <div aria-hidden="true" className="h-px w-full bg-separator-border" />
 
-      {homepageSections.map((section) => (
+      {navigationSections.map((section) => (
         <TooltipTrigger key={section.id} delay={300}>
           <Focusable>
             <Button
               variant={activeSection === section.id ? "secondary" : "ghost"}
               iconOnly
-              leadingIcon={RiSparklingLine}
+              leadingIcon={section.icon}
               aria-label={`Go to ${section.title}`}
               aria-current={activeSection === section.id ? "location" : undefined}
               onClick={() => document.getElementById(section.sectionId)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}

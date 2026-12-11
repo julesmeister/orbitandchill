@@ -70,7 +70,7 @@ export default function HomePageClient() {
       </div>
 
       {/* Astrological Events Section */}
-      <div ref={eventsRef} className="min-h-[24rem]">
+      <div id="astrological-events-section" ref={eventsRef} className="min-h-[24rem] scroll-mt-20">
         {shouldLoadEvents && (
           <Suspense fallback={<Skeleton className="mx-auto h-96 w-full max-w-5xl rounded-3xl" />}>
             <AstrologicalEvents />
