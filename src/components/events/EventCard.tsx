@@ -46,7 +46,7 @@ export default function EventCard({ event, showCountdown = false, countdown }: E
   return (
     <>
       <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default transition-shadow duration-200 hover:shadow-md">
-        <span aria-hidden className={cx('h-1 w-full', rarityBars[event.rarity])} />
+        
         <div className="flex flex-1 flex-col gap-4 p-5">
           <div className="flex items-start gap-3">
             <span

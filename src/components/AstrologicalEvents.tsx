@@ -1,11 +1,16 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
-import { addDays, differenceInCalendarDays } from "date-fns";
-import { RiCalendarEventLine, RiMapPinLine, RiSparklingLine, RiTimeLine } from "@remixicon/react";
+import { addDays, differenceInCalendarDays, format, getDay, startOfDay } from "date-fns";
+import {
+  RiArrowRightSLine,
+  RiCalendarEventLine,
+  RiMapPinLine,
+  RiPulseLine,
+  RiSparklingLine,
+} from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import { Chip, type ChipColor } from "@/components/base/badges/chip";
-import { Pagination } from "@/components/base/pagination/pagination";
 import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 import { Spinner } from "@/components/base/spinner/spinner";
 import { cx } from "@/utils/cx";
@@ -14,13 +19,12 @@ import type { AstrologicalEvent } from "@/utils/astrologicalEventDetection";
 import { useAstrologicalEvents } from "../hooks/useAstrologicalEvents";
 import { useCountdownTimer } from "../hooks/useCountdownTimer";
 import { useSharedLocation } from "../hooks/useSharedLocation";
-import EventCard from "./events/EventCard";
-import CalendarEventItem from "./events/CalendarEventItem";
+import EventModal from "./events/EventModal";
 import LocationRequestToast from "./reusable/LocationRequestToast";
 import StatusToast from "./reusable/StatusToast";
 import PlanetaryHours from "./PlanetaryHours";
 
-type Tab = "upcoming" | "calendar" | "planetaryHours";
+type Tab = "upcoming" | "planetaryHours";
 type Rarity = AstrologicalEvent["rarity"];
 
 const RARITY_CHIP: Record<Rarity, ChipColor> = {
@@ -30,23 +34,47 @@ const RARITY_CHIP: Record<Rarity, ChipColor> = {
   veryRare: "rose",
 };
 
-const RARITY_DOT: Record<Rarity, string> = {
-  common: "bg-text-tertiary",
-  uncommon: "bg-status-blue-text",
-  rare: "bg-status-purple-text",
-  veryRare: "bg-status-rose-text",
+const RARITY_TONE: Record<Rarity, { fill: string; soft: string }> = {
+  common: { fill: "#a3a3a3", soft: "var(--color-background-tertiary-default)" },
+  uncommon: { fill: "#38bdf8", soft: "var(--color-brand-sky)" },
+  rare: { fill: "#a78bfa", soft: "var(--color-brand-lavender)" },
+  veryRare: { fill: "#ff5fd2", soft: "var(--color-brand-pink)" },
 };
 
-const PAGE_SIZE = 12;
-const RIBBON_DAYS = 90;
+const RARITY_RANK: Record<Rarity, number> = { common: 0, uncommon: 1, rare: 2, veryRare: 3 };
+const RARITIES: Rarity[] = ["common", "uncommon", "rare", "veryRare"];
+const SKY_DAYS = 90;
+const PAGE = 12;
+const WEEKDAYS = ["S", "M", "T", "W", "T", "F", "S"];
 const SPECTRUM = "conic-gradient(from 90deg, #ff91e9, #f2e356, #4ade80, #6bdbff, #d9c8ff, #ff91e9)";
+
+const GROUPS = [
+  { id: "now", label: "Happening now" },
+  { id: "week", label: "This week" },
+  { id: "month", label: "Next 30 days" },
+  { id: "later", label: "Later" },
+  { id: "past", label: "Earlier this year" },
+] as const;
+type GroupId = (typeof GROUPS)[number]["id"];
+
+interface SkyDay {
+  key: string;
+  date: Date;
+  events: AstrologicalEvent[];
+  top: Rarity | null;
+  isToday: boolean;
+}
+
+interface SkyMonth {
+  key: string;
+  label: string;
+  lead: number;
+  days: SkyDay[];
+}
 
 function readableType(type: string): string {
   if (type === "planetarySigns") return "Planetary Signs";
-  return type
-    .replace(/([A-Z])/g, " $1")
-    .replace(/^./, (s) => s.toUpperCase())
-    .trim();
+  return type.replace(/([A-Z])/g, " $1").replace(/^./, (s) => s.toUpperCase()).trim();
 }
 
 function matchesType(event: AstrologicalEvent, type: string | null): boolean {
@@ -60,18 +88,59 @@ function countdownLabel(value?: string): string {
   return value.includes("ago") || value === "Now" ? value : `in ${value}`;
 }
 
-function shortDate(date: Date): string {
-  return date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" });
+function displayDate(event: AstrologicalEvent): Date {
+  return (event.type === "planetInSign" || event.type === "retrograde") && event.startDate ? event.startDate : event.date;
 }
 
-function dayKey(date: Date): string {
-  return date.toISOString().split("T")[0];
+function groupOf(event: AstrologicalEvent, today: Date): GroupId {
+  if (event.duration?.isOngoing) return "now";
+  const days = differenceInCalendarDays(event.date, today);
+  if (days < 0) return "past";
+  if (days <= 7) return "week";
+  if (days <= 30) return "month";
+  return "later";
+}
+
+function EventRow({ event, countdown, onOpen }: { event: AstrologicalEvent; countdown?: string; onOpen: (e: AstrologicalEvent) => void }) {
+  const date = displayDate(event);
+  const showTimer = countdown && event.type !== "planetInSign";
+  return (
+    <li>
+      <button
+        type="button"
+        onClick={() => onOpen(event)}
+        className="group flex w-full items-center gap-4 px-4 py-3 text-start outline-none transition-colors hover:bg-background-primary-hover focus-visible:bg-background-primary-hover"
+      >
+        <span
+          className="flex size-12 shrink-0 flex-col items-center justify-center rounded-xl"
+          style={{ background: RARITY_TONE[event.rarity].soft }}
+        >
+          <span className="text-[10px] font-semibold uppercase leading-none tracking-wide text-text-secondary">{format(date, "MMM")}</span>
+          <span className="text-title-3-semibold leading-tight text-text-primary">{format(date, "d")}</span>
+        </span>
+        <div className="min-w-0 flex-1">
+          <p className="flex min-w-0 items-center gap-2">
+            <span aria-hidden>{event.emoji}</span>
+            <span className="truncate text-body-semibold text-text-primary">{event.name}</span>
+          </p>
+          <p className="mt-0.5 line-clamp-1 text-body-2-regular text-text-secondary">{event.description}</p>
+        </div>
+        <div className="hidden shrink-0 flex-col items-end gap-1 sm:flex">
+          <Chip variant="caption" color={RARITY_CHIP[event.rarity]}>{RARITY_BADGES[event.rarity].text}</Chip>
+          {showTimer && <span className="text-caption-1-medium tabular-nums text-text-tertiary">{countdownLabel(countdown)}</span>}
+        </div>
+        <RiArrowRightSLine aria-hidden className="size-5 shrink-0 text-foreground-icon-tertiary transition-transform group-hover:translate-x-0.5" />
+      </button>
+    </li>
+  );
 }
 
 export default function AstrologicalEvents() {
   const [activeTab, setActiveTab] = useState<Tab>("upcoming");
   const [selectedType, setSelectedType] = useState<string | null>(null);
-  const [page, setPage] = useState(1);
+  const [visible, setVisible] = useState(PAGE);
+  const [pickedDay, setPickedDay] = useState<string | null>(null);
+  const [openEvent, setOpenEvent] = useState<AstrologicalEvent | null>(null);
 
   const {
     isLocationToastVisible,
@@ -88,10 +157,8 @@ export default function AstrologicalEvents() {
     status: "info" as "success" | "error" | "info" | "loading",
     isVisible: false,
   });
-
-  const showToast = (title: string, message: string, status: "success" | "error" | "info" | "loading") => {
+  const showToast = (title: string, message: string, status: "success" | "error" | "info" | "loading") =>
     setToast({ title, message, status, isVisible: true });
-  };
   const hideToast = () => setToast((prev) => ({ ...prev, isVisible: false }));
 
   const handleLocationSetWithFeedback = (location: { name: string; coordinates: { lat: string; lon: string }; timezone?: string }) => {
@@ -101,10 +168,7 @@ export default function AstrologicalEvents() {
   };
 
   const locationCoordinates = locationDisplay?.coordinates
-    ? {
-        latitude: parseFloat(locationDisplay.coordinates.lat),
-        longitude: parseFloat(locationDisplay.coordinates.lon),
-      }
+    ? { latitude: parseFloat(locationDisplay.coordinates.lat), longitude: parseFloat(locationDisplay.coordinates.lon) }
     : undefined;
 
   const {
@@ -126,78 +190,80 @@ export default function AstrologicalEvents() {
     [upcomingEvents, selectedType]
   );
 
-  const ongoingCount = useMemo(
-    () => upcomingEvents.filter((event) => event.duration?.isOngoing).length,
-    [upcomingEvents]
-  );
+  const ongoingCount = useMemo(() => upcomingEvents.filter((event) => event.duration?.isOngoing).length, [upcomingEvents]);
 
-  const ribbon = useMemo(() => {
-    const today = new Date();
-    const items = filteredEvents
-      .map((event) => ({ event, days: differenceInCalendarDays(event.date, today) }))
-      .filter((item) => item.days >= 0 && item.days <= RIBBON_DAYS)
-      .sort((a, b) => a.days - b.days);
-    const laneEnds: number[] = [];
-    const placed = items.map((item) => {
-      const pct = (item.days / RIBBON_DAYS) * 100;
-      let lane = laneEnds.findIndex((end) => end < pct - 2.2);
-      if (lane === -1) {
-        if (laneEnds.length < 4) {
-          lane = laneEnds.length;
-          laneEnds.push(pct);
-        } else {
-          lane = 3;
-          laneEnds[3] = pct;
-        }
-      } else {
-        laneEnds[lane] = pct;
+  const sky = useMemo(() => {
+    const start = startOfDay(new Date());
+    const byDay = new Map<string, AstrologicalEvent[]>();
+    for (const event of filteredEvents) {
+      let offset = differenceInCalendarDays(event.date, start);
+      if (offset < 0 && event.duration?.isOngoing) offset = 0;
+      if (offset < 0 || offset >= SKY_DAYS) continue;
+      const key = format(addDays(start, offset), "yyyy-MM-dd");
+      const list = byDay.get(key) ?? [];
+      list.push(event);
+      byDay.set(key, list);
+    }
+    const months: SkyMonth[] = [];
+    let firstKey: string | null = null;
+    for (let i = 0; i < SKY_DAYS; i++) {
+      const date = addDays(start, i);
+      const monthKey = format(date, "yyyy-MM");
+      let month = months[months.length - 1];
+      if (!month || month.key !== monthKey) {
+        month = { key: monthKey, label: format(date, "MMMM"), lead: getDay(date), days: [] };
+        months.push(month);
       }
-      return { ...item, pct, lane };
-    });
-    const ticks = [0, 30, 60, 90].map((d) => ({
-      pct: (d / RIBBON_DAYS) * 100,
-      label: d === 0 ? "Today" : shortDate(addDays(today, d)),
-    }));
-    return { placed, ticks };
+      const key = format(date, "yyyy-MM-dd");
+      const events = byDay.get(key) ?? [];
+      let top: Rarity | null = null;
+      for (const event of events) {
+        if (top === null || RARITY_RANK[event.rarity] > RARITY_RANK[top]) top = event.rarity;
+      }
+      if (events.length > 0 && firstKey === null) firstKey = key;
+      month.days.push({ key, date, events, top, isToday: i === 0 });
+    }
+    return { months, firstKey };
   }, [filteredEvents]);
 
-  const totalPages = Math.ceil(filteredEvents.length / PAGE_SIZE);
-  const currentPage = Math.min(page, Math.max(totalPages, 1));
-  const spotlight = nextMajorEvent;
+  const activeDay = useMemo(() => {
+    const all = sky.months.flatMap((m) => m.days);
+    const picked = pickedDay ? all.find((d) => d.key === pickedDay && d.events.length > 0) : undefined;
+    return picked ?? all.find((d) => d.key === sky.firstKey) ?? null;
+  }, [sky, pickedDay]);
+
+  const grouped = useMemo(() => {
+    const today = startOfDay(new Date());
+    const buckets = new Map<GroupId, AstrologicalEvent[]>();
+    for (const event of filteredEvents.slice(0, visible)) {
+      const id = groupOf(event, today);
+      const list = buckets.get(id) ?? [];
+      list.push(event);
+      buckets.set(id, list);
+    }
+    return GROUPS.filter((g) => buckets.has(g.id)).map((g) => ({ ...g, items: buckets.get(g.id)! }));
+  }, [filteredEvents, visible]);
+
   const typeKeys = Object.keys(eventsByType);
+  const spotlight = nextMajorEvent;
 
-  const calendarDays = useMemo(() => {
-    const todayKey = dayKey(new Date());
-    return Array.from({ length: 30 }, (_, i) => {
-      const date = addDays(new Date(), i);
-      const target = dayKey(date);
-      const dayEvents = filteredEvents.filter((event) => {
-        if (dayKey(event.date) === target) return true;
-        if (event.duration?.isOngoing && event.startDate && event.endDate) {
-          const start = dayKey(event.startDate);
-          const end = dayKey(event.endDate);
-          if (target === todayKey && target >= start && target <= end) return true;
-          if (target === end) return true;
-        }
-        return false;
-      });
-      return { i, date, dayEvents };
-    }).filter((day) => day.dayEvents.length > 0);
-  }, [filteredEvents]);
+  const selectType = (type: string | null) => {
+    setSelectedType(type);
+    setVisible(PAGE);
+    setPickedDay(null);
+  };
 
   return (
     <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] px-[5%] py-16 lg:py-20">
       <div className="mx-auto flex max-w-[1560px] flex-col gap-8">
-        {/* Header + spotlight */}
+        {/* Header + Next up */}
         <div className="grid items-stretch gap-6 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,1fr)]">
           <div className="flex flex-col justify-center gap-4">
-            <span className="inline-flex w-fit items-center gap-2 rounded-full bg-status-purple-background px-3 py-1 text-caption-1-semibold text-status-purple-text">
+            <span className="inline-flex w-fit items-center gap-2 rounded-full px-3 py-1 text-caption-1-semibold text-text-primary" style={{ background: "var(--color-brand-lavender)" }}>
               <RiSparklingLine aria-hidden className="size-4" />
               LIVE SKY TRACKER
             </span>
-            <h2 className="text-title-1-semibold text-text-primary lg:text-[2.5rem] lg:leading-[1.08] lg:tracking-tight">
-              Celestial Events
-            </h2>
+            <h2 className="text-title-1-semibold text-text-primary lg:text-[2.5rem] lg:leading-[1.08] lg:tracking-tight">Celestial Events</h2>
             <p className="max-w-xl text-body-regular text-text-secondary">
               Eclipses, retrogrades and rare alignments for the next 90 days, calculated for where you are.
             </p>
@@ -213,16 +279,8 @@ export default function AstrologicalEvents() {
             </div>
           </div>
 
-          <div
-            id="celestial-spotlight"
-            className="relative overflow-hidden rounded-3xl p-6 text-white sm:p-7"
-            style={{ background: "#121116" }}
-          >
-            <div
-              aria-hidden
-              className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full opacity-35"
-              style={{ background: SPECTRUM, filter: "blur(40px)" }}
-            />
+          <div id="celestial-spotlight" className="relative overflow-hidden rounded-3xl p-6 text-white sm:p-7" style={{ background: "#121116" }}>
+            <div aria-hidden className="pointer-events-none absolute -right-20 -top-20 size-64 rounded-full opacity-35" style={{ background: SPECTRUM, filter: "blur(40px)" }} />
             <div className="relative flex h-full flex-col gap-5">
               <span className="text-caption-1-semibold uppercase tracking-widest text-white/55">Next up</span>
               {isLoading ? (
@@ -234,11 +292,7 @@ export default function AstrologicalEvents() {
                 <>
                   <div className="flex items-center gap-4">
                     <span className="shrink-0 rounded-full p-[2px]" style={{ background: SPECTRUM }}>
-                      <span
-                        className="flex size-14 items-center justify-center rounded-full text-title-2-medium"
-                        style={{ background: "#121116" }}
-                        aria-hidden
-                      >
+                      <span className="flex size-14 items-center justify-center rounded-full text-title-2-medium" style={{ background: "#121116" }} aria-hidden>
                         {spotlight.emoji}
                       </span>
                     </span>
@@ -246,20 +300,16 @@ export default function AstrologicalEvents() {
                       <p className="break-words text-title-3-semibold">{spotlight.name}</p>
                       <p className="mt-0.5 flex items-center gap-1.5 text-body-2-regular text-white/65">
                         <RiCalendarEventLine aria-hidden className="size-4" />
-                        {shortDate(spotlight.date)}
+                        {format(spotlight.date, "MMM d")}
                       </p>
                     </div>
                   </div>
                   <div className="mt-auto flex flex-wrap items-end justify-between gap-3">
                     <div>
                       <p className="text-caption-1-medium text-white/55">Countdown</p>
-                      <p className="text-[2.25rem] font-semibold leading-none tabular-nums">
-                        {countdownLabel(countdowns[spotlight.id]) || "Soon"}
-                      </p>
+                      <p className="text-[2.25rem] font-semibold leading-none tabular-nums">{countdownLabel(countdowns[spotlight.id]) || "Soon"}</p>
                     </div>
-                    <Chip variant="caption" color={RARITY_CHIP[spotlight.rarity]}>
-                      {RARITY_BADGES[spotlight.rarity].text}
-                    </Chip>
+                    <Chip variant="caption" color={RARITY_CHIP[spotlight.rarity]}>{RARITY_BADGES[spotlight.rarity].text}</Chip>
                   </div>
                 </>
               ) : (
@@ -273,115 +323,171 @@ export default function AstrologicalEvents() {
         {!isLoading && !error && (
           <div className="grid gap-3 sm:grid-cols-3">
             {[
-              { tone: "#6bdbff", label: "Events in the next 90 days", value: String(totalEventCount) },
-              { tone: "#4ade80", label: "Happening now", value: String(ongoingCount) },
-              {
-                tone: "#ff91e9",
-                label: "Most common type",
-                value: mostCommonEventType ? readableType(mostCommonEventType) : "Stable period",
-              },
+              { Icon: RiCalendarEventLine, tone: "var(--color-brand-sky)", label: "Events in the next 90 days", value: String(totalEventCount) },
+              { Icon: RiPulseLine, tone: "var(--color-brand-green)", label: "Happening now", value: String(ongoingCount) },
+              { Icon: RiSparklingLine, tone: "var(--color-brand-pink)", label: "Most common type", value: mostCommonEventType ? readableType(mostCommonEventType) : "Stable period" },
             ].map((stat) => (
-              <div key={stat.label} className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
-                <span className="mb-3 block h-1 w-8 rounded-full" style={{ background: stat.tone }} aria-hidden />
-                <p className="text-title-3-semibold text-text-primary">{stat.value}</p>
-                <p className="text-body-2-regular text-text-secondary">{stat.label}</p>
+              <div key={stat.label} className="flex items-center gap-4 rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+                <span className="flex size-11 shrink-0 items-center justify-center rounded-xl text-text-primary" style={{ background: stat.tone }} aria-hidden>
+                  <stat.Icon className="size-5" />
+                </span>
+                <div className="min-w-0">
+                  <p className="truncate text-title-3-semibold text-text-primary">{stat.value}</p>
+                  <p className="text-body-2-regular text-text-secondary">{stat.label}</p>
+                </div>
               </div>
             ))}
           </div>
         )}
 
-        {/* 90-day ribbon */}
-        {!isLoading && ribbon.placed.length > 0 && activeTab !== "planetaryHours" && (
-          <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-5">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
-              <h3 className="text-headline-semibold text-text-primary">Next 90 days</h3>
-              <div className="flex flex-wrap items-center gap-3 text-caption-1-medium text-text-secondary">
-                {(Object.keys(RARITY_DOT) as Rarity[]).map((rarity) => (
-                  <span key={rarity} className="inline-flex items-center gap-1.5">
-                    <span className={cx("size-2 rounded-full", RARITY_DOT[rarity])} aria-hidden />
-                    {RARITY_BADGES[rarity].text}
-                  </span>
-                ))}
-              </div>
-            </div>
-            <p className="sr-only">
-              {ribbon.placed.length} events on the 90-day timeline. Use the list below for details.
-            </p>
-            <div className="relative h-16" aria-hidden>
-              <div className="absolute inset-x-0 bottom-5 h-px bg-separator-border" />
-              {ribbon.ticks.map((tick) => (
-                <span
-                  key={tick.label}
-                  className="absolute bottom-0 -translate-x-1/2 text-caption-1-regular text-text-tertiary first:translate-x-0 last:-translate-x-full"
-                  style={{ left: `${tick.pct}%` }}
-                >
-                  {tick.label}
-                </span>
-              ))}
-              {ribbon.placed.map((item) => (
-                <span
-                  key={item.event.id}
-                  title={`${item.event.name} - ${shortDate(item.event.date)}`}
-                  className={cx(
-                    "absolute size-2.5 -translate-x-1/2 rounded-full ring-2 ring-background-primary-default",
-                    RARITY_DOT[item.event.rarity]
-                  )}
-                  style={{ left: `${item.pct}%`, bottom: `${20 + item.lane * 10 - 4}px` }}
-                />
-              ))}
-            </div>
-          </div>
-        )}
-
-        {/* Toolbar */}
-        <div className="flex flex-col gap-4">
-          <div className="overflow-x-auto">
-            <SegmentedControl
-              aria-label="Astrological events views"
-              selectedKeys={[activeTab]}
-              onSelectionChange={(keys) => {
-                const selected = Array.from(keys)[0];
-                if (selected === "upcoming" || selected === "calendar" || selected === "planetaryHours") setActiveTab(selected);
-              }}
-            >
-              <SegmentedControlItem id="upcoming">Upcoming</SegmentedControlItem>
-              <SegmentedControlItem id="calendar">Calendar</SegmentedControlItem>
-              <SegmentedControlItem id="planetaryHours">Planetary Hours</SegmentedControlItem>
-            </SegmentedControl>
-          </div>
-
-          {!isLoading && activeTab !== "planetaryHours" && typeKeys.length > 0 && (
-            <div className="-mx-1 flex gap-2 overflow-x-auto px-1 pb-1" role="group" aria-label="Filter by event type">
+        {/* Type filter */}
+        {!isLoading && typeKeys.length > 0 && (
+          <div className="-mx-1 overflow-x-auto px-1 pb-1">
+            <div className="inline-flex gap-1 rounded-2xl bg-background-secondary-default p-1" role="group" aria-label="Filter by event type">
               {[null, ...typeKeys].map((type) => {
                 const active = selectedType === type;
-                const count = type ? eventsByType[type]?.length || 0 : null;
                 return (
                   <button
                     key={type ?? "all"}
                     type="button"
                     aria-pressed={active}
-                    onClick={() => {
-                      setSelectedType(type);
-                      setPage(1);
-                    }}
+                    onClick={() => selectType(type)}
                     className={cx(
-                      "inline-flex shrink-0 items-center gap-1.5 rounded-full border px-3 py-1.5 text-body-2-medium transition-colors duration-150",
-                      "outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring",
-                      active
-                        ? "border-transparent bg-text-primary text-background-primary-default"
-                        : "border-border-button-default bg-background-primary-default text-text-secondary hover:text-text-primary"
+                      "inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-xl px-3 py-1.5 text-body-2-medium outline-none transition-colors duration-150",
+                      "focus-visible:ring-2 focus-visible:ring-border-focus-ring",
+                      active ? "bg-background-primary-default text-text-primary shadow-xs" : "text-text-secondary hover:text-text-primary"
                     )}
                   >
-                    {type ? readableType(type) : "All types"}
-                    {count !== null && (
-                      <span className={cx("rounded-full px-1.5 text-caption-1-semibold", active ? "bg-white/20" : "bg-background-secondary-default")}>
-                        {count}
-                      </span>
-                    )}
+                    {type ? readableType(type) : "All"}
+                    {type && <span className="text-caption-1-semibold text-text-tertiary">{eventsByType[type]?.length || 0}</span>}
                   </button>
                 );
               })}
             </div>
+          </div>
+        )}
+
+        {/* Sky ahead */}
+        {!isLoading && (
+          <div className="grid gap-5 rounded-3xl border border-border-button-default bg-background-primary-default p-5 lg:grid-cols-[minmax(0,1fr)_320px] lg:p-6">
+            <div className="min-w-0">
+              <div className="mb-5 flex flex-wrap items-baseline justify-between gap-3">
+                <h3 className="text-title-3-semibold text-text-primary">Sky ahead</h3>
+                <div className="flex flex-wrap items-center gap-3 text-caption-1-medium text-text-secondary">
+                  {RARITIES.map((rarity) => (
+                    <span key={rarity} className="inline-flex items-center gap-1.5">
+                      <span className="size-2 rounded-full" style={{ background: RARITY_TONE[rarity].fill }} aria-hidden />
+                      {RARITY_BADGES[rarity].text}
+                    </span>
+                  ))}
+                </div>
+              </div>
+              <div className="grid gap-6 sm:grid-cols-2 2xl:grid-cols-4">
+                {sky.months.map((month) => (
+                  <div key={month.key} className="min-w-0">
+                    <p className="mb-2 text-body-semibold text-text-primary">{month.label}</p>
+                    <div className="grid grid-cols-7 gap-1 text-center">
+                      {WEEKDAYS.map((w, i) => (
+                        <span key={i} className="pb-1 text-caption-1-medium text-text-tertiary" aria-hidden>{w}</span>
+                      ))}
+                      {Array.from({ length: month.lead }, (_, i) => <span key={`b${i}`} aria-hidden />)}
+                      {month.days.map((day) => {
+                        const label = format(day.date, "d");
+                        if (!day.top) {
+                          return (
+                            <span
+                              key={day.key}
+                              className={cx(
+                                "mx-auto flex aspect-square w-full max-w-9 items-center justify-center rounded-full text-body-2-regular text-text-tertiary",
+                                day.isToday && "text-text-primary ring-1 ring-accent-500"
+                              )}
+                            >
+                              {label}
+                            </span>
+                          );
+                        }
+                        const selected = activeDay?.key === day.key;
+                        return (
+                          <button
+                            key={day.key}
+                            type="button"
+                            aria-pressed={selected}
+                            aria-label={`${format(day.date, "EEEE, MMMM d")}: ${day.events.length} event${day.events.length > 1 ? "s" : ""}`}
+                            onClick={() => setPickedDay(day.key)}
+                            className={cx(
+                              "relative mx-auto flex aspect-square w-full max-w-9 items-center justify-center rounded-full text-body-2-medium outline-none transition-transform duration-150 hover:scale-105",
+                              "focus-visible:ring-2 focus-visible:ring-border-focus-ring",
+                              selected ? "bg-text-primary text-background-primary-default" : "text-text-primary",
+                              day.isToday && !selected && "ring-1 ring-accent-500"
+                            )}
+                            style={selected ? undefined : { background: RARITY_TONE[day.top].soft }}
+                          >
+                            {label}
+                            <span className="absolute bottom-1 size-1 rounded-full" style={{ background: RARITY_TONE[day.top].fill }} aria-hidden />
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+
+            <aside className="flex min-w-0 flex-col gap-3 rounded-2xl bg-background-secondary-default p-4" aria-live="polite">
+              {activeDay ? (
+                <>
+                  <div>
+                    <p className="text-caption-1-semibold uppercase tracking-wider text-text-tertiary">{format(activeDay.date, "EEEE")}</p>
+                    <p className="text-title-3-semibold text-text-primary">{format(activeDay.date, "MMMM d")}</p>
+                  </div>
+                  <ul className="flex flex-col gap-2">
+                    {activeDay.events.map((event) => (
+                      <li key={event.id}>
+                        <button
+                          type="button"
+                          onClick={() => setOpenEvent(event)}
+                          className="flex w-full items-center gap-3 rounded-xl bg-background-primary-default p-3 text-start shadow-xs outline-none transition-colors hover:bg-background-primary-hover focus-visible:ring-2 focus-visible:ring-border-focus-ring"
+                        >
+                          <span className="flex size-9 shrink-0 items-center justify-center rounded-lg text-headline-medium" style={{ background: RARITY_TONE[event.rarity].soft }} aria-hidden>
+                            {event.emoji}
+                          </span>
+                          <span className="min-w-0 flex-1">
+                            <span className="block truncate text-body-2-medium text-text-primary">{event.name}</span>
+                            <span className="block text-caption-1-regular text-text-tertiary">{RARITY_BADGES[event.rarity].text}</span>
+                          </span>
+                          <RiArrowRightSLine aria-hidden className="size-4 shrink-0 text-foreground-icon-tertiary" />
+                        </button>
+                      </li>
+                    ))}
+                  </ul>
+                </>
+              ) : (
+                <p className="m-auto text-center text-body-2-regular text-text-tertiary">
+                  No notable events in the next 90 days{selectedType ? ` for ${readableType(selectedType)}` : ""}.
+                </p>
+              )}
+            </aside>
+          </div>
+        )}
+
+        {/* Tabs */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <SegmentedControl
+            aria-label="Astrological events views"
+            selectedKeys={[activeTab]}
+            onSelectionChange={(keys) => {
+              const selected = Array.from(keys)[0];
+              if (selected === "upcoming" || selected === "planetaryHours") setActiveTab(selected);
+            }}
+          >
+            <SegmentedControlItem id="upcoming">Upcoming</SegmentedControlItem>
+            <SegmentedControlItem id="planetaryHours">Planetary Hours</SegmentedControlItem>
+          </SegmentedControl>
+          {isUpdating && !isLoading && activeTab === "upcoming" && (
+            <span role="status" className="inline-flex items-center gap-2 text-body-2-regular text-text-secondary">
+              <Spinner size="sm" aria-hidden />
+              More events are being calculated.
+            </span>
           )}
         </div>
 
@@ -392,36 +498,33 @@ export default function AstrologicalEvents() {
           </div>
         )}
 
-        {isUpdating && !isLoading && activeTab !== "planetaryHours" && (
-          <div role="status" className="flex items-center gap-2 text-body-2-regular text-text-secondary">
-            <Spinner size="sm" aria-hidden />
-            More events are being calculated.
-          </div>
-        )}
-
-        {/* Content */}
-        <div className="min-h-[400px]">
-          {isLoading && activeTab !== "planetaryHours" && (
+        <div className="min-h-[320px]">
+          {isLoading && activeTab === "upcoming" && (
             <div className="py-20 text-center">
-              <div className="mb-4 flex justify-center">
-                <Spinner aria-label="Calculating events" />
-              </div>
+              <div className="mb-4 flex justify-center"><Spinner aria-label="Calculating events" /></div>
               <h3 className="mb-2 text-title-3-semibold text-text-primary">Calculating Events</h3>
-              <p className="text-body-regular text-text-secondary">
-                Scanning 90 days of astronomical data for rare celestial phenomena...
-              </p>
+              <p className="text-body-regular text-text-secondary">Scanning 90 days of astronomical data for rare celestial phenomena...</p>
             </div>
           )}
 
           {!isLoading && (!error || upcomingEvents.length > 0) && activeTab === "upcoming" && (
             filteredEvents.length > 0 ? (
               <div className="flex flex-col gap-6">
-                <div className="grid grid-cols-1 gap-5 md:grid-cols-2 xl:grid-cols-3">
-                  {filteredEvents.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE).map((event) => (
-                    <EventCard key={event.id} event={event} showCountdown countdown={countdowns[event.id]} />
-                  ))}
-                </div>
-                <Pagination page={currentPage} totalPages={totalPages} onChange={setPage} aria-label="Upcoming events pages" />
+                {grouped.map((group) => (
+                  <section key={group.id}>
+                    <h3 className="mb-2 px-1 text-caption-1-semibold uppercase tracking-wider text-text-tertiary">{group.label}</h3>
+                    <ul className="divide-y divide-separator-border overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default">
+                      {group.items.map((event) => (
+                        <EventRow key={event.id} event={event} countdown={countdowns[event.id]} onOpen={setOpenEvent} />
+                      ))}
+                    </ul>
+                  </section>
+                ))}
+                {visible < filteredEvents.length && (
+                  <Button variant="secondary" className="self-center" onClick={() => setVisible((v) => v + PAGE)}>
+                    Show more ({filteredEvents.length - visible} left)
+                  </Button>
+                )}
               </div>
             ) : (
               <div className="py-12 text-center">
@@ -432,62 +535,14 @@ export default function AstrologicalEvents() {
                       ? `No ${readableType(selectedType)} events detected in the next 90 days.`
                       : "No rare astronomical events detected in the next 90 days."}
                 </p>
-                <p className="mt-2 text-body-2-regular text-text-tertiary">
-                  {isUpdating ? "More events are still being calculated." : "This indicates a relatively stable cosmic period."}
-                </p>
               </div>
             )
           )}
 
-          {!isLoading && (!error || upcomingEvents.length > 0) && activeTab === "calendar" && (
-            <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-5 sm:p-8">
-              <h3 className="mb-6 flex items-center gap-2 text-title-3-semibold text-text-primary">
-                <RiTimeLine aria-hidden className="size-5 text-foreground-icon-secondary" />
-                Next 30 days
-              </h3>
-              {calendarDays.length > 0 ? (
-                <ol className="relative flex flex-col gap-6 before:absolute before:inset-y-2 before:start-[7px] before:w-px before:bg-separator-border">
-                  {calendarDays.map(({ i, date, dayEvents }) => (
-                    <li key={i} className="relative ps-8">
-                      <span
-                        aria-hidden
-                        className={cx(
-                          "absolute start-0 top-1 size-[15px] rounded-full border-2 border-background-primary-default",
-                          i === 0 ? "bg-accent-500" : "bg-border-button-hover"
-                        )}
-                      />
-                      <p className="mb-3 flex flex-wrap items-baseline gap-2">
-                        <span className="text-body-semibold text-text-primary">
-                          {i === 0 ? "Today" : date.toLocaleDateString("en-US", { month: "short", day: "numeric", timeZone: "UTC" })}
-                        </span>
-                        <span className="text-body-2-regular text-text-tertiary">
-                          {date.toLocaleDateString("en-US", { weekday: "long", timeZone: "UTC" })}
-                        </span>
-                      </p>
-                      <div className="grid gap-2 lg:grid-cols-2">
-                        {dayEvents.map((event) => (
-                          <CalendarEventItem key={event.id} event={event} />
-                        ))}
-                      </div>
-                    </li>
-                  ))}
-                </ol>
-              ) : (
-                <div className="py-12 text-center">
-                  <p className="text-body-regular text-text-tertiary">
-                    {isUpdating
-                      ? "Looking for events in the next 30 days..."
-                      : selectedType
-                        ? `No ${readableType(selectedType)} events detected in the next 30 days.`
-                        : "No astronomical events detected in the next 30 days."}
-                  </p>
-                </div>
-              )}
-            </div>
-          )}
-
           {activeTab === "planetaryHours" && <PlanetaryHours location={locationDisplay} />}
         </div>
+
+        {openEvent && <EventModal event={openEvent} isOpen onClose={() => setOpenEvent(null)} />}
 
         <LocationRequestToast
           isVisible={isLocationToastVisible}

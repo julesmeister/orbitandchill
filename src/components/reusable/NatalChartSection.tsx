@@ -4,6 +4,7 @@
 import React from "react";
 import dynamic from "next/dynamic";
 import { useRouter } from "next/navigation";
+import { RiHashtag, RiHome4Line, RiPlanetLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import NatalChartForm from "@/components/forms/NatalChartForm";
 import { NatalChartFormData } from "@/hooks/useNatalChartForm";
@@ -16,6 +17,12 @@ const NatalHeroScene = dynamic(() => import("@/components/home/NatalHeroScene"),
   ssr: false,
   loading: () => <div className="natal-hero__scene--loading" aria-hidden="true" />,
 });
+
+const FEATURE_STYLE = [
+  { Icon: RiHome4Line, tone: "var(--color-brand-pink)" },
+  { Icon: RiHashtag, tone: "var(--color-brand-sky)" },
+  { Icon: RiPlanetLine, tone: "var(--color-brand-yellow)" },
+];
 
 interface NatalChartSectionProps {
   config: NatalChartSectionConfig;
@@ -61,7 +68,7 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
                 </Button>
               </div>
               <div
-                className="natal-hero__insights rounded-2xl border border-border-button-default p-5"
+                className="natal-hero__insights rounded-2xl p-5"
                 style={{ backgroundColor: config.quickInsights.backgroundColor }}
               >
                 <h4 className="mb-3 text-body-semibold text-text-primary">{config.quickInsights.title}</h4>
@@ -77,13 +84,7 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
               <NatalChartForm
                 onSubmit={onFormSubmit}
                 isSubmitting={isGenerating}
-                submitText={
-                  isGenerating
-                    ? "Generating Chart..."
-                    : cachedChart
-                      ? "View Your Chart"
-                      : "Generate Chart"
-                }
+                submitText={isGenerating ? "Generating Chart..." : cachedChart ? "View Your Chart" : "Generate Chart"}
                 showSubmitButton={true}
               />
             </div>
@@ -92,21 +93,22 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
 
         <div className="natal-hero__panel natal-hero__panel--visual">
           <NatalHeroScene />
-          <ol className="natal-hero__features">
-            {config.features.map((feature, index) => (
-              <li key={feature.title}>
-                <span className="natal-hero__feature-index text-text-secondary">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-body-2-medium text-text-primary">{feature.title}</h3>
-                  <p className="natal-hero__feature-text text-caption-1-regular text-text-secondary">
-                    {feature.description}
-                  </p>
-                </div>
-              </li>
-            ))}
-          </ol>
+          <ul className="natal-hero__features">
+            {config.features.map((feature, index) => {
+              const style = FEATURE_STYLE[index % FEATURE_STYLE.length];
+              return (
+                <li key={feature.title}>
+                  <span className="natal-hero__feature-icon" style={{ background: style.tone }} aria-hidden="true">
+                    <style.Icon className="size-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-body-2-medium text-text-primary">{feature.title}</h3>
+                    <p className="natal-hero__feature-text text-caption-1-regular text-text-secondary">{feature.description}</p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
