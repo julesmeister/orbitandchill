@@ -34,7 +34,7 @@ export const useAutoSelection = ({
         setSelectedPerson(personToSelect.id);
         
         // If this person isn't marked as default, make them default
-        if (!personToSelect.isDefault) {
+        if (!personToSelect.isDefault && personToSelect.relationship === 'self') {
           setDefaultPerson(personToSelect.id).catch(console.error);
         }
       }

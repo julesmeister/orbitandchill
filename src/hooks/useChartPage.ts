@@ -88,7 +88,7 @@ export const useChartPage = () => {
         }
 
         if (birthDataSource) {
-          const pending = !peopleSelectedPerson && !selectedPerson
+          const pending = Boolean(birthDataSource)
             ? takePendingChartGeneration(user.id, birthDataSource)
             : null;
           if (pending) {
@@ -286,7 +286,7 @@ export const useChartPage = () => {
   // Use the activeSelectedPerson which properly includes the default person with relationship: 'self'
   const personToShow = activeSelectedPerson;
 
-  const birthDataToShow = explicitSelectedPerson?.birthData || user?.birthData || personToShow?.birthData || cachedChart?.metadata?.birthData;
+  const birthDataToShow = cachedChart?.metadata?.birthData || explicitSelectedPerson?.birthData || user?.birthData || personToShow?.birthData;
 
   // Determine if user has birth data (form was submitted)
   // Check both personToShow and user birthData to catch all cases

@@ -1,12 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-
 import React, { useEffect, useRef } from "react";
 import { Time } from "@internationalized/date";
 import { RiCheckLine, RiMapPinLine, RiSparklingLine } from "@remixicon/react";
 import { ComboBox, ComboBoxItem } from "@/components/base/combobox/combobox";
 import { Input } from "@/components/base/input/input";
 import { TimeField } from "@/components/base/time-field/time-field";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
 import { useFormData } from "@/hooks/dataHooks/useFormData";
 import { useLocationSearch } from "@/hooks/useLocationSearch";
 import { useUserStore } from "@/store/userStore";
@@ -34,9 +34,12 @@ interface NatalChartFormProps {
 }
 
 function parseBirthTime(value: string): Time | null {
-  const match = /^(\d{2}):(\d{2})$/.exec(value);
-  if (!match || Number(match[1]) > 23 || Number(match[2]) > 59) return null;
-  return new Time(Number(match[1]), Number(match[2]));
+  const parts = value.split(":");
+  if (parts.length !== 2 || parts[0].length !== 2 || parts[1].length !== 2) return null;
+  const hour = Number(parts[0]);
+  const minute = Number(parts[1]);
+  if (!Number.isInteger(hour) || !Number.isInteger(minute) || hour < 0 || hour > 23 || minute < 0 || minute > 59) return null;
+  return new Time(hour, minute);
 }
 
 const fieldClassName = "bg-background-secondary-default data-[invalid]:bg-background-tertiary-error data-[disabled]:bg-input-disabled-background";
@@ -52,11 +55,12 @@ const NatalChartForm = ({
 }: NatalChartFormProps) => {
   const { hasStoredData } = useUserStore();
   const {
-    formData, relationship, notes, isDefault, isSaving, isFormValid, submitError,
+    formData, relationship, notes, isDefault, isSaving, isFormValid, submitError, subject,
     handleInputChange, handleRelationshipChange, handleNotesChange,
-    handleIsDefaultChange, handleSubmit,
+    handleIsDefaultChange, handleSubjectChange, handleSubmit,
   } = useFormData({ mode, editingPerson, onPersonSaved, onSubmit });
 
+  const forSomeoneElse = mode === "person" || subject === "other";
   const selectedLocation = useRef("");
   useEffect(() => {
     if (formData.coordinates.lat && formData.coordinates.lon) {
@@ -69,6 +73,14 @@ const NatalChartForm = ({
     handleInputChange("locationOfBirth", location.display_name);
     handleInputChange("coordinates", { lat: location.lat, lon: location.lon });
   }, formData.locationOfBirth);
+
+  // Switching between "Me" and "Someone else" swaps the form contents; keep the place field in step.
+  useEffect(() => {
+    selectedLocation.current = formData.coordinates.lat ? formData.locationOfBirth : "";
+    locationSearch.setLocationQuery(formData.locationOfBirth);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [subject]);
+
   const birthTime = parseBirthTime(formData.timeOfBirth);
 
   return (
@@ -76,30 +88,41 @@ const NatalChartForm = ({
       <div className="mb-6">
         <div className="mb-3 inline-flex items-center gap-2 rounded-full bg-background-secondary-default px-3 py-1 text-caption-1-semibold text-text-secondary">
           <RiSparklingLine aria-hidden="true" className="size-4 text-foreground-icon-secondary" />
-          {mode === "person" ? "BIRTH DETAILS" : "YOUR COSMIC BLUEPRINT"}
+          {forSomeoneElse ? "BIRTH DETAILS" : "YOUR COSMIC BLUEPRINT"}
         </div>
         <h2 className="text-title-1-semibold text-text-primary">
-          {mode === "person" ? editingPerson ? `Edit ${editingPerson.name || "Person"}` : "Add a person" : "Create your natal chart"}
+          {mode === "person" ? editingPerson ? `Edit ${editingPerson.name || "Person"}` : "Add a person" : subject === "other" ? "Create a chart for someone" : "Create your natal chart"}
         </h2>
         <p className="mt-2 text-body-regular text-text-secondary">
-          {mode === "person" ? "Enter their birth details to explore their chart." : "Your birth details map the sky at the moment you arrived."}
+          {forSomeoneElse ? "Enter their birth details to explore their chart. They will be added to your people." : "Your birth details map the sky at the moment you arrived."}
         </p>
-        {mode === "user" && hasStoredData && (
+        {mode === "user" && subject === "self" && hasStoredData && (
           <p className="mt-3 inline-flex items-center gap-2 text-body-2-medium text-text-secondary">
             <RiCheckLine aria-hidden="true" className="size-4 text-accent-600" />
-            Your birth details are automatically saved
+            Your birth details are saved when you generate your chart
           </p>
         )}
       </div>
-
       <form onSubmit={handleSubmit} className="flex flex-col gap-5">
-        <Input label={mode === "person" ? "Name" : "Name (optional)"} value={formData.name} onChange={(value) => handleInputChange("name", value)} placeholder={mode === "person" ? "Enter person's name" : "Enter your name"} isRequired={mode === "person"} fieldClassName={fieldClassName} />
-
+        {mode === "user" && (
+          <SegmentedControl
+            aria-label="Who is this chart for?"
+            className="bg-background-tertiary-default"
+            selectedKeys={[subject]}
+            onSelectionChange={(keys) => {
+              const key = Array.from(keys)[0];
+              if (key === "self" || key === "other") handleSubjectChange(key);
+            }}
+          >
+            <SegmentedControlItem id="self">Me</SegmentedControlItem>
+            <SegmentedControlItem id="other">Someone else</SegmentedControlItem>
+          </SegmentedControl>
+        )}
+        <Input label={forSomeoneElse ? "Name" : "Name (optional)"} value={formData.name} onChange={(value) => handleInputChange("name", value)} placeholder={forSomeoneElse ? "Enter their name" : "Enter your name"} isRequired={forSomeoneElse} fieldClassName={fieldClassName} />
         {mode === "person" && <PersonModeFields relationship={relationship} setRelationship={handleRelationshipChange} notes={notes} setNotes={handleNotesChange} isDefault={isDefault} setIsDefault={handleIsDefaultChange} />}
-
         <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4 sm:p-5">
-          <h3 className="text-headline-semibold text-text-primary">When were you born?</h3>
-          <p className="mt-1 text-body-2-regular text-text-secondary">Use your local birth date and exact time for the most accurate chart.</p>
+          <h3 className="text-headline-semibold text-text-primary">{forSomeoneElse ? "When were they born?" : "When were you born?"}</h3>
+          <p className="mt-1 text-body-2-regular text-text-secondary">Use the local birth date and exact time for the most accurate chart.</p>
           <div className="mt-4 flex flex-col gap-4">
             <DateInput value={formData.dateOfBirth} onChange={(value) => handleInputChange("dateOfBirth", value)} fieldClassName={fieldClassName} />
             <TimeField
@@ -112,7 +135,6 @@ const NatalChartForm = ({
             />
           </div>
         </div>
-
         <ComboBox
           label="Place of birth"
           hint="Search and select a city to use its coordinates."
@@ -138,7 +160,6 @@ const NatalChartForm = ({
         >
           {(location) => <ComboBoxItem id={String(location.place_id)} textValue={location.display_name}>{location.display_name}</ComboBoxItem>}
         </ComboBox>
-
         {submitError && <p role="alert" className="text-body-2-regular text-text-error-primary">{submitError}</p>}
         {showSubmitButton && (
           <SubmitButton
@@ -150,7 +171,7 @@ const NatalChartForm = ({
             isLoadingCache={false}
             mode={mode}
             editingPerson={editingPerson}
-            submitText={submitText}
+            submitText={subject === "other" && mode === "user" ? "Generate Their Chart" : submitText}
           />
         )}
       </form>

@@ -1,5 +1,4 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { BirthData } from '../../types/user';
@@ -7,6 +6,9 @@ import { Person, PersonFormData } from '../../types/people';
 import { useUserStore } from '../../store/userStore';
 import { usePeopleAPI } from '../usePeopleAPI';
 import { useStatusToast } from '../useStatusToast';
+
+/** Who a chart is for. 'self' updates the account owner; 'other' creates a separate person. */
+export type ChartSubject = 'self' | 'other';
 
 export interface FormDataOptions {
   mode?: 'user' | 'person';
@@ -20,28 +22,35 @@ export interface NatalChartFormData extends BirthData {
 }
 
 interface UseFormDataReturn {
-  // Form state
   formData: NatalChartFormData;
   relationship: Person['relationship'];
   notes: string;
   isDefault: boolean;
   isSaving: boolean;
   submitError: string | null;
+  subject: ChartSubject;
 
-  // Form handlers
   handleInputChange: (field: keyof NatalChartFormData, value: string | { lat: string; lon: string }) => void;
   handleRelationshipChange: (value: Person['relationship']) => void;
   handleNotesChange: (value: string) => void;
   handleIsDefaultChange: (value: boolean) => void;
+  handleSubjectChange: (value: ChartSubject) => void;
   handleSubmit: (e: React.FormEvent) => Promise<void>;
 
-  // Validation
   isFormValid: boolean;
 }
 
+const EMPTY_FORM: NatalChartFormData = {
+  name: '',
+  dateOfBirth: '',
+  timeOfBirth: '',
+  locationOfBirth: '',
+  coordinates: { lat: '', lon: '' },
+};
+
 /**
- * Unified form data hook for both NatalChartForm and CompactNatalChartForm
- * Uses direct API calls only (no IndexedDB/Dexie)
+ * Unified form data hook for NatalChartForm and CompactNatalChartForm.
+ * Edits are drafts until submit; nothing is written to the account profile while typing.
  */
 export function useFormData({
   mode = 'user',
@@ -51,123 +60,65 @@ export function useFormData({
 }: FormDataOptions): UseFormDataReturn {
 
   const router = useRouter();
-  const { user, updateBirthData, hasStoredData } = useUserStore();
-  const { people, addPerson, updatePerson, loadPeople } = usePeopleAPI();
-  const { showError, showSuccess } = useStatusToast();
+  const { user, updateBirthData } = useUserStore();
+  const { people, addPerson, updatePerson, setSelectedPerson } = usePeopleAPI();
+  const { showError } = useStatusToast();
 
-  // Form state
-  const [formData, setFormData] = useState<NatalChartFormData>({
-    name: '',
-    dateOfBirth: '',
-    timeOfBirth: '',
-    locationOfBirth: '',
-    coordinates: { lat: '', lon: '' },
-  });
-
+  const [formData, setFormData] = useState<NatalChartFormData>(EMPTY_FORM);
+  const [subject, setSubject] = useState<ChartSubject>('self');
   const [relationship, setRelationship] = useState<Person['relationship']>('other');
   const [notes, setNotes] = useState('');
   const [isDefault, setIsDefault] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  // Debounced update ref
-  const debouncedUpdateRef = useRef<NodeJS.Timeout | null>(null);
-  const pendingSaveRef = useRef<Promise<void>>(Promise.resolve());
   const hasUserDataInitializedRef = useRef(false);
-
-  // Debounced birth data update for user mode
-  const debouncedUpdateBirthData = useCallback((birthData: Partial<BirthData>) => {
-    if (debouncedUpdateRef.current) {
-      clearTimeout(debouncedUpdateRef.current);
-    }
-
-    debouncedUpdateRef.current = setTimeout(() => {
-      const previous = pendingSaveRef.current;
-      const next = previous.catch((error) => {
-        console.error('Previous birth data save failed:', error);
-      }).then(() => updateBirthData(birthData));
-      pendingSaveRef.current = next;
-      void next.catch((error) => console.error('Birth data save failed:', error));
-    }, 1000);
-  }, [updateBirthData]);
-
-  // Consolidated form update handler
-  const updateFormData = useCallback((updates: Partial<NatalChartFormData>) => {
-    setFormData(prevFormData => {
-      const newFormData = { ...prevFormData, ...updates };
-
-      // Only update user birth data in user mode (debounced)
-      if (mode === 'user') {
-        const { name: _name, ...birthData } = newFormData;
-        debouncedUpdateBirthData(birthData);
-      }
-
-      return newFormData;
-    });
-  }, [mode, debouncedUpdateBirthData]);
-
-  // Load saved data when user changes or editing person
   const hasInitializedRef = useRef<string | null>(null);
 
-  useEffect(() => {
-    if (mode === 'user' && user?.birthData && !hasUserDataInitializedRef.current) {
-      const newFormData = {
-        name: user.username || '',
-        dateOfBirth: user.birthData.dateOfBirth || '',
-        timeOfBirth: user.birthData.timeOfBirth || '',
-        locationOfBirth: user.birthData.locationOfBirth || '',
-        coordinates: user.birthData.coordinates || { lat: '', lon: '' },
-      };
+  const fillFromUser = useCallback((): boolean => {
+    const current = useUserStore.getState().user;
+    if (!current?.birthData) return false;
+    setFormData({
+      name: current.username || '',
+      dateOfBirth: current.birthData.dateOfBirth || '',
+      timeOfBirth: current.birthData.timeOfBirth || '',
+      locationOfBirth: current.birthData.locationOfBirth || '',
+      coordinates: current.birthData.coordinates || { lat: '', lon: '' },
+    });
+    return true;
+  }, []);
 
-      setFormData(newFormData);
-      hasUserDataInitializedRef.current = true;
-    } else if (mode === 'person' && editingPerson) {
-      // Only initialize if this is a different person or first time
+  useEffect(() => {
+    if (mode === 'user') {
+      if (subject === 'self' && !hasUserDataInitializedRef.current && user?.birthData) {
+        if (fillFromUser()) hasUserDataInitializedRef.current = true;
+      }
+    } else if (editingPerson) {
       if (hasInitializedRef.current !== editingPerson.id) {
-        const newFormData = {
+        setFormData({
           name: editingPerson.name,
           dateOfBirth: editingPerson.birthData.dateOfBirth,
           timeOfBirth: editingPerson.birthData.timeOfBirth,
           locationOfBirth: editingPerson.birthData.locationOfBirth,
           coordinates: editingPerson.birthData.coordinates,
-        };
-
-        setFormData(newFormData);
+        });
         setRelationship(editingPerson.relationship);
         setNotes(editingPerson.notes || '');
-        setIsDefault(Boolean(editingPerson.isDefault)); // Ensure proper boolean conversion
-
+        setIsDefault(Boolean(editingPerson.isDefault));
         hasInitializedRef.current = editingPerson.id;
       }
-    } else if (mode === 'person' && !editingPerson) {
-      // Reset for new person
-      setFormData({
-        name: '',
-        dateOfBirth: '',
-        timeOfBirth: '',
-        locationOfBirth: '',
-        coordinates: { lat: '', lon: '' },
-      });
+    } else {
+      setFormData(EMPTY_FORM);
       setRelationship('other');
       setNotes('');
       setIsDefault(false);
       hasInitializedRef.current = null;
     }
-  }, [user?.id, mode, editingPerson?.id]);
+  }, [user?.id, user?.birthData, mode, editingPerson?.id, subject, fillFromUser]);
 
-  // Cleanup timeout on unmount
-  useEffect(() => {
-    return () => {
-      if (debouncedUpdateRef.current) {
-        clearTimeout(debouncedUpdateRef.current);
-      }
-    };
-  }, []);
-
-  // Form handlers
   const handleInputChange = useCallback((field: keyof NatalChartFormData, value: string | { lat: string; lon: string }) => {
-    updateFormData({ [field]: value });
-  }, [updateFormData]);
+    setFormData(prev => ({ ...prev, [field]: value }));
+  }, []);
 
   const handleRelationshipChange = useCallback((value: Person['relationship']) => {
     setRelationship(value);
@@ -181,67 +132,55 @@ export function useFormData({
     setIsDefault(value);
   }, []);
 
-  // Form validation
-  const isFormValid = useCallback(() => {
-    const baseValid = !!(formData.dateOfBirth && formData.timeOfBirth && formData.locationOfBirth &&
-      formData.coordinates.lat && formData.coordinates.lon);
-
-    if (mode === 'person') {
-      return baseValid && !!formData.name.trim();
+  const handleSubjectChange = useCallback((value: ChartSubject) => {
+    if (value === subject) return;
+    setSubject(value);
+    setSubmitError(null);
+    if (value === 'other') {
+      setFormData(EMPTY_FORM);
+    } else if (!fillFromUser()) {
+      setFormData(EMPTY_FORM);
     }
+  }, [subject, fillFromUser]);
 
-    return baseValid;
-  }, [formData, mode])();
+  const requiresName = mode === 'person' || subject === 'other';
+  const isFormValid = !!(formData.dateOfBirth && formData.timeOfBirth && formData.locationOfBirth &&
+    formData.coordinates.lat && formData.coordinates.lon) && (!requiresName || !!formData.name.trim());
 
-  // Form submission
   const handleSubmit = useCallback(async (e: React.FormEvent) => {
     e.preventDefault();
     setSubmitError(null);
 
-    // Clear pending updates FIRST to ensure debounced saves complete
-    if (debouncedUpdateRef.current) {
-      clearTimeout(debouncedUpdateRef.current);
-    }
-
-    // Validate user exists
     if (!user || !user.id) {
       setSubmitError("Your profile is still loading. Please wait a moment and try again.");
-      showError(
-        "Profile Not Ready",
-        "Your user profile is still loading. Please wait a moment and try again.",
-        4000
-      );
+      showError("Profile Not Ready", "Your user profile is still loading. Please wait a moment and try again.", 4000);
       return;
     }
 
-    // Validate coordinates
-    if (!formData.coordinates?.lat || !formData.coordinates?.lon ||
-        formData.coordinates.lat === '' || formData.coordinates.lon === '') {
+    if (!formData.coordinates?.lat || !formData.coordinates?.lon) {
       setSubmitError("Select a location from the suggestions before continuing.");
-      showError(
-        "Location Required",
-        "Please select a location from the dropdown to ensure accurate chart calculations.",
-        4000
-      );
+      showError("Location Required", "Please select a location from the dropdown to ensure accurate chart calculations.", 4000);
       return;
     }
 
     if (!isFormValid) {
+      if (requiresName && !formData.name.trim()) setSubmitError("Enter a name for this person.");
       return;
     }
 
     setIsSaving(true);
 
     try {
+      const { name: rawName, ...birthData } = formData;
+      const name = rawName.trim();
+
       if (mode === 'person') {
-        // Handle person mode
-        const { name, ...birthData } = formData;
         const personFormData: PersonFormData = {
           name,
           relationship,
           birthData,
           notes: notes || undefined,
-          isDefault: Boolean(isDefault) // Ensure it's always a proper boolean
+          isDefault: Boolean(isDefault)
         };
 
         let savedPerson: Person;
@@ -252,74 +191,80 @@ export function useFormData({
           savedPerson = await addPerson(personFormData);
         }
 
-        // If this person represents the user ('self'), sync data to user store
-        if (savedPerson.relationship === 'self' && editingPerson?.relationship === 'self' && Boolean(editingPerson?.isDefault)) {
-          const { name: _name, ...birthData } = formData;
+        // Only editing the owner's own default entry may change the account profile.
+        if (editingPerson?.relationship === 'self' && Boolean(editingPerson?.isDefault) && savedPerson.relationship === 'self') {
           await updateBirthData(birthData);
         }
 
+        if (onPersonSaved) onPersonSaved(savedPerson);
+        return;
+      }
 
-        if (onPersonSaved) {
-          onPersonSaved(savedPerson);
+      if (subject === 'other') {
+        // A chart for someone else: create a separate person; never touch the account profile.
+        const savedPerson = await addPerson({ name, relationship: 'other', birthData, isDefault: false });
+        if (!savedPerson?.id) throw new Error('Person creation returned no saved identity');
+        setSelectedPerson(savedPerson.id);
+        router.push('/chart');
+        return;
+      }
+
+      // A chart for the account owner.
+      await updateBirthData(birthData);
+      const saved = useUserStore.getState().user?.birthData;
+      if (!saved ||
+          saved.dateOfBirth !== birthData.dateOfBirth ||
+          saved.timeOfBirth !== birthData.timeOfBirth ||
+          saved.locationOfBirth !== birthData.locationOfBirth ||
+          Number(saved.coordinates.lat) !== Number(birthData.coordinates.lat) ||
+          Number(saved.coordinates.lon) !== Number(birthData.coordinates.lon)) {
+        throw new Error('Submitted birth data was not saved');
+      }
+
+      // Keep the owner's "self" person in sync so the chart page shows the same data.
+      const selfPerson = people.find(p => p.isDefault && p.relationship === 'self') || people.find(p => p.relationship === 'self');
+      if (selfPerson) {
+        try {
+          await updatePerson(selfPerson.id, name ? { birthData, name } : { birthData });
+          setSelectedPerson(selfPerson.id);
+        } catch (syncError) {
+          console.warn('useFormData: could not sync your saved person:', syncError);
         }
+      }
+
+      if (onSubmit) {
+        await onSubmit(formData);
       } else {
-        // User mode - save data SYNCHRONOUSLY (no debouncing on submit)
-        const { name: _name, ...birthData } = formData;
-
-        // Finish earlier autosaves before persisting the final submitted values.
-        await pendingSaveRef.current;
-        await updateBirthData(birthData);
-        const saved = useUserStore.getState().user?.birthData;
-        if (!saved ||
-            saved.dateOfBirth !== birthData.dateOfBirth ||
-            saved.timeOfBirth !== birthData.timeOfBirth ||
-            saved.locationOfBirth !== birthData.locationOfBirth ||
-            Number(saved.coordinates.lat) !== Number(birthData.coordinates.lat) ||
-            Number(saved.coordinates.lon) !== Number(birthData.coordinates.lon)) {
-          throw new Error('Submitted birth data was not saved');
-        }
-
-        if (onSubmit) {
-          await onSubmit(formData);
-        } else {
-          // Default behavior: navigate to chart page
-          router.push('/chart');
-        }
+        router.push('/chart');
       }
     } catch (error) {
       console.error('useFormData: Failed to save:', error);
-      setSubmitError("Unable to save your birth details. Please try again.");
-      showError(
-        "Save Failed",
-        "Failed to save your data. Please check your connection and try again.",
-        5000
-      );
+      const message = error instanceof Error && error.message ? error.message : 'Please try again.';
+      setSubmitError("Unable to save these birth details. " + message);
+      showError("Save Failed", message, 5000);
     } finally {
       setIsSaving(false);
     }
   }, [
-    formData, isFormValid, mode, relationship, notes, isDefault,
-    editingPerson, addPerson, updatePerson, onPersonSaved,
+    formData, isFormValid, requiresName, mode, subject, relationship, notes, isDefault,
+    editingPerson, addPerson, updatePerson, setSelectedPerson, people, onPersonSaved,
     router, showError, onSubmit, user, updateBirthData
   ]);
 
   return {
-    // Form state
     formData,
     relationship,
     notes,
     isDefault,
     isSaving,
     submitError,
-
-    // Form handlers
+    subject,
     handleInputChange,
     handleRelationshipChange,
     handleNotesChange,
     handleIsDefaultChange,
+    handleSubjectChange,
     handleSubmit,
-
-    // Validation
     isFormValid,
   };
 }

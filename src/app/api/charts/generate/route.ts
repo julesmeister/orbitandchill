@@ -225,6 +225,13 @@ function scheduleAnalytics(data: Record<string, unknown>): void {
 
 async function updateUserChartProfile(userId: string, metadata: any, requestId: string): Promise<void> {
   if (!metadata?.chartData) return;
+  // Only charts of the account owner's own birth data may update the owner's astrology profile.
+  const owner: any = await withTimeout(Promise.resolve(UserService.getUserById(userId)), LOOKUP_TIMEOUT_MS, 'Owner lookup').catch(() => null);
+  const subjectBirth = metadata.birthData || {};
+  if (!owner || owner.dateOfBirth !== subjectBirth.dateOfBirth || owner.timeOfBirth !== subjectBirth.timeOfBirth) {
+    console.info(`[chart ${requestId}] chart subject is not the account owner; profile left unchanged`);
+    return;
+  }
   try {
     const stelliumResult: any = detectStelliums(metadata.chartData);
     const userUpdateData: any = { hasNatalChart: true };

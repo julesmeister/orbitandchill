@@ -22,7 +22,7 @@ export interface ValidationRule<T = any> {
  */
 export class PersonValidationService {
   private static readonly RELATIONSHIPS = [
-    'self', 'parent', 'child', 'sibling', 'partner', 'spouse',
+    'self', 'family', 'parent', 'child', 'sibling', 'partner', 'spouse',
     'friend', 'colleague', 'relative', 'other'
   ];
 
