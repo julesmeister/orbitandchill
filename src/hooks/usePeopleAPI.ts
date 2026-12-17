@@ -4,6 +4,7 @@ import { useEffect, useCallback } from 'react';
 import { create } from 'zustand';
 import { Person, PersonFormData } from '../types/people';
 import { useUserStore } from '../store/userStore';
+import { mergeFetchedPeople, reconcileSelection, settledIds } from '../lib/chart-session/peopleSync';
 
 export interface UsePeopleAPIReturn {
   people: Person[];
@@ -26,9 +27,10 @@ export interface UsePeopleAPIReturn {
 }
 
 /**
- * ONE shared people state for the whole app.
- * Previously every component calling usePeopleAPI() had its own private list and
- * selection, so a person added in the form never reached the selector or the chart page.
+ * ONE shared people state for the whole app (architecture batch 1).
+ * - Server fetches are merged, never blindly replaced: a fetch that started before
+ *   a create/delete cannot drop the new person or resurrect a deleted one.
+ * - The selection survives fetches and page reloads (sessionStorage, per owner).
  */
 interface SharedPeopleState {
   ownerId: string | null;
@@ -52,6 +54,37 @@ const usePeopleState = create<SharedPeopleState>(() => ({
 
 const loadRequests = new Map<string, Promise<void>>();
 const autoAddRequests = new Map<string, Promise<void>>();
+const pendingCreated = new Set<string>();
+const pendingDeleted = new Set<string>();
+
+const SELECTION_KEY_PREFIX = 'orbitandchill:selected-person:';
+
+function readStoredSelection(userId: string): string | null {
+  try {
+    if (typeof window === 'undefined') return null;
+    return window.sessionStorage.getItem(SELECTION_KEY_PREFIX + userId);
+  } catch {
+    return null;
+  }
+}
+
+function writeStoredSelection(userId: string | null, personId: string | null): void {
+  try {
+    if (typeof window === 'undefined' || !userId) return;
+    if (personId && personId.indexOf('shared_') !== 0) {
+      window.sessionStorage.setItem(SELECTION_KEY_PREFIX + userId, personId);
+    } else {
+      window.sessionStorage.removeItem(SELECTION_KEY_PREFIX + userId);
+    }
+  } catch {
+    // Storage unavailable; the selection just won't survive a reload.
+  }
+}
+
+function selectPerson(personId: string | null): void {
+  usePeopleState.setState({ selectedPersonId: personId });
+  writeStoredSelection(usePeopleState.getState().ownerId, personId);
+}
 
 function toPerson(raw: any): Person {
   return { ...raw, createdAt: new Date(raw.createdAt), updatedAt: new Date(raw.updatedAt) };
@@ -65,10 +98,12 @@ function isCurrentOwner(userId: string): boolean {
 function claimOwner(userId: string | null): void {
   const state = usePeopleState.getState();
   if (state.ownerId === userId) return;
+  pendingCreated.clear();
+  pendingDeleted.clear();
   usePeopleState.setState({
     ownerId: userId,
     people: [],
-    selectedPersonId: null,
+    selectedPersonId: userId ? readStoredSelection(userId) : null,
     loadedUserId: null,
     isLoading: false,
     error: null,
@@ -87,16 +122,18 @@ async function fetchPeople(userId: string): Promise<void> {
       const result = await response.json();
       if (!isCurrentOwner(userId)) return;
       if (response.ok && result.success && Array.isArray(result.people)) {
-        const people: Person[] = result.people
+        const fetched: Person[] = result.people
           .filter((p: any) => p && p.createdAt && p.updatedAt)
           .map(toPerson);
-        const selectedId = usePeopleState.getState().selectedPersonId;
-        usePeopleState.setState({
-          people,
-          loadedUserId: userId,
-          // Keep the selection if it still exists (or is a shared chart); otherwise clear it.
-          selectedPersonId: selectedId && (selectedId.startsWith('shared_') || people.some(p => p.id === selectedId)) ? selectedId : null,
-        });
+        const pending = { created: pendingCreated, deleted: pendingDeleted };
+        const state = usePeopleState.getState();
+        const people = mergeFetchedPeople(fetched, state.people, pending);
+        const settled = settledIds(fetched, pending);
+        settled.created.forEach(id => pendingCreated.delete(id));
+        settled.deleted.forEach(id => pendingDeleted.delete(id));
+        const selectedPersonId = reconcileSelection(state.selectedPersonId, people);
+        usePeopleState.setState({ people, loadedUserId: userId, selectedPersonId });
+        if (selectedPersonId !== state.selectedPersonId) writeStoredSelection(userId, selectedPersonId);
       } else {
         usePeopleState.setState({ loadedUserId: null, error: result.error || 'Failed to load people' });
       }
@@ -165,14 +202,17 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
 
     const newPerson = toPerson(result.person);
     if (isCurrentOwner(userId)) {
+      pendingCreated.add(newPerson.id);
+      pendingDeleted.delete(newPerson.id);
       usePeopleState.setState(state => {
         const others = state.people.filter(p => p.id !== newPerson.id);
         const people = newPerson.isDefault
           ? [...others.map(p => ({ ...p, isDefault: false })), newPerson]
           : [...others, newPerson];
-        // The new person becomes the selection everywhere (selector, chart page, chart hook).
-        return { people, selectedPersonId: newPerson.id };
+        return { people };
       });
+      // The new person becomes the selection everywhere (selector, chart page, chart hook).
+      selectPerson(newPerson.id);
     }
     return newPerson;
   }, [userId]);
@@ -222,15 +262,18 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
     }
 
     if (isCurrentOwner(userId)) {
+      pendingDeleted.add(personId);
+      pendingCreated.delete(personId);
+      const wasSelected = usePeopleState.getState().selectedPersonId === personId;
       usePeopleState.setState(state => ({
         people: state.people.filter(p => p.id !== personId),
-        selectedPersonId: state.selectedPersonId === personId ? null : state.selectedPersonId,
       }));
+      if (wasSelected) selectPerson(null);
     }
   }, [userId]);
 
   const setSelectedPerson = useCallback((personId: string | null) => {
-    usePeopleState.setState({ selectedPersonId: personId });
+    selectPerson(personId);
   }, []);
 
   const setDefaultPerson = useCallback(async (personId: string) => {
@@ -267,6 +310,8 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
       if (people.length > 0) return;
 
       const ownerUserId = user.id;
+      // Auto-adding the owner must not steal a selection the user already made.
+      const selectionBefore = usePeopleState.getState().selectedPersonId;
       usePeopleState.setState({ isAutoAdding: true });
       try {
         let request = autoAddRequests.get(ownerUserId);
@@ -286,6 +331,7 @@ export const usePeopleAPI = (): UsePeopleAPIReturn => {
                 isDefault: true,
                 notes: 'Your personal birth data',
               });
+              if (isCurrentOwner(ownerUserId)) selectPerson(selectionBefore);
             }
           })();
           autoAddRequests.set(ownerUserId, request);
