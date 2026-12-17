@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import React from 'react';
 import Link from 'next/link';
 
@@ -32,117 +34,82 @@ export default function TarotFreemiumModal({
   };
 
   return (
-    <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
-      <div className="bg-white border-2 border-black p-8 max-w-md w-full">
+    <Modal
+      isOpen
+      isDismissable
+      size="md"
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <ModalHeader
+        title={remainingPlays > 0 ? "Welcome to Tarot Learning!" : "Daily Limit Reached"}
+        description={remainingPlays > 0 ? "Practice interpreting tarot cards with AI-powered scenarios. Free users get 1 interpretation per day." : "Come back tomorrow for another free interpretation, or upgrade to premium for unlimited access!"}
+      />
+      <ModalBody>
         <div className="text-center">
+          <div className="mb-4 text-6xl">{remainingPlays > 0 ? "\u{1F52E}" : "\u23F0"}</div>
           {remainingPlays > 0 ? (
-            <>
-              {/* Still has plays left */}
-              <div className="text-6xl mb-4">🔮</div>
-              <h2 className="text-2xl font-bold mb-4 font-space-grotesk text-black">
-                Welcome to Tarot Learning!
-              </h2>
-              <div className="bg-blue-50 border border-blue-200 p-4 mb-6">
-                <p className="text-blue-800 font-inter">
-                  <strong>Free Daily Limit:</strong> You can play <strong>{remainingPlays}</strong> more interpretation{remainingPlays !== 1 ? 's' : ''} today!
-                </p>
-              </div>
-              <p className="text-black/70 mb-6 font-inter">
-                Practice interpreting tarot cards with AI-powered scenarios. Free users get 1 interpretation per day.
+            <div className="mb-6 rounded-2xl border border-border-button-default bg-accent-50 p-4">
+              <p className="text-body-regular text-text-primary">
+                <strong>Free Daily Limit:</strong> You can play <strong>{remainingPlays}</strong> more interpretation{remainingPlays !== 1 ? "s" : ""} today!
               </p>
-            </>
+            </div>
           ) : (
-            <>
-              {/* Used up daily limit */}
-              <div className="text-6xl mb-4">⏰</div>
-              <h2 className="text-2xl font-bold mb-4 font-space-grotesk text-black">
-                Daily Limit Reached
-              </h2>
-              <div className="bg-orange-50 border border-orange-200 p-4 mb-6">
-                <p className="text-orange-800 font-inter">
-                  You've used your <strong>1 free interpretation</strong> for today.
-                </p>
-                <p className="text-orange-600 text-sm mt-2">
-                  Reset in approximately {formatResetTime()}
-                </p>
-              </div>
-              <p className="text-black/70 mb-6 font-inter">
-                Come back tomorrow for another free interpretation, or upgrade to premium for unlimited access!
+            <div className="mb-6 rounded-2xl border border-border-button-default p-4" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+              <p className="text-body-regular text-text-primary">
+                You have used your <strong>1 free interpretation</strong> for today.
               </p>
-            </>
+              <p className="mt-2 text-body-2-regular text-text-primary">Reset in approximately {formatResetTime()}</p>
+            </div>
           )}
-
-          {/* Premium Benefits */}
-          <div className="border-t border-gray-200 pt-6 mb-6">
-            <h3 className="font-bold mb-3 font-space-grotesk text-black">Premium Benefits</h3>
-            <ul className="text-left space-y-2 text-sm text-black/70 font-inter">
-              <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                Unlimited daily interpretations
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                Access to full leaderboard rankings
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                Advanced card mastery tracking
-              </li>
-              <li className="flex items-center gap-2">
-                <span className="text-green-600">✓</span>
-                Future: 3-card & Celtic Cross spreads
-              </li>
+          <div className="border-t border-separator-border pt-6 text-start">
+            <h3 className="mb-3 text-body-semibold text-text-primary">Premium Benefits</h3>
+            <ul className="space-y-2 text-body-2-regular text-text-secondary">
+              <li className="flex items-center gap-2"><span className="text-state-success-text">&#10003;</span>Unlimited daily interpretations</li>
+              <li className="flex items-center gap-2"><span className="text-state-success-text">&#10003;</span>Access to full leaderboard rankings</li>
+              <li className="flex items-center gap-2"><span className="text-state-success-text">&#10003;</span>Advanced card mastery tracking</li>
+              <li className="flex items-center gap-2"><span className="text-state-success-text">&#10003;</span>Future: 3-card and Celtic Cross spreads</li>
             </ul>
           </div>
-
-          {/* Action Buttons */}
-          <div className="flex gap-3">
-            {remainingPlays > 0 ? (
-              <>
-                <button
-                  onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-black text-white font-semibold hover:bg-gray-800 transition-colors font-space-grotesk"
-                >
-                  Start Playing
-                </button>
-                <button
-                  onClick={() => {
-                    onUpgrade?.();
-                    onClose();
-                  }}
-                  className="flex-1 px-4 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-black hover:text-white transition-colors font-space-grotesk"
-                >
-                  Upgrade
-                </button>
-              </>
-            ) : (
-              <>
-                <button
-                  onClick={onClose}
-                  className="flex-1 px-4 py-3 bg-white text-black border-2 border-black font-semibold hover:bg-gray-100 transition-colors font-space-grotesk"
-                >
-                  Maybe Later
-                </button>
-                <button
-                  onClick={() => {
-                    onUpgrade?.();
-                    onClose();
-                  }}
-                  className="flex-1 px-4 py-3 bg-black text-white font-semibold hover:bg-gray-800 transition-colors font-space-grotesk"
-                >
-                  Upgrade Now
-                </button>
-              </>
-            )}
-          </div>
-
           {remainingPlays === 0 && (
-            <p className="text-xs text-black/50 mt-4 font-inter">
-              Your daily limit resets at midnight
-            </p>
+            <p className="mt-4 text-caption-1-regular text-text-tertiary">Your daily limit resets at midnight</p>
           )}
         </div>
-      </div>
-    </div>
+      </ModalBody>
+      <ModalFooter>
+        {remainingPlays > 0 ? (
+          <>
+            <Button
+              variant="secondary"
+              onClick={() => {
+                onUpgrade?.();
+                onClose();
+              }}
+            >
+              Upgrade
+            </Button>
+            <Button variant="primary" onClick={onClose}>
+              Start Playing
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button variant="secondary" onClick={onClose}>
+              Maybe Later
+            </Button>
+            <Button
+              variant="primary"
+              onClick={() => {
+                onUpgrade?.();
+                onClose();
+              }}
+            >
+              Upgrade Now
+            </Button>
+          </>
+        )}
+      </ModalFooter>
+    </Modal>
   );
 }

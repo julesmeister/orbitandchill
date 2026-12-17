@@ -1,8 +1,10 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
-import Tooltip from '../reusable/Tooltip';
+import { RiAlertLine, RiLinksLine, RiSparklingLine } from "@remixicon/react";
+import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
 import { QUICK_FILTERS } from './config/filterConfigs';
 
 interface QuickFiltersProps {
@@ -24,29 +26,20 @@ export default function QuickFilters({
         const displayLabel = getQuickFilterLabel(filter.key, isActive);
         
         return (
-          <Tooltip 
-            key={filter.key}
-            content={filter.tooltip}
-            position="bottom"
-            delay={300}
-          >
-            <button
+          <TooltipTrigger key={filter.key} delay={300}>
+            <Button
+              variant={isActive ? "primary" : "secondary"}
+              size="small"
+              aria-pressed={isActive}
+              leadingIcon={filter.key === "hideChallengingDates" ? RiAlertLine : filter.key === "showCombosOnly" ? RiLinksLine : RiSparklingLine}
               onClick={() => {
-                console.log(`${filter.label} toggle clicked, current state:`, isActive);
                 handler(!isActive);
               }}
-              className={`group px-4 py-2 border border-black transition-all duration-200 font-open-sans text-xs font-medium hover:shadow-md rounded ${
-                isActive
-                  ? 'bg-black text-white'
-                  : 'bg-white text-black hover:bg-gray-50'
-              }`}
             >
-              <div className="flex items-center gap-2">
-                {filter.icon}
-                <span>{displayLabel} {filter.label.split(' ').slice(-1)[0]}</span>
-              </div>
-            </button>
-          </Tooltip>
+              {filter.key === "showCombosOnly" ? displayLabel : `${displayLabel} ${filter.label.split(' ').slice(-1)[0]}`}
+            </Button>
+            <Tooltip>{filter.tooltip}</Tooltip>
+          </TooltipTrigger>
         );
       })}
     </div>

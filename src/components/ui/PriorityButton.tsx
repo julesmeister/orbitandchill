@@ -1,8 +1,9 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
-
-import React from 'react';
-import { TimingPriority } from '../../hooks/optimalTiming/types';
+import React from "react";
+import { RiCheckLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { TimingPriority } from "../../hooks/optimalTiming/types";
+import { cx } from "@/utils/cx";
 
 interface PriorityButtonProps {
   priority: TimingPriority;
@@ -11,31 +12,23 @@ interface PriorityButtonProps {
   className?: string;
 }
 
-export default function PriorityButton({
-  priority,
-  isSelected,
-  onToggle,
-  className = ""
-}: PriorityButtonProps) {
+export default function PriorityButton({ priority, isSelected, onToggle, className = "" }: PriorityButtonProps) {
   return (
-    <button
+    <Button
+      type="button"
+      variant={isSelected ? "primary" : "secondary"}
+      className={cx("h-auto w-full justify-start whitespace-normal py-3 text-start [&>span]:min-w-0 [&>span]:flex-1 [&>span]:justify-start", className)}
+      trailingIcon={isSelected ? RiCheckLine : undefined}
+      aria-pressed={isSelected}
       onClick={() => onToggle(priority.id)}
-      className={`w-full flex items-center gap-3 p-3 border transition-all duration-200 font-open-sans text-sm hover:shadow-sm ${
-        isSelected
-          ? 'bg-black text-white border-black'
-          : 'bg-white text-black border-black hover:bg-gray-50'
-      } ${className}`}
     >
-      <span className="text-lg">{priority.icon}</span>
-      <div className="flex-1 text-left">
-        <span className="font-medium block">{priority.label}</span>
-        <span className="text-xs opacity-75">{priority.description}</span>
-      </div>
-      {isSelected && (
-        <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 13l4 4L19 7" />
-        </svg>
-      )}
-    </button>
+      <span className="flex items-center gap-3 text-start">
+        <span aria-hidden="true">{priority.icon}</span>
+        <span className="flex flex-col items-start">
+          <span className="text-body-semibold">{priority.label}</span>
+          <span className="text-caption-1-regular opacity-75">{priority.description}</span>
+        </span>
+      </span>
+    </Button>
   );
 }

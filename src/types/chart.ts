@@ -63,6 +63,7 @@ export interface GenerateChartResponse {
   success: boolean;
   chart?: ChartData;
   cached?: boolean;
+  temporary?: boolean;
   error?: string;
 }
 

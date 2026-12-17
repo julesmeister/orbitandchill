@@ -30,9 +30,9 @@ export const getAspectIcon = (aspectType: AspectInfo['type']): string => {
 
 export const getAspectColor = (aspectType: AspectInfo['type']): string => {
   const colors: Record<AspectInfo['type'], string> = {
-    harmonious: 'text-green-600',
-    challenging: 'text-red-600',
-    neutral: 'text-blue-600'
+    harmonious: 'text-state-success-text',
+    challenging: 'text-text-error-primary',
+    neutral: 'text-accent-600'
   };
   return colors[aspectType];
 };

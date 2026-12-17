@@ -12,6 +12,10 @@ export class DuplicateDetectionService {
   static findDuplicates(person: Person, existingPeople: Person[]): Person[] {
     return existingPeople.filter(existing => 
       existing.id !== person.id &&
+      existing.userId === person.userId &&
+      person.name.trim().toLocaleLowerCase() === existing.name.trim().toLocaleLowerCase() &&
+      this.hasCompleteBirthData(person) &&
+      this.hasCompleteBirthData(existing) &&
       this.isSimilarBirthData(person.birthData, existing.birthData)
     );
   }
@@ -29,7 +33,8 @@ export class DuplicateDetectionService {
     return (
       birthData1.dateOfBirth === birthData2.dateOfBirth &&
       birthData1.timeOfBirth === birthData2.timeOfBirth &&
-      this.areSimilarCoordinates(birthData1.coordinates, birthData2.coordinates)
+      birthData1.locationOfBirth.trim().toLocaleLowerCase() === birthData2.locationOfBirth.trim().toLocaleLowerCase() &&
+      this.areSimilarCoordinates(birthData1.coordinates, birthData2.coordinates, 0)
     );
   }
 
@@ -77,7 +82,10 @@ export class DuplicateDetectionService {
   static hasCompleteBirthData(person: Person): boolean {
     return !!(person.birthData?.dateOfBirth && 
               person.birthData?.timeOfBirth && 
+              person.birthData?.locationOfBirth?.trim() &&
               person.birthData?.coordinates?.lat && 
-              person.birthData?.coordinates?.lon);
+              person.birthData?.coordinates?.lon &&
+              Number.isFinite(Number(person.birthData.coordinates.lat)) &&
+              Number.isFinite(Number(person.birthData.coordinates.lon)));
   }
 }

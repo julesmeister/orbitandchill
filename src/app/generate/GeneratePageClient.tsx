@@ -27,7 +27,7 @@ const GeneratePageClient: React.FC = () => {
   };
 
   return (
-    <div className="bg-white min-h-screen">
+    <div className="bg-background-primary-default min-h-screen">
       <HeroSection />
       <TemplateSelection 
         selectedTemplate={selectedTemplate} 

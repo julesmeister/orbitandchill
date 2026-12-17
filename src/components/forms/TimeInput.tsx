@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React, { useCallback, useState, useRef, useEffect } from 'react';
 
 interface TimeInputProps {
@@ -57,7 +58,7 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
           required
         />
       </div>
-      <span className="text-2xl font-bold text-gray-400">:</span>
+      <span className="text-2xl font-bold text-text-tertiary">:</span>
       <div 
         className="synapsas-time-field relative" 
         style={{ 
@@ -99,7 +100,7 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
         {showMinutesPicker && (
           <div
             ref={minutesDropdownRef}
-            className="absolute bg-white border border-gray-300 max-h-48 overflow-y-auto"
+            className="absolute bg-background-primary-default border border-border-button-default max-h-48 overflow-y-auto"
             style={{ 
               top: '100%',
               left: '0',
@@ -119,10 +120,10 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
                   type="button"
                   onClick={() => handleMinuteSelect(minute)}
                   className={`
-                    w-full h-10 text-sm font-medium border-b border-r border-gray-100 transition-all duration-200 ease-in-out
+                    w-full h-10 text-sm font-medium border-b border-r border-separator-border transition-all duration-200 ease-in-out
                     ${timeInput.minutes === minute 
-                      ? 'bg-gray-900 text-white font-semibold' 
-                      : 'text-gray-900 bg-transparent hover:bg-gray-50'
+                      ? 'bg-gray-900 text-text-white font-semibold' 
+                      : 'text-text-primary bg-transparent hover:bg-background-secondary-hover'
                     }
                   `}
                   style={{ borderRadius: '0' }}
@@ -135,20 +136,20 @@ const TimeInput = React.memo(({ timeInput, onTimeChange }: TimeInputProps) => {
         )}
       </div>
       <div className="synapsas-period-selector">
-        <button
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => handleTimeInputChange('period', 'AM')}
-          className={`synapsas-period-button ${timeInput.period === 'AM' ? 'active' : ''}`}
         >
           AM
-        </button>
-        <button
+        </Button>
+        <Button
+          variant="ghost"
           type="button"
           onClick={() => handleTimeInputChange('period', 'PM')}
-          className={`synapsas-period-button ${timeInput.period === 'PM' ? 'active' : ''}`}
         >
           PM
-        </button>
+        </Button>
       </div>
     </div>
   );

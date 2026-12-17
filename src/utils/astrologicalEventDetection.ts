@@ -7,7 +7,8 @@
  * detected for that date.
  */
 
-import { calculatePlanetaryPositions, PlanetPosition } from './natalChart';
+import { calculatePlanetaryPositions } from '@/services/businessServices/astroCalculationService';
+import type { PlanetPosition } from '@/types/astrology';
 import { 
   getSignThemes, 
   getElementFromSign, 
@@ -660,13 +661,13 @@ export const detectUpcomingPlanetarySignChanges = async (date: Date): Promise<As
     ['sun', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'].includes(p.name.toLowerCase())
   );
   
+  const previousDay = new Date(date);
+  previousDay.setDate(previousDay.getDate() - 1);
+  const prevPositions = await calculatePlanetaryPositions(previousDay, 0, 0);
+
   for (const planet of planetsToCheck) {
     try {
       // Check if planet is changing signs on this date by comparing with previous day
-      const previousDay = new Date(date);
-      previousDay.setDate(previousDay.getDate() - 1);
-      
-      const prevPositions = await calculatePlanetaryPositions(previousDay, 0, 0);
       const prevPlanet = prevPositions.planets.find(p => p.name.toLowerCase() === planet.name.toLowerCase());
       
       if (prevPlanet && prevPlanet.sign.toLowerCase() !== planet.sign.toLowerCase()) {

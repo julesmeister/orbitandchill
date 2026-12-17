@@ -15,7 +15,7 @@ const sizeClasses = {
 
 export default function IconBox({ size = 'medium', children, className = '' }: IconBoxProps) {
   return (
-    <div className={`${sizeClasses[size]} bg-black flex items-center justify-center ${className}`}>
+    <div className={`${sizeClasses[size]} bg-text-primary flex items-center justify-center ${className}`}>
       {children}
     </div>
   );

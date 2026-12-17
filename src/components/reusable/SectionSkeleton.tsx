@@ -32,8 +32,8 @@ interface SectionSkeletonProps {
 const SectionSkeleton: React.FC<SectionSkeletonProps> = ({
   title = 'Loading...',
   minHeight = '24rem',
-  bgGradient = 'from-gray-50 to-gray-100',
-  textColor = 'text-gray-400'
+  bgGradient = 'from-background-secondary-default to-background-tertiary-default',
+  textColor = 'text-text-tertiary'
 }) => {
   return (
     <div

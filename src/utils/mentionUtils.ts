@@ -83,7 +83,7 @@ export async function processMentions(text: string): Promise<string[]> {
  */
 export function renderMentionsAsLinks(text: string, baseUrl: string = '/users'): string {
   return text.replace(MENTION_REGEX, (match, username) => {
-    return `<a href="${baseUrl}/${username}" class="mention-link text-blue-600 hover:text-blue-800 font-medium">@${username}</a>`;
+    return `<a href="${baseUrl}/${username}" class="mention-link text-accent-600 hover:text-accent-800 font-medium">@${username}</a>`;
   });
 }
 

@@ -1,10 +1,14 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 'use client';
 
+import { RiDeleteBinLine } from "@remixicon/react";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Button } from "@/components/base/buttons/button";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
 import React, { useState, useEffect } from 'react';
 import { useUserStore } from '../../store/userStore';
 import { type UserPreferences as UserPreferencesType } from '../../app/api/users/preferences/route';
-import { toast } from 'sonner';
+import { toast } from "@/components/base/toast/toast";
 
 interface PreferencesSection {
   title: string;
@@ -259,15 +263,15 @@ export default function UserPreferences() {
     return (
       <div className="max-w-4xl mx-auto p-6">
         <div className="animate-pulse">
-          <div className="h-8 bg-gray-200 rounded w-1/3 mb-4"></div>
+          <div className="h-8 bg-background-tertiary-default rounded w-1/3 mb-4"></div>
           <div className="space-y-6">
             {[1, 2, 3].map(i => (
-              <div key={i} className="border border-gray-200 rounded-lg p-6">
-                <div className="h-6 bg-gray-200 rounded w-1/4 mb-2"></div>
-                <div className="h-4 bg-gray-100 rounded w-2/3 mb-4"></div>
+              <div key={i} className="border border-separator-border rounded-lg p-6">
+                <div className="h-6 bg-background-tertiary-default rounded w-1/4 mb-2"></div>
+                <div className="h-4 bg-background-secondary-default rounded w-2/3 mb-4"></div>
                 <div className="space-y-3">
                   {[1, 2, 3].map(j => (
-                    <div key={j} className="h-12 bg-gray-100 rounded"></div>
+                    <div key={j} className="h-12 bg-background-secondary-default rounded"></div>
                   ))}
                 </div>
               </div>
@@ -281,7 +285,7 @@ export default function UserPreferences() {
   if (!preferences) {
     return (
       <div className="max-w-4xl mx-auto p-6 text-center">
-        <p className="text-gray-600">Failed to load preferences. Please try again.</p>
+        <p className="text-text-secondary">Failed to load preferences. Please try again.</p>
       </div>
     );
   }
@@ -290,70 +294,53 @@ export default function UserPreferences() {
     <div className="max-w-4xl mx-auto p-6">
       {/* Account Deletion Modal */}
       {showDeleteModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
-          <div className="bg-white border-4 border-black p-6 max-w-md w-full mx-4">
-            <h3 className="font-space-grotesk text-lg font-bold text-black mb-4">
-              Delete Your Account
-            </h3>
-            <div className="mb-6">
-              <p className="font-open-sans text-sm text-black mb-4">
-                We're sorry to see you go! Please help us understand why you're leaving (optional):
-              </p>
-              <textarea
-                value={deletionReason}
-                onChange={(e) => setDeletionReason(e.target.value)}
-                placeholder="Reason for leaving..."
-                className="w-full border border-black rounded p-3 font-open-sans text-sm h-20 resize-none"
-                maxLength={500}
-              />
-              <div className="space-y-4 mt-4">
-                <div className="p-3 bg-yellow-50 border border-yellow-300">
-                  <h4 className="font-open-sans text-sm font-medium text-black">Scheduled Deletion (Recommended)</h4>
-                  <p className="font-open-sans text-xs text-black/70 mt-1">
-                    Schedule deletion in 30 days. You can cancel anytime before then.
-                  </p>
-                </div>
-                <div className="p-3 bg-red-50 border border-red-300">
-                  <h4 className="font-open-sans text-sm font-medium text-black">Immediate Deletion</h4>
-                  <p className="font-open-sans text-xs text-black/70 mt-1">
-                    Request immediate deletion. Requires email confirmation.
-                  </p>
-                </div>
+        <Modal
+          isOpen
+          isDismissable={!isDeletionLoading}
+          size="md"
+          onOpenChange={(open) => {
+            if (!open && !isDeletionLoading) setShowDeleteModal(false);
+          }}
+        >
+          <ModalHeader
+            title="Delete Your Account"
+            icon={RiDeleteBinLine}
+            tone="danger"
+            description={"We\u2019re sorry to see you go! Please help us understand why you\u2019re leaving (optional):"}
+          />
+          <ModalBody>
+            <Textarea aria-label="Reason for leaving" placeholder="Reason for leaving..." maxLength={500} rows={3} value={deletionReason} onChange={(v: string) => setDeletionReason(v)} />
+            <div className="mt-4 space-y-3">
+              <div className="rounded-xl border border-border-button-default p-3" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+                <h4 className="text-body-medium text-text-primary">Scheduled Deletion (Recommended)</h4>
+                <p className="mt-1 text-caption-1-regular text-text-secondary">Schedule deletion in 30 days. You can cancel anytime before then.</p>
+              </div>
+              <div className="rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
+                <h4 className="text-body-medium text-text-primary">Immediate Deletion</h4>
+                <p className="mt-1 text-caption-1-regular text-text-secondary">Request immediate deletion. Requires email confirmation.</p>
               </div>
             </div>
-            <div className="flex items-center space-x-3">
-              <button
-                onClick={() => handleAccountDeletionRequest('grace_period')}
-                disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 font-open-sans text-sm font-medium text-black bg-yellow-100 border border-black hover:bg-yellow-200 disabled:opacity-50 transition-colors"
-              >
-                {isDeletionLoading ? 'Processing...' : 'Schedule Deletion'}
-              </button>
-              <button
-                onClick={() => handleAccountDeletionRequest('immediate')}
-                disabled={isDeletionLoading}
-                className="flex-1 px-4 py-2 font-open-sans text-sm font-medium text-white bg-red-600 border border-red-600 hover:bg-red-700 disabled:opacity-50 transition-colors"
-              >
-                {isDeletionLoading ? 'Processing...' : 'Delete Now'}
-              </button>
-              <button
-                onClick={() => setShowDeleteModal(false)}
-                disabled={isDeletionLoading}
-                className="px-4 py-2 font-open-sans text-sm font-medium text-black bg-white border border-black hover:bg-gray-100 disabled:opacity-50 transition-colors"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+          </ModalBody>
+          <ModalFooter>
+            <Button variant="secondary" disabled={isDeletionLoading} onClick={() => setShowDeleteModal(false)}>
+              Cancel
+            </Button>
+            <Button variant="secondary" disabled={isDeletionLoading} onClick={() => handleAccountDeletionRequest("grace_period")}>
+              {isDeletionLoading ? "Processing..." : "Schedule Deletion"}
+            </Button>
+            <Button variant="danger" disabled={isDeletionLoading} onClick={() => handleAccountDeletionRequest("immediate")}>
+              {isDeletionLoading ? "Processing..." : "Delete Now"}
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
 
       {/* Header */}
       <div className="mb-8">
-        <h1 className="font-space-grotesk text-3xl font-bold text-black mb-2">
+        <h1 className=" text-3xl font-bold text-text-primary mb-2">
           Account Preferences
         </h1>
-        <p className="font-open-sans text-black/70">
+        <p className=" text-text-secondary">
           Customize your experience and manage your privacy settings
         </p>
       </div>
@@ -361,13 +348,13 @@ export default function UserPreferences() {
       {/* Preferences Sections */}
       <div className="space-y-8">
         {preferenceSections.map((section, sectionIndex) => (
-          <div key={sectionIndex} className="border border-black rounded-lg bg-white">
+          <div key={sectionIndex} className="border border-separator-border rounded-lg bg-background-primary-default">
             {/* Section Header */}
-            <div className="p-6 border-b border-black/20">
-              <h2 className="font-space-grotesk text-xl font-bold text-black mb-2">
+            <div className="p-6 border-b border-separator-border">
+              <h2 className=" text-xl font-bold text-text-primary mb-2">
                 {section.title}
               </h2>
-              <p className="font-open-sans text-sm text-black/70">
+              <p className=" text-sm text-text-secondary">
                 {section.description}
               </p>
             </div>
@@ -377,33 +364,33 @@ export default function UserPreferences() {
               {section.preferences.map((pref, prefIndex) => (
                 <div key={prefIndex} className="flex items-start justify-between">
                   <div className="flex-1 mr-4">
-                    <label className="font-open-sans font-medium text-black mb-1 block">
+                    <label className=" font-medium text-text-primary mb-1 block">
                       {pref.label}
                     </label>
-                    <p className="font-open-sans text-sm text-black/60">
+                    <p className=" text-sm text-text-tertiary">
                       {pref.description}
                     </p>
                   </div>
 
                   <div className="flex-shrink-0">
                     {pref.type === 'toggle' ? (
-                      <button
+                      <Button
+                        variant={preferences[pref.key] ? "primary" : "ghost"}
+                        size="small"
+                        className="relative inline-flex"
                         onClick={() => handlePreferenceChange(pref.key, !preferences[pref.key])}
-                        className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors ${
-                          preferences[pref.key] ? 'bg-black' : 'bg-gray-300'
-                        }`}
                       >
                         <span
-                          className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
-                            preferences[pref.key] ? 'translate-x-6' : 'translate-x-1'
-                          }`}
+                        className={`inline-block h-4 w-4 transform rounded-full bg-background-primary-default transition-transform ${
+                        preferences[pref.key] ? 'translate-x-6' : 'translate-x-1'
+                        }`}
                         />
-                      </button>
+                      </Button>
                     ) : (
                       <select
                         value={preferences[pref.key] as string}
                         onChange={(e) => handlePreferenceChange(pref.key, e.target.value)}
-                        className="border border-black rounded px-3 py-2 font-open-sans text-sm min-w-[200px]"
+                        className="border border-separator-border rounded px-3 py-2 text-sm min-w-[200px]"
                       >
                         {pref.options?.map((option) => (
                           <option key={option.value} value={option.value}>
@@ -420,13 +407,13 @@ export default function UserPreferences() {
         ))}
 
         {/* Account Management Section */}
-        <div className="border border-black rounded-lg bg-white">
+        <div className="border border-separator-border rounded-lg bg-background-primary-default">
           {/* Section Header */}
-          <div className="p-6 border-b border-black/20">
-            <h2 className="font-space-grotesk text-xl font-bold text-black mb-2">
+          <div className="p-6 border-b border-separator-border">
+            <h2 className=" text-xl font-bold text-text-primary mb-2">
               Account Management
             </h2>
-            <p className="font-open-sans text-sm text-black/70">
+            <p className=" text-sm text-text-secondary">
               Manage your account data and deletion options
             </p>
           </div>
@@ -436,52 +423,53 @@ export default function UserPreferences() {
             {/* Data Export */}
             <div className="flex items-start justify-between">
               <div className="flex-1 mr-4">
-                <label className="font-open-sans font-medium text-black mb-1 block">
+                <label className=" font-medium text-text-primary mb-1 block">
                   Export Your Data
                 </label>
-                <p className="font-open-sans text-sm text-black/60">
+                <p className=" text-sm text-text-tertiary">
                   Download a copy of all your account data including charts, discussions, and settings
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <button
+                <Button
+                  variant="secondary"
+                  size="small"
                   onClick={() => toast.info('Data export feature coming soon')}
-                  className="px-4 py-2 font-open-sans text-sm font-medium text-black bg-white border border-black hover:bg-gray-100 transition-colors"
                 >
                   Export Data
-                </button>
+                </Button>
               </div>
             </div>
 
             {/* Account Status */}
             <div className="flex items-start justify-between">
               <div className="flex-1 mr-4">
-                <label className="font-open-sans font-medium text-black mb-1 block">
+                <label className=" font-medium text-text-primary mb-1 block">
                   Account Status
                 </label>
-                <p className="font-open-sans text-sm text-black/60">
+                <p className=" text-sm text-text-tertiary">
                   Your account is currently active. You have {user?.authProvider === 'anonymous' ? 'an anonymous' : 'a registered'} account.
                 </p>
               </div>
               <div className="flex-shrink-0">
-                <span className="inline-flex items-center px-3 py-1 font-open-sans text-sm font-medium bg-green-100 text-green-800 border border-green-300 rounded">
+                <span className="inline-flex items-center px-3 py-1 text-sm font-medium bg-[var(--color-brand-green)] text-state-success-text border border-border-button-default rounded">
                   Active
                 </span>
               </div>
             </div>
 
             {/* Account Deletion */}
-            <div className="border-t border-red-200 pt-6">
+            <div className="border-t border-border-error-default pt-6">
               <div className="flex items-start justify-between">
                 <div className="flex-1 mr-4">
-                  <label className="font-open-sans font-medium text-red-600 mb-1 block">
+                  <label className=" font-medium text-text-error-primary mb-1 block">
                     Delete Your Account
                   </label>
-                  <p className="font-open-sans text-sm text-black/60">
+                  <p className=" text-sm text-text-tertiary">
                     Permanently delete your account and all associated data. This action cannot be undone.
                   </p>
-                  <div className="mt-2 p-3 bg-red-50 border border-red-200 rounded">
-                    <p className="font-open-sans text-xs text-red-800">
+                  <div className="mt-2 p-3 bg-background-tertiary-error border border-border-error-default rounded">
+                    <p className=" text-xs text-text-error-primary">
                       <strong>What gets deleted:</strong> Your profile, birth data, generated charts, forum posts, 
                       votes, and all personal information. Some content may be anonymized rather than deleted 
                       to preserve forum discussions.
@@ -489,12 +477,13 @@ export default function UserPreferences() {
                   </div>
                 </div>
                 <div className="flex-shrink-0">
-                  <button
+                  <Button
+                    variant="danger"
+                    size="small"
                     onClick={() => setShowDeleteModal(true)}
-                    className="px-4 py-2 font-open-sans text-sm font-medium text-white bg-red-600 border border-red-600 hover:bg-red-700 transition-colors"
                   >
                     Delete Account
-                  </button>
+                  </Button>
                 </div>
               </div>
             </div>
@@ -508,11 +497,11 @@ export default function UserPreferences() {
           <button
             onClick={savePreferences}
             disabled={isSaving}
-            className="bg-black text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-black/90 transition-colors disabled:opacity-50 flex items-center gap-2"
+            className="bg-accent-600 text-text-white px-6 py-3 rounded-lg font-semibold shadow-lg hover:bg-black/90 transition-colors disabled:opacity-50 flex items-center gap-2"
           >
             {isSaving ? (
               <>
-                <div className="w-4 h-4 border-2 border-white border-t-transparent animate-spin rounded-full"></div>
+                <div className="w-4 h-4 border border-white border-t-transparent animate-spin rounded-full"></div>
                 Saving...
               </>
             ) : (

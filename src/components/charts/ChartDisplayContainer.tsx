@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import NatalChartDisplay from './NatalChartDisplay';
+import ChartPanelLayout from './ChartPanelLayout';
 import ChartQuickActions from './ChartQuickActions';
 import BirthDataSummary from './BirthDataSummary';
 import InterpretationSidebar from './InterpretationSidebar';
+import type { Person } from '@/types/people';
 
 interface BirthData {
   dateOfBirth: string;
@@ -30,6 +32,7 @@ interface PersonToShow {
 interface ChartDisplayContainerProps {
   cachedChart: CachedChart;
   personToShow: PersonToShow | null;
+  chartPerson?: Person | null;
   birthDataToShow: BirthData | null;
   chartSubjectAvatar: string;
   activeTab: string;
@@ -47,6 +50,7 @@ interface ChartDisplayContainerProps {
 export default function ChartDisplayContainer({
   cachedChart,
   personToShow,
+  chartPerson,
   birthDataToShow,
   chartSubjectAvatar,
   activeTab,
@@ -58,56 +62,35 @@ export default function ChartDisplayContainer({
   onShare
 }: ChartDisplayContainerProps) {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-black bg-white">
-      {/* Main Chart */}
-      <div className="lg:col-span-4 border-black lg:border-r">
-        <NatalChartDisplay
-          svgContent={cachedChart.svg}
-          chartName={
-            cachedChart.metadata?.name ||
-            personToShow?.name ||
-            "Natal Chart"
-          }
-          birthData={
-            birthDataToShow ||
-            {
-              dateOfBirth: "",
-              timeOfBirth: "",
-              locationOfBirth: "",
-              coordinates: { lat: "", lon: "" }
-            }
-          }
-          chartData={cachedChart.metadata?.chartData}
-          personName={cachedChart.metadata?.name || personToShow?.name}
-          personAvatar={chartSubjectAvatar}
-          onShare={onShare}
-        />
-      </div>
-
-      {/* Sidebar with Actions */}
-      <div className="lg:col-span-2 bg-white">
+    <ChartPanelLayout sidebar={
+      <>
         {/* Quick Actions */}
-        <ChartQuickActions
-          onRegenerateChart={onRegenerateChart}
-          isGenerating={isGenerating}
-          onPersonChange={onPersonChange}
-          onAddPersonClick={onAddPersonClick}
-          chartId={cachedChart?.id}
-        />
+        <div className="rounded-3xl border border-border-button-default bg-background-primary-default">
+          <ChartQuickActions
+            chartPerson={chartPerson}
+            onRegenerateChart={onRegenerateChart}
+            isGenerating={isGenerating}
+            onPersonChange={onPersonChange}
+            onAddPersonClick={onAddPersonClick}
+            chartId={cachedChart?.id}
+          />
+        </div>
 
         {/* Birth Data Summary */}
         {birthDataToShow && (
-          <BirthDataSummary
-            birthData={birthDataToShow}
-            personName={cachedChart?.metadata?.name || personToShow?.name}
-            timeZone={cachedChart?.metadata?.timeZone}
-            utcOffset={cachedChart?.metadata?.utcOffset}
-          />
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+            <BirthDataSummary
+              birthData={birthDataToShow}
+              personName={cachedChart?.metadata?.name || personToShow?.name}
+              timeZone={cachedChart?.metadata?.timeZone}
+              utcOffset={cachedChart?.metadata?.utcOffset}
+            />
+          </div>
         )}
 
         {/* Interpretation Sidebar with Draggable Sections - Show when interpretation tab is active */}
         {activeTab === 'interpretation' && cachedChart?.metadata?.chartData && (
-          <div className="border-t border-black">
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
             <InterpretationSidebar 
               className="border-0"
               onSectionClick={(sectionId) => {
@@ -119,7 +102,29 @@ export default function ChartDisplayContainer({
           </div>
         )}
         
-      </div>
-    </div>
+      </>
+    }>
+      <NatalChartDisplay
+        svgContent={cachedChart.svg}
+        chartName={
+          cachedChart.metadata?.name ||
+          personToShow?.name ||
+          "Natal Chart"
+        }
+        birthData={
+          birthDataToShow ||
+          {
+            dateOfBirth: "",
+            timeOfBirth: "",
+            locationOfBirth: "",
+            coordinates: { lat: "", lon: "" }
+          }
+        }
+        chartData={cachedChart.metadata?.chartData}
+        personName={cachedChart.metadata?.name || personToShow?.name}
+        personAvatar={chartSubjectAvatar}
+        onShare={onShare}
+      />
+    </ChartPanelLayout>
   );
 }

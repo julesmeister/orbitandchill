@@ -1,4 +1,5 @@
 /* eslint-disable react/no-unescaped-entities */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 import Link from 'next/link';
 
@@ -58,23 +59,23 @@ export default function GuideLayout({
   const progressPercentage = (completedSections.size / guide.sections.length) * 100;
 
   return (
-    <div className="min-h-screen bg-white">
+    <div className="min-h-screen bg-background-primary-default">
       {/* Header Section */}
       <section className="px-[5%] py-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center space-x-4">
             <Link 
               href="/guides" 
-              className="text-black hover:text-gray-700 font-medium flex items-center gap-2 font-open-sans"
+              className="text-text-primary hover:text-text-primary font-medium flex items-center gap-2"
             >
               <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
               <span>All Guides</span>
             </Link>
-            <div className="w-1 h-6 bg-black"></div>
+            <div className="w-1 h-6 bg-text-primary"></div>
             <span 
-              className="px-3 py-1.5 text-xs font-semibold text-black border border-black"
+              className="px-3 py-1.5 text-xs font-semibold text-text-primary border border-separator-border rounded-xl"
               style={{ backgroundColor: getLevelColor(guide.level) }}
             >
               {getLevelIcon(guide.level)} {guide.level.charAt(0).toUpperCase() + guide.level.slice(1)}
@@ -82,12 +83,12 @@ export default function GuideLayout({
           </div>
           
           <div className="flex items-center space-x-4">
-            <div className="text-sm text-black font-open-sans">
+            <div className="text-sm text-text-primary">
               {guide.estimatedTime} • {completedSections.size}/{guide.sections.length} sections
             </div>
-            <div className="w-40 bg-gray-200 rounded-full h-2 border border-black">
+            <div className="w-40 bg-background-tertiary-default rounded-full h-2 border border-separator-border">
               <div 
-                className="bg-black h-2 rounded-full transition-all duration-300"
+                className="bg-text-primary h-2 rounded-full transition-all duration-300"
                 style={{ width: `${progressPercentage}%` }}
               ></div>
             </div>
@@ -100,33 +101,33 @@ export default function GuideLayout({
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
           {/* Sidebar */}
           <div className="lg:col-span-1">
-            <div className="bg-white border border-black p-6 sticky top-6">
-              <h3 className="font-space-grotesk text-lg font-bold text-black mb-4">Sections</h3>
+            <div className="bg-background-primary-default border border-separator-border p-6 sticky top-6">
+              <h3 className=" text-lg font-bold text-text-primary mb-4">Sections</h3>
               <nav className="space-y-2">
                 {guide.sections.map((section, index) => (
                   <button
                     key={index}
                     onClick={() => onSectionChange(index)}
-                    className={`w-full text-left p-3 border border-black transition-all duration-300 group relative ${
+                    className={`w-full text-left p-3 border border-separator-border transition-all duration-300 group relative ${
                       currentSection === index
-                        ? 'bg-black text-white'
-                        : 'bg-white text-black hover:bg-gray-50'
+                        ? 'bg-text-primary text-text-white'
+                        : 'bg-background-primary-default text-text-primary hover:bg-background-secondary-hover'
                     }`}
                   >
                     {/* Hover accent bar */}
                     {currentSection !== index && (
                       <div 
                         className="absolute left-0 top-0 w-1 h-0 group-hover:h-full transition-all duration-300"
-                        style={{ backgroundColor: '#6bdbff' }}
+                        style={{ backgroundColor: 'var(--color-brand-sky)' }}
                       />
                     )}
                     <div className="flex items-center space-x-3">
                       <div className={`w-6 h-6 flex items-center justify-center text-xs ${
                         completedSections.has(index)
-                          ? 'bg-white text-black border border-black'
+                          ? 'bg-background-primary-default text-text-primary border border-separator-border'
                           : currentSection === index
-                          ? 'bg-white text-black'
-                          : 'bg-black text-white'
+                          ? 'bg-background-primary-default text-text-primary'
+                          : 'bg-text-primary text-text-white'
                       }`}>
                         {completedSections.has(index) ? (
                           <svg className="w-3 h-3" fill="currentColor" viewBox="0 0 20 20">
@@ -136,7 +137,7 @@ export default function GuideLayout({
                           index + 1
                         )}
                       </div>
-                      <span className="flex-1 font-open-sans font-medium text-sm">{section.title}</span>
+                      <span className="flex-1 font-medium text-sm">{section.title}</span>
                     </div>
                   </button>
                 ))}
@@ -145,13 +146,13 @@ export default function GuideLayout({
           </div>
 
           {/* Main Content */}
-          <div className="lg:col-span-3 bg-white">
+          <div className="lg:col-span-3 bg-background-primary-default">
             {/* Section Header */}
-            <div className="border-b border-black p-8">
-              <h1 className="font-space-grotesk text-4xl font-bold text-black mb-4">{guide.title}</h1>
-              <p className="text-black opacity-80 mb-6 text-lg leading-relaxed">{guide.description}</p>
+            <div className="border-b border-separator-border p-8">
+              <h1 className=" text-4xl font-bold text-text-primary mb-4">{guide.title}</h1>
+              <p className="text-text-primary opacity-80 mb-6 text-lg leading-relaxed">{guide.description}</p>
               
-              <div className="flex items-center space-x-4 text-sm text-black opacity-70">
+              <div className="flex items-center space-x-4 text-sm text-text-primary opacity-70">
                 <span>Section {currentSection + 1} of {guide.sections.length}</span>
                 <span>•</span>
                 <span>{guide.sections[currentSection].title}</span>
@@ -160,7 +161,7 @@ export default function GuideLayout({
 
             {/* Section Content */}
             <div className="p-8">
-              <h2 className="font-space-grotesk text-3xl font-bold text-black mb-8">
+              <h2 className=" text-3xl font-bold text-text-primary mb-8">
                 {guide.sections[currentSection].title}
               </h2>
               
@@ -169,14 +170,14 @@ export default function GuideLayout({
               </div>
 
               {/* Navigation */}
-              <div className="flex items-center justify-between mt-12 pt-6 border-t border-black">
+              <div className="flex items-center justify-between mt-12 pt-6 border-t border-separator-border">
                 <button
                   onClick={() => onSectionChange(Math.max(0, currentSection - 1))}
                   disabled={currentSection === 0}
-                  className={`flex items-center space-x-2 px-6 py-3 font-medium border-2 transition-all duration-300 ${
+                  className={`flex items-center space-x-2 px-6 py-3 font-medium border transition-all duration-300 ${
                     currentSection === 0
-                      ? 'text-gray-400 border-gray-300 cursor-not-allowed'
-                      : 'text-black border-black hover:bg-black hover:text-white'
+                      ? 'text-text-tertiary border-border-button-default cursor-not-allowed'
+                      : 'text-text-primary border-separator-border hover:bg-accent-600 hover:text-text-white'
                   }`}
                 >
                   <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -187,18 +188,18 @@ export default function GuideLayout({
 
                 <div className="flex items-center space-x-3">
                   {!completedSections.has(currentSection) && (
-                    <button
+                    <Button
+                      variant="primary"
                       onClick={() => onSectionComplete(currentSection)}
-                      className="bg-black text-white px-6 py-3 border-2 border-black hover:bg-white hover:text-black transition-all duration-300 font-medium"
                     >
                       Mark Complete
-                    </button>
+                    </Button>
                   )}
                   
                   {currentSection < guide.sections.length - 1 ? (
                     <button
                       onClick={() => onSectionChange(currentSection + 1)}
-                      className="bg-black text-white px-8 py-3 border-2 border-black hover:bg-white hover:text-black transition-all duration-300 font-medium flex items-center space-x-2"
+                      className="bg-accent-600 text-text-white px-8 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2 rounded-xl"
                     >
                       <span>Next Section</span>
                       <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -207,10 +208,10 @@ export default function GuideLayout({
                     </button>
                   ) : (
                     <div className="flex items-center space-x-3">
-                      <span className="text-black font-medium">🎉 Guide Complete!</span>
+                      <span className="text-text-primary font-medium">🎉 Guide Complete!</span>
                       <Link
                         href="/guides"
-                        className="bg-black text-white px-8 py-3 border-2 border-black hover:bg-white hover:text-black transition-all duration-300 font-medium flex items-center space-x-2"
+                        className="bg-accent-600 text-text-white px-8 py-3 border border-separator-border hover:bg-background-primary-hover hover:text-text-primary transition-all duration-300 font-medium flex items-center space-x-2 rounded-xl"
                       >
                         <span>More Guides</span>
                         <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">

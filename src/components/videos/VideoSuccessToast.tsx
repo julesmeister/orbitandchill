@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiCloseLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
 import { useEffect, useState } from 'react';
 import { getPlatformIcon } from '../../utils/videoSharing';
 
@@ -51,28 +53,28 @@ export default function VideoSuccessToast({
         }
       `}
     >
-      <div className="bg-green-50 border-2 border-green-500 shadow-lg">
+      <div className="bg-[var(--color-brand-green)] border border-green-500 shadow-lg">
         {/* Header */}
         <div className="p-3 bg-green-500">
           <div className="flex items-center justify-between">
             <div className="flex items-center">
-              <div className="w-6 h-6 bg-white flex items-center justify-center mr-2 rounded">
+              <div className="w-6 h-6 bg-background-primary-default flex items-center justify-center mr-2 rounded">
                 <svg className="w-3 h-3 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                   <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                 </svg>
               </div>
-              <span className="font-space-grotesk font-bold text-white text-sm">
+              <span className=" font-bold text-text-white text-sm">
                 Video Attached!
               </span>
             </div>
-            <button
+            <Button
+              variant="ghost"
+              size="small"
+              iconOnly
+              leadingIcon={RiCloseLine}
+              aria-label="Close"
               onClick={handleClose}
-              className="p-1 hover:bg-green-600 rounded transition-colors"
-            >
-              <svg className="w-3 h-3 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
-              </svg>
-            </button>
+            />
           </div>
         </div>
 
@@ -81,10 +83,10 @@ export default function VideoSuccessToast({
           <div className="flex items-center">
             <span className="text-lg mr-2">{getPlatformIcon(platform)}</span>
             <div className="flex-1 min-w-0">
-              <p className="text-sm font-open-sans text-green-800 truncate">
+              <p className="text-sm text-state-success-text truncate">
                 {videoTitle}
               </p>
-              <p className="text-xs text-green-600 font-open-sans capitalize">
+              <p className="text-xs text-state-success-text capitalize">
                 {platform} video ready to share
               </p>
             </div>

@@ -1,5 +1,7 @@
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
 import React, { useState, useEffect } from 'react';
 
 interface RenameToastProps {
@@ -43,46 +45,45 @@ export default function RenameToast({
   if (!isVisible) return null;
 
   return (
-    <div className="fixed bottom-6 right-6 z-[9999]">
-      <div className="bg-white border-2 border-black shadow-lg max-w-sm w-80">
-        <div className="px-4 py-3 border-b border-black bg-black">
-          <h3 className="font-space-grotesk font-bold text-white text-sm">
+    <div className="fixed bottom-6 end-6 z-[9999]">
+      <div className="w-80 max-w-[calc(100vw-3rem)] rounded-3xl border border-border-button-default bg-background-primary-default shadow-dropdown">
+        <div className="border-b border-separator-border px-4 py-3">
+          <h3 className="text-headline-semibold text-text-primary">
             Rename Event
           </h3>
         </div>
         
-        <form onSubmit={handleSubmit} className="p-4">
+        <form onSubmit={handleSubmit} onKeyDown={handleKeyDown} className="p-4">
           <div className="mb-4">
-            <label className="block font-open-sans text-xs font-medium text-black mb-2">
-              Event Title
-            </label>
-            <input
-              type="text"
+            <Input
+              label="Event title"
               value={newTitle}
-              onChange={(e) => setNewTitle(e.target.value)}
-              onKeyDown={handleKeyDown}
-              className="w-full px-3 py-2 border border-black font-open-sans text-sm text-black focus:outline-none focus:ring-2 focus:ring-black focus:border-transparent"
+              onChange={setNewTitle}
               placeholder="Enter new event title"
               autoFocus
               maxLength={100}
             />
           </div>
           
-          <div className="flex space-x-2">
-            <button
+          <div className="flex gap-2">
+            <Button
+              variant="primary"
+              size="small"
+              className="flex-1"
               type="submit"
               disabled={!newTitle.trim() || newTitle.trim() === currentTitle}
-              className="flex-1 px-3 py-2 bg-black text-white font-open-sans font-medium text-xs border border-black hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
             >
               Rename
-            </button>
-            <button
+            </Button>
+            <Button
+              variant="secondary"
+              size="small"
+              className="flex-1"
               type="button"
               onClick={onCancel}
-              className="flex-1 px-3 py-2 bg-white text-black font-open-sans font-medium text-xs border border-black hover:bg-gray-50 transition-colors"
             >
               Cancel
-            </button>
+            </Button>
           </div>
         </form>
       </div>

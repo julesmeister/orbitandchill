@@ -1,4 +1,6 @@
 /* eslint-disable react-hooks/exhaustive-deps */
+import { Button } from "@/components/base/buttons/button";
+import { RiCalendarCheckLine, RiEyeLine, RiEyeOffLine, RiInformationLine, RiMapPinLine } from "@remixicon/react";
 import React, { lazy, Suspense, useMemo } from 'react';
 import NextImage from 'next/image';
 import { useUserStore } from '../../store/userStore';
@@ -22,8 +24,8 @@ const MatrixOfDestiny = lazy(() =>
     // Return a fallback component
     return {
       default: () => (
-        <div className="p-8 bg-white border border-red-500">
-          <p className="text-red-600">Failed to load Matrix of Destiny. Please refresh the page.</p>
+        <div className="p-8 bg-background-primary-default border border-border-error-default rounded-2xl">
+          <p className="text-text-error-primary">Failed to load Matrix of Destiny. Please refresh the page.</p>
         </div>
       )
     };
@@ -32,14 +34,14 @@ const MatrixOfDestiny = lazy(() =>
 
 // Loading skeleton for Matrix of Destiny
 const MatrixLoadingSkeleton = () => (
-  <div className="p-8 bg-white">
+  <div className="p-8 bg-background-primary-default">
     <div className="animate-pulse">
-      <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
-      <div className="aspect-square bg-gray-200 rounded-lg mb-6 max-w-md mx-auto"></div>
+      <div className="h-8 bg-background-tertiary-default rounded w-1/3 mb-6"></div>
+      <div className="aspect-square bg-background-tertiary-default rounded-lg mb-6 max-w-md mx-auto"></div>
       <div className="space-y-3">
-        <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-        <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-        <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-1/2"></div>
+        <div className="h-4 bg-background-tertiary-default rounded w-2/3"></div>
       </div>
     </div>
   </div>
@@ -87,18 +89,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
     birthData?.coordinates?.lon
   ]);
   
-  const stableChartData = React.useMemo(() => {
-    // FIXED: Chart data structure - chartData IS the chart data, no double nesting
-    if (!chartData?.planets) {
-      return null;
-    }
-
-    return chartData;
-  }, [
-    (chartData as any)?.id,
-    JSON.stringify(chartData?.planets || []),
-    JSON.stringify(chartData?.houses || [])
-  ]);
+  const stableChartData = chartData?.planets ? chartData : null;
 
   const birthYear = useMemo(() => {
     if (!birthData?.dateOfBirth) return undefined;
@@ -189,14 +180,14 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
     <div 
       id={`natal-chart-display-${Date.now()}`}
       data-chart-container
-      className="bg-white overflow-hidden"
+      className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default"
     >
       {/* Header */}
-      <div className="relative p-8 overflow-hidden" style={{ backgroundColor: '#ff91e9' }}>
+      <div className="bg-background-secondary-default px-4 pt-6 sm:px-8 sm:pt-8">
         {/* Content */}
         <div className="relative z-10">
-          <div className="flex items-center mb-4">
-            <div className="w-8 h-8 mr-3 rounded-full overflow-hidden border-2 border-black bg-white">
+          <div className="mb-4 flex items-center gap-3">
+            <div className="size-8 overflow-hidden rounded-full border border-separator-border bg-background-primary-default">
               <NextImage
                 src={personAvatar || user?.preferredAvatar || user?.profilePictureUrl || getAvatarByIdentifier(personName || user?.username || 'Anonymous')}
                 alt={`${personName || user?.username}'s avatar`}
@@ -205,18 +196,16 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                 className="w-full h-full object-cover"
               />
             </div>
-            <h3 className="font-space-grotesk text-2xl font-bold text-black">
+            <h3 className="text-title-1-semibold text-text-primary">
               {chartName}
             </h3>
           </div>
 
           {birthData && (
-            <div className="bg-black text-white p-4 border border-black mb-4">
-              <div className="flex items-center mb-2">
-                <svg className="w-4 h-4 mr-2 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-                </svg>
-                <span className="font-open-sans text-sm font-medium">
+            <div className="mb-4 flex flex-col gap-2 rounded-xl border border-border-button-default bg-background-primary-default p-4 text-text-secondary">
+              <div className="flex items-center gap-2">
+                <RiCalendarCheckLine aria-hidden="true" className="size-4 shrink-0 text-foreground-icon-secondary" />
+                <span className="text-body-medium">
                   Born: {new Date(birthData.dateOfBirth).toLocaleDateString('en-US', {
                     year: 'numeric',
                     month: 'long',
@@ -224,11 +213,9 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                   })} at {birthData.timeOfBirth}
                 </span>
               </div>
-              <div className="flex items-center">
-                <svg className="w-4 h-4 mr-2 text-white" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z" />
-                </svg>
-                <span className="font-open-sans text-sm">Location: {birthData.locationOfBirth}</span>
+              <div className="flex items-center gap-2">
+                <RiMapPinLine aria-hidden="true" className="size-4 shrink-0 text-foreground-icon-secondary" />
+                <span className="text-body-regular">Location: {birthData.locationOfBirth}</span>
               </div>
             </div>
           )}
@@ -238,8 +225,8 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
       </div>
 
       {/* Content Display */}
-      <div className="border-t border-black">
-        <div className="p-6">
+      <div className="border-t border-separator-border">
+        <div className="p-4 sm:p-6">
           {(() => {
             if (activeTab === 'chart') {
               return (
@@ -247,58 +234,31 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                   {/* Chart View Controls */}
                   <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                     {/* Chart System Selector */}
-                    <div className="flex border-2 border-black">
+                    <div className="flex flex-wrap gap-1 rounded-xl border border-border-button-default p-1">
                       {(['placidus', 'draconian', 'vedic'] as ChartSystem[]).map((system) => (
-                        <button
+                        <Button
+                          variant={(chartPreferences.chartSystem || 'placidus') === system ? "primary" : "ghost"}
+                          size="small"
                           key={system}
+                          aria-pressed={(chartPreferences.chartSystem || 'placidus') === system}
                           onClick={() => updateChartPreferences({ chartSystem: system })}
-                          className={`px-4 py-2 font-space-grotesk text-sm font-medium transition-colors border-r-2 border-black last:border-r-0 ${
-                            (chartPreferences.chartSystem || 'placidus') === system
-                              ? 'bg-black text-white'
-                              : 'bg-white text-black hover:bg-gray-100'
-                          }`}
                         >
                           {system === 'placidus' ? 'Tropical' : system === 'draconian' ? 'Draconian' : 'Vedic'}
-                        </button>
+                        </Button>
                       ))}
                     </div>
 
-                    <button
+                    <Button
+                      variant={chartPreferences.showCelestialPointAspects ? "primary" : "secondary"}
+                      size="small"
+                      leadingIcon={chartPreferences.showCelestialPointAspects ? RiEyeOffLine : RiEyeLine}
+                      aria-pressed={chartPreferences.showCelestialPointAspects}
                       onClick={() => updateChartPreferences({
                         showCelestialPointAspects: !chartPreferences.showCelestialPointAspects
                       })}
-                      className={`flex items-center gap-2 px-4 py-2 border-2 border-black font-medium transition-colors ${
-                        chartPreferences.showCelestialPointAspects
-                          ? 'bg-black text-white hover:bg-gray-800'
-                          : 'bg-white text-black hover:bg-gray-100'
-                      }`}
                     >
-                      <svg
-                        className="w-4 h-4"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        {chartPreferences.showCelestialPointAspects ? (
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M15 12a3 3 0 11-6 0 3 3 0 016 0z M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
-                          />
-                        ) : (
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21"
-                          />
-                        )}
-                      </svg>
-                      <span className="text-sm">
-                        {chartPreferences.showCelestialPointAspects ? 'Hide' : 'Show'} Celestial Point Aspects
-                      </span>
-                    </button>
+                      {chartPreferences.showCelestialPointAspects ? 'Hide' : 'Show'} Celestial Point Aspects
+                    </Button>
                   </div>
 
                   {/* Chart View with Unified Astrological Chart */}
@@ -321,7 +281,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                           className="w-full h-full"
                         />
                       ) : (
-                        <div className="flex items-center justify-center h-96 text-gray-500">
+                        <div className="flex items-center justify-center h-96 text-text-tertiary">
                           <p>Chart data not available</p>
                         </div>
                       )}
@@ -334,13 +294,13 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                 // Interpretation View with Section Controls
                 <div>
                   <Suspense fallback={
-                    <div className="p-8 bg-white">
+                    <div className="p-8 bg-background-primary-default">
                       <div className="animate-pulse">
-                        <div className="h-8 bg-gray-200 rounded w-1/3 mb-6"></div>
+                        <div className="h-8 bg-background-tertiary-default rounded w-1/3 mb-6"></div>
                         <div className="space-y-4">
-                          <div className="h-4 bg-gray-200 rounded w-3/4"></div>
-                          <div className="h-4 bg-gray-200 rounded w-1/2"></div>
-                          <div className="h-4 bg-gray-200 rounded w-2/3"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-3/4"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-1/2"></div>
+                          <div className="h-4 bg-background-tertiary-default rounded w-2/3"></div>
                         </div>
                       </div>
                     </div>
@@ -371,7 +331,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
                     </ComponentErrorBoundary>
                   ) : (
                     <div className="p-8 text-center">
-                      <p className="text-gray-600">Birth data is required for Matrix of Destiny calculation.</p>
+                      <p className="text-text-secondary">Birth data is required for Matrix of Destiny calculation.</p>
                     </div>
                   )}
                 </div>
@@ -391,12 +351,10 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
         </div>
 
         {/* Chart Info */}
-        <div className="px-6 py-4 border-t border-black" style={{ backgroundColor: '#f2e356' }}>
-          <div className="flex items-center text-sm text-black">
-            <svg className="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-            </svg>
-            <span className="font-open-sans">Generated using astronomy-engine for professional-grade accuracy (±1 arcminute)</span>
+        <div className="border-t border-separator-border bg-background-secondary-default px-6 py-4">
+          <div className="flex items-center gap-2 text-body-regular text-text-secondary">
+            <RiInformationLine aria-hidden="true" className="size-4 shrink-0 text-foreground-icon-secondary" />
+            <span>Generated using astronomy-engine for professional-grade accuracy (±1 arcminute)</span>
           </div>
         </div>
       </div>

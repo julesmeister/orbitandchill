@@ -42,19 +42,19 @@ const MatrixValueInput: React.FC<MatrixValueInputProps> = ({
   const classes = sizeClasses[size];
 
   return (
-    <div className={`group hover:bg-gray-50 transition-all duration-300 relative ${classes.container} ${className}`}>
+    <div className={`group hover:bg-background-secondary-hover transition-all duration-300 relative ${classes.container} ${className}`}>
       <div className="text-center h-full flex flex-col">
-        <h6 className={`font-space-grotesk font-bold text-black mb-1 ${classes.title}`}>
+        <h6 className={` font-bold text-text-primary mb-1 ${classes.title}`}>
           {label}
         </h6>
-        <p className={`text-black/70 leading-tight flex-1 ${classes.description}`}>
+        <p className={`text-text-secondary leading-tight flex-1 ${classes.description}`}>
           {description}
         </p>
         <input
           type="text"
           value={value}
           onChange={(e) => onChange(parseInt(e.target.value) || 1)}
-          className={`${classes.input} border border-black text-center font-bold bg-white focus:outline-none focus:bg-gray-50 transition-colors mx-auto`}
+          className={`${classes.input} border border-separator-border text-center font-bold bg-background-primary-default focus:outline-none focus:bg-background-secondary-default transition-colors mx-auto`}
           style={{ borderRadius: '0' }}
         />
       </div>

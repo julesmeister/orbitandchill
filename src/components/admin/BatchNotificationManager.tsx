@@ -1,38 +1,44 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React, { useState, useEffect } from 'react';
-import { useBatchNotifications, useBatchPreferences } from '@/hooks/useBatchNotifications';
+"use client";
+
+import React, { useEffect, useState } from "react";
+import { RiDeleteBinLine, RiPlayLine, RiRefreshLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import { StatusDot } from "@/components/base/badges/status-dot";
+import { Button } from "@/components/base/buttons/button";
+import { AlertDialog } from "@/components/base/modal/modal";
+import { NumberField } from "@/components/base/number-field/number-field";
+import { Switch } from "@/components/base/switch/switch";
+import { ScrollFade, useScrollFade } from "@/components/foundations/scroll-fade/scroll-fade";
+import { useBatchNotifications, useBatchPreferences } from "@/hooks/useBatchNotifications";
+import { cx } from "@/utils/cx";
 
 interface BatchNotificationManagerProps {
   className?: string;
 }
 
+function StatTile({ label, value }: { label: string; value: React.ReactNode }) {
+  return (
+    <div className="flex flex-col gap-0.5 rounded-2xl bg-background-secondary-default p-4">
+      <dt className="text-body-medium text-text-secondary">{label}</dt>
+      <dd className="text-title-2-semibold text-text-primary tabular-nums">{value}</dd>
+    </div>
+  );
+}
+
 /**
  * Admin component for managing batch notifications
  */
-export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> = ({
-  className = ''
-}) => {
-  const {
-    batchStats,
-    isLoading,
-    getBatchStats,
-    processAllBatches,
-    clearAllBatches,
-    hasPendingBatches,
-    pendingCount
-  } = useBatchNotifications();
+export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> = ({ className = "" }) => {
+  const { batchStats, isLoading, getBatchStats, processAllBatches, clearAllBatches, hasPendingBatches, pendingCount } =
+    useBatchNotifications();
 
-  const {
-    batchEnabled,
-    setBatchEnabled,
-    batchDelay,
-    setBatchDelay,
-    maxBatchSize,
-    setMaxBatchSize
-  } = useBatchPreferences();
+  const { batchEnabled, setBatchEnabled, batchDelay, setBatchDelay, maxBatchSize, setMaxBatchSize } = useBatchPreferences();
 
   const [isProcessing, setIsProcessing] = useState(false);
   const [lastProcessed, setLastProcessed] = useState<Date | null>(null);
+  const [isClearOpen, setIsClearOpen] = useState(false);
+  const keysFade = useScrollFade();
 
   // Auto-refresh stats every 30 seconds
   useEffect(() => {
@@ -51,201 +57,137 @@ export const BatchNotificationManager: React.FC<BatchNotificationManagerProps> =
         setLastProcessed(new Date());
       }
     } catch (error) {
-      console.error('Error processing batches:', error);
+      console.error("Error processing batches:", error);
     } finally {
       setIsProcessing(false);
     }
   };
 
   const handleClearAll = async () => {
-    if (!confirm('Are you sure you want to clear all pending batches? This will process them into notifications.')) {
-      return;
-    }
-
     setIsProcessing(true);
     try {
       await clearAllBatches();
       setLastProcessed(new Date());
     } catch (error) {
-      console.error('Error clearing batches:', error);
+      console.error("Error clearing batches:", error);
     } finally {
       setIsProcessing(false);
     }
   };
 
-  const formatTime = (date: Date) => {
-    return date.toLocaleTimeString();
-  };
+  const statusLabel = !batchEnabled ? "Disabled" : hasPendingBatches ? "Active" : "Idle";
+  const activeKeys = batchStats?.activeBatchKeys ?? [];
 
   return (
-    <div className={`bg-white rounded-lg border p-6 ${className}`}>
-      <div className="flex items-center justify-between mb-6">
-        <h3 className="text-lg font-semibold text-gray-900">Batch Notification Manager</h3>
-        
-        <div className="flex items-center space-x-2">
-          <button
-            onClick={getBatchStats}
-            disabled={isLoading}
-            className="px-3 py-1 text-sm bg-gray-100 text-gray-700 rounded hover:bg-gray-200 disabled:opacity-50"
-          >
-            {isLoading ? 'Refreshing...' : 'Refresh'}
-          </button>
-          
+    <div className={cx("flex flex-col gap-6 rounded-3xl border border-border-button-default bg-background-primary-default p-4 md:p-6", className)}>
+      <div className="flex flex-wrap items-center justify-between gap-3">
+        <h3 className="text-title-3-semibold text-text-primary">Batch Notification Manager</h3>
+        <div className="flex items-center gap-2">
           {hasPendingBatches && (
-            <span className="px-2 py-1 text-xs bg-yellow-100 text-yellow-800 rounded-full">
+            <Chip variant="caption" color="yellow">
               {pendingCount} pending
-            </span>
+            </Chip>
           )}
+          <Button variant="ghost" size="small" leadingIcon={RiRefreshLine} onClick={getBatchStats} disabled={isLoading}>
+            {isLoading ? "Refreshing..." : "Refresh"}
+          </Button>
         </div>
       </div>
 
-      {/* Batch Statistics */}
-      <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <div className="bg-blue-50 p-4 rounded-lg">
-          <div className="text-2xl font-bold text-blue-600">
-            {batchStats?.pendingBatches || 0}
-          </div>
-          <div className="text-sm text-blue-700">Active Batches</div>
-        </div>
-        
-        <div className="bg-yellow-50 p-4 rounded-lg">
-          <div className="text-2xl font-bold text-yellow-600">
-            {batchStats?.totalPendingNotifications || 0}
-          </div>
-          <div className="text-sm text-yellow-700">Pending Notifications</div>
-        </div>
-        
-        <div className="bg-green-50 p-4 rounded-lg">
-          <div className="text-2xl font-bold text-green-600">
-            {lastProcessed ? formatTime(lastProcessed) : 'Never'}
-          </div>
-          <div className="text-sm text-green-700">Last Processed</div>
-        </div>
-      </div>
+      <dl className="grid grid-cols-1 gap-4 md:grid-cols-3">
+        <StatTile label="Active Batches" value={batchStats?.pendingBatches || 0} />
+        <StatTile label="Pending Notifications" value={batchStats?.totalPendingNotifications || 0} />
+        <StatTile label="Last Processed" value={lastProcessed ? lastProcessed.toLocaleTimeString() : "Never"} />
+      </dl>
 
-      {/* Active Batch Details */}
-      {batchStats?.activeBatchKeys && batchStats.activeBatchKeys.length > 0 && (
-        <div className="mb-6">
-          <h4 className="font-medium text-gray-900 mb-3">Active Batch Keys</h4>
-          <div className="bg-gray-50 p-3 rounded max-h-32 overflow-y-auto">
-            {batchStats.activeBatchKeys.map((key, index) => (
-              <div key={index} className="text-sm text-gray-600 font-mono mb-1">
-                {key}
-              </div>
-            ))}
+      {activeKeys.length > 0 && (
+        <section className="flex flex-col gap-2">
+          <h4 className="text-headline-medium text-text-primary">Active Batch Keys</h4>
+          <div className="relative overflow-hidden rounded-xl bg-background-secondary-default">
+            <ul onScroll={keysFade.onScroll} className="flex max-h-32 flex-col gap-1 overflow-y-auto overscroll-contain p-3">
+              {activeKeys.map((key, index) => (
+                <li key={index} dir="ltr" className="font-mono text-body-2-regular text-text-secondary">
+                  {key}
+                </li>
+              ))}
+            </ul>
+            <ScrollFade progress={keysFade.progress} surfaceClassName="from-background-secondary-default" />
           </div>
-        </div>
+        </section>
       )}
 
-      {/* Batch Settings */}
-      <div className="mb-6">
-        <h4 className="font-medium text-gray-900 mb-3">Batch Settings</h4>
-        
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          <div>
-            <label className="flex items-center space-x-2">
-              <input
-                type="checkbox"
-                checked={batchEnabled}
-                onChange={(e) => setBatchEnabled(e.target.checked)}
-                className="rounded border-gray-300 text-blue-600 focus:ring-blue-500"
-              />
-              <span className="text-sm text-gray-700">Enable batch notifications</span>
-            </label>
+      <section className="flex flex-col gap-3">
+        <h4 className="text-headline-medium text-text-primary">Batch Settings</h4>
+        <div className="grid grid-cols-1 items-end gap-4 md:grid-cols-3">
+          <div className="flex h-9 items-center">
+            <Switch isSelected={batchEnabled} onChange={setBatchEnabled}>
+              Enable batch notifications
+            </Switch>
           </div>
-          
-          <div>
-            <label className="block text-sm text-gray-700 mb-1">
-              Batch delay (minutes)
-            </label>
-            <input
-              type="number"
-              min="1"
-              max="60"
-              value={batchDelay}
-              onChange={(e) => setBatchDelay(parseInt(e.target.value) || 5)}
-              className="w-full px-3 py-1 text-sm border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
-          
-          <div>
-            <label className="block text-sm text-gray-700 mb-1">
-              Max batch size
-            </label>
-            <input
-              type="number"
-              min="2"
-              max="50"
-              value={maxBatchSize}
-              onChange={(e) => setMaxBatchSize(parseInt(e.target.value) || 10)}
-              className="w-full px-3 py-1 text-sm border border-gray-300 rounded focus:ring-blue-500 focus:border-blue-500"
-            />
-          </div>
+          <NumberField
+            label="Batch delay (minutes)"
+            minValue={1}
+            maxValue={60}
+            value={batchDelay}
+            onChange={(v) => setBatchDelay(Number.isNaN(v) || !v ? 5 : Math.trunc(v))}
+          />
+          <NumberField
+            label="Max batch size"
+            minValue={2}
+            maxValue={50}
+            value={maxBatchSize}
+            onChange={(v) => setMaxBatchSize(Number.isNaN(v) || !v ? 10 : Math.trunc(v))}
+          />
         </div>
+      </section>
+
+      <div className="flex flex-wrap items-center justify-between gap-3 border-t border-separator-border pt-4">
+        <p className="text-body-regular text-text-secondary">
+          {hasPendingBatches ? `${pendingCount} notifications waiting to be batched` : "No pending batches"}
+        </p>
+        {hasPendingBatches && (
+          <div className="flex items-center gap-2">
+            <Button variant="primary" leadingIcon={RiPlayLine} onClick={handleProcessAll} disabled={isProcessing}>
+              {isProcessing ? "Processing..." : "Process All Batches"}
+            </Button>
+            <Button variant="danger" leadingIcon={RiDeleteBinLine} onClick={() => setIsClearOpen(true)} disabled={isProcessing}>
+              Clear All
+            </Button>
+          </div>
+        )}
       </div>
 
-      {/* Actions */}
-      <div className="flex items-center justify-between pt-4 border-t">
-        <div className="text-sm text-gray-600">
-          {hasPendingBatches 
-            ? `${pendingCount} notifications waiting to be batched`
-            : 'No pending batches'
-          }
-        </div>
-        
-        <div className="flex items-center space-x-3">
-          {hasPendingBatches && (
-            <>
-              <button
-                onClick={handleProcessAll}
-                disabled={isProcessing}
-                className="px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                {isProcessing ? 'Processing...' : 'Process All Batches'}
-              </button>
-              
-              <button
-                onClick={handleClearAll}
-                disabled={isProcessing}
-                className="px-4 py-2 bg-red-600 text-white rounded hover:bg-red-700 disabled:opacity-50 disabled:cursor-not-allowed"
-              >
-                Clear All
-              </button>
-            </>
+      <AlertDialog
+        isOpen={isClearOpen}
+        onOpenChange={setIsClearOpen}
+        title="Clear all pending batches?"
+        description="Are you sure you want to clear all pending batches? This will process them into notifications."
+        confirmLabel="Clear All"
+        pendingLabel="Clearing..."
+        onConfirm={handleClearAll}
+      />
+
+      <div className="flex items-center justify-between gap-3 rounded-xl bg-background-secondary-default p-3">
+        <span className="text-body-regular text-text-secondary">Batch Processing Status</span>
+        <span className="flex items-center gap-2 text-body-medium text-text-primary" role="status">
+          {batchEnabled ? (
+            <StatusDot color={hasPendingBatches ? "yellow" : "green"} />
+          ) : (
+            <span aria-hidden className="size-1.5 rounded-full bg-foreground-icon-quaternary" />
           )}
-        </div>
+          {statusLabel}
+        </span>
       </div>
 
-      {/* Batch Status Indicator */}
-      <div className="mt-4 p-3 rounded-lg bg-gray-50">
-        <div className="flex items-center justify-between">
-          <span className="text-sm text-gray-700">Batch Processing Status</span>
-          <div className="flex items-center space-x-2">
-            <div className={`w-3 h-3 rounded-full ${
-              batchEnabled 
-                ? (hasPendingBatches ? 'bg-yellow-400' : 'bg-green-400')
-                : 'bg-gray-400'
-            }`}></div>
-            <span className="text-sm text-gray-600">
-              {!batchEnabled 
-                ? 'Disabled' 
-                : hasPendingBatches 
-                  ? 'Active' 
-                  : 'Idle'
-              }
-            </span>
-          </div>
-        </div>
-      </div>
-
-      {/* Help Text */}
-      <div className="mt-4 p-3 bg-blue-50 rounded-lg">
-        <h5 className="text-sm font-medium text-blue-900 mb-1">How Batch Notifications Work</h5>
-        <ul className="text-sm text-blue-800 space-y-1">
-          <li>• Similar notifications are grouped together to reduce spam</li>
-          <li>• Batches are processed after {batchDelay} minutes or when {maxBatchSize} events are reached</li>
-          <li>• High-priority notifications (mentions, warnings) are sent immediately</li>
-          <li>• Users see grouped messages like "John, Sarah and 3 others liked your post"</li>
+      <div className="flex flex-col gap-2 rounded-xl bg-accent-50 p-4">
+        <h5 className="text-body-medium text-text-primary">How Batch Notifications Work</h5>
+        <ul className="flex list-disc flex-col gap-1 ps-5 text-body-2-regular text-text-secondary">
+          <li>Similar notifications are grouped together to reduce spam</li>
+          <li>
+            Batches are processed after {batchDelay} minutes or when {maxBatchSize} events are reached
+          </li>
+          <li>High-priority notifications (mentions, warnings) are sent immediately</li>
+          <li>Users see grouped messages like &quot;John, Sarah and 3 others liked your post&quot;</li>
         </ul>
       </div>
     </div>

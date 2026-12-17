@@ -1,0 +1,144 @@
+@reference "./globals.css";
+
+.bui-forms-loaded { display: contents; }
+
+.synapsas-label {
+  @apply text-body-medium text-text-primary;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-input,
+.synapsas-select {
+  @apply rounded-xl border border-border-button-default bg-background-primary-default text-body-regular text-text-primary shadow-xs;
+  padding: 0.625rem 0.875rem;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  transition: border-color 150ms ease, box-shadow 150ms ease;
+}
+
+.synapsas-input:hover,
+.synapsas-select:hover {
+  @apply border-border-button-hover;
+}
+
+.synapsas-input:focus,
+.synapsas-select:focus {
+  @apply border-border-focus-ring ring-2 ring-border-focus-ring;
+  transform: none;
+}
+
+.synapsas-input::placeholder {
+  @apply text-text-placeholder;
+}
+
+.synapsas-checkbox-group {
+  @apply rounded-xl border border-border-button-default bg-background-secondary-default;
+  padding: 0.75rem 1rem;
+}
+
+.synapsas-checkbox-group:hover {
+  @apply border-border-button-hover;
+}
+
+.synapsas-checkbox {
+  @apply rounded border border-border-button-default bg-background-primary-default;
+}
+
+.synapsas-checkbox:checked {
+  @apply border-accent-600 bg-accent-600;
+}
+
+.synapsas-checkbox-label {
+  @apply text-body-medium text-text-primary;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-date-field,
+.synapsas-time-field {
+  @apply rounded-xl border border-border-button-default bg-background-primary-default shadow-xs;
+}
+
+.synapsas-date-field:focus-within,
+.synapsas-time-field:focus-within {
+  @apply border-border-focus-ring ring-2 ring-border-focus-ring;
+  transform: none;
+}
+
+.synapsas-date-select,
+.synapsas-date-input,
+.synapsas-time-input {
+  @apply text-text-primary;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-date-input::placeholder,
+.synapsas-time-input::placeholder {
+  @apply text-text-placeholder;
+}
+
+.synapsas-month-dropdown,
+.synapsas-location-dropdown {
+  @apply rounded-2xl border border-border-button-default bg-background-primary-default shadow-dropdown;
+}
+
+.synapsas-month-option {
+  @apply text-body-2-medium text-text-primary;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-month-option:hover {
+  @apply bg-background-secondary-hover;
+}
+
+.synapsas-month-option.selected {
+  @apply bg-background-secondary-default text-text-primary;
+  font-weight: 600;
+}
+
+.synapsas-period-button {
+  @apply rounded-xl border border-border-button-default bg-background-primary-default text-text-secondary shadow-xs;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-period-button:hover {
+  @apply border-border-button-hover text-text-primary;
+}
+
+.synapsas-period-button.active {
+  @apply border-accent-600 bg-accent-600 text-text-white;
+}
+
+.synapsas-dropdown-message {
+  @apply text-body-2-regular text-text-tertiary;
+}
+
+.synapsas-location-option {
+  @apply border-separator-border;
+}
+
+.synapsas-location-option:hover {
+  @apply bg-background-secondary-hover;
+}
+
+.synapsas-submit-button {
+  @apply rounded-xl text-body-semibold;
+  padding: 0.75rem 1.5rem;
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+}
+
+.synapsas-submit-button.primary {
+  @apply border-accent-600 bg-accent-600 text-text-white;
+}
+
+.synapsas-submit-button.primary:hover {
+  @apply border-accent-700 bg-accent-700;
+  transform: none;
+  box-shadow: none;
+}
+
+.synapsas-submit-button.disabled {
+  @apply border-border-button-default bg-background-primary-disabled text-text-tertiary;
+}
+
+.synapsas-helper-text {
+  @apply border-separator-border text-body-2-regular text-text-tertiary;
+}

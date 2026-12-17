@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Modal, ModalBody, ModalHeader } from "@/components/base/modal/modal";
+import { Button } from "@/components/base/buttons/button";
 import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import { TarotCard } from '@/data/tarotCards';
 import { getCardImagePath } from '@/utils/tarotImageMapping';
@@ -431,204 +433,153 @@ export default function TarotMatchingExercise({
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 bg-transparent flex items-center justify-center p-4 z-50">
-      <div className="bg-white bg-opacity-95 backdrop-blur-sm border border-black max-w-6xl w-full max-h-[90vh] overflow-y-auto">
-        {/* Header */}
-        <div className="p-6 border-b border-black">
-          <div className="flex items-center justify-between">
+    <>
+      <Modal
+        isOpen
+        isDismissable={!gameActive}
+        size="xl"
+        onOpenChange={(open) => {
+          if (!open) onClose();
+        }}
+      >
+        <ModalHeader title="Tarot Card Matching Practice" description="Match tarot cards with their names to improve recognition" />
+        <ModalBody>
+          {!gameActive && !gameComplete && (
             <div>
-              <h2 className="text-2xl font-bold font-space-grotesk text-black">
-                🎯 Tarot Card Matching Practice
-              </h2>
-              <p className="text-black/70 font-inter mt-1">
-                Match tarot cards with their names to improve recognition
-              </p>
+              <h3 className="mb-4 text-body-semibold text-text-primary">Choose Difficulty</h3>
+              <div className="mb-6 grid grid-cols-3 gap-3">
+                {(["easy", "medium", "hard"] as const).map((level) => {
+                  const settings = getDifficultySettings(level);
+                  return (
+                    <Button
+                      key={level}
+                      type="button"
+                      variant={difficulty === level ? "primary" : "secondary"}
+                      className="h-auto w-full whitespace-normal py-3"
+                      onClick={() => setDifficulty(level)}
+                    >
+                      <span className="flex flex-col items-center">
+                        <span className="text-body-semibold capitalize">{level}</span>
+                        <span className="text-caption-1-regular opacity-80">{settings.cardCount} cards</span>
+                      </span>
+                    </Button>
+                  );
+                })}
+              </div>
+              <Button type="button" variant="primary" className="w-full" disabled={filteredCards.length === 0} onClick={initializeGame}>
+                {filteredCards.length === 0 ? "No cards available" : "Start Matching Exercise"}
+              </Button>
             </div>
-            <button
-              onClick={onClose}
-              className="text-black/40 hover:text-black text-2xl leading-none"
-            >
-              ×
-            </button>
-          </div>
-        </div>
+          )}
 
-        {/* Difficulty Selection */}
-        {!gameActive && !gameComplete && (
-          <div className="p-6">
-            <h3 className="text-lg font-semibold mb-4 font-space-grotesk">Choose Difficulty</h3>
-            <div className="grid grid-cols-3 gap-4 mb-6">
-              {(['easy', 'medium', 'hard'] as const).map(level => {
-                const settings = getDifficultySettings(level);
-                return (
-                  <button
-                    key={level}
-                    onClick={() => setDifficulty(level)}
-                    className={`p-4 border-2 transition-colors ${
-                      difficulty === level
-                        ? 'border-black bg-black text-white'
-                        : 'border-black bg-white text-black hover:bg-black hover:text-white'
-                    }`}
-                  >
-                    <div className="font-space-grotesk font-semibold capitalize">{level}</div>
-                    <div className="text-sm mt-1">{settings.cardCount} cards</div>
-                  </button>
-                );
-              })}
-            </div>
-            
-            <button
-              onClick={initializeGame}
-              className="w-full bg-black text-white py-3 px-6 font-semibold font-space-grotesk border-2 border-black hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300 disabled:bg-gray-400 disabled:border-gray-400 disabled:hover:transform-none disabled:hover:shadow-none"
-              disabled={filteredCards.length === 0}
-            >
-              {filteredCards.length === 0 ? 'No cards available' : 'Start Matching Exercise'}
-            </button>
-          </div>
-        )}
-
-        {/* Game Complete */}
-        {gameComplete && (
-          <div className="p-6 text-center">
-            <div className="text-6xl mb-4">🎉</div>
-            <h3 className="text-2xl font-bold mb-4 font-space-grotesk">Exercise Complete!</h3>
-            <div className="grid grid-cols-2 gap-4 mb-6 text-sm">
-              <div className="bg-[#e7fff6] border-2 border-[#4ade80] p-3">
-                <div className="font-semibold text-black font-space-grotesk">Phrases Completed</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{phraseChallenges.length}</div>
-              </div>
-              <div className="bg-red-50 border-2 border-red-400 p-3">
-                <div className="font-semibold text-black font-space-grotesk">Incorrect Attempts</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{gameStats.incorrectMatches}</div>
-              </div>
-              <div className="bg-gray-50 border-2 border-black p-3">
-                <div className="font-semibold text-black font-space-grotesk">Time Taken</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{Math.round(gameStats.totalTime)}s</div>
-              </div>
-              <div className="bg-white border-2 border-black p-3">
-                <div className="font-semibold text-black font-space-grotesk">Final Score</div>
-                <div className="text-2xl font-bold text-black font-space-grotesk">{gameStats.score}</div>
-              </div>
-            </div>
-            
-            <div className="flex gap-3">
-              <button
-                onClick={initializeGame}
-                className="flex-1 bg-black text-white py-3 px-6 font-semibold font-space-grotesk border-2 border-black hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/25 transition-all duration-300"
-              >
-                Play Again
-              </button>
-              <button
-                onClick={onClose}
-                className="flex-1 bg-white border-2 border-black text-black py-3 px-6 font-semibold font-space-grotesk hover:bg-black hover:text-white hover:-translate-y-0.5 hover:shadow-xl hover:shadow-black/15 transition-all duration-300"
-              >
-                Close
-              </button>
-            </div>
-          </div>
-        )}
-
-        {/* Game Grid */}
-        {gameActive && (
-          <div className="p-6">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
-              {/* Left Side - Cards */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 text-center font-space-grotesk">
-                  🃏 Tarot Cards
-                </h3>
-                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-3 xl:grid-cols-3 gap-3 md:gap-4">
-                  {gameCards.map(card => {
-                    const currentChallenge = phraseChallenges[currentChallengeIndex];
-                    // ALL cards show the same orientation as the current challenge
-                    const cardOrientation = currentChallenge?.orientation || 'upright';
-                    
-                    return (
-                      <button
-                        key={card.id}
-                        onClick={() => handleCardSelect(card.id)}
-                        className="aspect-[2/3] transition-all duration-200 relative hover:scale-105 hover:shadow-lg"
-                      >
-                        <div className="w-full h-full relative">
-                          <Image
-                            src={getCachedImageSrc(getCardImagePath(card.id))}
-                            alt={card.name}
-                            fill
-                            className={`object-contain transition-transform ${
-                              cardOrientation === 'reversed' ? 'rotate-180' : ''
-                            }`}
-                            sizes="200px"
-                            loading="lazy"
-                            quality={75}
-                          />
-                        </div>
-                      </button>
-                    );
-                  })}
+          {gameComplete && (
+            <div className="text-center">
+              <div className="mb-4 text-6xl">{"\u{1F389}"}</div>
+              <h3 className="mb-4 text-title-1-semibold text-text-primary">Exercise Complete!</h3>
+              <div className="mb-6 grid grid-cols-2 gap-3">
+                <div className="rounded-xl border border-border-button-default p-3" style={{ backgroundColor: "var(--color-brand-green)" }}>
+                  <div className="text-body-medium text-text-primary">Phrases Completed</div>
+                  <div className="text-title-1-semibold text-text-primary">{phraseChallenges.length}</div>
+                </div>
+                <div className="rounded-xl border border-border-error-default bg-background-tertiary-error p-3">
+                  <div className="text-body-medium text-text-primary">Incorrect Attempts</div>
+                  <div className="text-title-1-semibold text-text-primary">{gameStats.incorrectMatches}</div>
+                </div>
+                <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+                  <div className="text-body-medium text-text-primary">Time Taken</div>
+                  <div className="text-title-1-semibold text-text-primary">{Math.round(gameStats.totalTime)}s</div>
+                </div>
+                <div className="rounded-xl border border-border-button-default bg-background-primary-default p-3">
+                  <div className="text-body-medium text-text-primary">Final Score</div>
+                  <div className="text-title-1-semibold text-text-primary">{gameStats.score}</div>
                 </div>
               </div>
+              <div className="flex gap-3">
+                <Button type="button" variant="primary" className="flex-1" onClick={initializeGame}>
+                  Play Again
+                </Button>
+                <Button type="button" variant="secondary" className="flex-1" onClick={onClose}>
+                  Close
+                </Button>
+              </div>
+            </div>
+          )}
 
-              {/* Right Side - Current Phrase */}
-              <div>
-                <h3 className="text-lg font-semibold mb-4 text-center font-space-grotesk">
-                  📖 Match This Meaning
-                </h3>
-                <div className="p-6 bg-black text-white text-center border-2 border-black">
-                  {phraseChallenges.length > 0 && currentChallengeIndex < phraseChallenges.length ? (
-                    <>
-                      <div className="mb-4">
-                        <span className="text-sm text-gray-300">
+          {gameActive && (
+            <div>
+              <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
+                <div>
+                  <h3 className="mb-4 text-center text-body-semibold text-text-primary">{"\u{1F0CF} Tarot Cards"}</h3>
+                  <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 md:gap-4 lg:grid-cols-3">
+                    {gameCards.map((card) => {
+                      const currentChallenge = phraseChallenges[currentChallengeIndex];
+                      const cardOrientation = currentChallenge?.orientation || "upright";
+                      return (
+                        <Button
+                          key={card.id}
+                          type="button"
+                          variant="ghost"
+                          className="relative aspect-[2/3] h-auto w-full p-1"
+                          aria-label={"Select card " + card.name}
+                          onClick={() => handleCardSelect(card.id)}
+                        >
+                          <span className="relative block size-full">
+                            <Image
+                              src={getCachedImageSrc(getCardImagePath(card.id))}
+                              alt={card.name}
+                              fill
+                              className={"object-contain transition-transform " + (cardOrientation === "reversed" ? "rotate-180" : "")}
+                              sizes="200px"
+                              loading="lazy"
+                              quality={75}
+                            />
+                          </span>
+                        </Button>
+                      );
+                    })}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 className="mb-4 text-center text-body-semibold text-text-primary">{"\u{1F4D6} Match This Meaning"}</h3>
+                  <div className="rounded-2xl bg-text-primary p-6 text-center text-text-white">
+                    {phraseChallenges.length > 0 && currentChallengeIndex < phraseChallenges.length ? (
+                      <>
+                        <div className="mb-4 text-body-2-regular opacity-70">
                           Challenge {currentChallengeIndex + 1} of {phraseChallenges.length}
-                        </span>
-                      </div>
-                      <p className="text-lg font-medium font-inter leading-relaxed">
-                        "{phraseChallenges[currentChallengeIndex].phrase}"
-                      </p>
-                      <div className="mt-4 text-sm text-gray-300">
-                        Click the card that matches this meaning
-                      </div>
-                    </>
-                  ) : (
-                    <p className="text-lg font-medium font-inter leading-relaxed">
-                      Click the card that matches this meaning phrase
-                    </p>
-                  )}
-                </div>
-                
-                {/* Game Stats - moved from header */}
-                <div className="mt-6 flex gap-3">
-                  <div className="flex-1 flex items-center gap-3 bg-[#4ade80] border-2 border-black px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center">
-                      <span className="text-black font-bold text-xl">✓</span>
-                    </div>
-                    <div>
-                      <div className="text-xs font-medium text-black/80 font-inter uppercase tracking-wide">CORRECT</div>
-                      <div className="text-lg font-bold text-black font-space-grotesk">{gameStats.correctMatches}</div>
-                    </div>
+                        </div>
+                        <p className="text-body-regular">&ldquo;{phraseChallenges[currentChallengeIndex].phrase}&rdquo;</p>
+                        <div className="mt-4 text-body-2-regular opacity-70">Click the card that matches this meaning</div>
+                      </>
+                    ) : (
+                      <p className="text-body-regular">Click the card that matches this meaning phrase</p>
+                    )}
                   </div>
-                  <div className="flex-1 flex items-center gap-3 bg-[#f2e356] border-2 border-black px-6 py-3 transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg">
-                    <div className="w-12 h-12 bg-white border-2 border-black flex items-center justify-center">
-                      <span className="text-black font-bold text-xl">✗</span>
+                  <div className="mt-6 flex gap-3">
+                    <div className="flex flex-1 items-center gap-3 rounded-xl border border-border-button-default px-4 py-3" style={{ backgroundColor: "var(--color-brand-green)" }}>
+                      <span className="flex size-10 items-center justify-center rounded-full bg-background-primary-default text-title-3-semibold text-text-primary">{"\u2713"}</span>
+                      <div>
+                        <div className="text-caption-1-medium uppercase tracking-wide text-text-secondary">Correct</div>
+                        <div className="text-title-3-semibold text-text-primary">{gameStats.correctMatches}</div>
+                      </div>
                     </div>
-                    <div>
-                      <div className="text-xs font-medium text-black/80 font-inter uppercase tracking-wide">INCORRECT</div>
-                      <div className="text-lg font-bold text-black font-space-grotesk">{gameStats.incorrectMatches}</div>
+                    <div className="flex flex-1 items-center gap-3 rounded-xl border border-border-button-default px-4 py-3" style={{ backgroundColor: "var(--color-brand-yellow)" }}>
+                      <span className="flex size-10 items-center justify-center rounded-full bg-background-primary-default text-title-3-semibold text-text-primary">{"\u2717"}</span>
+                      <div>
+                        <div className="text-caption-1-medium uppercase tracking-wide text-text-secondary">Incorrect</div>
+                        <div className="text-title-3-semibold text-text-primary">{gameStats.incorrectMatches}</div>
+                      </div>
                     </div>
                   </div>
                 </div>
               </div>
-            </div>
-            
-            <div className="mt-8 text-center">
-              <p className="text-sm text-black/70 font-inter">
+              <p className="mt-8 text-center text-body-2-regular text-text-secondary">
                 Read the phrase and click the card that best matches its meaning.
               </p>
             </div>
-          </div>
-        )}
-      </div>
-
-      {/* Match Success Toast */}
+          )}
+        </ModalBody>
+      </Modal>
       <StatusToast
         title="Great Match!"
         message={matchToastMessage}
@@ -637,6 +588,6 @@ export default function TarotMatchingExercise({
         onHide={() => setShowMatchToast(false)}
         duration={2000}
       />
-    </div>
+    </>
   );
 }

@@ -1,6 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { memo, useMemo } from 'react';
+import { SegmentedControl, SegmentedControlItem } from '@/components/base/segmented-control/segmented-control';
+import { Counter } from '@/components/base/badges/counter';
+import type { PostsFilter } from './types';
+
 interface Thread {
   id: string;
   isBlogPost: boolean;
@@ -10,42 +15,49 @@ interface Thread {
 
 interface PostsFiltersProps {
   threads: Thread[];
-  currentFilter: 'all' | 'published' | 'draft' | 'blog' | 'forum' | 'featured';
-  onFilterChange: (filter: 'all' | 'published' | 'draft' | 'blog' | 'forum' | 'featured') => void;
+  currentFilter: PostsFilter;
+  onFilterChange: (filter: PostsFilter) => void;
 }
 
-export default function PostsFilters({ threads, currentFilter, onFilterChange }: PostsFiltersProps) {
-  const blogPosts = threads.filter((t: Thread) => t.isBlogPost);
-  const forumThreads = threads.filter((t: Thread) => !t.isBlogPost);
-  const publishedCount = threads.filter((t: Thread) => t.isPublished).length;
-  const featuredCount = threads.filter((t: Thread) => t.isPinned).length;
-
-  const filterOptions = [
-    { key: 'all' as const, label: 'All Posts', count: threads.length },
-    { key: 'published' as const, label: 'Published', count: publishedCount },
-    { key: 'draft' as const, label: 'Drafts', count: threads.length - publishedCount },
-    { key: 'blog' as const, label: 'Blog Posts', count: blogPosts.length },
-    { key: 'forum' as const, label: 'Forum Threads', count: forumThreads.length },
-    { key: 'featured' as const, label: '⭐ Featured', count: featuredCount },
-  ];
+function PostsFilters({ threads, currentFilter, onFilterChange }: PostsFiltersProps) {
+  const filterOptions = useMemo(() => {
+    let blog = 0;
+    let published = 0;
+    let featured = 0;
+    for (const t of threads) {
+      if (t.isBlogPost) blog++;
+      if (t.isPublished) published++;
+      if (t.isPinned) featured++;
+    }
+    return [
+      { key: 'all' as const, label: 'All Posts', count: threads.length },
+      { key: 'published' as const, label: 'Published', count: published },
+      { key: 'draft' as const, label: 'Drafts', count: threads.length - published },
+      { key: 'blog' as const, label: 'Blog Posts', count: blog },
+      { key: 'forum' as const, label: 'Forum Threads', count: threads.length - blog },
+      { key: 'featured' as const, label: 'Featured', count: featured },
+    ];
+  }, [threads]);
 
   return (
-    <div className="bg-white border border-black p-4">
-      <div className="flex flex-wrap gap-2">
+    <div className="overflow-x-auto rounded-3xl border border-border-button-default bg-background-primary-default p-3">
+      <SegmentedControl
+        aria-label="Filter posts"
+        selectedKeys={[currentFilter]}
+        onSelectionChange={(keys) => {
+          const [next] = Array.from(keys) as PostsFilter[];
+          if (next) onFilterChange(next);
+        }}
+      >
         {filterOptions.map(({ key, label, count }) => (
-          <button
-            key={key}
-            onClick={() => onFilterChange(key)}
-            className={`px-4 py-2 text-sm font-medium transition-colors duration-200 border font-open-sans ${
-              currentFilter === key
-                ? 'bg-[#f2e356] text-black border-black'
-                : 'bg-white text-gray-700 hover:bg-gray-50 border-black'
-            }`}
-          >
-            {label} ({count})
-          </button>
+          <SegmentedControlItem key={key} id={key} className="gap-1.5">
+            {label}
+            <Counter color={currentFilter === key ? 'primary' : 'neutral'}>{count}</Counter>
+          </SegmentedControlItem>
         ))}
-      </div>
+      </SegmentedControl>
     </div>
   );
 }
+
+export default memo(PostsFilters);

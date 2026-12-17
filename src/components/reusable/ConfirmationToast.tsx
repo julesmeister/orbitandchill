@@ -1,6 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { RiErrorWarningLine } from "@remixicon/react";
+import { cx } from "@/utils/cx";
 import React, { useEffect, useState } from 'react';
 
 interface ConfirmationToastProps {
@@ -46,53 +49,22 @@ export default function ConfirmationToast({
     onCancel(); // Hide the toast
   };
 
-  const getConfirmButtonColors = () => {
-    switch (confirmButtonColor) {
-      case 'red':
-        return 'bg-red-600 hover:bg-red-700 text-white';
-      case 'green':
-        return 'bg-green-600 hover:bg-green-700 text-white';
-      case 'blue':
-        return 'bg-blue-600 hover:bg-blue-700 text-white';
-      default:
-        return 'bg-red-600 hover:bg-red-700 text-white';
-    }
-  };
-
   return (
-    <div className="fixed bottom-4 right-4 z-[9999]">
+    <div className="fixed bottom-4 end-4 z-[9999]">
       <div 
-        className={`
-          px-6 py-5 bg-white border-2 border-black shadow-xl max-w-md w-full
-          transform transition-all duration-300 ease-out
-          ${isVisible 
-            ? 'translate-x-0 opacity-100 scale-100' 
-            : 'translate-x-4 opacity-0 scale-95'
-          }
-        `}
+        role="alert"
+        className={cx("w-full max-w-md rounded-3xl border border-border-button-default bg-background-primary-default px-6 py-5 shadow-dropdown transition-all duration-300 ease-out", isVisible ? "translate-y-0 scale-100 opacity-100" : "translate-y-4 scale-95 opacity-0")}
       >
           {/* Header */}
           <div className="flex items-center gap-3 mb-3">
             {/* Warning icon */}
             <div className="flex-shrink-0">
-              <svg 
-                className="w-6 h-6 text-red-600" 
-                fill="none" 
-                stroke="currentColor" 
-                viewBox="0 0 24 24"
-              >
-                <path 
-                  strokeLinecap="round" 
-                  strokeLinejoin="round" 
-                  strokeWidth={2} 
-                  d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.99-.833-2.464 0L4.732 15.5c-.77.833.192 2.5 1.732 2.5z" 
-                />
-              </svg>
+              <RiErrorWarningLine aria-hidden="true" className="size-6 text-text-error-primary" />
             </div>
             
             {/* Title */}
             <div className="flex-1 min-w-0">
-              <h3 className="text-lg font-bold text-black font-space-grotesk">
+              <h3 className="text-headline-semibold text-text-primary">
                 {title}
               </h3>
             </div>
@@ -100,25 +72,27 @@ export default function ConfirmationToast({
 
           {/* Message */}
           <div className="mb-5">
-            <p className="text-sm text-gray-700 font-open-sans leading-relaxed">
+            <p className="text-body-2-regular text-text-secondary">
               {message}
             </p>
           </div>
 
           {/* Buttons */}
           <div className="flex items-center justify-end gap-3">
-            <button
+            <Button
+              variant="secondary"
+              size="small"
               onClick={onCancel}
-              className="px-4 py-2 text-sm font-medium text-gray-700 bg-gray-100 border border-gray-300 hover:bg-gray-200 transition-colors duration-200"
             >
               {cancelText}
-            </button>
-            <button
+            </Button>
+            <Button
+              variant={confirmButtonColor === "red" ? "danger" : "primary"}
+              size="small"
               onClick={handleConfirm}
-              className={`px-4 py-2 text-sm font-medium transition-colors duration-200 ${getConfirmButtonColors()}`}
             >
               {confirmText}
-            </button>
+            </Button>
           </div>
         </div>
     </div>

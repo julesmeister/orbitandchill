@@ -2,5 +2,5 @@
 "use client";
 
 export default function MetaSeparator() {
-  return <span>•</span>;
+  return <span aria-hidden className="text-text-tertiary">•</span>;
 }

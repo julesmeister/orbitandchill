@@ -1,8 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiFacebookCircleFill, RiLink, RiLinkedinBoxFill, RiTwitterXFill, RiWhatsappFill } from "@remixicon/react";
 import { useState } from 'react';
-import { FaTwitter, FaFacebook, FaLinkedin, FaWhatsapp, FaLink, FaShare } from 'react-icons/fa';
+
 
 interface SocialShareButtonsProps {
   url?: string;
@@ -48,7 +49,7 @@ export default function SocialShareButtons({
   };
 
   const buttonClass = variant === 'floating' 
-    ? "p-3 rounded-full shadow-lg hover:shadow-xl transition-all duration-200"
+    ? "p-3 rounded-full shadow-lg transition-all duration-200"
     : "p-2 rounded-lg hover:bg-opacity-80 transition-all duration-200";
 
   const containerClass = variant === 'vertical' 
@@ -60,54 +61,54 @@ export default function SocialShareButtons({
   return (
     <div className={`${containerClass} ${className}`}>
       {variant === 'floating' && (
-        <div className="mb-2 text-sm font-semibold text-gray-700 bg-white px-3 py-1 rounded-lg shadow">
+        <div className="mb-2 text-sm font-semibold text-text-secondary bg-background-primary-default px-3 py-1 rounded-lg shadow">
           Share
         </div>
       )}
       
       <button
         onClick={() => openShare('twitter')}
-        className={`${buttonClass} bg-black text-white hover:bg-gray-800`}
+        className={`${buttonClass} bg-accent-600 text-text-white hover:bg-accent-700`}
         aria-label="Share on Twitter"
         title="Share on Twitter"
       >
-        <FaTwitter className="w-5 h-5" />
+        <RiTwitterXFill className="w-5 h-5" />
       </button>
 
       <button
         onClick={() => openShare('facebook')}
-        className={`${buttonClass} bg-blue-600 text-white hover:bg-blue-700`}
+        className={`${buttonClass} bg-accent-600 text-text-white hover:bg-accent-700`}
         aria-label="Share on Facebook"
         title="Share on Facebook"
       >
-        <FaFacebook className="w-5 h-5" />
+        <RiFacebookCircleFill className="w-5 h-5" />
       </button>
 
       <button
         onClick={() => openShare('linkedin')}
-        className={`${buttonClass} bg-blue-700 text-white hover:bg-blue-800`}
+        className={`${buttonClass} bg-blue-700 text-text-white hover:bg-blue-800`}
         aria-label="Share on LinkedIn"
         title="Share on LinkedIn"
       >
-        <FaLinkedin className="w-5 h-5" />
+        <RiLinkedinBoxFill className="w-5 h-5" />
       </button>
 
       <button
         onClick={() => openShare('whatsapp')}
-        className={`${buttonClass} bg-green-600 text-white hover:bg-green-700`}
+        className={`${buttonClass} bg-green-600 text-text-white hover:bg-green-700`}
         aria-label="Share on WhatsApp"
         title="Share on WhatsApp"
       >
-        <FaWhatsapp className="w-5 h-5" />
+        <RiWhatsappFill className="w-5 h-5" />
       </button>
 
       <button
         onClick={copyToClipboard}
-        className={`${buttonClass} ${copied ? 'bg-green-500' : 'bg-gray-600'} text-white hover:bg-gray-700`}
+        className={`${buttonClass} ${copied ? 'bg-green-500' : 'bg-gray-600'} text-text-white hover:bg-gray-700`}
         aria-label="Copy link"
         title={copied ? "Copied!" : "Copy link"}
       >
-        <FaLink className="w-5 h-5" />
+        <RiLink className="w-5 h-5" />
       </button>
     </div>
   );

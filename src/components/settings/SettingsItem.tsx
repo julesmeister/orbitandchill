@@ -2,6 +2,7 @@
 "use client";
 
 import React from 'react';
+import { cx } from "@/utils/cx";
 
 interface SettingsItemProps {
   title: string;
@@ -17,13 +18,13 @@ export default function SettingsItem({
   className = ''
 }: SettingsItemProps) {
   return (
-    <div className={`border border-black p-4 ${className}`}>
-      <div className="flex items-center justify-between">
-        <div>
-          <div className="font-space-grotesk text-sm font-semibold text-black mb-1">
+    <div className={cx("rounded-xl border border-border-button-default bg-background-primary-default p-4", className)}>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="min-w-0">
+          <div className="text-body-medium text-text-primary">
             {title}
           </div>
-          <p className="font-open-sans text-xs text-black/60">
+          <p className="mt-1 text-body-2-regular text-text-secondary">
             {description}
           </p>
         </div>

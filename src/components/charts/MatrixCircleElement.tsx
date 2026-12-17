@@ -30,7 +30,7 @@ const MatrixCircleElement: React.FC<MatrixCircleElementProps> = ({
   strokeWidth = "1",
   number,
   fontSize = "12",
-  textColor = "text-black",
+  textColor = "text-text-primary",
   opacity = 1,
   id,
   label,

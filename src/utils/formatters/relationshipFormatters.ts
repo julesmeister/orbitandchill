@@ -35,12 +35,12 @@ export const getRelationshipIconPath = (relationship: string): string => {
  */
 export const getRelationshipColor = (relationship: string): string => {
   const colors: Record<string, string> = {
-    self: 'bg-purple-100 text-purple-800',
+    self: 'bg-[var(--color-brand-lavender)] text-text-primary',
     partner: 'bg-pink-100 text-pink-800',
-    friend: 'bg-blue-100 text-blue-800',
-    family: 'bg-green-100 text-green-800',
-    colleague: 'bg-yellow-100 text-yellow-800',
-    other: 'bg-gray-100 text-gray-800',
+    friend: 'bg-accent-100 text-accent-800',
+    family: 'bg-[var(--color-brand-green)] text-state-success-text',
+    colleague: 'bg-[var(--color-brand-yellow)] text-text-primary',
+    other: 'bg-background-secondary-default text-text-primary',
   };
-  return colors[relationship] || 'bg-gray-100 text-gray-800';
+  return colors[relationship] || 'bg-background-secondary-default text-text-primary';
 };

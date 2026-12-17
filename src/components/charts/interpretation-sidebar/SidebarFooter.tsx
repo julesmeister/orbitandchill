@@ -1,5 +1,9 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+"use client";
+import React from "react";
+import { RiEyeLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
 
 interface SidebarFooterProps {
   visibleCount: number;
@@ -7,7 +11,6 @@ interface SidebarFooterProps {
   lockedCount: number;
   userIsPremium: boolean;
   features: any[];
-  onCustomize: () => void;
 }
 
 export const SidebarFooter: React.FC<SidebarFooterProps> = ({
@@ -16,24 +19,18 @@ export const SidebarFooter: React.FC<SidebarFooterProps> = ({
   lockedCount,
   userIsPremium,
   features,
-  onCustomize
 }) => {
   return (
-    <div className="p-4 border-t border-gray-200">
-      <p className="text-xs text-gray-500 mb-2">
-        {visibleCount} of {totalCount} sections visible
+    <div className="border-t border-separator-border bg-background-primary-default px-5 py-4">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="flex items-center gap-2 text-body-2-regular text-text-secondary">
+          <RiEyeLine aria-hidden="true" className="size-4 text-foreground-icon-secondary" />
+          {visibleCount} of {totalCount} sections visible
+        </p>
         {!userIsPremium && features.length > 0 && lockedCount > 0 && (
-          <span className="text-yellow-600">
-            {' '}({lockedCount} premium)
-          </span>
+          <Chip color="purple" variant="caption">{lockedCount} premium</Chip>
         )}
-      </p>
-      <button
-        onClick={onCustomize}
-        className="text-xs text-black hover:text-gray-600 font-medium"
-      >
-        Customize section order →
-      </button>
+      </div>
     </div>
   );
 };

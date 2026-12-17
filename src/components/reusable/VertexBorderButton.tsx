@@ -36,13 +36,13 @@ export default function VertexBorderButton({
       {/* Vertex borders on hover */}
       <div className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none">
         {/* Top-left corner */}
-        <span className={`absolute top-0 left-0 ${cornerClasses} border-t-2 border-l-2 border-black`}></span>
+        <span className={`absolute top-0 left-0 ${cornerClasses} border-t-2 border-l-2 border-separator-border`}></span>
         {/* Top-right corner */}
-        <span className={`absolute top-0 right-0 ${cornerClasses} border-t-2 border-r-2 border-black`}></span>
+        <span className={`absolute top-0 right-0 ${cornerClasses} border-t-2 border-r-2 border-separator-border`}></span>
         {/* Bottom-left corner */}
-        <span className={`absolute bottom-0 left-0 ${cornerClasses} border-b-2 border-l-2 border-black`}></span>
+        <span className={`absolute bottom-0 left-0 ${cornerClasses} border-b-2 border-l-2 border-separator-border`}></span>
         {/* Bottom-right corner */}
-        <span className={`absolute bottom-0 right-0 ${cornerClasses} border-b-2 border-r-2 border-black`}></span>
+        <span className={`absolute bottom-0 right-0 ${cornerClasses} border-b-2 border-r-2 border-separator-border`}></span>
       </div>
       {/* Content with higher z-index to stay above corners */}
       <div className="relative z-10">

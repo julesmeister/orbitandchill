@@ -11,6 +11,8 @@ import {
   generateRepliesForDiscussion,
   generateNestedReplies 
 } from '@/db/services/replyGenerationService';
+import { publishReplies } from '@/lib/seeding/harness/publish';
+import type { PreviewReply } from '@/lib/seeding/harness/adapters';
 
 export interface SeedingResults {
   discussionsCreated: number;
@@ -257,74 +259,19 @@ async function processDiscussionReplies(
   
   console.log(`✅ Found ${item.replies.length} replies for "${item.transformedTitle}" - will create them in database`);
   console.log(`✅ Creating ${item.replies.length} replies in database`);
-  
-  // Optimized reply sorting with cached timestamp parsing
-  const sortedReplies = [...item.replies]
-    .map(reply => ({
-      ...reply,
-      _cachedTime: reply.createdAt ? new Date(reply.createdAt).getTime() : Date.now()
-    }))
-    .sort((a, b) => a._cachedTime - b._cachedTime);
 
-  // Process replies with optimized user lookups
-  for (const reply of sortedReplies) {
-    try {
-      const replyResult = await createSingleReply(reply, discussionId, seedConfigs);
-      if (replyResult.success) {
-        results.repliesCreated++;
-        results.votesCreated += replyResult.votes;
-      } else {
-        results.errors.push(replyResult.error || 'Unknown reply creation error');
-      }
-    } catch (replyError) {
-      results.errors.push(`Failed to create reply: ${(replyError as Error).message}`);
-    }
-  }
-  
+  // Parents are inserted first so nested preview replies keep their thread structure.
+  const published = await publishReplies(discussionId, item.replies as PreviewReply[], {
+    avatarFor: (authorId) => {
+      const config = seedConfigs.find((c) => c.userId === authorId);
+      return config?.preferredAvatar || config?.profilePictureUrl || '';
+    },
+  });
+  results.repliesCreated += published.created;
+  results.votesCreated += published.votes;
+  results.errors.push(...published.errors);
+
   return results;
-}
-
-/**
- * Create a single reply
- */
-async function createSingleReply(
-  reply: any,
-  discussionId: string,
-  seedConfigs: any[]
-): Promise<{ success: boolean; votes: number; error?: string }> {
-  // Use the scheduled timestamp from the preview
-  const scheduledTime = reply.createdAt ? new Date(reply.createdAt) : new Date();
-  
-  // Look up avatar data for the reply author
-  const replyAuthorConfig = seedConfigs.find(config => config.userId === reply.authorId);
-  const replyAuthorAvatar = replyAuthorConfig?.preferredAvatar || replyAuthorConfig?.profilePictureUrl || '';
-  
-  const replyData = {
-    discussionId,
-    content: reply.content,
-    authorName: reply.authorName,
-    authorId: reply.authorId,
-    authorAvatar: replyAuthorAvatar,
-    upvotes: reply.upvotes || Math.floor(Math.random() * 20) + 1,
-    downvotes: reply.downvotes || Math.floor(Math.random() * 3),
-    parentReplyId: null, // AI replies are all top-level for now
-    scheduledCreatedAt: Math.floor(scheduledTime.getTime() / 1000) // Unix timestamp
-  };
-  
-  const replyId = await createReply(replyData);
-  
-  if (replyId) {
-    return {
-      success: true,
-      votes: replyData.upvotes + replyData.downvotes
-    };
-  }
-  
-  return {
-    success: false,
-    votes: 0,
-    error: 'Failed to create reply in database'
-  };
 }
 
 /**

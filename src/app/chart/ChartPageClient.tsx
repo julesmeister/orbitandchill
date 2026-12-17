@@ -14,12 +14,15 @@ function ChartContent() {
     activeTab,
     cachedChart,
     personToShow,
+    activeSelectedPerson,
     birthDataToShow,
     isLoading,
     isGenerating,
     loadingTitle,
     loadingDescription,
     hasBirthData,
+    chartError,
+    retryChart,
     handleClearAllCaches,
     handleRegenerateChart,
     handlePersonChange,
@@ -34,7 +37,7 @@ function ChartContent() {
 
   return (
     <>
-      <main className="bg-white">
+      <main className="bg-background-primary-default">
         {/* Chart Section - Full width breakout */}
         <section className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw]">
           <div className="px-6 py-8">
@@ -44,11 +47,14 @@ function ChartContent() {
               loadingDescription={loadingDescription}
               cachedChart={cachedChart}
               personToShow={personToShow}
+              chartPerson={activeSelectedPerson}
               birthDataToShow={birthDataToShow || null}
               chartSubjectAvatar={chartSubjectAvatar}
               activeTab={activeTab}
               isGenerating={isGenerating}
               hasBirthData={hasBirthData}
+              error={chartError}
+              onRetry={retryChart}
               onRegenerateChart={handleRegenerateChart}
               onPersonChange={handlePersonChange}
               onAddPersonClick={handleAddPersonClick}

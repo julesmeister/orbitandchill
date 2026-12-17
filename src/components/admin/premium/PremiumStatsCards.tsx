@@ -1,61 +1,35 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { PremiumStatsCardsProps } from '@/types/premium';
+import { memo, useMemo } from "react";
+import { RiCheckboxCircleLine, RiGiftLine, RiStarLine, RiVipDiamondLine } from "@remixicon/react";
+import { StatCards } from "@/components/application/dashboard/stat-cards";
+import type { Stat } from "@/components/application/dashboard/stat-cards";
+import { PremiumStatsCardsProps } from "@/types/premium";
 
-export default function PremiumStatsCards({ features }: PremiumStatsCardsProps) {
-  const getEnabledCount = () => features.filter(f => f.isEnabled).length;
-  const getPremiumCount = () => features.filter(f => f.isPremium).length;
-
-  return (
-    <div className="grid grid-cols-1 md:grid-cols-4 gap-0 border border-black">
-      <div className="p-6 border-black md:border-r" style={{ backgroundColor: '#f0e3ff' }}>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-open-sans text-sm text-black/70">Total Features</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">{features.length}</p>
-          </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
-            <span className="text-white text-lg">⭐</span>
-          </div>
-        </div>
-      </div>
-      
-      <div className="p-6 border-black md:border-r" style={{ backgroundColor: '#4ade80' }}>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-open-sans text-sm text-black/70">Enabled</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">{getEnabledCount()}</p>
-          </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
-            <span className="text-white text-lg">✅</span>
-          </div>
-        </div>
-      </div>
-      
-      <div className="p-6 border-black md:border-r" style={{ backgroundColor: '#f2e356' }}>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-open-sans text-sm text-black/70">Premium</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">{getPremiumCount()}</p>
-          </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
-            <span className="text-white text-lg">💎</span>
-          </div>
-        </div>
-      </div>
-      
-      <div className="p-6" style={{ backgroundColor: '#6bdbff' }}>
-        <div className="flex items-center justify-between">
-          <div>
-            <p className="font-open-sans text-sm text-black/70">Free</p>
-            <p className="font-space-grotesk text-2xl font-bold text-black">{features.length - getPremiumCount()}</p>
-          </div>
-          <div className="w-10 h-10 bg-black flex items-center justify-center">
-            <span className="text-white text-lg">🆓</span>
-          </div>
-        </div>
-      </div>
-    </div>
-  );
+function share(count: number, total: number) {
+  return total === 0 ? "0%" : `${Math.round((count / total) * 100)}%`;
 }
+
+function PremiumStatsCards({ features }: PremiumStatsCardsProps) {
+  const stats = useMemo<Stat[]>(() => {
+    const total = features.length;
+    let enabled = 0;
+    let premium = 0;
+    for (const feature of features) {
+      if (feature.isEnabled) enabled++;
+      if (feature.isPremium) premium++;
+    }
+    const free = total - premium;
+    return [
+      { icon: RiStarLine, label: "Total Features", value: String(total), delta: "All", deltaColor: "neutral" },
+      { icon: RiCheckboxCircleLine, label: "Enabled", value: String(enabled), delta: share(enabled, total), deltaColor: "lime" },
+      { icon: RiVipDiamondLine, label: "Premium", value: String(premium), delta: share(premium, total), deltaColor: "neutral" },
+      { icon: RiGiftLine, label: "Free", value: String(free), delta: share(free, total), deltaColor: "neutral" },
+    ];
+  }, [features]);
+
+  return <StatCards stats={stats} />;
+}
+
+export default memo(PremiumStatsCards);

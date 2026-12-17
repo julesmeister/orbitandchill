@@ -1,29 +1,19 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 "use client";
 
-import { useState } from "react";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faClock } from "@fortawesome/free-solid-svg-icons";
 import dynamic from "next/dynamic";
+import { RiMapPinLine, RiMoonLine, RiQuestionAnswerLine, RiSparkling2Line, RiTimeLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { SegmentedControl, SegmentedControlItem } from "@/components/base/segmented-control/segmented-control";
+import { Textarea } from "@/components/base/textarea/textarea";
+import { Skeleton } from "@/components/base/skeleton/skeleton";
 import HoraryTimeForm from "../forms/HoraryTimeForm";
 import VoidMoonCountdown from "./VoidMoonCountdown";
+import { HoraryCard, HoraryCardHeader, HoraryPill } from "./HorarySurface";
 
 const LiveClock = dynamic(() => import("./LiveClock"), {
   ssr: false,
-  loading: () => (
-    <div className="flex items-center justify-center">
-      <div className="flex items-center gap-3">
-        <div className="flex items-center space-x-1">
-          <div className="w-2 h-2 bg-black animate-bounce [animation-delay:-0.3s]"></div>
-          <div className="w-2 h-2 bg-black animate-bounce [animation-delay:-0.15s]"></div>
-          <div className="w-2 h-2 bg-black animate-bounce"></div>
-        </div>
-        <div className="text-lg text-slate-700">
-          Loading time...
-        </div>
-      </div>
-    </div>
-  ),
+  loading: () => <Skeleton className="h-10 w-48" />,
 });
 
 interface HoraryQuestionFormProps {
@@ -40,7 +30,7 @@ interface HoraryQuestionFormProps {
   locationDisplay: {
     name: string;
     shortName: string;
-    source: 'current' | 'birth' | 'fallback';
+    source: "current" | "birth" | "fallback";
   };
   onShowLocationToast: () => void;
   useCustomTime: boolean;
@@ -48,6 +38,8 @@ interface HoraryQuestionFormProps {
   customTimeData: any;
   setCustomTimeData: (data: any) => void;
 }
+
+const SOURCE_LABEL: Record<string, string> = { current: "Current location", birth: "Birth place", fallback: "Default city" };
 
 export default function HoraryQuestionForm({
   question,
@@ -60,191 +52,107 @@ export default function HoraryQuestionForm({
   useCustomTime,
   setUseCustomTime,
   customTimeData,
-  setCustomTimeData
+  setCustomTimeData,
 }: HoraryQuestionFormProps) {
+  const canSubmit = question.trim().length > 0 && !isAnalyzing && !(useCustomTime && !customTimeData);
+  const moonTone = voidStatus.isLoading ? "neutral" : voidStatus.isVoid ? "yellow" : "green";
+  const moonLabel = voidStatus.isLoading ? "Checking the Moon" : voidStatus.isVoid ? "Moon void of course" : "Moon active";
+
   return (
-    <div className="bg-white p-8">
-      {/* Compact Oracle & Time Info */}
-      <div className="mb-6 border border-black">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0">
-          {/* Oracle Header & Time Selection */}
-          <div className="lg:border-r border-black flex flex-col" style={{ backgroundColor: '#f0e3ff' }}>
-            <div className="p-4 flex-1">
-              <div className="flex items-center gap-3 mb-3">
-                <div className="w-10 h-10 bg-black flex items-center justify-center">
-                  <span className="text-white text-lg">🔮</span>
-                </div>
-                <div>
-                  <h2 className="font-space-grotesk text-lg font-bold text-black">Horary Oracle</h2>
-                  <p className="font-open-sans text-xs text-black/70">Astrological guidance at inquiry moment</p>
-                </div>
-              </div>
-              
-              {/* Information about time & location when custom time is selected */}
-              {useCustomTime && (
-                <div className="mt-3 p-3 border border-black/30 bg-white/90">
-                  <div className="text-xs text-black/80 space-y-1.5 font-open-sans">
-                    <div className="font-bold text-black mb-1">Why Time & Location Matter</div>
-                    <p>Horary requires the exact moment and place to calculate planetary positions. The cosmic snapshot at your question's birth reveals the answer.</p>
-                    <div className="space-y-0.5 text-black/60">
-                      <p>• <strong>Time:</strong> Determines planetary houses and aspects</p>
-                      <p>• <strong>Location:</strong> Sets the ascendant and house cusps</p>
-                    </div>
-                  </div>
-                </div>
-              )}
-            </div>
+    <HoraryCard>
+      <HoraryCardHeader
+        icon={RiQuestionAnswerLine}
+        title="Ask the oracle"
+        description="One sincere question, asked once. Specific questions get clearer charts."
+        tint="var(--color-brand-lavender)"
+      />
 
-            {/* Time Selection - Anchored to bottom */}
-            <div className="p-4 border-t border-black/20">
-              <h4 className="font-space-grotesk text-xs font-bold text-black/80 mb-2">Time Selection</h4>
-
-              <div className="grid grid-cols-2 gap-1">
-                <button
-                  onClick={() => {
-                    setUseCustomTime(false);
-                    setCustomTimeData(null);
-                  }}
-                  className={`px-3 py-2 text-xs font-semibold font-space-grotesk border border-black transition-all duration-300 ${!useCustomTime
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-black hover:text-white'
-                    }`}
-                >
-                  🕐 Current
-                </button>
-
-                <button
-                  onClick={() => {
-                    setUseCustomTime(true);
-                  }}
-                  className={`px-3 py-2 text-xs font-semibold font-space-grotesk border border-black transition-all duration-300 ${useCustomTime
-                    ? 'bg-black text-white'
-                    : 'bg-white text-black hover:bg-black hover:text-white'
-                    }`}
-                >
-                  ⏰ Custom
-                </button>
-              </div>
-            </div>
+      <div className="grid gap-0 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
+        <div className="space-y-4 border-b border-separator-border p-5 md:border-b-0 md:border-r">
+          <div className="flex items-center justify-between gap-3">
+            <span className="text-caption-1-semibold uppercase tracking-wide text-text-tertiary">Chart time</span>
+            <SegmentedControl
+              aria-label="Chart time"
+              selectedKeys={[useCustomTime ? "custom" : "now"]}
+              onSelectionChange={(keys) => {
+                const next = Array.from(keys)[0];
+                if (next === "now") {
+                  setUseCustomTime(false);
+                  setCustomTimeData(null);
+                } else if (next === "custom") {
+                  setUseCustomTime(true);
+                }
+              }}
+            >
+              <SegmentedControlItem id="now">Now</SegmentedControlItem>
+              <SegmentedControlItem id="custom">Custom</SegmentedControlItem>
+            </SegmentedControl>
           </div>
 
-          {/* Time Display or Custom Time Form */}
           {!useCustomTime ? (
-            <div className="p-4 bg-white">
-              <div className="space-y-2">
-                <div className="flex items-center gap-2 mb-2">
-                  <h3 className="font-space-grotesk text-sm font-bold text-black">Chart Cast Time</h3>
-                  <div className="flex-1 h-px bg-gray-300"></div>
+            <div className="space-y-3">
+              <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-4">
+                <div className="mb-1 flex items-center gap-1.5 text-caption-1-medium text-text-tertiary">
+                  <RiTimeLine aria-hidden="true" className="size-3.5" />
+                  Cast at this moment
                 </div>
-
                 <LiveClock />
-
-                <div className="flex items-center justify-between text-xs border-t border-gray-200 pt-2">
-                  <div className="flex items-center space-x-1">
-                    <div className={`w-1.5 h-1.5 rounded-full ${voidStatus.isLoading ? 'bg-gray-400 animate-pulse' : voidStatus.isVoid ? 'bg-yellow-500' : 'bg-green-500'}`}></div>
-                    <span className="font-space-grotesk font-bold text-black/70">☽</span>
-                    <span className={`font-open-sans font-bold ${voidStatus.isVoid ? 'text-yellow-700' : 'text-green-700'}`}>
-                      {voidStatus.isLoading ? 'Checking' : voidStatus.isVoid ? 'Void' : 'Active'}
-                    </span>
-                  </div>
-                  {voidStatus.moonSign && (
-                    <span className="text-black/60 font-open-sans capitalize text-xs">
-                      {voidStatus.moonSign}
-                    </span>
-                  )}
-                </div>
-
-                <div className="text-xs text-black/60">
-                  <div className="flex items-center justify-between">
-                    <span className="truncate">Using: <span className="font-medium">{locationDisplay.shortName}</span></span>
-                    <div className="flex items-center gap-1 ml-2">
-                      <span>
-                        {locationDisplay.source === 'current' && '📍'}
-                        {locationDisplay.source === 'birth' && '🏠'}
-                        {locationDisplay.source === 'fallback' && '🏙️'}
-                      </span>
-                      <button
-                        onClick={onShowLocationToast}
-                        className="ml-1 px-1 py-0.5 text-xs text-black/40 hover:text-black hover:bg-black/5 rounded transition-all duration-200"
-                        title="Change location"
-                      >
-                        ⚙️
-                      </button>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Void Moon Countdown */}
-                {voidStatus.isVoid && voidStatus.nextSignChange && (
-                  <VoidMoonCountdown
-                    nextSignChange={voidStatus.nextSignChange}
-                    className="text-xs border-t border-gray-200 pt-2"
-                  />
-                )}
               </div>
+              <div className="flex flex-wrap items-center gap-2">
+                <HoraryPill tone={moonTone}>
+                  <RiMoonLine aria-hidden="true" className="size-3.5" />
+                  {moonLabel}
+                </HoraryPill>
+                {voidStatus.moonSign && <HoraryPill className="capitalize">Moon in {voidStatus.moonSign}</HoraryPill>}
+              </div>
+              {voidStatus.isVoid && voidStatus.nextSignChange && (
+                <VoidMoonCountdown nextSignChange={voidStatus.nextSignChange} className="text-caption-1-regular text-text-secondary" />
+              )}
             </div>
           ) : (
-            <div className="p-4" style={{ backgroundColor: '#f2e356' }}>
-              <div className="space-y-3">
-                <div className="flex items-center gap-2 mb-3">
-                  <h3 className="font-space-grotesk text-sm font-bold text-black">Custom Chart Time</h3>
-                  <div className="flex-1 h-px bg-black"></div>
-                </div>
-                
-                <HoraryTimeForm
-                  onSubmit={(data) => {
-                    setCustomTimeData(data);
-                  }}
-                  onCancel={() => {
-                    setUseCustomTime(false);
-                  }}
-                  initialData={customTimeData}
-                />
-              </div>
+            <div className="space-y-3">
+              <p className="rounded-xl bg-background-secondary-default p-3 text-caption-1-regular text-text-secondary">
+                Horary needs the exact moment and place. Time sets the houses and aspects, location sets the ascendant.
+              </p>
+              <HoraryTimeForm onSubmit={(data) => setCustomTimeData(data)} onCancel={() => setUseCustomTime(false)} initialData={customTimeData} />
             </div>
           )}
-        </div>
-      </div>
 
-      <div className="space-y-6">
-        {/* Question Input */}
-        <div className="relative">
-          <textarea
-            id="question"
+          <div className="flex items-center justify-between gap-3 rounded-xl border border-border-button-default px-3 py-2.5">
+            <div className="flex min-w-0 items-center gap-2">
+              <RiMapPinLine aria-hidden="true" className="size-4 shrink-0 text-text-tertiary" />
+              <div className="min-w-0">
+                <div className="truncate text-body-2-medium text-text-primary">{locationDisplay.shortName}</div>
+                <div className="text-caption-1-regular text-text-tertiary">{SOURCE_LABEL[locationDisplay.source] || "Location"}</div>
+              </div>
+            </div>
+            <Button variant="ghost" size="small" onClick={onShowLocationToast}>
+              Change
+            </Button>
+          </div>
+        </div>
+
+        <div className="flex flex-col gap-4 p-5">
+          <Textarea
+            label="Your question"
+            placeholder="Will I get the job I interviewed for on Monday?"
             value={question}
-            onChange={(e) => setQuestion(e.target.value)}
-            placeholder="Type your specific question here..."
-            className="w-full h-40 px-4 py-3 border border-black bg-white focus:outline-none focus:ring-2 focus:ring-black/20 resize-none font-open-sans"
+            onChange={(value: string) => setQuestion(value)}
           />
-          {question.length > 0 && (
-            <div className="absolute bottom-3 right-3 text-xs text-black/50">
-              {question.length} characters
-            </div>
-          )}
+          <div className="flex items-center justify-between text-caption-1-regular text-text-tertiary">
+            <span>Ask about one matter at a time.</span>
+            <span>{question.length > 0 ? question.length + " characters" : ""}</span>
+          </div>
+          <div className="mt-auto">
+            <Button variant="primary" className="w-full" leadingIcon={RiSparkling2Line} onClick={onSubmit} disabled={!canSubmit}>
+              {isAnalyzing ? "Casting the chart..." : "Cast horary chart"}
+            </Button>
+            {useCustomTime && !customTimeData && (
+              <p className="mt-2 text-center text-caption-1-regular text-text-tertiary">Set and confirm a custom time first.</p>
+            )}
+          </div>
         </div>
-
-        <button
-          onClick={onSubmit}
-          disabled={!question.trim() || isAnalyzing || (useCustomTime && !customTimeData)}
-          className="w-full bg-black text-white py-4 px-6 hover:bg-gray-800 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-300 font-space-grotesk font-bold text-lg"
-        >
-          {isAnalyzing ? (
-            <div className="flex items-center justify-center">
-              <div className="flex items-center space-x-1 mr-3">
-                <div className="w-2 h-2 bg-white animate-bounce [animation-delay:-0.3s]"></div>
-                <div className="w-2 h-2 bg-white animate-bounce [animation-delay:-0.15s]"></div>
-                <div className="w-2 h-2 bg-white animate-bounce"></div>
-              </div>
-              Casting Horary Chart...
-            </div>
-          ) : (
-            <div className="flex items-center justify-center">
-              <span className="mr-3">✨</span>
-              Cast Horary Chart
-            </div>
-          )}
-        </button>
       </div>
-    </div>
+    </HoraryCard>
   );
 }

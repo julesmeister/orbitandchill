@@ -15,7 +15,7 @@ export const VisibilityToggleButton: React.FC<VisibilityToggleButtonProps> = ({
 }) => (
   <button
     onClick={onToggle}
-    className={`w-6 h-6 flex items-center justify-center text-gray-400 hover:text-gray-600 ${className}`}
+    className={`w-6 h-6 flex items-center justify-center text-text-tertiary hover:text-text-secondary ${className}`}
     title={isVisible ? 'Hide section' : 'Show section'}
   >
     <EyeIcon isVisible={isVisible} />

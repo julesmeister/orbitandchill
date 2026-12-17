@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { cx } from "@/utils/cx";
 import { ChartMetadata } from '../../types/threads';
 import { formatPlanetDisplay, formatHouseDisplay } from '../../utils/chartSharing';
 
@@ -29,30 +31,18 @@ export default function ChartSummaryCard({
     }
   };
 
-  const getChartTypeColor = () => {
-    switch (chartType) {
-      case 'natal': return '#6bdbff';
-      case 'horary': return '#f2e356';
-      case 'event': return '#ff91e9';
-      default: return '#51bd94';
-    }
-  };
-
   return (
-    <div className={`border border-black bg-white ${isSelected ? 'ring-2 ring-black' : ''}`}>
+    <div className={cx("overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default", isSelected && "ring-2 ring-accent-500")}>
       {/* Header */}
-      <div 
-        className="p-4 border-b border-black"
-        style={{ backgroundColor: getChartTypeColor() }}
-      >
-        <div className="flex items-center justify-between">
-          <div className="flex items-center">
-            <span className="text-2xl mr-3">{getChartTypeIcon()}</span>
+      <div className="border-b border-separator-border bg-background-secondary-default p-4">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <span className="text-title-1-medium">{getChartTypeIcon()}</span>
             <div>
-              <h3 className="font-space-grotesk font-bold text-black text-lg">
+              <h3 className="text-headline-medium text-text-primary">
                 {metadata.chartTitle}
               </h3>
-              <p className="text-sm text-black/70 font-open-sans">
+              <p className="text-body-regular text-text-secondary">
                 {chartType === 'natal' ? 'Birth Chart Analysis' : 
                  chartType === 'horary' ? 'Divination Chart' : 
                  chartType === 'event' ? 'Event Chart' : 'Astrological Chart'}
@@ -60,7 +50,7 @@ export default function ChartSummaryCard({
             </div>
           </div>
           {metadata.chartScore && (
-            <div className="bg-black text-white px-2 py-1 font-space-grotesk font-bold text-sm">
+            <div className="rounded-full bg-background-primary-default px-2 py-1 text-caption-1-semibold text-text-primary">
               {metadata.chartScore}%
             </div>
           )}
@@ -72,8 +62,8 @@ export default function ChartSummaryCard({
         {/* Birth Data (for natal charts) */}
         {chartType === 'natal' && metadata.birthData && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">Birth Information</h4>
-            <div className="text-sm text-black/80 font-open-sans space-y-1">
+            <h4 className="mb-2 text-body-medium text-text-primary">Birth Information</h4>
+            <div className="space-y-1 text-body-regular text-text-secondary">
               <p>📅 {new Date(metadata.birthData.dateOfBirth).toLocaleDateString()}</p>
               <p>🕐 {metadata.birthData.timeOfBirth}</p>
               <p>📍 {metadata.birthData.locationOfBirth}</p>
@@ -84,12 +74,12 @@ export default function ChartSummaryCard({
         {/* Event Data (for event charts) */}
         {chartType === 'event' && metadata.eventData && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">Event Information</h4>
-            <div className="text-sm text-black/80 font-open-sans space-y-1">
+            <h4 className="mb-2 text-body-medium text-text-primary">Event Information</h4>
+            <div className="space-y-1 text-body-regular text-text-secondary">
               <p>📅 {metadata.eventData.eventTitle}</p>
               <p>🕐 {metadata.eventData.eventDate} at {metadata.eventData.eventTime}</p>
               {metadata.eventData.isOptimal && (
-                <p className="text-green-600">⭐ Optimal timing ({metadata.eventData.optimalScore}%)</p>
+                <p className="text-state-success-text">⭐ Optimal timing ({metadata.eventData.optimalScore}%)</p>
               )}
             </div>
           </div>
@@ -98,12 +88,12 @@ export default function ChartSummaryCard({
         {/* Horary Data (for horary charts) */}
         {chartType === 'horary' && metadata.horaryData && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">Question</h4>
-            <div className="text-sm text-black/80 font-open-sans space-y-1">
+            <h4 className="mb-2 text-body-medium text-text-primary">Question</h4>
+            <div className="space-y-1 text-body-regular text-text-secondary">
               <p>❓ "{metadata.horaryData.question}"</p>
               <p>📅 {new Date(metadata.horaryData.questionDate).toLocaleDateString()}</p>
               {metadata.horaryData.answer && (
-                <p className="font-bold">💡 {metadata.horaryData.answer}</p>
+                <p className="text-body-medium">💡 {metadata.horaryData.answer}</p>
               )}
               {metadata.horaryData.timing && (
                 <p>⏰ {metadata.horaryData.timing}</p>
@@ -115,19 +105,19 @@ export default function ChartSummaryCard({
         {/* Planet Summary */}
         {metadata.planetSummary && metadata.planetSummary.length > 0 && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">Key Planetary Positions</h4>
+            <h4 className="mb-2 text-body-medium text-text-primary">Key Planetary Positions</h4>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               {metadata.planetSummary.slice(0, isPreview ? 4 : 8).map((planet, index) => (
-                <div key={index} className="text-xs font-open-sans bg-gray-50 p-2 border border-gray-200">
-                  <span className="font-bold">{planet.planet}</span> in{' '}
-                  <span className="font-medium">{planet.sign}</span>{' '}
-                  <span className="text-gray-600">{planet.house}</span>
-                  {planet.isRetrograde && <span className="text-red-600"> ℞</span>}
+                <div key={index} className="rounded-xl border border-separator-border bg-background-secondary-default p-2 text-caption-1-regular text-text-primary">
+                  <span className="text-caption-1-semibold">{planet.planet}</span> in{' '}
+                  <span className="text-caption-1-medium">{planet.sign}</span>{' '}
+                  <span className="text-text-secondary">{planet.house}</span>
+                  {planet.isRetrograde && <span className="text-text-error-primary"> ℞</span>}
                 </div>
               ))}
             </div>
             {metadata.planetSummary.length > (isPreview ? 4 : 8) && (
-              <p className="text-xs text-black/60 mt-2 font-open-sans">
+              <p className="mt-2 text-caption-1-regular text-text-tertiary">
                 +{metadata.planetSummary.length - (isPreview ? 4 : 8)} more planets
               </p>
             )}
@@ -137,15 +127,15 @@ export default function ChartSummaryCard({
         {/* House Summary */}
         {metadata.houseSummary && metadata.houseSummary.length > 0 && !isPreview && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">House Occupancy</h4>
-            <div className="text-xs font-open-sans space-y-1">
+            <h4 className="mb-2 text-body-medium text-text-primary">House Occupancy</h4>
+            <div className="space-y-1 text-caption-1-regular text-text-secondary">
               {metadata.houseSummary
                 .filter(house => !house.isEmpty)
                 .slice(0, 6)
                 .map((house, index) => (
                   <div key={index} className="flex justify-between">
                     <span>{house.house}:</span>
-                    <span className="font-medium">{house.planets.join(', ')}</span>
+                    <span className="text-caption-1-medium">{house.planets.join(', ')}</span>
                   </div>
                 ))}
             </div>
@@ -155,19 +145,19 @@ export default function ChartSummaryCard({
         {/* Major Aspects */}
         {metadata.majorAspects && metadata.majorAspects.length > 0 && !isPreview && (
           <div className="mb-4">
-            <h4 className="font-space-grotesk font-bold text-black text-sm mb-2">Major Aspects</h4>
+            <h4 className="mb-2 text-body-medium text-text-primary">Major Aspects</h4>
             <div className="flex flex-wrap gap-1">
               {metadata.majorAspects.slice(0, 6).map((aspect, index) => (
                 <span 
                   key={index} 
-                  className="text-xs bg-black text-white px-2 py-1 font-open-sans"
+                  className="rounded-full bg-background-secondary-default px-2 py-1 text-caption-1-medium text-text-secondary"
                 >
                   {aspect}
                 </span>
               ))}
             </div>
             {metadata.majorAspects.length > 6 && (
-              <p className="text-xs text-black/60 mt-2 font-open-sans">
+              <p className="mt-2 text-caption-1-regular text-text-tertiary">
                 +{metadata.majorAspects.length - 6} more aspects
               </p>
             )}
@@ -176,12 +166,14 @@ export default function ChartSummaryCard({
 
         {/* View More Button */}
         {isPreview && onViewMore && (
-          <button
+          <Button
+            variant="secondary"
+            size="small"
+            className="w-full mt-4"
             onClick={onViewMore}
-            className="w-full mt-4 py-2 border border-black bg-white text-black hover:bg-black hover:text-white transition-colors font-space-grotesk font-bold text-sm"
           >
             View Full Chart Details
-          </button>
+          </Button>
         )}
       </div>
     </div>

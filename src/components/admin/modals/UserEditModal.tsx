@@ -1,21 +1,12 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import SynapsasDropdown from '@/components/reusable/SynapsasDropdown';
+"use client";
 
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
-}
+import { RiUserSettingsLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
+import { Select, SelectItem } from "@/components/base/select/select";
+import type { AdminUserData } from "../users/types";
 
 interface EditFormData {
   username: string;
@@ -33,100 +24,74 @@ interface UserEditModalProps {
   onClose: () => void;
 }
 
-export default function UserEditModal({
-  user,
-  formData,
-  isLoading,
-  onFormChange,
-  onSave,
-  onClose
-}: UserEditModalProps) {
+const ROLE_OPTIONS = [
+  { value: "user", label: "User" },
+  { value: "admin", label: "Admin" },
+  { value: "moderator", label: "Moderator" },
+];
+
+const STATUS_OPTIONS = [
+  { value: "active", label: "Active" },
+  { value: "inactive", label: "Inactive" },
+];
+
+export default function UserEditModal({ user, formData, isLoading, onFormChange, onSave, onClose }: UserEditModalProps) {
   if (!user) return null;
 
   return (
-    <div className="fixed bottom-4 right-4 z-50 w-96 max-h-[80vh] bg-white border-4 border-black shadow-xl">
-      <div className="flex items-center justify-between p-4 border-b border-black bg-green-100">
-        <h3 className="font-space-grotesk text-lg font-bold text-black">
-          Edit User: {user.username}
-        </h3>
-        <button
-          onClick={onClose}
-          className="p-1 text-black hover:bg-black hover:text-white transition-colors"
-        >
-          <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-          </svg>
-        </button>
-      </div>
-      <div className="p-6 overflow-y-auto max-h-[calc(80vh-64px)]">
-        <div className="space-y-4">
-          <div>
-            <label className="block font-open-sans text-sm font-medium text-black mb-1">
-              Username
-            </label>
-            <input
-              type="text"
-              value={formData.username}
-              onChange={(e) => onFormChange({ username: e.target.value })}
-              className="w-full px-3 py-2 font-open-sans text-sm bg-white border-2 border-black focus:outline-none focus:border-blue-500"
-            />
-          </div>
+    <Modal
+      isOpen
+      onOpenChange={(open) => {
+        if (!open) onClose();
+      }}
+    >
+      <ModalHeader
+        title={`Edit User: ${user.username}`}
+        description="Update the profile, role and account status."
+        icon={RiUserSettingsLine}
+      />
+      <ModalBody>
+        <div className="flex flex-col gap-4">
+          <Input label="Username" value={formData.username} onChange={(v) => onFormChange({ username: v })} />
           {user.email && (
-            <div>
-              <label className="block font-open-sans text-sm font-medium text-black mb-1">
-                Email
-              </label>
-              <input
-                type="email"
-                value={formData.email}
-                onChange={(e) => onFormChange({ email: e.target.value })}
-                className="w-full px-3 py-2 font-open-sans text-sm bg-white border-2 border-black focus:outline-none focus:border-blue-500"
-              />
-            </div>
+            <Input label="Email" type="email" value={formData.email} onChange={(v) => onFormChange({ email: v })} />
           )}
-          <div>
-            <label className="block font-open-sans text-sm font-medium text-black mb-1">
-              Role
-            </label>
-            <SynapsasDropdown
-              options={[
-                { value: 'user', label: 'User' },
-                { value: 'admin', label: 'Admin' },
-                { value: 'moderator', label: 'Moderator' }
-              ]}
-              value={formData.role}
-              onChange={(value) => onFormChange({ role: value })}
-              placeholder="Select role"
-              variant="default"
-            />
-          </div>
-          <div>
-            <label className="block font-open-sans text-sm font-medium text-black mb-1">
-              Account Status
-            </label>
-            <SynapsasDropdown
-              options={[
-                { value: 'active', label: 'Active' },
-                { value: 'inactive', label: 'Inactive' }
-              ]}
-              value={formData.status}
-              onChange={(value) => onFormChange({ status: value })}
-              placeholder="Select status"
-              variant="default"
-              direction="up"
-            />
-          </div>
-        </div>
-        <div className="flex items-center mt-6">
-          <button
-            onClick={onSave}
-            disabled={isLoading}
-            className="w-full px-4 py-2 font-open-sans text-sm font-medium text-white bg-green-600 border border-green-600 hover:bg-green-700 disabled:opacity-50 transition-colors"
+          <Select
+            label="Role"
+            placeholder="Select role"
+            className="w-full"
+            selectedKey={formData.role || null}
+            onSelectionChange={(key) => key != null && onFormChange({ role: String(key) })}
           >
-            {isLoading ? 'Saving...' : 'Save Changes'}
-          </button>
+            {ROLE_OPTIONS.map((option) => (
+              <SelectItem key={option.value} id={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
+          <Select
+            label="Account Status"
+            placeholder="Select status"
+            className="w-full"
+            selectedKey={formData.status || null}
+            onSelectionChange={(key) => key != null && onFormChange({ status: String(key) })}
+          >
+            {STATUS_OPTIONS.map((option) => (
+              <SelectItem key={option.value} id={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
         </div>
-      </div>
-    </div>
+      </ModalBody>
+      <ModalFooter>
+        <Button variant="secondary" disabled={isLoading} onClick={onClose}>
+          Cancel
+        </Button>
+        <Button variant="primary" disabled={isLoading} onClick={onSave}>
+          {isLoading ? "Saving..." : "Save Changes"}
+        </Button>
+      </ModalFooter>
+    </Modal>
   );
 }

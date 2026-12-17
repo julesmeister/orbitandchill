@@ -1,6 +1,6 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import NavigationLink from './NavigationLink';
+import React from "react";
+import { RiSearchLine } from "@remixicon/react";
+import NavigationLink from "./NavigationLink";
 
 interface MobileNavProps {
   isOpen: boolean;
@@ -15,13 +15,13 @@ interface MobileNavProps {
 }
 
 const NAVIGATION_LINKS = [
-  { href: '/guides', label: 'Guides' },
-  { href: '/chart', label: 'Chart' },
-  { href: '/astrocartography', label: 'Astrocartography' },
-  { href: '/horary', label: 'Horary' },
-  { href: '/electional', label: 'Electional' },
-  { href: '/discussions', label: 'Discussions' },
-  { href: '/blog', label: 'Blog' },
+  { href: "/guides", label: "Guides" },
+  { href: "/chart", label: "Chart" },
+  { href: "/astrocartography", label: "Astrocartography" },
+  { href: "/horary", label: "Horary" },
+  { href: "/electional", label: "Electional" },
+  { href: "/discussions", label: "Discussions" },
+  { href: "/blog", label: "Blog" },
 ];
 
 const MobileNav = React.memo(({
@@ -38,48 +38,44 @@ const MobileNav = React.memo(({
   if (!isOpen) return null;
 
   return (
-    <div className="absolute top-full left-0 right-0 bg-white border border-black border-t-0 z-50">
-      {/* Mobile Search - Synapsas style with sharp corners */}
-      <div className="p-4 border-b border-black">
+    <div className="absolute inset-x-0 top-full z-50 border-b border-separator-border bg-background-full shadow-dropdown">
+      <div className="border-b border-separator-border p-4">
         <div className="relative">
-          <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
-            <svg className="h-5 w-5 text-black" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" />
-            </svg>
-          </div>
+          <RiSearchLine
+            aria-hidden="true"
+            className="pointer-events-none absolute left-3 top-1/2 size-5 -translate-y-1/2 text-foreground-icon-secondary"
+          />
           <input
             type="text"
             value={searchQuery}
             onChange={(e) => onSearchChange(e.target.value)}
-            className="w-full bg-white text-black placeholder-black/50 pl-10 pr-4 py-3 border border-black focus:outline-none font-open-sans focus:border-black"
+            aria-label="Search"
             placeholder="Search..."
+            className="h-10 w-full rounded-lg border border-separator-border bg-background-full pl-10 pr-4 text-body-regular text-text-primary placeholder:text-text-placeholder focus:outline-none focus-visible:border-border-focus-ring"
           />
         </div>
       </div>
-
-      {/* Mobile Navigation Links - Connected partitions with Synapsas styling */}
-      <div className="divide-y divide-black">
+      <nav aria-label="Mobile" className="flex flex-col gap-1 p-2">
         {NAVIGATION_LINKS.map(({ href, label }) => (
-          <div key={href} className="border-b border-black last:border-b-0">
-            <NavigationLink
-              href={href}
-              className="block px-4 py-4 w-full text-left font-open-sans font-medium"
-              isLoading={loadingLink === href}
-              isActive={isActiveLink(href)}
-              progressWidth={progressWidth}
-              onNavigate={onNavigate}
-              onHoverSound={onHoverSound}
-              onClick={onClose}
-            >
-              {label}
-            </NavigationLink>
-          </div>
+          <NavigationLink
+            key={href}
+            href={href}
+            className="flex w-full px-3 py-3"
+            isLoading={loadingLink === href}
+            isActive={isActiveLink(href)}
+            progressWidth={progressWidth}
+            onNavigate={onNavigate}
+            onHoverSound={onHoverSound}
+            onClick={onClose}
+          >
+            {label}
+          </NavigationLink>
         ))}
-      </div>
+      </nav>
     </div>
   );
 });
 
-MobileNav.displayName = 'MobileNav';
+MobileNav.displayName = "MobileNav";
 
 export default MobileNav;

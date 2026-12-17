@@ -1,7 +1,7 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
-import React from 'react';
-import Link from 'next/link';
-import VertexCorners from '@/components/ui/VertexCorners';
+"use client";
+import React from "react";
+import Link from "next/link";
+import { cx } from "@/utils/cx";
 
 interface NavigationLinkProps {
   href: string;
@@ -27,8 +27,7 @@ const NavigationLink = React.memo(({
   onHoverSound
 }: NavigationLinkProps) => {
   const handleClick = (e: React.MouseEvent) => {
-    // Only prevent default and use custom navigation for left clicks
-    // Allow right-click, middle-click, and cmd/ctrl+click to work normally
+    // Plain left clicks use the custom navigation. Modified clicks stay native.
     if (e.button === 0 && !e.ctrlKey && !e.metaKey && !e.shiftKey) {
       e.preventDefault();
       if (onClick) onClick();
@@ -41,47 +40,28 @@ const NavigationLink = React.memo(({
       href={href}
       onClick={handleClick}
       onMouseEnter={onHoverSound}
-      className={`relative overflow-hidden group inline-block ${className} ${
+      aria-current={isActive ? "page" : undefined}
+      className={cx(
+        "relative inline-flex items-center overflow-hidden rounded-lg px-3 py-1.5 text-body-medium transition-colors duration-150",
         isActive
-          ? 'bg-black text-white font-medium'
-          : isLoading 
-            ? 'bg-transparent text-black cursor-wait pointer-events-none' 
-            : 'text-black font-medium transition-colors duration-200'
-      } font-space-grotesk text-sm xl:text-base px-3 py-1`}
+          ? "bg-background-secondary-default text-text-primary"
+          : "text-text-secondary hover:bg-background-secondary-hover hover:text-text-primary",
+        isLoading && "pointer-events-none cursor-wait text-text-primary",
+        className
+      )}
     >
-      {/* Vertex borders on hover - only show when not active and not loading */}
-      <VertexCorners show={!isActive && !isLoading} />
-
-      {/* Progress bar */}
+      <span className="relative z-10">{children}</span>
       {isLoading && (
-        <div 
-          className="absolute inset-0 bg-black transition-all duration-200 ease-out"
-          style={{ width: `${progressWidth}%` }}
+        <span
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-0 h-0.5 bg-accent-500 transition-all duration-200 ease-out"
+          style={{ width: progressWidth + "%" }}
         />
       )}
-      
-      {/* Text with inverted color effect */}
-      <span className="relative z-10">
-        {isLoading ? (
-          <span className="relative">
-            {/* Background text (normal color) */}
-            <span className="text-black">{children}</span>
-            {/* Inverted text (white) that gets revealed by progress bar */}
-            <span 
-              className="absolute inset-0 text-white overflow-hidden transition-all duration-200 ease-out"
-              style={{ width: `${progressWidth}%` }}
-            >
-              {children}
-            </span>
-          </span>
-        ) : (
-          children
-        )}
-      </span>
     </Link>
   );
 });
 
-NavigationLink.displayName = 'NavigationLink';
+NavigationLink.displayName = "NavigationLink";
 
 export default NavigationLink;

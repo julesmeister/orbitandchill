@@ -4,23 +4,28 @@
 import React from 'react';
 import SettingsSection from './SettingsSection';
 import SettingsItem from './SettingsItem';
-import SynapsasDropdown from '../reusable/SynapsasDropdown';
+import AdminDropdown from "@/components/reusable/AdminDropdown";
 
 export default function PreferencesTab() {
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+    <div className="flex flex-col gap-6">
+      <p className="rounded-xl border border-border-button-default bg-background-secondary-default p-4 text-body-2-regular text-text-secondary">
+        These preferences are not available yet.
+      </p>
+      <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-2">
       {/* App Preferences */}
       <SettingsSection
         title="App Preferences"
         description="Customize your experience"
-        headerColor="#6bdbff"
       >
         <div className="space-y-6">
           <SettingsItem
             title="Default Chart Theme"
             description="Choose your preferred chart appearance"
           >
-            <SynapsasDropdown
+            <AdminDropdown
+              disabled
+              placeholder="Default chart theme"
               options={[
                 { value: 'default', label: 'Default' },
                 { value: 'dark', label: 'Dark' },
@@ -29,7 +34,7 @@ export default function PreferencesTab() {
               ]}
               value="default"
               onChange={(value) => {/* Chart theme change handler */}}
-              className="min-w-[150px]"
+              className="w-full sm:w-auto sm:min-w-[150px]"
             />
           </SettingsItem>
 
@@ -37,7 +42,9 @@ export default function PreferencesTab() {
             title="Timezone"
             description="Your local timezone for accurate calculations"
           >
-            <SynapsasDropdown
+            <AdminDropdown
+              disabled
+              placeholder="Timezone"
               options={[
                 { value: 'UTC', label: 'UTC (Coordinated Universal Time)' },
                 { value: 'America/New_York', label: 'Eastern Time (US & Canada)' },
@@ -47,7 +54,7 @@ export default function PreferencesTab() {
               ]}
               value="UTC"
               onChange={(value) => {/* Timezone change handler */}}
-              className="min-w-[250px]"
+              className="w-full sm:w-auto sm:min-w-[250px]"
             />
           </SettingsItem>
 
@@ -55,7 +62,9 @@ export default function PreferencesTab() {
             title="Language"
             description="Interface language preference"
           >
-            <SynapsasDropdown
+            <AdminDropdown
+              disabled
+              placeholder="Language"
               options={[
                 { value: 'en', label: 'English' },
                 { value: 'es', label: 'Español' },
@@ -64,7 +73,7 @@ export default function PreferencesTab() {
               ]}
               value="en"
               onChange={(value) => {/* Language change handler */}}
-              className="min-w-[120px]"
+              className="w-full sm:w-auto sm:min-w-[120px]"
             />
           </SettingsItem>
         </div>
@@ -74,14 +83,15 @@ export default function PreferencesTab() {
       <SettingsSection
         title="Display Preferences"
         description="Interface and layout options"
-        headerColor="#f2e356"
       >
         <div className="space-y-6">
           <SettingsItem
             title="Chart Animation Speed"
             description="Control chart rendering animations"
           >
-            <SynapsasDropdown
+            <AdminDropdown
+              disabled
+              placeholder="Chart animation speed"
               options={[
                 { value: 'fast', label: 'Fast' },
                 { value: 'normal', label: 'Normal' },
@@ -90,7 +100,7 @@ export default function PreferencesTab() {
               ]}
               value="normal"
               onChange={(value) => {/* Animation speed change handler */}}
-              className="min-w-[140px]"
+              className="w-full sm:w-auto sm:min-w-[140px]"
             />
           </SettingsItem>
 
@@ -98,7 +108,9 @@ export default function PreferencesTab() {
             title="Default View Mode"
             description="Preferred chart view when opening"
           >
-            <SynapsasDropdown
+            <AdminDropdown
+              disabled
+              placeholder="Default view mode"
               options={[
                 { value: 'wheel', label: 'Wheel View' },
                 { value: 'table', label: 'Table View' },
@@ -106,11 +118,12 @@ export default function PreferencesTab() {
               ]}
               value="wheel"
               onChange={(value) => {/* View mode change handler */}}
-              className="min-w-[140px]"
+              className="w-full sm:w-auto sm:min-w-[140px]"
             />
           </SettingsItem>
         </div>
       </SettingsSection>
+      </div>
     </div>
   );
 }

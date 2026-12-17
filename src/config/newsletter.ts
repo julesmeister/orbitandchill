@@ -32,6 +32,6 @@ export const newsletterConfig: {
     placeholderText: 'Enter your email',
     buttonText: 'Subscribe',
     privacyText: 'No spam, unsubscribe anytime. We respect your cosmic privacy.',
-    backgroundColor: '#f0e3ff'
+    backgroundColor: 'var(--color-brand-lavender)'
   }
 };

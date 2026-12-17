@@ -206,7 +206,7 @@ const MatrixOfDestiny: React.FC<MatrixOfDestinyProps> = ({ birthData, personName
   if (!matrixData) {
     return (
       <div className="p-8 text-center">
-        <p className="text-gray-600">No birth data available for Matrix of Destiny calculation.</p>
+        <p className="text-text-secondary">No birth data available for Matrix of Destiny calculation.</p>
       </div>
     );
   }
@@ -221,14 +221,14 @@ const MatrixOfDestiny: React.FC<MatrixOfDestinyProps> = ({ birthData, personName
             <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.2s' }}></div>
             <div className="w-3 h-3 bg-gray-400 animate-bounce" style={{ animationDelay: '0.4s' }}></div>
           </div>
-          <div className="text-slate-600">Initializing Matrix of Destiny...</div>
+          <div className="text-text-secondary">Initializing Matrix of Destiny...</div>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="p-8 bg-white">
+    <div className="p-8 bg-background-primary-default">
       {/* Header */}
       <MatrixOfDestinyHeader personName={personName} />
 

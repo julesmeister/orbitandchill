@@ -2,12 +2,12 @@
 "use client";
 
 import React, { memo, Suspense, useState } from "react";
-import { useNatalChart } from "@/hooks/useNatalChart";
 import ChartSkeleton from "@/components/charts/components/ChartSkeleton";
 import { useInterpretationSections } from "@/store/chartStore";
 import { usePremiumFeatures } from "@/hooks/usePremiumFeatures";
 import { useUserStore } from "@/store/userStore";
 import InterpretationModal from "@/components/charts/InterpretationModal";
+import { RiSparkling2Line } from "@remixicon/react";
 // Lazy load section components
 import { lazy } from 'react';
 
@@ -43,10 +43,7 @@ const ChartInterpretation = memo(function ChartInterpretation({ chartData: propC
   // Only treat as event chart if explicitly passed AND it has different structure
   const isEventChart = propChartData !== undefined && propChartData !== null &&
                       (propChartData as any)?.isEventChart === true;
-  const { cachedChart } = useNatalChart();
-
-  // Use prop chart data if provided, otherwise use FRESH API-generated chart data
-  const chartData = propChartData || (cachedChart?.metadata?.chartData || null);
+  const chartData = propChartData;
 
   // Modal state and functions
   const [modalData, setModalData] = useState<{
@@ -181,18 +178,14 @@ const ChartInterpretation = memo(function ChartInterpretation({ chartData: propC
   return (
     <div className="chart-interpretation-module">
       {/* Chart Interpretation Header */}
-      <div className="mb-6">
-        <div className="bg-white border border-black">
-          <div className="flex items-center p-4">
-            <div className="w-8 h-8 bg-black flex items-center justify-center mr-3">
-              <svg className="w-4 h-4 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
-              </svg>
-            </div>
-            <div>
-              <h4 className="font-space-grotesk text-lg font-bold text-black">Chart Interpretation</h4>
-              <p className="font-open-sans text-sm text-black/60">Discover the meaning behind your natal chart</p>
-            </div>
+      <div className="mb-6 rounded-3xl border border-border-button-default bg-background-secondary-default p-5">
+        <div className="flex items-center gap-3">
+          <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-primary-default text-foreground-icon-primary">
+            <RiSparkling2Line aria-hidden="true" className="size-5" />
+          </div>
+          <div>
+            <h4 className="text-title-3-semibold text-text-primary">Chart Interpretation</h4>
+            <p className="text-body-regular text-text-secondary">Discover the meaning behind your natal chart</p>
           </div>
         </div>
       </div>

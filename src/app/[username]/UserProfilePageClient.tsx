@@ -1,5 +1,13 @@
 "use client";
 
+import { RiArrowDownSLine, RiEditLine, RiLockLine, RiUserLine } from "@remixicon/react";
+import { cx } from "@/utils/cx";
+import { Button, ButtonLink } from "@/components/base/buttons/button";
+import { Chip } from "@/components/base/badges/chip";
+import { Input } from "@/components/base/input/input";
+import { Modal, ModalBody, ModalFooter, ModalHeader } from "@/components/base/modal/modal";
+import { Tab, TabList, TabPanel, Tabs } from "@/components/base/tabs/tabs";
+import { DirectionProvider } from "@/components/foundations/direction/direction";
 import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -79,9 +87,6 @@ export default function UserProfilePageClient({ params }: PageProps) {
   const [usernameInput, setUsernameInput] = useState('');
   const [showAvatarModal, setShowAvatarModal] = useState(false);
   const [selectedAvatar, setSelectedAvatar] = useState<string | null>(null);
-  
-  // Activity tabs state
-  const [activeActivityTab, setActiveActivityTab] = useState<'forum' | 'recent'>('forum');
   
   // Collapsible sections state
   const [collapsedSections, setCollapsedSections] = useState({
@@ -380,23 +385,20 @@ export default function UserProfilePageClient({ params }: PageProps) {
   // Error state
   if (error || !profileUser) {
     return (
-      <div className="bg-white">
-        <section className="px-[5%] py-16">
-          <div className="max-w-7xl mx-auto text-center">
-            <h1 className="font-space-grotesk text-4xl font-bold text-black mb-4">
+      <div className="bg-background-primary-default">
+        <section className="px-4 py-16 sm:px-6">
+          <div className="mx-auto max-w-7xl text-center">
+            <h1 className="mb-4 text-title-1-semibold text-text-primary">
               {error === 'User not found' ? 'User Not Found' : 'Profile Error'}
             </h1>
-            <p className="font-open-sans text-xl text-black/80 mb-8">
+            <p className="mb-8 text-body-regular text-text-secondary">
               {error === 'User not found' 
                 ? `No user found with username "${username}"`
                 : 'Unable to load this profile. Please try again.'}
             </p>
-            <Link 
-              href="/"
-              className="inline-block px-6 py-3 bg-black text-white hover:bg-gray-800 transition-colors font-medium border border-black"
-            >
+            <ButtonLink href="/" variant="primary">
               Go Home
-            </Link>
+            </ButtonLink>
           </div>
         </section>
       </div>
@@ -404,42 +406,44 @@ export default function UserProfilePageClient({ params }: PageProps) {
   }
 
   return (
-    <div className="w-screen relative left-1/2 right-1/2 -ml-[50vw] -mr-[50vw] bg-white">
+    <DirectionProvider locale="en-US">
+    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 px-4 py-6 sm:px-6 sm:py-8 lg:px-8">
       {/* Compact Hero Section */}
-      <section className="px-[5%] py-8">
-        <div className="grid grid-cols-1 lg:grid-cols-5 gap-0 border border-black">
+      <section>
+        <div className="grid grid-cols-1 gap-5 lg:grid-cols-5">
             {/* Profile Info Section */}
-            <div className="lg:col-span-3 p-8" style={{ backgroundColor: '#6bdbff' }}>
-              <div className="flex items-center space-x-4 mb-4">
+            <div className="rounded-3xl border border-border-button-default bg-background-secondary-default p-6 sm:p-8 lg:col-span-3">
+              <div className="mb-6 flex items-center gap-4">
                 <div className="relative">
-                  <div className="w-16 h-16 border-2 border-black bg-white p-1">
+                  <div className="size-20 overflow-hidden rounded-2xl border border-border-button-default bg-background-primary-default p-1">
                     <Image
                       src={getCurrentAvatar()}
                       alt={profileUser.username}
                       width={64}
                       height={64}
-                      className="w-full h-full object-cover"
+                      className="size-full rounded-xl object-cover"
                     />
                   </div>
                   {isOwnProfile && (
-                    <button
+                    <Button
+                      variant="primary"
+                      size="small"
+                      iconOnly
+                      leadingIcon={RiEditLine}
+                      className="absolute -bottom-2 -end-2"
+                      aria-label="Change avatar"
                       onClick={() => setShowAvatarModal(true)}
-                      className="absolute -bottom-1 -right-1 w-6 h-6 bg-black text-white border border-black hover:bg-gray-800 transition-colors flex items-center justify-center"
                       title="Change avatar"
-                    >
-                      <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z" />
-                      </svg>
-                    </button>
+                    />
                   )}
                 </div>
                 <div>
-                  <h1 className="font-space-grotesk text-3xl font-bold text-black">
+                  <h1 className="break-words text-title-1-semibold text-text-primary" dir="auto">
                     {profileUser.username}
                   </h1>
-                  <p className="font-open-sans text-black/80">
+                  <p className="text-body-regular text-text-secondary">
                     {profileUser.authProvider === 'google' ? 'Google Account' : 'Anonymous User'}
-                    {isOwnProfile && <span className="ml-2 text-sm">(You)</span>}
+                    {isOwnProfile && <span className="ms-2">(You)</span>}
                   </p>
                 </div>
               </div>
@@ -452,27 +456,27 @@ export default function UserProfilePageClient({ params }: PageProps) {
             </div>
             
             {/* Quick Stats Section */}
-            <div className="lg:col-span-2 p-6 bg-white border-l border-black">
-              <h3 className="font-space-grotesk text-base font-bold text-black mb-4">
+            <div className="rounded-3xl border border-border-button-default bg-background-primary-default p-6 lg:col-span-2">
+              <h3 className="mb-4 text-headline-medium text-text-primary">
                 Quick Stats
               </h3>
-              <div className="grid grid-cols-3 lg:grid-cols-1 gap-3">
-                <div className="p-3 border border-black text-center lg:text-left">
-                  <div className="text-xs font-semibold text-black mb-1">CHARTS</div>
-                  <div className="font-space-grotesk text-xl font-bold text-black">{chartCount}</div>
+              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3 lg:grid-cols-1">
+                <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+                  <div className="text-caption-1-medium text-text-secondary">Charts</div>
+                  <div className="text-headline-medium text-text-primary">{chartCount}</div>
                 </div>
-                <div className="p-3 border border-black text-center lg:text-left">
-                  <div className="text-xs font-semibold text-black mb-1">JOINED</div>
-                  <div className="font-open-sans text-xs font-medium text-black">
+                <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+                  <div className="text-caption-1-medium text-text-secondary">Joined</div>
+                  <div className="text-body-medium text-text-primary">
                     {new Date(profileUser.createdAt).toLocaleDateString('en-US', {
                       month: 'short',
                       day: 'numeric'
                     })}
                   </div>
                 </div>
-                <div className="p-3 border border-black text-center lg:text-left">
-                  <div className="text-xs font-semibold text-black mb-1">STATUS</div>
-                  <div className="font-open-sans text-xs font-medium text-black">
+                <div className="rounded-xl border border-border-button-default bg-background-secondary-default p-3">
+                  <div className="text-caption-1-medium text-text-secondary">Status</div>
+                  <div className="text-body-medium text-text-primary">
                     {profileUser.birthData ? 'Complete' : 'Incomplete'}
                   </div>
                 </div>
@@ -482,105 +486,102 @@ export default function UserProfilePageClient({ params }: PageProps) {
       </section>
 
       {/* Main Content Grid - Sidebar + Activity */}
-      <section className="px-[5%] py-6">
+      <section>
         <div className="grid grid-cols-1 lg:grid-cols-4 gap-6">
           
           {/* Sidebar - Profile Elements */}
-          <div className="lg:col-span-1 space-y-6">
+          <div className="flex min-w-0 flex-col gap-6 lg:col-span-1">
             
             {/* Account Information */}
-            <div className="border border-black bg-white">
-              <div className="p-4 border-b border-black">
+            <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+              <div className="border-b border-separator-border bg-background-secondary-default p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-space-grotesk text-lg font-bold text-black mb-1">Account</h2>
-                    <p className="font-open-sans text-xs text-black/60">Personal details</p>
+                    <h2 className="text-headline-medium text-text-primary">Account</h2>
+                    <p className="text-caption-1-regular text-text-secondary">Personal details</p>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    iconOnly
+                    leadingIcon={RiArrowDownSLine}
                     onClick={() => toggleSection('account')}
-                    className="p-1 bg-white text-black border border-black hover:bg-black hover:text-white transition-colors"
                     aria-label={collapsedSections.account ? 'Expand section' : 'Collapse section'}
-                  >
-                    <svg 
-                      className={`w-3 h-3 transition-transform duration-200 ${collapsedSections.account ? 'rotate-180' : ''}`} 
-                      fill="none" 
-                      stroke="currentColor" 
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
+                    aria-expanded={!collapsedSections.account}
+                  />
                 </div>
               </div>
               {!collapsedSections.account && (
-              <div className="p-4 space-y-3">
+              <div className="flex flex-col gap-3 p-4">
                 {/* Username Field */}
-                <div className="border border-black p-2">
+                <div className="rounded-xl border border-border-button-default p-3">
                   <div className="flex items-center justify-between mb-1">
-                    <div className="text-xs font-semibold text-black">USERNAME</div>
+                    <div className="text-caption-1-medium text-text-secondary">Username</div>
                     {isOwnProfile && !editingUsername && (
-                      <button
+                      <Button
+                        variant="secondary"
+                        size="small"
                         onClick={() => {
                           setEditingUsername(true);
                           setUsernameInput(profileUser.username);
                         }}
-                        className="px-2 py-1 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white text-xs"
                       >
                         Edit
-                      </button>
+                      </Button>
                     )}
                   </div>
                   {isOwnProfile && editingUsername ? (
                     <div className="space-y-2">
-                      <input
-                        type="text"
+                      <Input
+                        aria-label="Username"
                         value={usernameInput}
-                        onChange={(e) => setUsernameInput(e.target.value)}
-                        className="w-full font-open-sans text-sm text-black border-b border-black bg-transparent focus:outline-none"
+                        onChange={setUsernameInput}
                         onKeyDown={(e) => {
                           if (e.key === 'Enter') handleUsernameUpdate();
                           if (e.key === 'Escape') setEditingUsername(false);
                         }}
                         autoFocus
                       />
-                      <div className="flex space-x-0 border border-black">
-                        <button
+                      <div className="flex gap-2">
+                        <Button
+                          variant="primary"
+                          size="small"
                           onClick={handleUsernameUpdate}
-                          className="px-2 py-1 bg-black text-white font-semibold hover:bg-gray-800 border-r border-black text-xs"
                         >
                           Save
-                        </button>
-                        <button
+                        </Button>
+                        <Button
+                          variant="ghost"
+                          size="small"
                           onClick={() => setEditingUsername(false)}
-                          className="px-2 py-1 bg-white text-black font-semibold hover:bg-black hover:text-white text-xs"
                         >
                           Cancel
-                        </button>
+                        </Button>
                       </div>
                     </div>
                   ) : (
-                    <div className="font-open-sans text-sm font-semibold text-black">{profileUser.username}</div>
+                    <div className="break-words text-body-medium text-text-primary" dir="auto">{profileUser.username}</div>
                   )}
                 </div>
                 
                 {/* Account Type */}
-                <div className="border border-black p-2">
-                  <div className="text-xs font-semibold text-black mb-1">TYPE</div>
-                  <div className="font-open-sans text-sm font-semibold text-black capitalize">{profileUser.authProvider}</div>
+                <div className="rounded-xl border border-border-button-default p-3">
+                  <div className="text-caption-1-medium text-text-secondary">Type</div>
+                  <div className="text-body-medium text-text-primary capitalize">{profileUser.authProvider}</div>
                 </div>
 
                 {/* Email (only show for own profile) */}
                 {isOwnProfile && profileUser.email && (
-                  <div className="border border-black p-2">
-                    <div className="text-xs font-semibold text-black mb-1">EMAIL</div>
-                    <div className="font-open-sans text-xs font-medium text-black break-all">{profileUser.email}</div>
+                  <div className="rounded-xl border border-border-button-default p-3">
+                    <div className="text-caption-1-medium text-text-secondary">Email</div>
+                    <div className="break-all text-body-2-regular text-text-primary" dir="ltr">{profileUser.email}</div>
                   </div>
                 )}
 
                 {/* Member Since */}
-                <div className="border border-black p-2">
-                  <div className="text-xs font-semibold text-black mb-1">JOINED</div>
-                  <div className="font-open-sans text-xs font-medium text-black">
+                <div className="rounded-xl border border-border-button-default p-3">
+                  <div className="text-caption-1-medium text-text-secondary">Joined</div>
+                  <div className="text-body-2-regular text-text-primary">
                     {new Date(profileUser.createdAt).toLocaleDateString('en-US', {
                       year: 'numeric',
                       month: 'short',
@@ -593,54 +594,49 @@ export default function UserProfilePageClient({ params }: PageProps) {
             </div>
 
             {/* Birth Data Section */}
-            <div className="border border-black bg-white">
-              <div className="p-4 border-b border-black">
+            <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+              <div className="border-b border-separator-border bg-background-secondary-default p-4">
                 <div className="flex items-center justify-between">
                   <div>
-                    <h2 className="font-space-grotesk text-lg font-bold text-black mb-1">Birth Data</h2>
-                    <p className="font-open-sans text-xs text-black/60">Astrological details</p>
+                    <h2 className="text-headline-medium text-text-primary">Birth Data</h2>
+                    <p className="text-caption-1-regular text-text-secondary">Astrological details</p>
                   </div>
-                  <button
+                  <Button
+                    variant="secondary"
+                    size="small"
+                    iconOnly
+                    leadingIcon={RiArrowDownSLine}
                     onClick={() => toggleSection('birthData')}
-                    className="p-1 bg-white text-black border border-black hover:bg-black hover:text-white transition-colors"
                     aria-label={collapsedSections.birthData ? 'Expand section' : 'Collapse section'}
-                  >
-                    <svg 
-                      className={`w-3 h-3 transition-transform duration-200 ${collapsedSections.birthData ? 'rotate-180' : ''}`} 
-                      fill="none" 
-                      stroke="currentColor" 
-                      viewBox="0 0 24 24"
-                    >
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-                    </svg>
-                  </button>
+                    aria-expanded={!collapsedSections.birthData}
+                  />
                 </div>
               </div>
               {!collapsedSections.birthData && (
                 <div className="p-4">
                   <div className="mb-3">
-                    <div className="flex items-center space-x-2 mb-2">
+                    <div className="mb-2 flex flex-wrap items-center gap-2">
                       {profileUser.birthData && (
-                        <div className="px-2 py-1 text-xs font-semibold text-black border border-black" style={{ backgroundColor: '#e7fff6' }}>
-                          Complete
-                        </div>
+                        <Chip color="lime" variant="caption">Complete</Chip>
                       )}
                       {isOwnProfile && (
-                        <div className="flex space-x-2">
-                          <button
+                        <div className="flex flex-wrap gap-2">
+                          <Button
+                            variant="secondary"
+                            size="small"
                             onClick={() => setEditingBirthData(!editingBirthData)}
-                            className="px-3 py-1 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white text-xs"
                           >
                             {editingBirthData ? 'Cancel' : 'Edit'}
-                          </button>
+                          </Button>
                           {profileUser?.birthData && (
-                            <button
+                            <Button
+                              variant="secondary"
+                              size="small"
                               onClick={forceRecalculateStelliums}
-                              className="px-3 py-1 bg-yellow-400 text-black font-semibold border border-black transition-all duration-300 hover:bg-yellow-500 text-xs"
                               title="Force recalculate sun sign and stelliums"
                             >
                               Recalc
-                            </button>
+                            </Button>
                           )}
                         </div>
                       )}
@@ -660,9 +656,9 @@ export default function UserProfilePageClient({ params }: PageProps) {
                           {/* Only show birth data if user has made it public or it's own profile */}
                           {(isOwnProfile || profileUser.privacy?.showBirthInfoPublicly) && (
                             <>
-                              <div className="border border-black p-2">
-                                <div className="text-xs font-semibold text-black mb-1">BIRTH DATE</div>
-                                <div className="font-open-sans text-xs font-medium text-black">
+                              <div className="rounded-xl border border-border-button-default p-3">
+                                <div className="text-caption-1-medium text-text-secondary">Birth date</div>
+                                <div className="text-body-2-regular text-text-primary">
                                   {new Date(profileUser.birthData.dateOfBirth).toLocaleDateString('en-US', {
                                     year: 'numeric',
                                     month: 'short',
@@ -671,46 +667,42 @@ export default function UserProfilePageClient({ params }: PageProps) {
                                 </div>
                               </div>
                               
-                              <div className="border border-black p-2">
-                                <div className="text-xs font-semibold text-black mb-1">BIRTH TIME</div>
-                                <div className="font-open-sans text-xs font-medium text-black">{profileUser.birthData.timeOfBirth}</div>
+                              <div className="rounded-xl border border-border-button-default p-3">
+                                <div className="text-caption-1-medium text-text-secondary">Birth time</div>
+                                <div className="text-body-2-regular text-text-primary">{profileUser.birthData.timeOfBirth}</div>
                               </div>
 
-                              <div className="border border-black p-2">
-                                <div className="text-xs font-semibold text-black mb-1">LOCATION</div>
-                                <div className="font-open-sans text-xs font-medium text-black break-words">{profileUser.birthData.locationOfBirth}</div>
+                              <div className="rounded-xl border border-border-button-default p-3">
+                                <div className="text-caption-1-medium text-text-secondary">Location</div>
+                                <div className="break-words text-body-2-regular text-text-primary" dir="auto">{profileUser.birthData.locationOfBirth}</div>
                               </div>
                             </>
                           )}
 
                           {/* Always show sun sign if public or own profile */}
                           {(isOwnProfile || profileUser.privacy?.showZodiacPublicly) && profileUser.sunSign && (
-                            <div className="border border-black p-2">
-                              <div className="text-xs font-semibold text-black mb-1">SUN SIGN</div>
-                              <div className="font-open-sans text-xs font-medium text-black capitalize">{profileUser.sunSign}</div>
+                            <div className="rounded-xl border border-border-button-default p-3">
+                              <div className="text-caption-1-medium text-text-secondary">Sun sign</div>
+                              <div className="text-body-2-regular text-text-primary capitalize">{profileUser.sunSign}</div>
                             </div>
                           )}
 
                           {/* Show privacy message for other users */}
                           {!isOwnProfile && !profileUser.privacy?.showBirthInfoPublicly && (
-                            <div className="text-center py-4" style={{ backgroundColor: '#f0e3ff' }}>
-                              <div className="w-8 h-8 bg-white border border-black flex items-center justify-center mx-auto mb-2">
-                                <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-                                </svg>
+                            <div className="rounded-xl bg-background-secondary-default p-4 text-center">
+                              <div className="mx-auto mb-2 flex size-8 items-center justify-center rounded-lg bg-background-primary-default">
+                                <RiLockLine aria-hidden="true" className="size-4 text-foreground-icon-primary" />
                               </div>
-                              <p className="font-open-sans text-xs text-black/70">This user has private birth information</p>
+                              <p className="text-caption-1-regular text-text-secondary">This user has private birth information</p>
                             </div>
                           )}
                         </div>
                       ) : (
-                        <div className="text-center py-6" style={{ backgroundColor: '#f8f8f8' }}>
-                          <div className="w-8 h-8 bg-white border border-black flex items-center justify-center mx-auto mb-2">
-                            <svg className="w-4 h-4 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
-                            </svg>
+                        <div className="rounded-xl bg-background-secondary-default p-6 text-center">
+                          <div className="mx-auto mb-2 flex size-8 items-center justify-center rounded-lg bg-background-primary-default">
+                            <RiUserLine aria-hidden="true" className="size-4 text-foreground-icon-primary" />
                           </div>
-                          <p className="font-open-sans text-xs text-black/70">
+                          <p className="text-caption-1-regular text-text-secondary">
                             {isOwnProfile ? 'Add your birth information to get started' : 'No birth information available'}
                           </p>
                         </div>
@@ -723,77 +715,49 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
             {/* Quick Actions for Own Profile */}
             {isOwnProfile && (
-              <div className="border border-black bg-white">
-                <div className="p-4 border-b border-black">
-                  <h2 className="font-space-grotesk text-lg font-bold text-black mb-1">Quick Actions</h2>
-                  <p className="font-open-sans text-xs text-black/60">Profile shortcuts</p>
+              <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+                <div className="border-b border-separator-border bg-background-secondary-default p-4">
+                  <h2 className="text-headline-medium text-text-primary">Quick Actions</h2>
+                  <p className="text-caption-1-regular text-text-secondary">Profile shortcuts</p>
                 </div>
-                <div className="p-4 space-y-2">
-                  <Link
-                    href="/chart"
-                    className="block w-full px-3 py-2 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white text-center text-sm"
-                  >
+                <div className="flex flex-col gap-2 p-4">
+                  <ButtonLink href="/chart" variant="secondary" className="w-full">
                     Generate Chart
-                  </Link>
-                  <Link
-                    href="/settings"
-                    className="block w-full px-3 py-2 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white text-center text-sm"
-                  >
+                  </ButtonLink>
+                  <ButtonLink href="/settings" variant="secondary" className="w-full">
                     Settings
-                  </Link>
-                  <Link
-                    href="/discussions"
-                    className="block w-full px-3 py-2 bg-white text-black font-semibold border border-black transition-all duration-300 hover:bg-black hover:text-white text-center text-sm"
-                  >
+                  </ButtonLink>
+                  <ButtonLink href="/discussions" variant="secondary" className="w-full">
                     Join Discussions
-                  </Link>
+                  </ButtonLink>
                 </div>
               </div>
             )}
           </div>
 
           {/* Main Content Area - Activity */}
-          <div className="lg:col-span-3">
-            <div className="border border-black bg-white">
-              <div className="p-4 border-b border-black">
-                <h2 className="font-space-grotesk text-lg font-bold text-black mb-1">Activity</h2>
-                <p className="font-open-sans text-xs text-black/60">Community engagement</p>
+          <div className="min-w-0 lg:col-span-3">
+            <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+              <div className="border-b border-separator-border bg-background-secondary-default p-6">
+                <h2 className="text-headline-medium text-text-primary">Activity</h2>
+                <p className="text-body-2-regular text-text-secondary">Community engagement</p>
               </div>
-              <div className="border-b border-black">
-                <div className="flex">
-                  <button
-                    onClick={() => setActiveActivityTab('forum')}
-                    className={`px-6 py-3 font-semibold border-r border-black transition-colors text-sm ${
-                      activeActivityTab === 'forum' 
-                        ? 'bg-black text-white' 
-                        : 'bg-white text-black hover:bg-gray-100'
-                    }`}
-                  >
-                    Forum Posts
-                  </button>
-                  <button
-                    onClick={() => setActiveActivityTab('recent')}
-                    className={`px-6 py-3 font-semibold transition-colors text-sm ${
-                      activeActivityTab === 'recent'
-                        ? 'bg-black text-white'
-                        : 'bg-white text-black hover:bg-gray-100'
-                    }`}
-                  >
-                    Recent Activity
-                  </button>
-                </div>
-              </div>
-              <div className="p-6">
-                {activeActivityTab === 'forum' ? (
+              <Tabs defaultSelectedKey="forum" className="gap-0">
+                <TabList aria-label="Profile activity" className="px-6">
+                  <Tab id="forum">Forum Posts</Tab>
+                  <Tab id="recent">Recent Activity</Tab>
+                </TabList>
+                <TabPanel id="forum">
                   <UserDiscussionsSection 
                     userId={profileUser.id} 
                   />
-                ) : (
+                </TabPanel>
+                <TabPanel id="recent">
                   <UserActivitySection 
                     userId={profileUser.id} 
                   />
-                )}
-              </div>
+                </TabPanel>
+              </Tabs>
             </div>
           </div>
         </div>
@@ -801,53 +765,42 @@ export default function UserProfilePageClient({ params }: PageProps) {
 
       {/* Avatar Selection Modal */}
       {isOwnProfile && showAvatarModal && (
-        <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white border-2 border-black max-w-4xl w-full max-h-[80vh] overflow-y-auto">
-            <div className="p-6 border-b border-black">
-              <h3 className="font-space-grotesk text-xl font-bold text-black mb-2">Choose Avatar</h3>
-              <p className="font-open-sans text-sm text-black/70">Select an avatar for your profile</p>
-            </div>
-            <div className="p-6">
-              <div className="grid grid-cols-6 md:grid-cols-8 lg:grid-cols-12 gap-3 mb-6">
-                {avatarPaths.map((avatarPath, index) => (
-                  <button
-                    key={index}
-                    onClick={() => handleAvatarSelect(avatarPath)}
-                    className={`w-12 h-12 border-2 bg-white p-1 transition-all duration-200 ${
-                      selectedAvatar === avatarPath
-                        ? 'border-blue-500 bg-blue-50'
-                        : 'border-black hover:border-gray-500'
-                    }`}
-                  >
-                    <Image
-                      src={avatarPath}
-                      alt={`Avatar ${index + 1}`}
-                      width={48}
-                      height={48}
-                      className="w-full h-full object-cover"
-                    />
-                  </button>
-                ))}
-              </div>
-              <div className="flex space-x-0 border border-black">
+        <Modal
+          isOpen
+          isDismissable
+          size="xl"
+          onOpenChange={(open) => {
+            if (!open) handleAvatarCancel();
+          }}
+        >
+          <ModalHeader title="Choose Avatar" description="Select an avatar for your profile" />
+          <ModalBody>
+            <div className="grid grid-cols-4 gap-3 sm:grid-cols-6 md:grid-cols-8 lg:grid-cols-12">
+              {avatarPaths.map((avatarPath, index) => (
                 <button
-                  onClick={handleAvatarSave}
-                  disabled={!selectedAvatar}
-                  className="px-4 py-2 bg-black text-white font-semibold hover:bg-gray-800 border-r border-black disabled:opacity-50 disabled:cursor-not-allowed"
+                  type="button"
+                  key={index}
+                  aria-label={"Avatar " + (index + 1)}
+                  aria-pressed={selectedAvatar === avatarPath}
+                  onClick={() => handleAvatarSelect(avatarPath)}
+                  className={cx("size-12 rounded-xl border p-1 transition-colors outline-none focus-visible:ring-2 focus-visible:ring-border-focus-ring", selectedAvatar === avatarPath ? "border-accent-600 bg-background-secondary-default" : "border-border-button-default hover:border-border-button-hover")}
                 >
-                  Save Avatar
+                  <Image src={avatarPath} alt={"Avatar " + (index + 1)} width={48} height={48} className="size-full rounded-lg object-cover" />
                 </button>
-                <button
-                  onClick={handleAvatarCancel}
-                  className="px-4 py-2 bg-white text-black font-semibold hover:bg-black hover:text-white"
-                >
-                  Cancel
-                </button>
-              </div>
+              ))}
             </div>
-          </div>
-        </div>
+          </ModalBody>
+          <ModalFooter>
+            <Button variant="secondary" onClick={handleAvatarCancel}>
+              Cancel
+            </Button>
+            <Button variant="primary" disabled={!selectedAvatar} onClick={handleAvatarSave}>
+              Save Avatar
+            </Button>
+          </ModalFooter>
+        </Modal>
       )}
     </div>
+    </DirectionProvider>
   );
 }

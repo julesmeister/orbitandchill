@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface EmptyStateProps {
@@ -18,14 +19,15 @@ const EmptyState: React.FC<EmptyStateProps> = ({ showAddNew, onAddNew, onClose }
 
   return (
     <div className="p-4 text-center">
-      <div className="text-gray-500 text-sm mb-2">No people added yet</div>
+      <div className="mb-2 text-body-2-regular text-text-secondary">No people added yet</div>
       {showAddNew && onAddNew && (
-        <button
+        <Button
+          variant="secondary"
+          size="small"
           onClick={handleAddNew}
-          className="text-blue-600 hover:text-blue-700 text-sm font-medium cursor-pointer"
         >
           Add your first person
-        </button>
+        </Button>
       )}
     </div>
   );

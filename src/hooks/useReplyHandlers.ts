@@ -2,6 +2,7 @@
 "use client";
 
 import { useCallback } from 'react';
+import { reparentChildren } from '@/utils/replyTree';
 
 interface UseReplyHandlersProps {
   previewContent: any[];
@@ -77,6 +78,12 @@ export function useReplyHandlers({
   ]);
 
   const handleDeleteReply = useCallback((discussionIndex: number, replyId: string) => {
+    // Move the deleted reply's children up to its parent before it is removed, so nested threads survive.
+    setPreviewContent(prev => prev.map((item, index) => {
+      if (index !== discussionIndex || !Array.isArray(item.replies)) return item;
+      // deleteReplyWithToast then removes the reply itself and reports the result.
+      return { ...item, replies: reparentChildren(item.replies, replyId) };
+    }));
     deleteReplyWithToast(discussionIndex, replyId, setPreviewContent, setSeedingResults);
   }, [deleteReplyWithToast, setPreviewContent, setSeedingResults]);
 

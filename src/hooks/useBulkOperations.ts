@@ -2,6 +2,7 @@
 "use client";
 
 import { useState, useCallback } from 'react';
+import { useShallow } from 'zustand/react/shallow';
 import { useAdminStore } from '@/store/adminStore';
 
 interface Thread {
@@ -40,7 +41,13 @@ interface ToastState {
 }
 
 export function useBulkOperations() {
-  const { threads, updateThread, deleteThread } = useAdminStore();
+  const { threads, updateThread, deleteThread } = useAdminStore(
+    useShallow((s) => ({
+      threads: s.threads,
+      updateThread: s.updateThread,
+      deleteThread: s.deleteThread,
+    }))
+  );
   
   const [selectedPosts, setSelectedPosts] = useState<Set<string>>(new Set());
   const [showBulkActions, setShowBulkActions] = useState(false);

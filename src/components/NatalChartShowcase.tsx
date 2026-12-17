@@ -120,8 +120,8 @@ const NatalChartShowcase: React.FC<NatalChartShowcaseProps> = ({ className = "" 
     // Return a simple placeholder during SSR to avoid hydration mismatch
     return (
       <div className={`flex justify-center ${className}`}>
-        <div className="w-full max-w-2xl h-[600px] bg-gray-100 rounded-lg flex items-center justify-center">
-          <div className="text-gray-500">Loading chart...</div>
+        <div className="w-full max-w-2xl h-[600px] bg-background-secondary-default rounded-lg flex items-center justify-center">
+          <div className="text-text-tertiary">Loading chart...</div>
         </div>
       </div>
     );

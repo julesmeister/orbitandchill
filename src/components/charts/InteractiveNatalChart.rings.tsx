@@ -440,7 +440,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
       content: (
         <div>
           <div className="font-bold text-base mb-1">{sign}</div>
-          <div className="text-sm text-gray-600">
+          <div className="text-sm text-text-secondary">
             {signInfo[sign as keyof typeof signInfo]}
           </div>
         </div>
@@ -491,9 +491,9 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
           <div className="font-bold text-base mb-1">{house.number}th House</div>
           <div className="text-sm space-y-1">
             <div>Sign: <span className="font-medium capitalize">{house.sign}</span></div>
-            <div className="text-gray-600">{houseMeanings[house.number - 1]}</div>
+            <div className="text-text-secondary">{houseMeanings[house.number - 1]}</div>
             {(house.number === 4 || house.number === 8) && (
-              <div className="text-xs text-green-600 mt-2 flex items-center gap-1">
+              <div className="text-xs text-state-success-text mt-2 flex items-center gap-1">
                 <span>✅</span>
                 <span>Houses 4 & 8 Working!</span>
               </div>
@@ -614,7 +614,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                             <div>Sign: <span className="font-medium capitalize">{planet.sign}</span></div>
                             <div>House: <span className="font-medium">{planet.house}</span></div>
                             <div>Position: <span className="font-medium">{degree}°{minute}'</span></div>
-                            {planet.retrograde && <div className="text-red-600 font-medium">Retrograde</div>}
+                            {planet.retrograde && <div className="text-text-error-primary font-medium">Retrograde</div>}
                           </div>
                         </div>
                       ),
@@ -769,7 +769,7 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
             })()}
           >
             {/* Callout Box */}
-            <div className="relative bg-white/95 backdrop-blur-sm border border-gray-200 shadow-lg rounded-lg min-w-[180px] max-w-[280px]">
+            <div className="relative bg-white/95 backdrop-blur-sm border border-separator-border shadow-lg rounded-lg min-w-[180px] max-w-[280px]">
               {/* Content Section */}
               <div className="px-4 py-3">
                 <div className="flex items-center gap-2 mb-1">
@@ -777,11 +777,11 @@ const InteractiveNatalChart: React.FC<InteractiveNatalChartProps> = ({
                     className="w-2 h-2 rounded-full"
                     style={{ backgroundColor: tooltip.color }}
                   />
-                  <div className="text-gray-500 text-xs font-medium uppercase tracking-wide">
+                  <div className="text-text-tertiary text-xs font-medium uppercase tracking-wide">
                     {tooltip.title}
                   </div>
                 </div>
-                <div className="text-gray-900">{tooltip.content}</div>
+                <div className="text-text-primary">{tooltip.content}</div>
               </div>
             </div>
           </div>

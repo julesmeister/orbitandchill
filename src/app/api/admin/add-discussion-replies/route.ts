@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextRequest, NextResponse } from 'next/server';
 import { DiscussionService as discussionService } from '@/db/services/discussionService';
+import { orderForPublish } from '@/lib/seeding/harness/publish';
 
 export async function POST(request: NextRequest) {
   try {
@@ -22,18 +23,21 @@ export async function POST(request: NextRequest) {
     }
 
     const createdReplies = [];
+    // Replies may reference each other by temporary id (harness previews); map those to real ids.
+    const idMap: Record<string, string> = {};
 
-    // Create each reply using the working discussionService.createReply method
-    for (const reply of replies) {
+    for (const reply of orderForPublish(replies.map((r: any, i: number) => ({ ...r, id: r.id ?? `__${i}` })))) {
+      const parentReplyId = reply.parentReplyId ? idMap[reply.parentReplyId] ?? reply.parentReplyId : undefined;
       const replyData = {
         discussionId: discussionId,
         authorId: reply.authorId || null, // Handle seed user IDs or null for anonymous
         content: reply.content,
-        parentReplyId: reply.parentReplyId || undefined,
+        parentReplyId,
       };
 
       const createdReply = await discussionService.createReply(replyData);
       if (createdReply) {
+        if ((createdReply as { id?: string }).id) idMap[reply.id] = (createdReply as { id: string }).id;
         createdReplies.push(createdReply);
       }
     }

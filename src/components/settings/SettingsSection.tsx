@@ -2,11 +2,11 @@
 "use client";
 
 import React from 'react';
+import { cx } from "@/utils/cx";
 
 interface SettingsSectionProps {
   title: string;
   description: string;
-  headerColor: string;
   children: React.ReactNode;
   className?: string;
 }
@@ -14,26 +14,22 @@ interface SettingsSectionProps {
 export default function SettingsSection({ 
   title, 
   description, 
-  headerColor, 
   children,
   className = ''
 }: SettingsSectionProps) {
   return (
-    <div className={`border border-black bg-white ${className}`}>
-      <div 
-        className="p-6 border-b border-black" 
-        style={{ backgroundColor: headerColor }}
-      >
-        <h2 className="font-space-grotesk text-xl font-bold text-black mb-1">
+    <section className={cx("overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default", className)}>
+      <div className="border-b border-separator-border bg-background-secondary-default p-6">
+        <h2 className="text-headline-medium text-text-primary">
           {title}
         </h2>
-        <p className="font-open-sans text-sm text-black/80">
+        <p className="mt-1 text-body-2-regular text-text-secondary">
           {description}
         </p>
       </div>
       <div className="p-6">
         {children}
       </div>
-    </div>
+    </section>
   );
 }

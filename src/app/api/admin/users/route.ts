@@ -1,28 +1,13 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@libsql/client/http';
+import type { AdminUserData } from '@/components/admin/users/types';
 
 const databaseUrl = process.env.TURSO_DATABASE_URL;
 const authToken = process.env.TURSO_AUTH_TOKEN;
 
 if (!databaseUrl || !authToken) {
   console.error('Missing database configuration');
-}
-
-interface AdminUserData {
-  id: string;
-  username: string;
-  email?: string;
-  authProvider: string;
-  createdAt: string;
-  updatedAt: string;
-  hasNatalChart: boolean;
-  chartCount: number;
-  discussionCount: number;
-  isActive: boolean;
-  lastActivity: string;
-  role?: string;
-  isSuspended?: boolean;
 }
 
 export async function GET(request: NextRequest) {
@@ -75,7 +60,7 @@ export async function GET(request: NextRequest) {
     const orderClause = `ORDER BY ${sortBy === 'createdAt' ? 'created_at' : 'updated_at'} ${sortOrder.toUpperCase()}`;
     const usersQuery = `
       SELECT 
-        id, username, email, auth_provider, created_at, updated_at, 
+        id, username, email, profile_picture_url, preferred_avatar, auth_provider, created_at, updated_at,
         has_natal_chart, role, is_active
       FROM users 
       ${whereClause} 
@@ -134,6 +119,8 @@ export async function GET(request: NextRequest) {
       id: row.id as string,
       username: row.username as string,
       email: row.email as string || undefined,
+      profilePictureUrl: row.profile_picture_url as string || undefined,
+      preferredAvatar: row.preferred_avatar as string || undefined,
       authProvider: row.auth_provider as string,
       createdAt: row.created_at as string,
       updatedAt: row.updated_at as string,

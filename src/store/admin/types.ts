@@ -4,6 +4,8 @@ export interface UserAnalytics {
   id: string;
   name: string;
   email: string;
+  profilePictureUrl?: string;
+  preferredAvatar?: string;
   joinDate: string;
   lastActive: string;
   chartsGenerated: number;

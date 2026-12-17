@@ -1,6 +1,6 @@
 import React from 'react';
-import Link from 'next/link';
-import { ChevronRight } from 'lucide-react';
+import { Breadcrumb, BreadcrumbItem } from "@/components/base/breadcrumb/breadcrumb";
+
 
 interface BreadcrumbItem {
   name: string;
@@ -41,23 +41,9 @@ export default function BlogBreadcrumbs({ items, currentPage }: BlogBreadcrumbsP
       />
       
       {/* Visual Breadcrumbs */}
-      <nav aria-label="Breadcrumb" className="flex items-center space-x-2 text-sm text-gray-600 mb-4">
-        {allItems.map((item, index) => (
-          <React.Fragment key={item.position}>
-            {index > 0 && <ChevronRight className="w-4 h-4 text-gray-400" />}
-            {item.href ? (
-              <Link 
-                href={item.href}
-                className="hover:text-black transition-colors"
-              >
-                {item.name}
-              </Link>
-            ) : (
-              <span className="text-gray-900 font-medium">{item.name}</span>
-            )}
-          </React.Fragment>
-        ))}
-      </nav>
+      <Breadcrumb className="mb-4">
+        {allItems.map((item) => <BreadcrumbItem key={item.position} href={item.href || undefined} current={!item.href}>{item.name}</BreadcrumbItem>)}
+      </Breadcrumb>
     </>
   );
 }

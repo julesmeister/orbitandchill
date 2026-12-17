@@ -1,183 +1,54 @@
-/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
-import React, { useState, useRef, useEffect, useCallback } from 'react';
+import React from "react";
+import { Time } from "@internationalized/date";
+import { TimeField } from "@/components/base/time-field/time-field";
+import { useSequentialChanges } from "./useSequentialChanges";
+
+type TimePart = "hours" | "minutes" | "period";
 
 interface TimeInputProps {
-  timeInput: { hours: string; minutes: string; period: 'AM' | 'PM' };
-  onTimeChange: (field: 'hours' | 'minutes' | 'period', value: string) => void;
+  timeInput: { hours: string; minutes: string; period: "AM" | "PM" };
+  onTimeChange: (field: TimePart, value: string) => void;
   required?: boolean;
 }
 
-const minutesOptions = Array.from({ length: 60 }, (_, i) => 
-  i.toString().padStart(2, '0')
-);
+const PART_ORDER: TimePart[] = ["period", "hours", "minutes"];
 
-export const TimeInput: React.FC<TimeInputProps> = ({ 
-  timeInput, 
-  onTimeChange,
-  required = false 
-}) => {
-  const [showMinutesPicker, setShowMinutesPicker] = useState(false);
-  const minutesInputRef = useRef<HTMLInputElement>(null);
-  const minutesDropdownRef = useRef<HTMLDivElement>(null);
+function toTime(input: { hours: string; minutes: string; period: "AM" | "PM" }): Time | null {
+  if (input.hours === "" || input.minutes === "") return null;
+  const h = Number(input.hours);
+  const m = Number(input.minutes);
+  if (!Number.isInteger(h) || !Number.isInteger(m) || h < 1 || h > 12 || m < 0 || m > 59) return null;
+  return new Time((h % 12) + (input.period === "PM" ? 12 : 0), m);
+}
 
-  const handleMinuteSelect = useCallback((minute: string) => {
-    onTimeChange('minutes', minute);
-    setShowMinutesPicker(false);
-    minutesInputRef.current?.blur();
-  }, [onTimeChange]);
+export const TimeInput: React.FC<TimeInputProps> = ({ timeInput, onTimeChange, required = false }) => {
+  const enqueue = useSequentialChanges<TimePart>(onTimeChange);
+  const value = toTime(timeInput);
 
-  // Close minutes picker when clicking outside
-  useEffect(() => {
-    const handleClickOutside = (event: MouseEvent) => {
-      if (
-        minutesDropdownRef.current &&
-        !minutesDropdownRef.current.contains(event.target as Node) &&
-        minutesInputRef.current &&
-        !minutesInputRef.current.contains(event.target as Node)
-      ) {
-        setShowMinutesPicker(false);
-      }
-    };
-
-    document.addEventListener('mousedown', handleClickOutside);
-    return () => document.removeEventListener('mousedown', handleClickOutside);
-  }, []);
+  const handleChange = (next: { hour: number; minute: number } | null) => {
+    const target: Record<TimePart, string> = next
+      ? {
+          period: next.hour >= 12 ? "PM" : "AM",
+          hours: String(next.hour % 12 || 12),
+          minutes: String(next.minute).padStart(2, "0"),
+        }
+      : { period: timeInput.period, hours: "", minutes: "" };
+    const changes = PART_ORDER.filter((part) => timeInput[part] !== target[part]).map((part) => ({ field: part, value: target[part] }));
+    enqueue(changes);
+  };
 
   return (
-    <div className="p-4 border-b border-black relative z-40"
-      style={{ 
-        zIndex: 1000,
-        isolation: 'isolate',
-        transform: 'translateZ(0)'
-      }}
-    >
-      <label className="synapsas-label mb-3 block">
-        Time of Birth {required && <span className="text-red-500">*</span>}
-      </label>
-      <div className="flex items-center space-x-3">
-        <input
-          type="number"
-          min="1"
-          max="12"
-          value={timeInput.hours}
-          onChange={(e) => onTimeChange('hours', e.target.value)}
-          placeholder="12"
-          className="synapsas-time-input w-16 text-center"
-          required={required}
-        />
-        <span className="text-xl font-bold text-gray-400">:</span>
-        <div 
-          className="relative" 
-          style={{ 
-            zIndex: 10000,
-            isolation: 'isolate',
-            transform: 'translateZ(0)'
-          }}
-        >
-          <input
-            ref={minutesInputRef}
-            type="text"
-            value={timeInput.minutes}
-            onChange={(e) => {
-              const value = e.target.value;
-              // Allow empty string, or 1-2 digits with valid minute values (00-59)
-              if (value === '' || (/^\d{1,2}$/.test(value) && parseInt(value) <= 59)) {
-                onTimeChange('minutes', value);
-              }
-            }}
-            onFocus={() => setShowMinutesPicker(true)}
-            onBlur={(e) => {
-              // Small delay to allow clicking on dropdown options
-              setTimeout(() => {
-                if (!minutesDropdownRef.current?.contains(document.activeElement)) {
-                  const value = e.target.value;
-                  if (value.length === 1 && /^\d$/.test(value)) {
-                    onTimeChange('minutes', value.padStart(2, '0'));
-                  }
-                }
-              }, 150);
-            }}
-            placeholder="00"
-            className="synapsas-time-input w-16 text-center"
-            maxLength={2}
-            required={required}
-          />
-          
-          {/* Minutes Picker Dropdown */}
-          {showMinutesPicker && (
-            <div
-              ref={minutesDropdownRef}
-              className="absolute bg-white border max-h-48 overflow-y-auto"
-              style={{ 
-                top: '100%',
-                left: '0',
-                width: '240px',
-                boxShadow: '0 10px 30px rgba(0, 0, 0, 0.1)',
-                borderRadius: '0',
-                zIndex: 9999,
-                transform: 'translateZ(0)',
-                isolation: 'isolate',
-                position: 'absolute'
-              }}
-            >
-              <div className="grid grid-cols-6 gap-0">
-                {minutesOptions.map((minute) => (
-                  <button
-                    key={minute}
-                    type="button"
-                    onClick={() => handleMinuteSelect(minute)}
-                    className={`
-                      w-full h-10 text-sm font-medium border-b border-r border-gray-100 transition-all duration-200 ease-in-out
-                      ${timeInput.minutes === minute 
-                        ? 'bg-gray-900 text-white font-semibold' 
-                        : 'text-gray-900 bg-transparent hover:bg-gray-50'
-                      }
-                    `}
-                    style={{ borderRadius: '0' }}
-                  >
-                    {minute}
-                  </button>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-        <div className="flex bg-white">
-          <button
-            type="button"
-            onClick={() => onTimeChange('period', 'AM')}
-            className={`group relative px-3 py-3 text-sm font-semibold border border-black transition-all duration-300 overflow-hidden ${
-              timeInput.period === 'AM' 
-                ? 'bg-black text-white' 
-                : 'bg-white text-black hover:bg-black hover:text-white'
-            }`}
-            style={{ height: '56px' }}
-          >
-            {/* Animated background gradient for inactive state */}
-            {timeInput.period !== 'AM' && (
-              <div className="absolute inset-0 bg-gradient-to-r from-transparent via-blue-200/20 to-transparent translate-x-[-100%] group-hover:translate-x-[100%] transition-transform duration-700"></div>
-            )}
-            <span className="relative">AM</span>
-          </button>
-          <button
-            type="button"
-            onClick={() => onTimeChange('period', 'PM')}
-            className={`group relative px-3 py-3 text-sm font-semibold border-t border-r border-b border-black transition-all duration-300 overflow-hidden ${
-              timeInput.period === 'PM' 
-                ? 'bg-black text-white' 
-                : 'bg-white text-black hover:bg-black hover:text-white'
-            }`}
-            style={{ height: '56px' }}
-          >
-            {/* Animated background gradient for inactive state */}
-            {timeInput.period !== 'PM' && (
-              <div className="absolute inset-0 bg-gradient-to-l from-transparent via-purple-200/20 to-transparent translate-x-[100%] group-hover:translate-x-[-100%] transition-transform duration-700"></div>
-            )}
-            <span className="relative">PM</span>
-          </button>
-        </div>
-      </div>
+    <div className="border-b border-separator-border p-4">
+      <TimeField
+        label={"Time of Birth" + (required ? " *" : "")}
+        hourCycle={12}
+        isRequired={required}
+        value={value}
+        onChange={(next) => handleChange(next)}
+        hint="Type the hour and minutes, then A or P."
+      />
     </div>
   );
 };

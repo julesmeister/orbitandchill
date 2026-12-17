@@ -8,6 +8,7 @@ export interface ChartQuickActionsProps {
   onAddPersonClick?: () => void;
   onDropdownToggle?: (isOpen: boolean) => void;
   chartId?: string;
+  chartPerson?: Person | null;
 }
 
 export interface ChartActionButtonProps {

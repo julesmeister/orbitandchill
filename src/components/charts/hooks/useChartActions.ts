@@ -2,27 +2,28 @@
 import { useCallback, useMemo, useRef } from 'react';
 import { useRouter } from 'next/navigation';
 import { Person } from '../../../types/people';
-import { usePeopleAPI } from '../../../hooks/usePeopleAPI';
+import type { UsePeopleAPIReturn } from '../../../hooks/usePeopleAPI';
 import { useStatusToast } from '../../../hooks/useStatusToast';
 import { useUserStore } from '../../../store/userStore';
 
 interface UseChartActionsProps {
   chartId?: string;
   onPersonChange?: (person: Person | null) => void;
+  peopleApi: UsePeopleAPIReturn;
+  chartPerson?: Person | null;
 }
 
-export function useChartActions({ chartId, onPersonChange }: UseChartActionsProps) {
+export function useChartActions({ chartId, onPersonChange, peopleApi, chartPerson }: UseChartActionsProps) {
   const router = useRouter();
-  const { selectedPerson, defaultPerson, setSelectedPerson } = usePeopleAPI();
+  const { selectedPerson, defaultPerson, setSelectedPerson } = peopleApi;
   const { user } = useUserStore();
   const { showLoading, showSuccess, showError } = useStatusToast();
   
   // Refs to prevent unnecessary re-renders
-  const lastPersonIdRef = useRef<string | null>(null);
   const isShareInProgressRef = useRef(false);
 
   // Memoized current person selection for optimization
-  const currentPerson = useMemo(() => selectedPerson || defaultPerson, [selectedPerson, defaultPerson]);
+  const currentPerson = useMemo(() => chartPerson || selectedPerson || defaultPerson, [chartPerson, selectedPerson, defaultPerson]);
 
   // Memoized person availability check
   const hasPersonData = useMemo(() => Boolean(currentPerson), [currentPerson]);
@@ -32,14 +33,7 @@ export function useChartActions({ chartId, onPersonChange }: UseChartActionsProp
 
   // Unified person selection handler with dual store sync
   const handlePersonSelect = useCallback((person: Person | null) => {
-    const personId = person?.id || null;
-    
-    // Avoid unnecessary updates if person hasn't changed
-    if (lastPersonIdRef.current === personId) return;
-    lastPersonIdRef.current = personId;
-    
-    // Update selected person
-    setSelectedPerson(personId);
+    setSelectedPerson(person?.id || null);
     
     // Notify parent component
     onPersonChange?.(person);
@@ -63,37 +57,10 @@ export function useChartActions({ chartId, onPersonChange }: UseChartActionsProp
     isShareInProgressRef.current = true;
 
     try {
-      showLoading('Generating Share Link', 'Creating fresh chart and shareable link...');
+      if (!chartId) throw new Error('No chart available to share');
+      showLoading('Generating Share Link', 'Creating a shareable link...');
 
-      // Step 1: Generate a fresh chart with current person data
-      const generateResponse = await fetch('/api/charts/generate', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({
-          userId: user.id,
-          ...currentPerson.birthData,
-          forceRegenerate: true,
-          isPublic: true,
-          subjectName: currentPerson.name,
-        }),
-      });
-
-      if (!generateResponse.ok) {
-        throw new Error(`Failed to generate fresh chart: ${generateResponse.status}`);
-      }
-
-      const generateData = await generateResponse.json();
-      
-      if (!generateData.success || !generateData.chart) {
-        throw new Error('Chart generation failed or returned invalid data');
-      }
-
-      const newChartId = generateData.chart.id;
-
-      // Step 2: Generate share token for the fresh chart
-      const shareResponse = await fetch(`/api/charts/${newChartId}/share`, {
+      const shareResponse = await fetch(`/api/charts/${chartId}/share`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -110,12 +77,12 @@ export function useChartActions({ chartId, onPersonChange }: UseChartActionsProp
       if (shareData.shareUrl) {
         try {
           await navigator.clipboard.writeText(shareData.shareUrl);
-          showSuccess('Link Copied!', 'Fresh chart share link has been copied to your clipboard');
+          showSuccess('Link Copied!', 'Chart share link has been copied to your clipboard');
         } catch (clipboardError) {
           try {
             window.focus();
             await navigator.clipboard.writeText(shareData.shareUrl);
-            showSuccess('Link Copied!', 'Fresh chart share link has been copied to your clipboard');
+            showSuccess('Link Copied!', 'Chart share link has been copied to your clipboard');
           } catch (retryError) {
             showSuccess('Share Link Ready', `Copy this link: ${shareData.shareUrl}`);
           }
@@ -129,7 +96,7 @@ export function useChartActions({ chartId, onPersonChange }: UseChartActionsProp
     } finally {
       isShareInProgressRef.current = false;
     }
-  }, [user?.id, currentPerson, showLoading, showSuccess, showError]);
+  }, [user?.id, currentPerson, chartId, showLoading, showSuccess, showError]);
 
   // Optimized astrocartography navigation with person sync
   const handleAstrocartographyClick = useCallback(() => {

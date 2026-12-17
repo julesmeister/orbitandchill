@@ -1,19 +1,16 @@
- 
-/**
- * EventCard Component
- * 
- * Reusable component for displaying individual astrological events
- * with consistent styling and countdown functionality.
- */
+/* eslint-disable @typescript-eslint/no-unused-vars */
+"use client";
 
-import * as React from 'react';
 import { useState } from 'react';
-import { format } from 'date-fns';
-import { EVENT_TYPE_COLORS, RARITY_BADGES } from '../../utils/astrological/eventData';
-import { AstrologicalEvent } from '../../utils/astrologicalEventDetection';
-import { hasEventInterpretation } from '../../utils/astrological/eventInterpretations';
+import { RiArrowRightLine, RiCalendarEventLine, RiTimeLine } from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { Chip, CHIP_COLORS, type ChipColor } from '@/components/base/badges/chip';
+import { cx } from '@/utils/cx';
+import { RARITY_BADGES } from '@/utils/astrological/eventData';
+import type { AstrologicalEvent } from '@/utils/astrologicalEventDetection';
+import { hasEventInterpretation } from '@/utils/astrological/eventInterpretations';
+import { formatDurationBetweenDates } from '@/utils/dateFormatting';
 import EventModal from './EventModal';
-import { formatDurationBetweenDates } from '../../utils/dateFormatting';
 
 interface EventCardProps {
   event: AstrologicalEvent;
@@ -21,142 +18,92 @@ interface EventCardProps {
   countdown?: string;
 }
 
+const rarityColors: Record<AstrologicalEvent['rarity'], ChipColor> = {
+  common: 'neutral',
+  uncommon: 'blue',
+  rare: 'purple',
+  veryRare: 'rose',
+};
+
+const rarityBars: Record<AstrologicalEvent['rarity'], string> = {
+  common: 'bg-border-button-hover',
+  uncommon: 'bg-status-blue-text',
+  rare: 'bg-status-purple-text',
+  veryRare: 'bg-status-rose-text',
+};
+
 export default function EventCard({ event, showCountdown = false, countdown }: EventCardProps) {
   const [isModalOpen, setIsModalOpen] = useState(false);
-  
-  // Check if event is in the past (but not for ongoing transits)
-  const now = new Date();
-  const isPastEvent = event.type !== 'planetInSign' && 
-                     event.date < now && 
-                     Math.abs(event.date.getTime() - now.getTime()) > 60000; // More than 1 minute ago
-  
-  // Check if this event has detailed interpretations
   const hasInterpretation = hasEventInterpretation(event.type, event.name);
-  
+  const date = (event.type === 'planetInSign' || event.type === 'retrograde') && event.startDate
+    ? event.startDate : event.date;
+  const dateLabel = date.toLocaleDateString('en-US', {
+    month: 'short', day: 'numeric', year: 'numeric', timeZone: 'UTC',
+  });
+  const typeLabel = event.type.replace(/([A-Z])/g, ' $1').replace(/^./, letter => letter.toUpperCase());
+  const showTimer = showCountdown && countdown && event.type !== 'planetInSign';
+
   return (
-    <div className="relative">
-      <div
-        className={`border border-black bg-white transition-all duration-300 overflow-hidden ${
-          hasInterpretation ? 'cursor-pointer hover:shadow-lg hover:scale-[1.02]' : 'hover:shadow-lg'
-        }`}
-        onClick={hasInterpretation ? () => setIsModalOpen(true) : undefined}
-      >
-        <div 
-          className="h-2" 
-          style={{ backgroundColor: isPastEvent ? '#6b7280' : EVENT_TYPE_COLORS[event.type] }}
-        />
-        <div className="p-6">
-          <div className="flex items-start justify-between mb-4">
-            <div className="flex items-center gap-3">
-              <span className="text-3xl">{event.emoji}</span>
-              <div>
-                <h3 className="font-space-grotesk font-bold text-xl text-black">
-                  {event.name}
-                </h3>
-                <p className="font-open-sans text-sm text-black/60">
-                  {(event.type === 'planetInSign' || event.type === 'retrograde') && event.startDate 
-                    ? event.startDate.toLocaleDateString('en-US', { 
-                        weekday: 'long', 
-                        year: 'numeric', 
-                        month: 'long', 
-                        day: 'numeric',
-                        timeZone: 'UTC'
-                      })
-                    : event.date.toLocaleDateString('en-US', { 
-                        weekday: 'long', 
-                        year: 'numeric', 
-                        month: 'long', 
-                        day: 'numeric',
-                        timeZone: 'UTC'
-                      })
-                  }
-                </p>
-              </div>
-            </div>
-            <span 
-              className="px-3 py-1 text-xs font-open-sans font-semibold text-white rounded-full"
-              style={{ backgroundColor: RARITY_BADGES[event.rarity].color }}
+    <>
+      <article className="group flex h-full min-w-0 flex-col overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default transition-shadow duration-200 hover:shadow-md">
+        
+        <div className="flex flex-1 flex-col gap-4 p-5">
+          <div className="flex items-start gap-3">
+            <span
+              aria-hidden
+              className={cx('flex size-11 shrink-0 items-center justify-center rounded-2xl text-title-3-semibold', CHIP_COLORS[rarityColors[event.rarity]])}
             >
-              {RARITY_BADGES[event.rarity].text}
+              {event.emoji}
             </span>
+            <div className="min-w-0 flex-1">
+              <p className="text-caption-1-semibold text-text-tertiary">{typeLabel}</p>
+              <h3 className="break-words text-headline-semibold text-text-primary">{event.name}</h3>
+              <p className="mt-0.5 flex items-center gap-1.5 text-body-2-regular text-text-secondary">
+                <RiCalendarEventLine className="size-4 shrink-0 text-foreground-icon-tertiary" aria-hidden />
+                <time dateTime={date.toISOString()}>{dateLabel}</time>
+              </p>
+            </div>
+            <Chip variant="caption" color={rarityColors[event.rarity]}>{RARITY_BADGES[event.rarity].text}</Chip>
           </div>
-          
-          <p className="font-open-sans text-black/80 mb-4">
-            {event.description}
-          </p>
-          
-          <div className="space-y-2">
-            <p className="font-open-sans text-sm text-black/60">
-              <strong>Impact:</strong> {event.impact}
-            </p>
-            
-            {showCountdown && countdown && (
-              <div className="space-y-2 pt-2 border-t border-gray-200">
-                {/* Only show countdown for non-ongoing events */}
-                {event.type !== 'planetInSign' && (
-                  <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Time until event:</span>
-                    <span className="font-space-grotesk font-bold text-lg text-black">
-                      {countdown}
-                    </span>
-                  </div>
-                )}
-                
-                {/* Show duration information */}
-                {event.startDate && event.endDate && (
-                  <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Duration:</span>
-                    <span className="font-space-grotesk font-semibold text-sm text-black/80">
-                      {formatDurationBetweenDates(event.startDate, event.endDate)}
-                      {event.duration?.isOngoing && ' (ongoing)'}
-                    </span>
-                  </div>
-                )}
-                
-                {/* Show end date if available */}
-                {event.endDate && (
-                  <div className="flex items-center justify-between">
-                    <span className="font-open-sans text-sm text-black/60">Ends:</span>
-                    <span className="font-open-sans text-sm text-black/80">
-                      {(() => {
-                        const currentYear = new Date().getFullYear();
-                        const endYear = event.endDate.getFullYear();
-                        
-                        // If end date is this year, don't show year
-                        if (endYear === currentYear) {
-                          return event.endDate.toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            timeZone: 'UTC'
-                          });
-                        }
-                        // If end date is next year, show year
-                        else {
-                          return event.endDate.toLocaleDateString('en-US', {
-                            month: 'short',
-                            day: 'numeric',
-                            year: 'numeric',
-                            timeZone: 'UTC'
-                          });
-                        }
-                      })()}
-                    </span>
-                  </div>
-                )}
-              </div>
+
+          <p className="line-clamp-3 text-body-regular text-text-secondary">{event.description}</p>
+
+          <div className="rounded-xl bg-background-secondary-default p-3">
+            <p className="text-caption-1-semibold text-text-tertiary">Impact</p>
+            <p className="mt-1 text-body-2-regular text-text-secondary">{event.impact}</p>
+          </div>
+
+          <div className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-separator-border pt-4">
+            <div className="flex min-w-0 flex-col gap-1 text-body-2-regular text-text-secondary">
+              {showTimer && (
+                <span className="inline-flex w-fit items-center gap-1.5 rounded-full bg-background-secondary-default px-2.5 py-1 text-body-2-medium text-text-primary">
+                  <RiTimeLine className="size-4 shrink-0 text-foreground-icon-secondary" aria-hidden />
+                  {countdown!.includes('ago') || countdown === 'Now' ? countdown : `In ${countdown}`}
+                </span>
+              )}
+              {event.startDate && event.endDate && (
+                <span>
+                  {formatDurationBetweenDates(event.startDate, event.endDate)}
+                  {event.duration?.isOngoing && ' (ongoing)'}
+                </span>
+              )}
+              {event.endDate && (
+                <span>Ends {event.endDate.toLocaleDateString('en-US', {
+                  month: 'short', day: 'numeric',
+                  ...(event.endDate.getUTCFullYear() !== new Date().getUTCFullYear() ? { year: 'numeric' as const } : {}),
+                  timeZone: 'UTC',
+                })}</span>
+              )}
+            </div>
+            {hasInterpretation && (
+              <Button variant="secondary" size="small" trailingIcon={RiArrowRightLine} onClick={() => setIsModalOpen(true)}>
+                View details
+              </Button>
             )}
           </div>
         </div>
-      </div>
-      
-      {/* Event Modal */}
-      {isModalOpen && (
-        <EventModal
-          event={event}
-          isOpen={isModalOpen}
-          onClose={() => setIsModalOpen(false)}
-        />
-      )}
-    </div>
+      </article>
+      {isModalOpen && <EventModal event={event} isOpen onClose={() => setIsModalOpen(false)} />}
+    </>
   );
 }

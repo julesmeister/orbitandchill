@@ -126,7 +126,7 @@ const ReactNatalChart: React.FC<ReactNatalChartProps> = ({
           <div>House: <span className="font-medium">{planet.house}</span></div>
           <div>Position: <span className="font-medium">{degree}°{minute}&apos;</span></div>
           {planet.retrograde && (
-            <div className="text-red-600 font-medium">Retrograde</div>
+            <div className="text-text-error-primary font-medium">Retrograde</div>
           )}
         </div>
       </div>
@@ -154,7 +154,7 @@ const ReactNatalChart: React.FC<ReactNatalChartProps> = ({
         <div className="font-bold text-base mb-1">{house.number}th House</div>
         <div className="text-sm space-y-1">
           <div>Sign: <span className="font-medium capitalize">{house.sign}</span></div>
-          <div className="text-gray-600">{houseMeanings[house.number - 1]}</div>
+          <div className="text-text-secondary">{houseMeanings[house.number - 1]}</div>
         </div>
       </div>
     );
@@ -180,7 +180,7 @@ const ReactNatalChart: React.FC<ReactNatalChartProps> = ({
     return (
       <div>
         <div className="font-bold text-base mb-1">{signName}</div>
-        <div className="text-sm text-gray-600">
+        <div className="text-sm text-text-secondary">
           {signInfo[signName as keyof typeof signInfo]}
         </div>
       </div>

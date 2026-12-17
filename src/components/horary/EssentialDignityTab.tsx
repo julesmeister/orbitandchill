@@ -1,4 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
+import { Input } from "@/components/base/input/input";
 import React, { useState } from "react";
 import { HoraryQuestion } from "@/store/horaryStore";
 import {
@@ -31,7 +33,7 @@ import {
   SectionHeader,
   TabConfig,
 } from "@/components/horary/common/HoraryComponents";
-import SynapsasDropdown from "@/components/reusable/SynapsasDropdown";
+import { Select, SelectItem } from "@/components/base/select/select";
 
 interface EssentialDignityTabProps {
   chartData: any;
@@ -174,21 +176,21 @@ export default function EssentialDignityTab({
     <div className="flex items-center mb-6">
       <div
         className={`${
-          size === "lg" ? "w-16 h-16" : "w-12 h-12"
-        } bg-black flex items-center justify-center mr-4`}
+          size === "lg" ? "size-11" : "size-9"
+        } rounded-xl border border-border-button-default bg-background-secondary-default flex items-center justify-center mr-3 shrink-0`}
       >
         <span
-          className={`text-white ${size === "lg" ? "text-2xl" : "text-lg"}`}
+          className={`text-text-primary ${size === "lg" ? "text-xl" : "text-base"}`}
         >
           {icon}
         </span>
       </div>
       <div>
-        <h4 className="font-space-grotesk font-bold text-black text-xl">
+        <h4 className="text-title-3-semibold text-text-primary">
           {title}
         </h4>
         <div
-          className={`${size === "lg" ? "w-16" : "w-24"} h-0.5 bg-black mt-1`}
+          className={`hidden`}
         ></div>
       </div>
     </div>
@@ -206,19 +208,19 @@ export default function EssentialDignityTab({
 
     return (
       <div
-        className={`border border-black p-4 cursor-pointer transition-all duration-200 ${
+        className={`border border-separator-border p-4 cursor-pointer transition-all duration-200 ${
           selectedPlanet === dignity.planet
-            ? `${getAspectTypeStyle('neutral').badge.replace('border-black', 'border-2')}`
-            : "bg-white hover:bg-gray-50"
+            ? `${getAspectTypeStyle('neutral').badge.replace('border-separator-border', 'border')}`
+            : "bg-background-primary-default hover:bg-background-secondary-hover"
         }`}
         onClick={() => setSelectedPlanet(dignity.planet)}
       >
         <div className="flex items-center justify-between mb-2">
           <div className="flex items-center">
-            <span className="font-space-grotesk font-bold text-lg mr-2">
+            <span className=" font-bold text-lg mr-2">
               {dignity.planet}
             </span>
-            <span className="text-sm text-gray-600">#{rank}</span>
+            <span className="text-sm text-text-secondary">#{rank}</span>
           </div>
           <Badge
             label={strengthInfo.label}
@@ -233,7 +235,7 @@ export default function EssentialDignityTab({
           {String(Math.floor((dignity.degree % 1) * 60)).padStart(2, "0")}'
         </div>
 
-        <div className="text-xs text-gray-700 mb-2">
+        <div className="text-xs text-text-secondary mb-2">
           Score: {dignity.strengthScore} |{" "}
           {dignity.contextualMeaning.split("-")[0]}
         </div>
@@ -307,30 +309,30 @@ export default function EssentialDignityTab({
     const dispositor = getDispositor(dignity.sign);
 
     return (
-      <div className="bg-white border border-black p-6">
+      <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
         <div className="flex items-center justify-between mb-4">
           <div className="flex items-center">
-            <h3 className="font-space-grotesk font-bold text-2xl mr-4">
+            <h3 className=" font-bold text-2xl mr-4">
               {planet}
             </h3>
             <div
-              className="px-3 py-1 border border-black"
+              className="px-3 py-1 border border-separator-border rounded-xl"
               style={getStrengthAssessmentStyle(strengthInfo.label)}
             >
               {strengthInfo.label}
             </div>
           </div>
-          <button
+          <Button
+            variant="ghost"
             onClick={() => setSelectedPlanet(null)}
-            className="text-gray-500 hover:text-black"
           >
             ✕
-          </button>
+          </Button>
         </div>
 
         <div className="grid md:grid-cols-2 gap-6">
           <div>
-            <h4 className="font-space-grotesk font-bold mb-3">
+            <h4 className=" font-bold mb-3">
               Position & Basic Info
             </h4>
             <div className="space-y-2 text-sm">
@@ -353,7 +355,7 @@ export default function EssentialDignityTab({
               </div>
             </div>
 
-            <h4 className="font-space-grotesk font-bold mb-3 mt-6">
+            <h4 className=" font-bold mb-3 mt-6">
               Dignities
             </h4>
             <div className="space-y-1 text-sm">
@@ -404,7 +406,7 @@ export default function EssentialDignityTab({
               )}
             </div>
 
-            <h4 className="font-space-grotesk font-bold mb-3 mt-6">
+            <h4 className=" font-bold mb-3 mt-6">
               Debilities
             </h4>
             <div className="space-y-1 text-sm">
@@ -421,7 +423,7 @@ export default function EssentialDignityTab({
                 </div>
               )}
               {dignity.debilities.fallDegree && (
-                <div className="text-xs text-orange-600 ml-5">
+                <div className="text-xs text-text-primary ml-5">
                   Super-debilitated at exact degree!
                 </div>
               )}
@@ -435,7 +437,7 @@ export default function EssentialDignityTab({
           </div>
 
           <div>
-            <h4 className="font-space-grotesk font-bold mb-3">
+            <h4 className=" font-bold mb-3">
               Interpretation
             </h4>
             <InfoBox
@@ -495,8 +497,8 @@ export default function EssentialDignityTab({
         </div>
 
         {contradictions.hasContradictions && (
-          <div className="mt-6 pt-6 border-t border-gray-200">
-            <h4 className="font-space-grotesk font-bold mb-3">
+          <div className="mt-6 pt-6 border-t border-separator-border">
+            <h4 className=" font-bold mb-3">
               Contradictions Analysis
             </h4>
             <ColoredBox
@@ -519,15 +521,15 @@ export default function EssentialDignityTab({
           </div>
         )}
 
-        <div className="mt-6 pt-6 border-t border-gray-200">
-          <h4 className="font-space-grotesk font-bold mb-3">
+        <div className="mt-6 pt-6 border-t border-separator-border">
+          <h4 className=" font-bold mb-3">
             Descriptive Qualities
           </h4>
           <div className="flex flex-wrap gap-2">
             {dignity.descriptiveQualities.map((quality, index) => (
               <span
                 key={index}
-                className="text-xs bg-gray-200 px-2 py-1 rounded"
+                className="text-xs bg-background-tertiary-default px-2 py-1 rounded"
               >
                 {quality}
               </span>
@@ -550,11 +552,11 @@ export default function EssentialDignityTab({
 
     return (
       <div className="space-y-6">
-        <div className="bg-white border border-black p-6">
-          <h3 className="font-space-grotesk font-bold text-xl mb-4">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
+          <h3 className=" font-bold text-xl mb-4">
             Almuten Calculator
           </h3>
-          <p className="text-sm text-gray-700 mb-4">
+          <p className="text-sm text-text-secondary mb-4">
             The almuten is the planet with the most essential dignity in any
             given degree. Use this when you cannot use the house ruler as
             significator.
@@ -562,32 +564,32 @@ export default function EssentialDignityTab({
 
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div>
-              <label className="block text-sm font-bold mb-2">Sign:</label>
-              <SynapsasDropdown
-                options={ESSENTIAL_DIGNITY_TABLE.map((sign) => ({
-                  value: sign.sign,
-                  label: sign.sign,
-                }))}
-                value={almutenSign}
-                onChange={setAlmutenSign}
+              <Select
+                label="Sign"
                 placeholder="Select a sign"
-                variant="thin"
-              />
+                selectedKey={almutenSign}
+                onSelectionChange={(key) => {
+                  if (key !== null && key !== undefined) setAlmutenSign(String(key));
+                }}
+              >
+                {ESSENTIAL_DIGNITY_TABLE.map((sign) => (
+                  <SelectItem key={sign.sign} id={sign.sign}>
+                    {sign.sign}
+                  </SelectItem>
+                ))}
+              </Select>
             </div>
 
             <div>
-              <label className="block text-sm font-bold mb-2">Degree:</label>
-              <input
-                type="number"
-                min="0"
-                max="29"
-                step="0.1"
-                value={almutenDegree}
-                onChange={(e) =>
-                  setAlmutenDegree(parseFloat(e.target.value) || 0)
-                }
-                className="w-full px-3 py-3 border border-gray-300 focus:outline-none focus:border-gray-500 font-medium text-base"
-                style={{ borderRadius: 0 }}
+              
+              <Input
+                label="Degree (0 to 29)"
+                placeholder="0"
+                value={String(almutenDegree)}
+                onChange={(value: string) => {
+                  const n = parseInt(value.replace(/[^0-9]/g, ""), 10);
+                  setAlmutenDegree(isNaN(n) ? 0 : Math.min(29, Math.max(0, n)));
+                }}
               />
             </div>
           </div>
@@ -620,8 +622,8 @@ export default function EssentialDignityTab({
                   key={comp.planet}
                   className={`p-2 border rounded text-center ${
                     comp.planet === almutenResult.almuten
-                      ? "bg-blue-100 border-blue-300"
-                      : "bg-white border-gray-300"
+                      ? "bg-accent-100 border-blue-300"
+                      : "bg-background-primary-default border-border-button-default"
                   }`}
                 >
                   <div className="font-bold">{comp.planet}</div>
@@ -649,17 +651,14 @@ export default function EssentialDignityTab({
             { id: "context", label: "Context", icon: "🎯" },
           ] as TabConfig[]
         ).map((tab) => (
-          <button
+          <Button
+            variant={activeSection === tab.id ? "primary" : "ghost"}
+            size="small"
             key={tab.id}
             onClick={() => setActiveSection(tab.id as any)}
-            className={`px-4 py-2 font-space-grotesk font-bold text-sm transition-colors ${
-              activeSection === tab.id
-                ? "bg-black text-white"
-                : "bg-gray-200 text-black hover:bg-gray-300"
-            }`}
           >
             {tab.icon} {tab.label}
-          </button>
+          </Button>
         ))}
       </div>
 
@@ -676,10 +675,10 @@ export default function EssentialDignityTab({
             borderColor="blue-200"
             className="p-4"
           >
-            <h4 className="font-space-grotesk font-bold mb-2">
+            <h4 className=" font-bold mb-2">
               {isDayChart ? "Day" : "Night"} Chart
             </h4>
-            <p className="text-sm text-gray-700">
+            <p className="text-sm text-text-secondary">
               Sun in house {sunData.house} - determines triplicity rulers.
               {isDayChart
                 ? " Using day triplicity rulers."
@@ -688,8 +687,8 @@ export default function EssentialDignityTab({
           </ColoredBox>
 
           {/* Strength ranking */}
-          <div className="bg-white border border-black p-6">
-            <h4 className="font-space-grotesk font-bold mb-4">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
+            <h4 className=" font-bold mb-4">
               Planetary Strength Ranking
             </h4>
             <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -710,7 +709,7 @@ export default function EssentialDignityTab({
             borderColor="yellow-200"
             className="p-4"
           >
-            <h4 className="font-space-grotesk font-bold mb-3">
+            <h4 className=" font-bold mb-3">
               The Three Keys to Judgment
             </h4>
             <div className="grid md:grid-cols-3 gap-4 text-sm">
@@ -734,8 +733,8 @@ export default function EssentialDignityTab({
 
       {activeSection === "analysis" && (
         <div className="space-y-6">
-          <div className="bg-white border border-black p-6">
-            <h3 className="font-space-grotesk font-bold text-xl mb-4">
+          <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
+            <h3 className=" font-bold text-xl mb-4">
               Detailed Dignity Analysis
             </h3>
 
@@ -800,14 +799,14 @@ export default function EssentialDignityTab({
                 return (
                   <div
                     key={dignity.planet}
-                    className="border border-gray-200 p-4"
+                    className="border border-separator-border p-4 rounded-2xl"
                   >
                     <div className="flex items-center justify-between mb-2">
                       <div className="flex items-center">
                         <span className="font-bold mr-2">
                           #{index + 1} {dignity.planet}
                         </span>
-                        <span className="text-sm text-gray-600">
+                        <span className="text-sm text-text-secondary">
                           {dignity.sign} {Math.floor(dignity.degree)}°
                         </span>
                       </div>
@@ -817,7 +816,7 @@ export default function EssentialDignityTab({
                         textColor={getStrengthAssessmentStyle(strengthInfo.label).color}
                       />
                     </div>
-                    <div className="text-sm text-gray-700">
+                    <div className="text-sm text-text-secondary">
                       {contextual.interpretation}
                     </div>
                   </div>
@@ -831,8 +830,8 @@ export default function EssentialDignityTab({
       {activeSection === "almuten" && <AlmutenSection />}
 
       {activeSection === "context" && (
-        <div className="bg-white border border-black p-6">
-          <h3 className="font-space-grotesk font-bold text-xl mb-4">
+        <div className="bg-background-primary-default border border-separator-border p-6 rounded-2xl">
+          <h3 className=" font-bold text-xl mb-4">
             Contextual Interpretation
           </h3>
 
@@ -863,7 +862,7 @@ export default function EssentialDignityTab({
                   backgroundColor="#ffebee"
                   textColor="black"
                 />
-                <p className="text-sm mt-3 text-gray-700">
+                <p className="text-sm mt-3 text-text-secondary">
                   This overrides traditional benefic/malefic classifications.
                   Treat essentially strong planets as benefic, debilitated ones
                   as malefic.
@@ -872,7 +871,7 @@ export default function EssentialDignityTab({
 
               <div>
                 <h4 className="font-bold mb-3">Context Override Examples</h4>
-                <ul className="text-sm space-y-2 text-gray-700">
+                <ul className="text-sm space-y-2 text-text-secondary">
                   <li>
                     • Lost umbrella: Saturn in Cancer = wet barrier
                     (descriptive)
@@ -899,7 +898,7 @@ export default function EssentialDignityTab({
               className="p-4"
             >
               <h4 className="font-bold mb-2">Important Notes</h4>
-              <ul className="text-sm space-y-1 text-gray-700">
+              <ul className="text-sm space-y-1 text-text-secondary">
                 {[
                   "Dignity shows moral quality and power to act",
                   '"Weak" doesn\'t mean unable to act - shows nasty/unhappy',

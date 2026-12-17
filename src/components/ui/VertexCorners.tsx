@@ -1,4 +1,5 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+import { Button } from "@/components/base/buttons/button";
 import React from 'react';
 
 interface VertexCornersProps {
@@ -16,13 +17,13 @@ interface VertexCornersProps {
   
   /**
    * Border thickness
-   * @default 'border-2' (2px)
+   * @default 'border' (2px)
    */
-  thickness?: 'border' | 'border-2' | 'border-4';
+  thickness?: 'border' | 'border' | 'border-4';
   
   /**
    * Border color
-   * @default 'border-black'
+   * @default 'border-separator-border'
    */
   color?: string;
   
@@ -46,17 +47,21 @@ interface VertexCornersProps {
  * 
  * Usage:
  * ```tsx
- * <button className="relative group overflow-hidden">
- *   <VertexCorners />
- *   <span className="relative z-10">Button Text</span>
- * </button>
+ * <Button
+   variant="ghost"
+   className="relative"
+ >
+   *   <VertexCorners />
+   *   <span className="relative z-10">Button Text</span>
+   *
+ </Button>
  * ```
  */
 const VertexCorners: React.FC<VertexCornersProps> = ({
   show = true,
   size = 'w-2 h-2',
-  thickness = 'border-2',
-  color = 'border-black',
+  thickness = 'border',
+  color = 'border-separator-border',
   duration = 'duration-300',
   className = ''
 }) => {

@@ -1,16 +1,29 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { RiRefreshLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { SearchField } from "@/components/base/search-field/search-field";
+import { Select, SelectItem } from "@/components/base/select/select";
 import React from 'react';
+import type { Key } from 'react-aria-components';
+
+type DiscussionFilter = 'all' | 'forum' | 'recent';
 
 interface DiscussionFiltersProps {
   searchQuery: string;
   setSearchQuery: (query: string) => void;
-  filter: 'all' | 'forum' | 'recent';
-  setFilter: (filter: 'all' | 'forum' | 'recent') => void;
+  filter: DiscussionFilter;
+  setFilter: (filter: DiscussionFilter) => void;
   filteredCount: number;
   onRefresh: () => void;
 }
+
+const FILTER_OPTIONS: { id: DiscussionFilter; label: string }[] = [
+  { id: 'all', label: 'All Discussions' },
+  { id: 'forum', label: 'Forum Only' },
+  { id: 'recent', label: 'Recent (7 days)' },
+];
 
 export default function DiscussionFilters({
   searchQuery,
@@ -20,46 +33,50 @@ export default function DiscussionFilters({
   filteredCount,
   onRefresh
 }: DiscussionFiltersProps) {
+  const handleFilterChange = (key: Key | null) => {
+    if (key === 'all' || key === 'forum' || key === 'recent') setFilter(key);
+  };
+
   return (
-    <div className="bg-white border border-black p-6">
-      <div className="flex flex-col lg:flex-row gap-4 mb-4">
-        <div className="flex-1">
-          <input
-            type="text"
-            placeholder="Search discussions..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full px-4 py-2 border border-black bg-white text-black font-open-sans focus:outline-none focus:ring-2 focus:ring-black/20"
-          />
-        </div>
-        <div className="flex gap-2">
-          <select
-            value={filter}
-            onChange={(e) => setFilter(e.target.value as 'all' | 'forum' | 'recent')}
-            className="px-4 py-2 border border-black bg-white text-black font-open-sans"
+    <section className="flex flex-col gap-3 rounded-3xl border border-border-button-default bg-background-primary-default p-5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center">
+        <SearchField
+          aria-label="Search discussions"
+          placeholder="Search discussions..."
+          value={searchQuery}
+          onChange={setSearchQuery}
+          shape="rounded"
+          className="flex-1"
+        />
+        <div className="flex items-center gap-2">
+          <Select
+            aria-label="Filter discussions"
+            selectedKey={filter}
+            onSelectionChange={handleFilterChange}
+            className="min-w-44"
           >
-            <option value="all">All Discussions</option>
-            <option value="forum">Forum Only</option>
-            <option value="recent">Recent (7 days)</option>
-          </select>
+            {FILTER_OPTIONS.map((option) => (
+              <SelectItem key={option.id} id={option.id} textValue={option.label}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </Select>
           {filter === 'forum' && (
-            <button
+            <Button
+              variant="secondary"
+              leadingIcon={RiRefreshLine}
               onClick={onRefresh}
-              className="px-4 py-2 border border-black bg-white text-black font-open-sans hover:bg-gray-100 transition-colors flex items-center gap-2"
               title="Refresh discussions"
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-              </svg>
               Refresh
-            </button>
+            </Button>
           )}
         </div>
       </div>
       
-      <div className="text-sm text-gray-600 font-open-sans">
+      <p className="text-body-2-regular text-text-secondary" aria-live="polite">
         Found {filteredCount} discussions
-      </div>
-    </div>
+      </p>
+    </section>
   );
 }

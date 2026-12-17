@@ -1,6 +1,8 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
+import { RiCalendarEventLine } from '@remixicon/react';
 import { useChartTab } from '../../store/chartStore';
+import ChartPanelLayout from '@/components/charts/ChartPanelLayout';
 import NatalChartDisplay from '../charts/NatalChartDisplay';
 import InterpretationSidebar from '../charts/InterpretationSidebar';
 import {
@@ -32,63 +34,57 @@ export default function EventChartContainer({
 
   if (!chartData) {
     return (
-      <div className="bg-white border border-black p-12">
+      <div className="bg-background-primary-default border border-separator-border p-12 rounded-2xl">
         <div className="text-center">
-          <p className="text-black">Click a time option above to generate the chart</p>
+          <p className="text-text-primary">Click a time option above to generate the chart</p>
         </div>
       </div>
     );
   }
 
   return (
-    <div className="grid grid-cols-1 lg:grid-cols-6 gap-0 border border-black bg-white">
-      {/* Main Chart */}
-      <div className="lg:col-span-4 border-black lg:border-r">
-        <NatalChartDisplay
-          svgContent={chartData.svg}
-          chartName={generateEventChartName(eventTitle, eventDate, selectedTime)}
-          birthData={generateBirthDataForChart(eventDate, selectedTime, userBirthData)}
-          chartData={chartData.metadata?.chartData}
-          onShare={() => {
-            const shareData = createChartShareData(eventTitle, eventDate);
-            navigator.share?.(shareData);
-          }}
-        />
-      </div>
-
-      {/* Sidebar */}
-      <div className="lg:col-span-2 bg-white">
+    <ChartPanelLayout sidebar={
+      <>
         {/* Event Info */}
-        <div className="p-6 border-b border-black">
-          <h4 className="font-space-grotesk text-lg font-bold text-black mb-3">
-            Event Details
-          </h4>
-          <div className="space-y-2">
-            <div className="flex items-center text-sm">
-              <svg className="w-4 h-4 mr-2 text-black" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" />
-              </svg>
-              <span className="font-open-sans text-black">
-                {formatEventDate(eventDate)} at {formatTime12Hour(selectedTime)}
-              </span>
+        <section className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+          <div className="flex items-center gap-3 border-b border-separator-border bg-background-secondary-default p-6">
+            <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-primary-default">
+              <RiCalendarEventLine aria-hidden="true" className="size-5 text-foreground-icon-primary" />
+            </div>
+            <h4 className="text-headline-medium text-text-primary">Event Details</h4>
+          </div>
+          <div className="p-4">
+            <div className="rounded-xl border border-border-button-default bg-background-primary-default p-3">
+              <p className="text-caption-1-medium text-text-secondary">Date and time</p>
+              <p className="text-body-medium text-text-primary">{formatEventDate(eventDate)} at {formatTime12Hour(selectedTime)}</p>
             </div>
           </div>
-        </div>
+        </section>
 
         {/* Interpretation Sidebar - Only show when interpretation tab is active */}
         {activeTab === 'interpretation' && (
-          <InterpretationSidebar
-            onSectionClick={(sectionId) => {
-              // Scroll to section or handle section navigation
-              const element = document.getElementById(`section-${sectionId}`);
-              if (element) {
-                element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }
-            }}
-            className="border-t border-black"
-          />
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+            <InterpretationSidebar
+              onSectionClick={(sectionId) => {
+                const element = document.getElementById(`section-${sectionId}`);
+                element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+              className="border-0"
+            />
+          </div>
         )}
-      </div>
-    </div>
+      </>
+    }>
+      <NatalChartDisplay
+        svgContent={chartData.svg}
+        chartName={generateEventChartName(eventTitle, eventDate, selectedTime)}
+        birthData={generateBirthDataForChart(eventDate, selectedTime, userBirthData)}
+        chartData={chartData.metadata?.chartData}
+        onShare={() => {
+          const shareData = createChartShareData(eventTitle, eventDate);
+          navigator.share?.(shareData);
+        }}
+      />
+    </ChartPanelLayout>
   );
 }

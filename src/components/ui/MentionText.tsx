@@ -20,7 +20,7 @@ interface MentionTextProps {
 export const MentionText: React.FC<MentionTextProps> = ({
   text,
   className = '',
-  mentionClassName = 'text-blue-600 hover:text-blue-800 font-medium underline',
+  mentionClassName = 'text-accent-600 hover:text-accent-800 font-medium underline',
   userProfileBaseUrl = '/users'
 }) => {
   // Regular expression to match @mentions
@@ -105,9 +105,9 @@ export const MentionStats: React.FC<{ text: string }> = ({ text }) => {
   if (!hasMentions) return null;
   
   return (
-    <div className="text-sm text-gray-500 mt-1">
+    <div className="text-sm text-text-tertiary mt-1">
       <span className="inline-flex items-center gap-1">
-        <span className="text-blue-600">@</span>
+        <span className="text-accent-600">@</span>
         {mentionCount === 1 ? (
           <span>Mentioned {mentions[0]}</span>
         ) : (

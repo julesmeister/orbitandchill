@@ -7,10 +7,11 @@ import { usePremiumFeatures } from '@/hooks/usePremiumFeatures';
 import { useUserStore } from '@/store/userStore';
 import { useDragAndDrop } from '@/hooks/uiHooks/useDragAndDrop';
 import { filterVisibleSections, calculateSectionStats, isSectionAccessible } from '@/utils/helpers/sectionHelpers';
-import { InterpretationSectionService } from '@/services/businessServices/interpretationSectionService';
 import { SidebarHeader } from './SidebarHeader';
 import { SidebarSectionItem } from './SidebarSectionItem';
 import { SidebarFooter } from './SidebarFooter';
+import { ScrollFade, useScrollFade } from '@/components/foundations/scroll-fade/scroll-fade';
+import { cx } from '@/utils/cx';
 
 interface InterpretationSidebarProps {
   onSectionClick?: (sectionId: string) => void;
@@ -32,7 +33,12 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
   const { sidebarCollapsed, toggleSidebar } = useChartSidebar();
 
   const [isReorderMode, setIsReorderMode] = useState(false);
+  const { progress: scrollProgress, onScroll, reset: resetScrollFade } = useScrollFade();
   const userIsPremium = user?.subscriptionTier === 'premium' || false;
+
+  React.useEffect(() => {
+    if (sidebarCollapsed) resetScrollFade();
+  }, [sidebarCollapsed, resetScrollFade]);
 
   // Force reset if needed
   React.useEffect(() => {
@@ -85,7 +91,7 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
   // Collapsed view
   if (sidebarCollapsed) {
     return (
-      <div className={`w-full bg-white ${className}`}>
+      <div className={cx("w-full bg-background-primary-default", className)}>
         <SidebarHeader
           isReorderMode={isReorderMode}
           onReorderToggle={() => setIsReorderMode(!isReorderMode)}
@@ -99,7 +105,7 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
 
   // Expanded view
   return (
-    <div className={`w-full bg-white ${className}`}>
+    <div className={cx("w-full bg-background-primary-default", className)}>
       <SidebarHeader
         isReorderMode={isReorderMode}
         onReorderToggle={() => setIsReorderMode(!isReorderMode)}
@@ -109,33 +115,42 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
       />
 
       {/* Sections List */}
-      <div className="p-4 space-y-2 max-h-96 overflow-y-auto">
-        {visibleSections.map((section, index) => {
-          const isAccessible = isSectionAccessible(section, userIsPremium, shouldShowFeature, features);
-          const isDragging = draggedItem === section.id;
-          const isDragOver = dragOverItem === section.id;
+      <div className="relative bg-background-secondary-default">
+        <div className="max-h-96 space-y-2 overflow-y-auto p-4 outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-border-focus-ring" onScroll={onScroll} tabIndex={0} role="region" aria-label="Interpretation sections">
+          {visibleSections.length === 0 && (
+            <div className="rounded-2xl border border-border-button-default bg-background-primary-default p-4">
+              <p className="text-body-medium text-text-primary">No sections to show</p>
+              <p className="mt-1 text-body-2-regular text-text-secondary">Customize your reading to show sections again.</p>
+            </div>
+          )}
+          {visibleSections.map((section, index) => {
+            const isAccessible = isSectionAccessible(section, userIsPremium, shouldShowFeature, features);
+            const isDragging = draggedItem === section.id;
+            const isDragOver = dragOverItem === section.id;
 
-          return (
-            <SidebarSectionItem
-              key={section.id}
-              section={section}
-              index={index}
-              isReorderMode={isReorderMode}
-              isDragging={isDragging}
-              isDragOver={isDragOver}
-              isAccessible={isAccessible}
-              userIsPremium={userIsPremium}
-              features={features}
-              shouldShowFeature={shouldShowFeature}
-              onDragStart={(e) => handleDragStart(e, section.id)}
-              onDragOver={(e) => handleDragOver(e, section.id)}
-              onDragLeave={handleDragLeave}
-              onDrop={(e) => handleDrop(e, section.id)}
-              onClick={() => handleSectionClick(section)}
-              onToggleVisibility={toggleSectionVisibility}
-            />
-          );
-        })}
+            return (
+              <SidebarSectionItem
+                key={section.id}
+                section={section}
+                index={index}
+                isReorderMode={isReorderMode}
+                isDragging={isDragging}
+                isDragOver={isDragOver}
+                isAccessible={isAccessible}
+                userIsPremium={userIsPremium}
+                features={features}
+                shouldShowFeature={shouldShowFeature}
+                onDragStart={(e) => handleDragStart(e, section.id)}
+                onDragOver={(e) => handleDragOver(e, section.id)}
+                onDragLeave={handleDragLeave}
+                onDrop={(e) => handleDrop(e, section.id)}
+                onClick={() => handleSectionClick(section)}
+                onToggleVisibility={toggleSectionVisibility}
+              />
+            );
+          })}
+        </div>
+        <ScrollFade progress={scrollProgress} surfaceClassName="from-background-secondary-default" />
       </div>
 
       {/* Footer */}
@@ -146,7 +161,6 @@ const InterpretationSidebar: React.FC<InterpretationSidebarProps> = ({
           lockedCount={stats.lockedSections}
           userIsPremium={userIsPremium}
           features={features}
-          onCustomize={() => setIsReorderMode(true)}
         />
       )}
     </div>

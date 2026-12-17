@@ -43,6 +43,7 @@ export const useDropdownState = ({
       
       if (isOpen && buttonRef.current && dropdownRef.current) {
         const target = event.target as Node;
+        if (target instanceof Element && target.closest('.people-actions-menu')) return;
         if (!buttonRef.current.contains(target) && !dropdownRef.current.contains(target)) {
           closeDropdown();
         }

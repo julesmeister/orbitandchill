@@ -73,7 +73,7 @@ const ChartCore = memo(function ChartCore({ initialData }: ChartCoreProps) {
       {/* Chart Display - Critical above-fold content */}
       <div className="chart-display-section mb-8 w-full">
         {/* Debug info */}
-        <div className="bg-yellow-100 p-4 mb-4 text-sm">
+        <div className="bg-[var(--color-brand-yellow)] p-4 mb-4 text-sm">
           <p>Debug: displayChart exists: {displayChart ? 'YES' : 'NO'}</p>
           <p>Debug: displayChart.svg exists: {displayChart?.svg ? 'YES' : 'NO'}</p>
           <p>Debug: cachedChart exists: {cachedChart ? 'YES' : 'NO'}</p>
@@ -95,16 +95,16 @@ const ChartCore = memo(function ChartCore({ initialData }: ChartCoreProps) {
           />
         ) : (
           // Force render layout even without chart for testing
-          <div className="border-4 border-purple-500 bg-white w-full min-h-[600px]" style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0px', minWidth: '800px'}}>
-            <div className="border-black border-r bg-blue-50 p-8">
-              <p className="text-gray-500">
+          <div className="border-4 border-purple-500 bg-background-primary-default w-full min-h-[600px]" style={{display: 'grid', gridTemplateColumns: '2fr 1fr', gap: '0px', minWidth: '800px'}}>
+            <div className="border-separator-border border-r bg-accent-50 p-8">
+              <p className="text-text-tertiary">
                 {isLoading ? 'Loading chart...' : 'Generate a chart to view'}
               </p>
             </div>
-            <div className="bg-red-50 p-4">
+            <div className="bg-background-tertiary-error p-4">
               <h4>Sidebar Test</h4>
               <p>This is the sidebar area</p>
-              <div className="bg-green-200 p-2 mt-4">Quick Actions would go here</div>
+              <div className="bg-[var(--color-brand-green-strong)] p-2 mt-4">Quick Actions would go here</div>
             </div>
           </div>
         )}

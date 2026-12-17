@@ -1,4 +1,4 @@
-﻿/* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { useState, useCallback, useEffect, useRef } from 'react';
 import { useRouter } from 'next/navigation';
@@ -9,7 +9,6 @@ import { useUserStore } from '../store/userStore';
 import { usePeopleStore } from '../store/peopleStore';
 import { db } from '../store/database';
 import { useNatalChart } from './useNatalChart';
-import { ChartApiService } from '../services/chartApiService';
 import { useStatusToast } from './useStatusToast';
 import { useDateTimeInput } from './useDateTimeInput';
 import { trackChartGeneration } from '../lib/analytics';
@@ -475,7 +474,7 @@ export function useNatalChartForm({
         } else {
           showError(
             "Chart Generation Failed",
-            ChartApiService.getLastErrorMessage() || "Unable to generate your natal chart. Please check your data and try again.",
+            "Unable to generate your natal chart. Please check your data and try again.",
             5000
           );
         }

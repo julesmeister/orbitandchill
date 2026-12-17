@@ -1,82 +1,60 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import { PremiumFeatureCardProps } from '@/types/premium';
-import { getCategoryIcon, getCategoryColor } from '@/utils/premiumHelpers';
+import { memo } from "react";
+import { type RemixiconComponentType, RiFlashlightLine, RiPieChartLine, RiShareLine, RiSparkling2Line, RiStarLine } from "@remixicon/react";
+import { Chip } from "@/components/base/badges/chip";
+import { Switch } from "@/components/base/switch/switch";
+import { PremiumFeatureCardProps } from "@/types/premium";
 
-export default function PremiumFeatureCard({ feature, onToggle }: PremiumFeatureCardProps) {
+const CATEGORY_ICONS: Record<string, RemixiconComponentType> = {
+  chart: RiPieChartLine,
+  interpretation: RiSparkling2Line,
+  sharing: RiShareLine,
+  analysis: RiFlashlightLine,
+};
+
+function PremiumFeatureCard({ feature, onToggle }: PremiumFeatureCardProps) {
+  const Icon = CATEGORY_ICONS[feature.category] ?? RiStarLine;
+
   return (
-    <div className="p-6 hover:bg-gray-50 transition-colors">
-      <div className="flex items-center justify-between">
-        <div className="flex items-start gap-4 flex-1">
-          <div 
-            className="w-10 h-10 flex items-center justify-center border border-black"
-            style={{ backgroundColor: getCategoryColor(feature.category) }}
-          >
-            <span className="text-lg">{getCategoryIcon(feature.category)}</span>
-          </div>
-          
-          <div className="flex-1">
-            <div className="flex items-center gap-3 mb-2">
-              <h4 className="font-space-grotesk text-lg font-semibold text-black">
-                {feature.name}
-              </h4>
-              <span className="px-2 py-1 text-xs font-medium border border-black bg-white text-black capitalize">
-                {feature.category}
-              </span>
-              {feature.component && (
-                <span className="px-2 py-1 text-xs font-medium border border-black bg-gray-100 text-black">
-                  {feature.component}
-                </span>
-              )}
-            </div>
-            <p className="font-open-sans text-sm text-black/70 mb-3">
-              {feature.description}
-            </p>
-            {feature.section && (
-              <p className="font-open-sans text-xs text-black/50">
-                Section: {feature.section}
-              </p>
+    <div className="flex flex-col gap-4 px-4 py-4 transition-colors hover:bg-background-secondary-hover md:flex-row md:items-center md:justify-between md:px-6">
+      <div className="flex min-w-0 flex-1 items-start gap-3">
+        <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-background-tertiary-default">
+          <Icon aria-hidden className="size-5 text-foreground-icon-secondary" />
+        </span>
+        <div className="flex min-w-0 flex-col gap-1">
+          <div className="flex flex-wrap items-center gap-2">
+            <h4 className="text-headline-medium text-text-primary">{feature.name}</h4>
+            <Chip variant="caption" color="neutral" className="capitalize">
+              {feature.category}
+            </Chip>
+            {feature.component && (
+              <Chip variant="caption" color="soft">
+                {feature.component}
+              </Chip>
+            )}
+            {feature.isPremium && (
+              <Chip variant="caption" color="purple">
+                Premium
+              </Chip>
             )}
           </div>
+          <p className="text-body-regular text-text-secondary">{feature.description}</p>
+          {feature.section && <p className="text-caption-1-regular text-text-tertiary">Section: {feature.section}</p>}
         </div>
-        
-        <div className="flex items-center gap-4">
-          {/* Enable/Disable Toggle */}
-          <div className="flex items-center gap-2">
-            <span className="font-open-sans text-sm text-black">Enabled</span>
-            <button
-              onClick={() => onToggle(feature.id, 'isEnabled')}
-              className={`relative w-12 h-6 border-2 border-black transition-colors ${
-                feature.isEnabled ? 'bg-black' : 'bg-white'
-              }`}
-            >
-              <div
-                className={`absolute top-0.5 w-4 h-4 bg-white border border-black transition-transform ${
-                  feature.isEnabled ? 'translate-x-5' : 'translate-x-0.5'
-                }`}
-              />
-            </button>
-          </div>
-          
-          {/* Premium Toggle */}
-          <div className="flex items-center gap-2">
-            <span className="font-open-sans text-sm text-black">Premium</span>
-            <button
-              onClick={() => onToggle(feature.id, 'isPremium')}
-              className={`relative w-12 h-6 border-2 border-black transition-colors ${
-                feature.isPremium ? 'bg-black' : 'bg-white'
-              }`}
-            >
-              <div
-                className={`absolute top-0.5 w-4 h-4 bg-white border border-black transition-transform ${
-                  feature.isPremium ? 'translate-x-5' : 'translate-x-0.5'
-                }`}
-              />
-            </button>
-          </div>
-        </div>
+      </div>
+
+      <div className="flex shrink-0 items-center gap-6">
+        <Switch size="sm" isSelected={feature.isEnabled} onChange={() => onToggle(feature.id, "isEnabled")}>
+          Enabled
+        </Switch>
+        <Switch size="sm" isSelected={feature.isPremium} onChange={() => onToggle(feature.id, "isPremium")}>
+          Premium
+        </Switch>
       </div>
     </div>
   );
 }
+
+export default memo(PremiumFeatureCard);

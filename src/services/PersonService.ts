@@ -83,6 +83,7 @@ export class PersonService {
       const existingPerson = await PersonRepository.findDuplicate(
         sanitizedData.userId,
         sanitizedData.relationship,
+        sanitizedData.name,
         sanitizedData.birthData
       );
 
@@ -132,6 +133,7 @@ export class PersonService {
           const existingPerson = await PersonRepository.findDuplicate(
             sanitizedData.userId,
             sanitizedData.relationship,
+            sanitizedData.name,
             sanitizedData.birthData
           );
           

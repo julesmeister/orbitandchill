@@ -89,7 +89,7 @@ export const LabeledMatrixLine: React.FC<LineProps & {
         y={labelY}
         textAnchor="middle"
         dominantBaseline="central"
-        className="pointer-events-none select-none font-space-grotesk"
+        className="pointer-events-none select-none"
         fontSize={fontSize}
         fontFamily="Space Grotesk, system-ui, -apple-system, sans-serif"
         fill="#000000"

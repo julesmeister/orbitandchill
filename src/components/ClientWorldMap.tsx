@@ -20,7 +20,7 @@ export default function ClientWorldMap({ className, onCountryClick, whiteCountri
   if (!mounted) {
     return (
       <div className={`w-full ${className || ''}`}>
-        <div className="flex items-center justify-center bg-gray-100 h-96">
+        <div className="flex items-center justify-center bg-background-secondary-default h-96">
           <LoadingSpinner 
             variant="dots" 
             size="md" 

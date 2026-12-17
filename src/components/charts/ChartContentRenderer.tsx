@@ -5,6 +5,8 @@ import { useUserStore } from '@/store/userStore';
 import LoadingSpinner from '@/components/reusable/LoadingSpinner';
 import ChartDisplayContainer from './ChartDisplayContainer';
 import ChartEmptyState from './ChartEmptyState';
+import { Button } from '@/components/base/buttons/button';
+import type { Person } from '@/types/people';
 
 interface BirthData {
   dateOfBirth: string;
@@ -33,11 +35,14 @@ interface ChartContentRendererProps {
   loadingDescription: string;
   cachedChart: CachedChart | null;
   personToShow: PersonToShow | null;
+  chartPerson?: Person | null;
   birthDataToShow: BirthData | null;
   chartSubjectAvatar: string;
   activeTab: string;
   isGenerating: boolean;
   hasBirthData?: boolean;
+  error?: string | null;
+  onRetry: () => void;
   onRegenerateChart: () => void;
   onPersonChange: (person: any) => void;
   onAddPersonClick: () => void;
@@ -54,11 +59,14 @@ export default function ChartContentRenderer({
   loadingDescription,
   cachedChart,
   personToShow,
+  chartPerson,
   birthDataToShow,
   chartSubjectAvatar,
   activeTab,
   isGenerating,
   hasBirthData = false,
+  error,
+  onRetry,
   onRegenerateChart,
   onPersonChange,
   onAddPersonClick,
@@ -91,6 +99,15 @@ export default function ChartContentRenderer({
       return <ChartEmptyState />;
     }
   }
+  if (error && !cachedChart) {
+    return (
+      <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-3xl border border-border-error-default bg-background-primary-default p-8 text-center">
+        <h2 className="text-title-3-semibold text-text-primary">Chart generation failed</h2>
+        <p className="text-body-regular text-text-secondary">{error}</p>
+        <Button onClick={onRetry}>Try again</Button>
+      </div>
+    );
+  }
   // Loading state - use dynamic ChartEmptyState instead of blank spinner
   if (isLoading) {
     return (
@@ -110,6 +127,7 @@ export default function ChartContentRenderer({
       <ChartDisplayContainer
         cachedChart={cachedChart}
         personToShow={personToShow}
+        chartPerson={chartPerson}
         birthDataToShow={birthDataToShow}
         chartSubjectAvatar={chartSubjectAvatar}
         activeTab={activeTab}

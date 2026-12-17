@@ -1,13 +1,28 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React from 'react';
-import { useRouter } from 'next/navigation';
-import NatalChartForm from '@/components/forms/NatalChartForm';
-import { NatalChartFormData } from '@/hooks/useNatalChartForm';
-import ChartPreview from '@/components/charts/ChartPreview';
-import { NatalChartSectionConfig } from '@/config/sectionConfigs';
-import { User } from '@/types/user';
+import React from "react";
+import dynamic from "next/dynamic";
+import { useRouter } from "next/navigation";
+import { RiHashtag, RiHome4Line, RiPlanetLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import NatalChartForm from "@/components/forms/NatalChartForm";
+import { NatalChartFormData } from "@/hooks/useNatalChartForm";
+import ChartPreview from "@/components/charts/ChartPreview";
+import { NatalChartSectionConfig } from "@/config/sectionConfigs";
+import { User } from "@/types/user";
+import "@/components/home/natalHero.css";
+
+const NatalHeroScene = dynamic(() => import("@/components/home/NatalHeroScene"), {
+  ssr: false,
+  loading: () => <div className="natal-hero__scene--loading" aria-hidden="true" />,
+});
+
+const FEATURE_STYLE = [
+  { Icon: RiHome4Line, tone: "var(--color-brand-pink)" },
+  { Icon: RiHashtag, tone: "var(--color-brand-sky)" },
+  { Icon: RiPlanetLine, tone: "var(--color-brand-yellow)" },
+];
 
 interface NatalChartSectionProps {
   config: NatalChartSectionConfig;
@@ -28,95 +43,72 @@ const NatalChartSection: React.FC<NatalChartSectionProps> = ({
   isGenerating,
   onFormSubmit,
   onEditData,
-  className = ''
+  className = "",
 }) => {
   const router = useRouter();
+  const hasPreview = !!(shouldShowChart && cachedChart && cachedChart.svg && cachedChart.metadata?.birthData);
 
   return (
-    <section className={`px-[5%] py-20 min-h-screen flex items-center ${className}`} id="natal-chart-section">
-      <div className="max-w-7xl mx-auto w-full">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-0 bg-white border border-black">
-          {/* Left Side - Form */}
-          <div className="p-8 border-r border-black">
-            {shouldShowChart && cachedChart && cachedChart.svg && cachedChart.metadata?.birthData ? (
-              <div className="space-y-6">
-                <ChartPreview
-                  svgContent={cachedChart.svg}
-                  userName={user?.username || 'Your'}
-                  birthData={cachedChart.metadata.birthData}
-                />
-
-                {/* Action Buttons - Synapsas Style */}
-                <div className="flex gap-0 border border-black overflow-hidden">
-                  <button
-                    onClick={() => router.push('/chart')}
-                    className="flex-1 bg-black text-white p-4 font-space-grotesk font-semibold hover:bg-gray-800 transition-all duration-300 border-r border-black"
-                  >
-                    {config.actionButtons.viewChart}
-                  </button>
-                  <button
-                    onClick={onEditData}
-                    className="flex-1 bg-white text-black p-4 font-space-grotesk font-semibold hover:bg-black hover:text-white transition-all duration-300"
-                  >
-                    {config.actionButtons.editData}
-                  </button>
-                </div>
-
-                {/* Quick Stats */}
-                <div className="p-6 border border-black" style={{ backgroundColor: config.quickInsights.backgroundColor }}>
-                  <h4 className="font-space-grotesk font-bold text-black mb-4">{config.quickInsights.title}</h4>
-                  <div className="font-open-sans text-black space-y-2">
-                    {config.quickInsights.items.map((item, index) => (
-                      <p key={index}>{item}</p>
-                    ))}
-                  </div>
+    <section className={`natal-hero ${className}`} aria-label="Create your natal chart">
+      <div className="natal-hero__frame overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default shadow-card">
+        <div className="natal-hero__panel natal-hero__panel--form">
+          {hasPreview ? (
+            <div className="natal-hero__preview">
+              <ChartPreview
+                svgContent={cachedChart.svg}
+                userName={user?.username || "Your"}
+                birthData={cachedChart.metadata.birthData}
+              />
+              <div className="flex gap-2">
+                <Button variant="primary" className="flex-1" onClick={() => router.push("/chart")}>
+                  {config.actionButtons.viewChart}
+                </Button>
+                <Button variant="secondary" className="flex-1" onClick={onEditData}>
+                  {config.actionButtons.editData}
+                </Button>
+              </div>
+              <div
+                className="natal-hero__insights rounded-2xl p-5"
+                style={{ backgroundColor: config.quickInsights.backgroundColor }}
+              >
+                <h4 className="mb-3 text-body-semibold text-text-primary">{config.quickInsights.title}</h4>
+                <div className="space-y-1 text-body-regular text-text-primary">
+                  {config.quickInsights.items.map((item, index) => (
+                    <p key={index}>{item}</p>
+                  ))}
                 </div>
               </div>
-            ) : (
+            </div>
+          ) : (
+            <div className="natal-hero__form">
               <NatalChartForm
                 onSubmit={onFormSubmit}
-                submitText={
-                  isGenerating
-                    ? "Generating Chart..."
-                    : cachedChart
-                      ? "View Your Chart"
-                      : "Generate Chart"
-                }
+                isSubmitting={isGenerating}
+                submitText={isGenerating ? "Generating Chart..." : cachedChart ? "View Your Chart" : "Generate Chart"}
                 showSubmitButton={true}
               />
-            )}
-          </div>
-
-          {/* Right Side - Natal Chart Information */}
-          <div className="p-8 flex flex-col justify" style={{ backgroundColor: 'black' }}>
-            <div className="text-left mb-8">
-              <h2 className="font-space-grotesk text-3xl lg:text-4xl font-bold text-white mb-4">
-                {config.title}
-              </h2>
-              <p className="font-open-sans text-white/80 text-lg leading-relaxed mb-4">
-                {config.description}
-              </p>
             </div>
+          )}
+        </div>
 
-            <div className="space-y-6">
-              {config.features.map((feature, index) => (
-                <div key={index} className="flex items-start space-x-4">
-                  <div className="w-12 h-12 bg-white flex items-center justify-center flex-shrink-0">
-                    <span className="text-2xl">{feature.icon}</span>
+        <div className="natal-hero__panel natal-hero__panel--visual">
+          <NatalHeroScene />
+          <ul className="natal-hero__features">
+            {config.features.map((feature, index) => {
+              const style = FEATURE_STYLE[index % FEATURE_STYLE.length];
+              return (
+                <li key={feature.title}>
+                  <span className="natal-hero__feature-icon" style={{ background: style.tone }} aria-hidden="true">
+                    <style.Icon className="size-[18px]" />
+                  </span>
+                  <div className="min-w-0">
+                    <h3 className="text-body-2-medium text-text-primary">{feature.title}</h3>
+                    <p className="natal-hero__feature-text text-caption-1-regular text-text-secondary">{feature.description}</p>
                   </div>
-                  <div>
-                    <h3 className="font-space-grotesk text-lg font-bold text-white mb-2">{feature.title}</h3>
-                    <p className="font-open-sans text-white/80 text-sm leading-relaxed mb-2">
-                      {feature.description}
-                    </p>
-                    <p className="font-open-sans text-white/60 text-xs leading-relaxed">
-                      {feature.details}
-                    </p>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>

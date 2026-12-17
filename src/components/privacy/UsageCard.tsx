@@ -8,9 +8,9 @@ interface UsageCardProps {
 
 export default function UsageCard({ title, description }: UsageCardProps) {
   return (
-    <div className="border-l-4 border-black pl-4">
-      <h3 className="font-open-sans font-semibold text-black">{title}</h3>
-      <p className="font-open-sans text-black/80">{description}</p>
+    <div className="border-l-4 border-separator-border pl-4">
+      <h3 className=" font-semibold text-text-primary">{title}</h3>
+      <p className=" text-text-secondary">{description}</p>
     </div>
   );
 }

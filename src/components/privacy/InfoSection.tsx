@@ -9,8 +9,8 @@ interface InfoSectionProps {
 
 export default function InfoSection({ title, children, className = '' }: InfoSectionProps) {
   return (
-    <section className={`bg-white border border-black p-8 ${className}`}>
-      <h2 className="font-space-grotesk text-2xl font-bold text-black mb-6">{title}</h2>
+    <section className={`bg-background-primary-default border border-separator-border p-8 ${className}`}>
+      <h2 className=" text-2xl font-bold text-text-primary mb-6">{title}</h2>
       {children}
     </section>
   );

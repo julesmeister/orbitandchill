@@ -6,6 +6,7 @@ import ContentInputForm from './ContentInputForm';
 import GenerationSettings from './GenerationSettings';
 import UserPersonaManager from './UserPersonaManager';
 import { GenerationSettings as GenerationSettingsType } from '@/types/seeding';
+import { cx } from '@/utils/cx';
 
 export interface SeedingContentSectionProps {
   // Content Input
@@ -66,7 +67,7 @@ export default function SeedingContentSection({
   return (
     <>
       {/* Content Input & AI Configuration */}
-      <div className={`grid grid-cols-1 ${!areConfigSectionsHidden ? 'lg:grid-cols-2' : ''} gap-8 mb-8`}>
+      <div className={cx('mb-6 grid grid-cols-1 gap-6', !areConfigSectionsHidden && 'lg:grid-cols-2')}>
         <ContentInputForm
           pastedContent={pastedContent}
           onContentChange={onContentChange}

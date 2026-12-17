@@ -1,16 +1,19 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 import React from 'react';
-import { Search, Plus, Trash2 } from 'lucide-react';
+import { RiAddLine, RiDeleteBinLine } from '@remixicon/react';
+import { Button } from '@/components/base/buttons/button';
+import { SearchField } from '@/components/base/search-field/search-field';
+import { Select, SelectItem } from '@/components/base/select/select';
 import { FilterType, FilterSource } from '@/hooks/useFilterState';
 
 interface EventsActionBarProps {
   // Form actions
   openCreateForm: () => void;
-  
+
   // Selection actions
   selectedEvents: string[];
   handleBulkDelete: (selectedEvents: string[]) => Promise<void>;
-  
+
   // Filter state
   searchQuery: string;
   setSearchQuery: (query: string) => void;
@@ -19,6 +22,19 @@ interface EventsActionBarProps {
   selectedSource: FilterSource;
   setSelectedSource: (source: FilterSource) => void;
 }
+
+const TYPE_OPTIONS: ReadonlyArray<{ id: FilterType; label: string }> = [
+  { id: 'all', label: 'All Types' },
+  { id: 'benefic', label: 'Benefic' },
+  { id: 'challenging', label: 'Challenging' },
+  { id: 'neutral', label: 'Neutral' },
+];
+
+const SOURCE_OPTIONS: ReadonlyArray<{ id: FilterSource; label: string }> = [
+  { id: 'all', label: 'All Sources' },
+  { id: 'generated', label: 'Generated' },
+  { id: 'manual', label: 'Manual' },
+];
 
 export default function EventsActionBar({
   openCreateForm,
@@ -32,59 +48,53 @@ export default function EventsActionBar({
   setSelectedSource
 }: EventsActionBarProps) {
   return (
-    <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4 mb-8">
-      <div className="flex items-center gap-4">
-        <button
-          onClick={openCreateForm}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-black text-white border border-black font-medium hover:bg-gray-800 transition-colors"
-        >
-          <Plus className="w-4 h-4" />
+    <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-wrap items-center gap-3">
+        <Button variant="primary" leadingIcon={RiAddLine} onClick={openCreateForm}>
           Create Event
-        </button>
-        
+        </Button>
+
         {selectedEvents.length > 0 && (
-          <button
-            onClick={() => handleBulkDelete(selectedEvents)}
-            className="inline-flex items-center gap-2 px-4 py-2 bg-red-600 text-white border border-red-600 font-medium hover:bg-red-700 transition-colors"
-          >
-            <Trash2 className="w-4 h-4" />
+          <Button variant="danger" leadingIcon={RiDeleteBinLine} onClick={() => handleBulkDelete(selectedEvents)}>
             Delete ({selectedEvents.length})
-          </button>
+          </Button>
         )}
       </div>
-      
-      <div className="flex items-center gap-4">
-        <div className="relative">
-          <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-4 h-4" />
-          <input
-            type="text"
-            placeholder="Search events..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="pl-10 pr-4 py-2 border border-gray-300 focus:outline-none focus:border-black w-64"
-          />
-        </div>
-        
-        <select
-          value={selectedType}
-          onChange={(e) => setSelectedType(e.target.value as FilterType)}
-          className="px-3 py-2 border border-gray-300 focus:outline-none focus:border-black"
+
+      <div className="flex flex-wrap items-center gap-3">
+        <SearchField
+          aria-label="Search events"
+          placeholder="Search events..."
+          value={searchQuery}
+          onChange={setSearchQuery}
+          className="w-full sm:w-64"
+        />
+
+        <Select
+          aria-label="Filter by event type"
+          selectedKey={selectedType}
+          onSelectionChange={(key) => key != null && setSelectedType(key as FilterType)}
+          triggerClassName="min-w-36"
         >
-          <option value="all">All Types</option>
-          <option value="benefic">Benefic</option>
-          <option value="challenging">Challenging</option>
-          <option value="neutral">Neutral</option>
-        </select>
-        
-        <select
-          value={selectedSource}
-          onChange={(e) => setSelectedSource(e.target.value as FilterSource)}
-          className="px-3 py-2 border border-gray-300 focus:outline-none focus:border-black"
+          {TYPE_OPTIONS.map((option) => (
+            <SelectItem key={option.id} id={option.id} textValue={option.label}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
+
+        <Select
+          aria-label="Filter by event source"
+          selectedKey={selectedSource}
+          onSelectionChange={(key) => key != null && setSelectedSource(key as FilterSource)}
+          triggerClassName="min-w-36"
         >
-          <option value="all">All Sources</option>
-          <option value="generated">Generated</option>
-          <option value="manual">Manual</option>
-        </select>
+          {SOURCE_OPTIONS.map((option) => (
+            <SelectItem key={option.id} id={option.id} textValue={option.label}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </Select>
       </div>
     </div>
   );

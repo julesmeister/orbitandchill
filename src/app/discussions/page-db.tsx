@@ -80,7 +80,7 @@ export default function DiscussionsPage() {
 
 
   return (
-    <div className="bg-white">
+    <div className="bg-background-primary-default">
       {/* Hero Section */}
       <DiscussionsPageHero />
 

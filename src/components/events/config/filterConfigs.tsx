@@ -50,7 +50,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "Mercury retrograde creates tech glitches and miscommunications. Choose 'Direct' for smooth communication or 'All' to include retrograde periods.",
-    bgColor: 'bg-gray-100'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'moonPhaseFilter',
@@ -63,7 +63,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🌙 LUNAR TIMING GUIDE: 🌒 Waxing (BEST for starting) - building energy supports new projects, relationships, investments. 🌑 New Moon (good for planning) - fresh starts but energy is weak. 🌕 Full Moon (AVOID for new things) - peak energy but crisis-prone, emotional, overwhelming. 🌘 Waning (good for clearing) - releasing, ending, decluttering. Choose Waxing for most new ventures!",
-    bgColor: 'bg-gray-100'
+    bgColor: 'bg-background-secondary-default'
   },
   // Moon Sign Filter commented out per user request - info added to event titles instead
   // {
@@ -80,7 +80,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
   //     { value: 'all', label: 'All' }
   //   ],
   //   tooltip: "🌙 MOON SIGN ELECTIONAL GUIDE: 💇 Hair Growth (Cancer/Scorpio/Pisces/Taurus) - water signs for growth, Taurus for strength. 💇 Hair Trim (Virgo) - precision cutting for maintenance. ✈️ Travel Flexible (Gemini/Virgo/Sagittarius/Pisces) - mutable signs for adaptability. ✈️ Travel Stable (avoid fixed signs if flexibility needed). 🎨 Creative (Leo/Libra/Pisces) - fire for drama, air for beauty, water for imagination. 🍀 Luck (Cancer/Taurus + Jupiter aspects) - Moon in domicile/exaltation.",
-  //   bgColor: 'bg-blue-50'
+  //   bgColor: 'bg-accent-50'
   // },
   {
     key: 'dignityFilter',
@@ -91,7 +91,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "Planetary dignity shows planet strength: Exalted planets are super-powered, Strong planets work well, weak planets struggle. Better dignity = smoother outcomes.",
-    bgColor: 'bg-gray-100'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'maleficFilter',
@@ -102,7 +102,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "⚔️ MARS & SATURN INFLUENCE: 'Avoid' excludes harsh Mars-Saturn combinations (conflict, restriction). 'Soft' includes gentle aspects only (trine/sextile = flowing energy). 'All' includes challenging aspects too. For easy outcomes, choose Soft or Avoid.",
-    bgColor: 'bg-gray-100'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'scoreFilter',
@@ -113,7 +113,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "Overall timing quality score: 8+ is excellent (rare but powerful), 6+ is good (balanced), All shows every timing. Higher scores mean better cosmic support.",
-    bgColor: 'bg-gray-100'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'electionalFilter',
@@ -135,7 +135,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🪐 JUPITER SECTOR TIMING: Current Jupiter in Gemini favors Transportation, Communication, Social Media, Internet companies. 'Favored' shows only current Jupiter-ruled activities. 'Avoid Saturn' excludes sectors opposed by Saturn (currently Pisces = avoid medical/pharma). Jupiter changes signs yearly - major sector shifts!",
-    bgColor: 'bg-yellow-50'
+    bgColor: 'bg-[var(--color-brand-yellow)]'
   },
   {
     key: 'magicFormulaFilter',
@@ -146,7 +146,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "✨ MAGIC FORMULA (CURRENTLY INACTIVE): Grace Morris discovered that stocks hitting $1000+ per share ALL have Sun-Jupiter-Pluto combinations. However, Jupiter and Pluto are not in aspect during 2025 (~215° apart). Last active: 2020. Next active period: ~2033-2035. This filter will return no results until astronomical conditions change.",
-    bgColor: 'bg-purple-50'
+    bgColor: 'bg-[var(--color-brand-lavender)]'
   },
   {
     key: 'voidMoonFilter',
@@ -157,7 +157,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🌙 VOID OF COURSE MOON: When Moon makes no aspects before changing signs, projects tend to 'go nowhere'. 'Avoid' excludes these periods for important launches. 'Allow w/ Declination' includes void periods where Moon has declination aspects (less problematic). Essential for business timing!",
-    bgColor: 'bg-slate-50'
+    bgColor: 'bg-background-secondary-default'
   },
   {
     key: 'ingressFilter',
@@ -168,7 +168,7 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "🚀 PLANETARY INGRESS TIMING: Most powerful timing occurs within 3 weeks of major planets changing signs. '3-Week' shows optimal periods around ingresses. 'Exact' shows only exact change dates. Perfect for major launches, IPOs, business starts!",
-    bgColor: 'bg-green-50'
+    bgColor: 'bg-[var(--color-brand-green)]'
   },
   {
     key: 'economicCycleFilter',
@@ -179,6 +179,6 @@ export const ADVANCED_FILTERS: AdvancedFilter[] = [
       { value: 'all', label: 'All' }
     ],
     tooltip: "📈 ECONOMIC CYCLES: Based on outer planet positions. Currently Pluto leaving Capricorn (end of plutocrat era) entering Aquarius (common man era). Neptune approaching Aries (inflation cycle ~2025). 'Expansion' favors growth timing, 'Consolidation' favors conservative timing.",
-    bgColor: 'bg-blue-50'
+    bgColor: 'bg-accent-50'
   }
 ];

@@ -103,7 +103,7 @@ export async function PATCH(
           { 
             success: false, 
             error: 'Invalid input data', 
-            details: validationError.errors 
+            details: validationError.issues 
           },
           { status: 400 }
         );

@@ -2,6 +2,8 @@
 "use client";
 
 import React from 'react';
+import { RiSparkling2Line } from '@remixicon/react';
+import { Chip } from '@/components/base/badges/chip';
 
 interface DiscussionPreviewCardProps {
   item: any;
@@ -21,16 +23,21 @@ const DiscussionPreviewCard: React.FC<DiscussionPreviewCardProps> = ({
   actualReplyCount,
 }) => {
   return (
-    <div className="px-4 py-3 bg-gray-50 border-b border-gray-300 flex justify-between items-center">
-      <div className="flex items-center gap-3">
-        <span className="text-xs bg-green-100 text-green-800 px-2 py-1 rounded font-semibold">AI Generated</span>
-        <span className="text-xs text-gray-600">Original: {originalLength || 0} chars → Transformed: {contentLength || 0} chars</span>
+    <div className="flex flex-wrap items-center justify-between gap-3 border-b border-separator-border bg-background-secondary-default px-4 py-3">
+      <div className="flex flex-wrap items-center gap-3">
+        <Chip variant="caption" color="lime" className="gap-1">
+          <RiSparkling2Line className="size-3.5" aria-hidden />
+          AI Generated
+        </Chip>
+        <span className="text-caption-1-medium text-text-secondary">
+          Original: {originalLength || 0} chars → Transformed: {contentLength || 0} chars
+        </span>
       </div>
-      <div className="text-xs text-gray-600">
-        {assignedAuthor} • {category} • {actualReplyCount || 0} replies
+      <div className="text-caption-1-medium text-text-secondary">
+        {assignedAuthor} · {category} · {actualReplyCount || 0} replies
       </div>
     </div>
   );
 };
 
-export default DiscussionPreviewCard;
+export default React.memo(DiscussionPreviewCard);

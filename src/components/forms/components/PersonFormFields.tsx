@@ -20,9 +20,9 @@ export const PersonFormFields: React.FC<PersonFormFieldsProps> = ({
   return (
     <>
       {/* Name Section */}
-      <div className="p-4 md:border-r border-black">
+      <div className="p-4 md:border-r border-separator-border">
         <label className="synapsas-label mb-2 block">
-          Name {required && <span className="text-red-500">*</span>}
+          Name {required && <span className="text-text-error-primary">*</span>}
         </label>
         <input
           type="text"
@@ -35,7 +35,7 @@ export const PersonFormFields: React.FC<PersonFormFieldsProps> = ({
       </div>
 
       {/* Notes Section */}
-      <div className="p-4 border-b border-black">
+      <div className="p-4 border-b border-separator-border">
         <label className="synapsas-label mb-2 block">
           Notes (Optional)
         </label>

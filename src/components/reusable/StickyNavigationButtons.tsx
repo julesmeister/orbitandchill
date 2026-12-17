@@ -1,158 +1,106 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
-import React, { useState, useEffect } from 'react';
-import { homepageSections } from '@/config/sectionConfigs';
+import { useEffect, useState } from "react";
+import { Focusable } from "react-aria-components";
+import { RiArrowDownSLine, RiArrowUpSLine, RiCalendarEventLine, RiSparklingLine } from "@remixicon/react";
+import { Button } from "@/components/base/buttons/button";
+import { ProgressBar } from "@/components/base/progress/progress";
+import { Tooltip, TooltipTrigger } from "@/components/base/tooltip/tooltip";
+import { useDirection } from "@/components/foundations/direction/direction";
+import { homepageSections } from "@/config/sectionConfigs";
+import { cx } from "@/utils/cx";
 
 interface StickyNavigationButtonsProps {
   className?: string;
 }
 
-export default function StickyNavigationButtons({ className = "" }: StickyNavigationButtonsProps) {
+const navigationSections = [
+  ...homepageSections.map(({ id, sectionId, title }) => ({ id, sectionId, title, icon: RiSparklingLine })),
+  { id: "astrological-events", sectionId: "astrological-events-section", title: "Celestial Events", icon: RiCalendarEventLine },
+];
+
+export default function StickyNavigationButtons({ className }: StickyNavigationButtonsProps) {
   const [showButtons, setShowButtons] = useState(false);
-  const [isAtTop, setIsAtTop] = useState(true);
   const [isAtBottom, setIsAtBottom] = useState(false);
   const [activeSection, setActiveSection] = useState<string | null>(null);
+  const [progress, setProgress] = useState(0);
+  const direction = useDirection();
 
   useEffect(() => {
-    const handleScroll = () => {
-      const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-      const scrollHeight = document.documentElement.scrollHeight;
-      const clientHeight = document.documentElement.clientHeight;
-      
-      // Show buttons when not at the very top
+    const updatePosition = () => {
+      const { scrollTop, scrollHeight, clientHeight } = document.documentElement;
+      const scrollableHeight = Math.max(0, scrollHeight - clientHeight);
       setShowButtons(scrollTop > 100);
-      
-      // Track position for button states
-      setIsAtTop(scrollTop < 50);
       setIsAtBottom(scrollTop + clientHeight >= scrollHeight - 50);
+      setProgress(scrollableHeight ? Math.min(100, Math.max(0, Math.round((scrollTop / scrollableHeight) * 100))) : 0);
 
-      // Determine active section
-      let currentSection = null;
-      for (const section of homepageSections) {
-        const element = document.getElementById(section.sectionId);
-        if (element) {
-          const rect = element.getBoundingClientRect();
-          if (rect.top <= 200 && rect.bottom >= 200) {
-            currentSection = section.id;
-            break;
-          }
-        }
-      }
-      setActiveSection(currentSection);
+      const current = navigationSections.find((section) => {
+        const rect = document.getElementById(section.sectionId)?.getBoundingClientRect();
+        return rect && rect.top <= 200 && rect.bottom >= 200;
+      });
+      setActiveSection(current?.id ?? null);
     };
 
-    window.addEventListener('scroll', handleScroll);
-    handleScroll(); // Check initial state
-    
-    return () => window.removeEventListener('scroll', handleScroll);
+    const observer = new ResizeObserver(updatePosition);
+    observer.observe(document.documentElement);
+    window.addEventListener("scroll", updatePosition, { passive: true });
+    window.addEventListener("resize", updatePosition);
+    updatePosition();
+    return () => {
+      observer.disconnect();
+      window.removeEventListener("scroll", updatePosition);
+      window.removeEventListener("resize", updatePosition);
+    };
   }, []);
 
-  const scrollToTop = () => {
-    window.scrollTo({
-      top: 0,
-      behavior: 'smooth'
-    });
-  };
-
-  const scrollToBottom = () => {
-    window.scrollTo({
-      top: document.documentElement.scrollHeight,
-      behavior: 'smooth'
-    });
-  };
-
-  const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({
-        behavior: 'smooth',
-        block: 'start'
-      });
-    }
-  };
-
-  const getScrollProgress = () => {
-    const scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    const scrollHeight = document.documentElement.scrollHeight;
-    const clientHeight = document.documentElement.clientHeight;
-    return Math.min(100, Math.max(0, (scrollTop / (scrollHeight - clientHeight)) * 100));
-  };
+  const scrollBehavior = (): ScrollBehavior =>
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
 
   if (!showButtons) return null;
 
-  return (
-    <div className={`fixed right-6 top-1/2 transform -translate-y-1/2 z-50 flex flex-col gap-2 ${className}`}>
-      {/* Scroll to Top */}
-      <button
-        onClick={scrollToTop}
-        disabled={isAtTop}
-        className={`
-          w-12 h-12 border-2 border-black bg-white hover:bg-black hover:text-white
-          transition-all duration-200 group
-          ${isAtTop ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
-        `}
-        title="Scroll to top"
-      >
-        <svg 
-          className="w-6 h-6 mx-auto transform group-hover:scale-110 transition-transform" 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M5 15l7-7 7 7" />
-        </svg>
-      </button>
+  const placement = direction === "rtl" ? "right" : "left";
 
-      {/* Section Navigation Buttons */}
-      {homepageSections.map((section) => (
-        <button
-          key={section.id}
-          onClick={() => scrollToSection(section.sectionId)}
-          className={`
-            w-12 h-12 border-2 border-black transition-all duration-200 group
-            ${activeSection === section.id 
-              ? 'bg-black text-white shadow-xl' 
-              : 'bg-white hover:bg-black hover:text-white shadow-lg hover:shadow-xl'
-            }
-          `}
-          title={`Go to ${section.title}`}
-          style={{ backgroundColor: activeSection === section.id ? '#000' : section.backgroundColor }}
-        >
-          <div className="w-6 h-6 mx-auto transform group-hover:scale-110 transition-transform flex items-center justify-center">
-            {section.icon}
-          </div>
-        </button>
+  return (
+    <nav
+      aria-label="Home page navigation"
+      className={cx("fixed end-4 top-1/2 z-50 flex -translate-y-1/2 flex-col items-center gap-1 rounded-2xl border border-border-button-default bg-background-primary-default p-1.5 shadow-dropdown sm:end-6", className)}
+    >
+      <TooltipTrigger delay={300}>
+        <Focusable>
+          <Button variant="ghost" iconOnly leadingIcon={RiArrowUpSLine} aria-label="Scroll to top" onClick={() => window.scrollTo({ top: 0, behavior: scrollBehavior() })} />
+        </Focusable>
+        <Tooltip placement={placement}>Scroll to top</Tooltip>
+      </TooltipTrigger>
+
+      <div aria-hidden="true" className="h-px w-full bg-separator-border" />
+
+      {navigationSections.map((section) => (
+        <TooltipTrigger key={section.id} delay={300}>
+          <Focusable>
+            <Button
+              variant={activeSection === section.id ? "secondary" : "ghost"}
+              iconOnly
+              leadingIcon={section.icon}
+              aria-label={`Go to ${section.title}`}
+              aria-current={activeSection === section.id ? "location" : undefined}
+              onClick={() => document.getElementById(section.sectionId)?.scrollIntoView({ behavior: scrollBehavior(), block: "start" })}
+            />
+          </Focusable>
+          <Tooltip placement={placement}>{section.title}</Tooltip>
+        </TooltipTrigger>
       ))}
 
-      {/* Scroll to Bottom */}
-      <button
-        onClick={scrollToBottom}
-        disabled={isAtBottom}
-        className={`
-          w-12 h-12 border-2 border-black bg-white hover:bg-black hover:text-white
-          transition-all duration-200 group
-          ${isAtBottom ? 'opacity-50 cursor-not-allowed' : 'shadow-lg hover:shadow-xl'}
-        `}
-        title="Scroll to bottom"
-      >
-        <svg 
-          className="w-6 h-6 mx-auto transform group-hover:scale-110 transition-transform" 
-          fill="none" 
-          stroke="currentColor" 
-          viewBox="0 0 24 24"
-        >
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
-        </svg>
-      </button>
+      <div aria-hidden="true" className="h-px w-full bg-separator-border" />
 
-      {/* Current Position Indicator */}
-      <div className="w-12 h-1 bg-white border border-black mt-2">
-        <div 
-          className="h-full bg-black transition-all duration-300"
-          style={{ width: `${getScrollProgress()}%` }}
-        />
-      </div>
-    </div>
+      <TooltipTrigger delay={300}>
+        <Focusable>
+          <Button variant="ghost" iconOnly leadingIcon={RiArrowDownSLine} aria-label="Scroll to bottom" onClick={() => window.scrollTo({ top: document.documentElement.scrollHeight, behavior: scrollBehavior() })} disabled={isAtBottom} />
+        </Focusable>
+        <Tooltip placement={placement}>Scroll to bottom</Tooltip>
+      </TooltipTrigger>
+
+      <ProgressBar aria-label="Page scroll progress" value={progress} size="sm" className="w-full px-1 pb-1" />
+    </nav>
   );
 }

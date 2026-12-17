@@ -140,7 +140,7 @@ export default function AstrocartographyPageClient() {
     calculateAstrocartography
   } = useAstrocartography({
     autoCalculate: false, // We'll manually trigger calculation with current person's data
-    includePlanets: ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn'] // Always include all planets
+    includePlanets: ['sun', 'moon', 'mercury', 'venus', 'mars', 'jupiter', 'saturn', 'uranus', 'neptune', 'pluto'] // Always include all planets
   });
 
   // Use custom hooks for data processing
@@ -202,8 +202,8 @@ export default function AstrocartographyPageClient() {
 
       {/* Fullscreen Map Modal */}
       {isFullscreen && (
-        <Suspense fallback={<div className="fixed inset-0 bg-black bg-opacity-75 flex items-center justify-center z-50">
-          <div className="text-white">Loading fullscreen map...</div>
+        <Suspense fallback={<div className="fixed inset-0 bg-text-primary/75 flex items-center justify-center z-50">
+          <div className="text-text-white">Loading fullscreen map...</div>
         </div>}>
           <FullscreenMapModal
             isFullscreen={isFullscreen}
@@ -225,7 +225,7 @@ export default function AstrocartographyPageClient() {
         </Suspense>
       )}
 
-      <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50 to-purple-50 pb-6">
+      <div className="min-h-screen bg-background-full pb-6">
         {/* Header Section */}
         <AstrocartographyHeader
           currentPerson={currentPerson}
@@ -249,7 +249,7 @@ export default function AstrocartographyPageClient() {
                 warnings={timeZoneInfo.warnings}
                 confidence={timeZoneInfo.confidence}
                 timeZone={timeZoneInfo.timeZone}
-                className="bg-white/60 backdrop-blur-sm border border-slate-200"
+                className="bg-background-primary-default border border-border-button-default shadow-xs"
               />
             </div>
           )}
@@ -273,40 +273,37 @@ export default function AstrocartographyPageClient() {
         {/* Error Display */}
         {astroError && (
           <div className="px-6 md:px-12 lg:px-20 mb-6">
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4">
-              <p className="text-red-600 text-sm">{astroError}</p>
+            <div className="bg-background-tertiary-error border border-border-error-default rounded-lg p-4">
+              <p className="text-text-error-primary text-sm">{astroError}</p>
             </div>
           </div>
         )}
 
-        {/* Info Cards */}
+        {/* Map Section */}
+        <div className="px-6 pb-4 md:px-12 lg:px-20">
+          <AstrocartographyMap
+            onCountryClick={handleCountryClick}
+            onMapClick={handleMapClick}
+            astrocartographyLines={astrocartographyLines}
+            parans={parans}
+            onLineHover={handleLineHover}
+            onLineHoverEnd={handleLineHoverEnd}
+            hoveredLine={hoveredLine}
+            showReferencePoints={showReferencePoints}
+            showParans={showParans}
+            visiblePlanets={visiblePlanets}
+            isCalculating={isCalculating}
+            hasAstroData={hasAstroData}
+            onTogglePlanet={togglePlanet}
+          />
+        </div>
+
         <AstrocartographyInfoCards
           hasAstroData={hasAstroData}
           visiblePlanets={visiblePlanets}
           parans={parans || []}
           selectedCountry={selectedCountry}
         />
-
-        {/* Map Section */}
-        <div className="px-6 md:px-12 lg:px-20 mb-8">
-          <div className="bg-white/60 backdrop-blur-sm border border-slate-200 overflow-hidden">
-            <AstrocartographyMap
-              onCountryClick={handleCountryClick}
-              onMapClick={handleMapClick}
-              astrocartographyLines={astrocartographyLines}
-              parans={parans}
-              onLineHover={handleLineHover}
-              onLineHoverEnd={handleLineHoverEnd}
-              hoveredLine={hoveredLine}
-              showReferencePoints={showReferencePoints}
-              showParans={showParans}
-              visiblePlanets={visiblePlanets}
-              isCalculating={isCalculating}
-              hasAstroData={hasAstroData}
-              onTogglePlanet={togglePlanet}
-            />
-          </div>
-        </div>
 
         {/* Analysis Modal */}
         {isAnalyzing && astroAnalysis && (

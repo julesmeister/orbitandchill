@@ -37,11 +37,11 @@ export default function AstrologyResources({ className = "" }: AstrologyResource
   ];
 
   return (
-    <div className={`bg-gray-50 rounded-lg p-6 ${className}`}>
-      <h3 className="text-lg font-semibold text-gray-900 mb-4">
+    <div className={`bg-background-secondary-default rounded-lg p-6 ${className}`}>
+      <h3 className="text-lg font-semibold text-text-primary mb-4">
         Authoritative Astrology Resources
       </h3>
-      <p className="text-sm text-gray-600 mb-4">
+      <p className="text-sm text-text-secondary mb-4">
         Explore these trusted sources for deeper astrological knowledge:
       </p>
       <ul className="space-y-3">
@@ -51,20 +51,20 @@ export default function AstrologyResources({ className = "" }: AstrologyResource
               href={resource.url}
               target="_blank"
               rel={resource.rel}
-              className="group flex flex-col hover:bg-white rounded p-2 transition-colors"
+              className="group flex flex-col hover:bg-background-primary-hover rounded p-2 transition-colors"
             >
-              <span className="text-blue-600 group-hover:text-blue-700 font-medium">
+              <span className="text-accent-600 group-hover:text-accent-700 font-medium">
                 {resource.name} ↗
               </span>
-              <span className="text-xs text-gray-500 mt-1">
+              <span className="text-xs text-text-tertiary mt-1">
                 {resource.description}
               </span>
             </a>
           </li>
         ))}
       </ul>
-      <div className="mt-4 pt-4 border-t border-gray-200">
-        <p className="text-xs text-gray-500">
+      <div className="mt-4 pt-4 border-t border-separator-border">
+        <p className="text-xs text-text-tertiary">
           These external resources provide scientific data and professional insights to complement our tools.
         </p>
       </div>

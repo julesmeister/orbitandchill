@@ -1,9 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 "use client";
 
+import { Button } from "@/components/base/buttons/button";
+import { RiCloseLine, RiInformationLine } from "@remixicon/react";
 import React, { useEffect, useState } from 'react';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faInfoCircle, faTimes } from '@fortawesome/free-solid-svg-icons';
+
+
 
 interface ValidationToastProps {
   title: string;
@@ -52,7 +54,7 @@ export default function ValidationToast({
     <div className="fixed bottom-4 right-4 z-[100]">
       <div 
         className={`
-          px-6 py-5 bg-white border-2 border-black shadow-xl max-w-md w-full
+          px-6 py-5 bg-background-primary-default border border-separator-border shadow-xl max-w-md w-full
           transform transition-all duration-300 ease-out
           ${isVisible 
             ? 'translate-x-0 opacity-100 scale-100' 
@@ -65,37 +67,33 @@ export default function ValidationToast({
           <div className="flex items-center gap-3">
             {/* Info icon */}
             <div className="flex-shrink-0">
-              <FontAwesomeIcon 
-                icon={faInfoCircle} 
-                className="w-5 h-5 text-black" 
-              />
+              <RiInformationLine className="w-5 h-5 text-text-primary" />
             </div>
             
             {/* Title */}
-            <h3 className="text-lg font-bold text-black font-space-grotesk">
+            <h3 className="text-lg font-bold text-text-primary">
               {title}
             </h3>
           </div>
           
           {/* Close button */}
-          <button
+          <Button
+            variant="ghost"
+            size="small"
+            iconOnly
+            leadingIcon={RiCloseLine}
+            aria-label="Close"
             onClick={onClose}
-            className="flex-shrink-0 p-1 hover:bg-gray-100 transition-colors duration-200"
             title="Close"
-          >
-            <FontAwesomeIcon 
-              icon={faTimes} 
-              className="w-4 h-4 text-black" 
-            />
-          </button>
+          />
         </div>
 
         {/* Error list */}
         <div className="space-y-2">
           {errors.map((error, index) => (
             <div key={index} className="flex items-start gap-2">
-              <div className="w-1 h-1 bg-black rounded-full mt-2 flex-shrink-0"></div>
-              <p className="text-sm text-black font-open-sans leading-relaxed">
+              <div className="w-1 h-1 bg-text-primary rounded-full mt-2 flex-shrink-0"></div>
+              <p className="text-sm text-text-primary leading-relaxed">
                 {error}
               </p>
             </div>
