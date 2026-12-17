@@ -103,7 +103,8 @@ export class ChartApiService {
     }
 
     const pending = this.requestChartWithRetry(request).then((result) => {
-      if (result.chart && result.chart.userId !== request.userId) {
+      if (result.chart && String(result.chart.userId ?? '').trim() !== String(request.userId).trim()) {
+        console.error('[chart-gen] owner mismatch', { chartOwner: result.chart.userId, requested: request.userId, chartId: result.chart.id });
         throw new Error('Chart owner does not match the requested user');
       }
       if (result.chart && !result.temporary && inFlightCharts.get(key)?.result === pending) {

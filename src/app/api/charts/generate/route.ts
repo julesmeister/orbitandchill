@@ -6,6 +6,7 @@ import { UserService } from '@/db/services/userService';
 import { generateNatalChart } from '@/utils/natalChart';
 import { detectStelliums } from '@/utils/stelliumDetection';
 import { normalizeChartRequest, NormalizedChartRequest } from '@/utils/chartRequestValidation';
+import { ownedChart } from '@/lib/chart-session/chartOwner';
 
 // Global type for loop detection
 declare global {
@@ -283,7 +284,9 @@ export async function POST(request: NextRequest) {
   global.lastChartRequest = { userId: req.userId, timestamp: Date.now() };
 
   try {
-    const savedChart = await findSavedChart(req, requestId);
+    const savedLookup = ownedChart(await findSavedChart(req, requestId), req.userId);
+    if (savedLookup.issue) console.warn(`[chart ${requestId}] found chart owner ${savedLookup.issue} (owner ${savedLookup.owner ?? 'none'})`);
+    const savedChart = savedLookup.chart;
     if (savedChart) {
       if (!isLikelyLoop) {
         scheduleAnalytics({
@@ -318,13 +321,17 @@ export async function POST(request: NextRequest) {
 
     await ensureChartOwner(req, requestId);
     const saveResult = await saveChart(req, calculated, requestId);
+    const saved = ownedChart(saveResult.chart, req.userId);
+    if (saved.issue) console.warn(`[chart ${requestId}] new chart owner ${saved.issue} (owner ${saved.owner ?? 'none'})`);
+    const ownedSaved = saved.chart;
+    const saveWarning = saved.issue === 'mismatch' ? 'saved chart belongs to another user' : saveResult.warning;
 
-    if (saveResult.chart) {
+    if (ownedSaved) {
       if (!isLikelyLoop) {
         scheduleAnalytics({
           chartType: req.chartType,
           userId: req.userId,
-          chartId: saveResult.chart.id,
+          chartId: ownedSaved.id,
           title: req.title || 'Natal Chart',
           theme: req.theme || 'default',
           isPublic: req.isPublic,
@@ -334,7 +341,7 @@ export async function POST(request: NextRequest) {
       }
       await updateUserChartProfile(req.userId, calculated.metadata, requestId);
       console.info(`[chart ${requestId}] generated and saved in ${Date.now() - startedAt}ms`);
-      return NextResponse.json({ success: true, chart: saveResult.chart, cached: false, requestId });
+      return NextResponse.json({ success: true, chart: ownedSaved, cached: false, requestId });
     }
 
     console.warn(`[chart ${requestId}] generated but not saved in ${Date.now() - startedAt}ms`);
@@ -343,7 +350,7 @@ export async function POST(request: NextRequest) {
       chart: buildTemporaryChart(req, calculated),
       cached: false,
       temporary: true,
-      warning: 'Chart generated but not saved: ' + (saveResult.warning || 'unknown reason'),
+      warning: 'Chart generated but not saved: ' + (saveWarning || 'unknown reason'),
       requestId,
     });
   } catch (error) {
