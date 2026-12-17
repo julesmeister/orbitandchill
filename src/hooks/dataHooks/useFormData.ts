@@ -64,7 +64,7 @@ export function useFormData({
     coordinates: { lat: '', lon: '' },
   });
 
-  const [relationship, setRelationship] = useState<Person['relationship']>('self');
+  const [relationship, setRelationship] = useState<Person['relationship']>('other');
   const [notes, setNotes] = useState('');
   const [isDefault, setIsDefault] = useState(false);
   const [isSaving, setIsSaving] = useState(false);
@@ -148,7 +148,7 @@ export function useFormData({
         locationOfBirth: '',
         coordinates: { lat: '', lon: '' },
       });
-      setRelationship('self');
+      setRelationship('other');
       setNotes('');
       setIsDefault(false);
       hasInitializedRef.current = null;
@@ -253,7 +253,7 @@ export function useFormData({
         }
 
         // If this person represents the user ('self'), sync data to user store
-        if (savedPerson.relationship === 'self') {
+        if (savedPerson.relationship === 'self' && editingPerson?.relationship === 'self' && Boolean(editingPerson?.isDefault)) {
           const { name: _name, ...birthData } = formData;
           await updateBirthData(birthData);
         }

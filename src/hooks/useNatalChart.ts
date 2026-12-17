@@ -26,7 +26,7 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
   const activePerson = selectedPerson || defaultPerson;
 
   const activePersonData = (() => {
-    if (selectedPerson && selectedPerson.relationship !== 'self') {
+    if (selectedPerson?.birthData?.dateOfBirth && !(selectedPerson.relationship === 'self' && selectedPerson.isDefault)) {
       return selectedPerson.birthData;
     }
     if (user?.birthData?.dateOfBirth && user?.birthData?.timeOfBirth &&

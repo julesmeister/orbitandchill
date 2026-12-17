@@ -26,7 +26,7 @@ export const useChartPage = () => {
   const [isHandoffPending, setIsHandoffPending] = useState(false);
   
   // Use people system's selected person, or local state, or default person
-  const explicitSelectedPerson = selectedPerson || peopleSelectedPerson;
+  const explicitSelectedPerson = peopleSelectedPerson || selectedPerson;
   const activeSelectedPerson = explicitSelectedPerson || defaultPerson;
   
   // Chart management
