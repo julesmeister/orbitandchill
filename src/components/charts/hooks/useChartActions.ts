@@ -5,6 +5,7 @@ import { Person } from '../../../types/people';
 import type { UsePeopleAPIReturn } from '../../../hooks/usePeopleAPI';
 import { useStatusToast } from '../../../hooks/useStatusToast';
 import { useUserStore } from '../../../store/userStore';
+import { pickActivePerson, isOwnerProfileId } from '../../../lib/chart-session/profilePerson';
 
 interface UseChartActionsProps {
   chartId?: string;
@@ -13,82 +14,85 @@ interface UseChartActionsProps {
   chartPerson?: Person | null;
 }
 
+/**
+ * Quick-action logic (architecture batch 6).
+ * Every action targets pickActivePerson(): the same person the chart shows,
+ * never an arbitrary friend picked as a fallback.
+ */
 export function useChartActions({ chartId, onPersonChange, peopleApi, chartPerson }: UseChartActionsProps) {
   const router = useRouter();
-  const { selectedPerson, defaultPerson, setSelectedPerson } = peopleApi;
+  const { selectedPerson, people, setSelectedPerson } = peopleApi;
   const { user } = useUserStore();
   const { showLoading, showSuccess, showError } = useStatusToast();
-  
-  // Refs to prevent unnecessary re-renders
+
   const isShareInProgressRef = useRef(false);
 
-  // Memoized current person selection for optimization
-  const currentPerson = useMemo(() => chartPerson || selectedPerson || defaultPerson, [chartPerson, selectedPerson, defaultPerson]);
+  const currentPerson = useMemo(() => pickActivePerson({
+    chartPerson,
+    selected: selectedPerson,
+    people,
+    owner: user ? { id: user.id, username: user.username, birthData: user.birthData } : null,
+  }), [chartPerson, selectedPerson, people, user]);
 
-  // Memoized person availability check
-  const hasPersonData = useMemo(() => Boolean(currentPerson), [currentPerson]);
+  /** True when the owner has no saved "self" entry; their details live in the account profile. */
+  const isOwnerProfile = isOwnerProfileId(currentPerson?.id);
+  const hasPersonData = Boolean(currentPerson);
+  const isUnsavedChart = Boolean(chartId && chartId.indexOf('temp-') === 0);
+  const canShare = Boolean(chartId && user?.id && hasPersonData && !isUnsavedChart);
 
-  // Memoized share button availability
-  const canShare = useMemo(() => Boolean(chartId && user?.id && hasPersonData), [chartId, user?.id, hasPersonData]);
-
-  // Unified person selection handler with dual store sync
   const handlePersonSelect = useCallback((person: Person | null) => {
     setSelectedPerson(person?.id || null);
-    
-    // Notify parent component
     onPersonChange?.(person);
   }, [setSelectedPerson, onPersonChange]);
 
-  // Handle share chart button click
+  /** The owner's own details are edited on the home form ("Me"). */
+  const openOwnerProfileEditor = useCallback(() => {
+    router.push('/');
+  }, [router]);
+
   const handleShareChart = useCallback(async () => {
-    // Prevent multiple simultaneous share operations
     if (isShareInProgressRef.current) return;
-    
+
     if (!user?.id) {
       showError('Share Failed', 'User not available');
       return;
     }
-
     if (!currentPerson) {
       showError('Share Failed', 'No person selected for chart generation');
       return;
     }
-    
-    isShareInProgressRef.current = true;
+    if (isUnsavedChart) {
+      showError('Share Unavailable', 'This chart was not saved yet. Regenerate it and try again.');
+      return;
+    }
 
+    isShareInProgressRef.current = true;
     try {
       if (!chartId) throw new Error('No chart available to share');
       showLoading('Generating Share Link', 'Creating a shareable link...');
 
       const shareResponse = await fetch(`/api/charts/${chartId}/share`, {
         method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
+        headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ userId: user.id }),
       });
-
       if (!shareResponse.ok) {
         throw new Error(`Failed to generate share link: ${shareResponse.status}`);
       }
-
       const shareData = await shareResponse.json();
-      
-      if (shareData.shareUrl) {
+      if (!shareData.shareUrl) throw new Error('No share URL returned from server');
+
+      try {
+        await navigator.clipboard.writeText(shareData.shareUrl);
+        showSuccess('Link Copied!', 'Chart share link has been copied to your clipboard');
+      } catch {
         try {
+          window.focus();
           await navigator.clipboard.writeText(shareData.shareUrl);
           showSuccess('Link Copied!', 'Chart share link has been copied to your clipboard');
-        } catch (clipboardError) {
-          try {
-            window.focus();
-            await navigator.clipboard.writeText(shareData.shareUrl);
-            showSuccess('Link Copied!', 'Chart share link has been copied to your clipboard');
-          } catch (retryError) {
-            showSuccess('Share Link Ready', `Copy this link: ${shareData.shareUrl}`);
-          }
+        } catch {
+          showSuccess('Share Link Ready', `Copy this link: ${shareData.shareUrl}`);
         }
-      } else {
-        throw new Error('No share URL returned from server');
       }
     } catch (error) {
       console.error('Share chart error:', error);
@@ -96,15 +100,13 @@ export function useChartActions({ chartId, onPersonChange, peopleApi, chartPerso
     } finally {
       isShareInProgressRef.current = false;
     }
-  }, [user?.id, currentPerson, chartId, showLoading, showSuccess, showError]);
+  }, [user?.id, currentPerson, chartId, isUnsavedChart, showLoading, showSuccess, showError]);
 
-  // Optimized astrocartography navigation with person sync
   const handleAstrocartographyClick = useCallback(() => {
     if (!currentPerson) {
       showError('Navigation Error', 'Please select a person first');
       return;
     }
-    
     try {
       const personDataForAstro = {
         id: currentPerson.id,
@@ -114,15 +116,7 @@ export function useChartActions({ chartId, onPersonChange, peopleApi, chartPerso
         notes: currentPerson.notes,
         isDefault: currentPerson.isDefault || false,
       };
-      
-      // Store the current person data in sessionStorage so astrocartography page can access it
       sessionStorage.setItem('astro_person_data', JSON.stringify(personDataForAstro));
-      console.log('⚡ ChartActions: Storing person data for astrocartography:', personDataForAstro);
-      
-      // Store person selection for astrocartography
-      sessionStorage.setItem('selected_person_id', currentPerson.id);
-      
-      // Navigate to astrocartography page
       router.push('/astrocartography');
     } catch (error) {
       console.error('Error preparing person data for astrocartography:', error);
@@ -134,8 +128,10 @@ export function useChartActions({ chartId, onPersonChange, peopleApi, chartPerso
     currentPerson,
     hasPersonData,
     canShare,
+    isOwnerProfile,
     handlePersonSelect,
     handleShareChart,
     handleAstrocartographyClick,
+    openOwnerProfileEditor,
   };
 }

@@ -6,6 +6,7 @@ import React, { useEffect, Suspense } from 'react';
 import { usePeopleAPI } from '../../hooks/usePeopleAPI';
 import { useUserStore } from '../../store/userStore';
 import { Person } from '../../types/people';
+import { pickActivePerson } from '../../lib/chart-session/profilePerson';
 import { useAstrocartography } from '../../hooks/useAstrocartography';
 import TimeZoneWarnings from '../../components/astrocartography/TimeZoneWarnings';
 import CalculationMethodInfo from '../../components/astrocartography/CalculationMethodInfo';
@@ -73,7 +74,12 @@ export default function AstrocartographyPageClient() {
   const selectedPerson = selectedPersonId ? people.find(p => p.id === selectedPersonId) || null : null;
   
   // Priority: astro person data from chart navigation, then selected person, then default person, then first person
-  const currentPerson = astroPersonData || selectedPerson || defaultPerson || people[0];
+  // Same rule as the chart: chart hand-off, then selection, then the owner. Never people[0].
+  const currentPerson = astroPersonData || pickActivePerson({
+    selected: selectedPerson,
+    people,
+    owner: user ? { id: user.id, username: user.username, birthData: user.birthData } : null,
+  });
   
   // Debug log the current person being used
   useEffect(() => {

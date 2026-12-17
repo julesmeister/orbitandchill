@@ -151,7 +151,7 @@ export async function GET(
 
     const response = PersonDataTransformers.createPersonResponse(result.data);
     return HttpResponseUtils.success(response, {
-      'Cache-Control': 'private, max-age=300'
+      'Cache-Control': 'no-store'
     });
 
   } catch (error) {

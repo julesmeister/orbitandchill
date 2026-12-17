@@ -54,7 +54,7 @@ export default function ChartQuickActions({
     handlePersonSelect,
     handleShareChart,
     handleAstrocartographyClick,
-  } = useChartActions({ chartId, onPersonChange, peopleApi, chartPerson });
+  isOwnerProfile, openOwnerProfileEditor } = useChartActions({ chartId, onPersonChange, peopleApi, chartPerson });
 
   const {
     showAddPersonForm,
@@ -95,6 +95,11 @@ export default function ChartQuickActions({
   const handleEditDataClick = () => {
     // Find the person to edit directly from API data
     const personToEdit = currentPerson;
+    if (isOwnerProfile) {
+      // No saved self entry yet: your own details are edited on the home form.
+      openOwnerProfileEditor();
+      return;
+    }
 
     if (!personToEdit) {
       console.error('No person selected to edit');

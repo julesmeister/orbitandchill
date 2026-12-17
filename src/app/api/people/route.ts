@@ -143,7 +143,10 @@ export async function DELETE(request: NextRequest) {
     const userId = searchParams.get('userId');
     
     // Delete person through service layer
-    const result = await PersonService.deletePerson({ personId: personId!, userId: userId! });
+    if (!personId || !userId) {
+      return HttpResponseUtils.error('personId and userId are required', undefined, 400);
+    }
+    const result = await PersonService.deletePerson({ personId, userId });
     
     if (!result.success) {
       return HttpResponseUtils.error(
