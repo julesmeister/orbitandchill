@@ -6,6 +6,7 @@ import { Person, PersonFormData } from '../../types/people';
 import { useUserStore } from '../../store/userStore';
 import { usePeopleAPI } from '../usePeopleAPI';
 import { useStatusToast } from '../useStatusToast';
+import { ownerPersonId } from '../../lib/chart-session/ownerSelection';
 
 /** Who a chart is for. 'self' updates the account owner; 'other' creates a separate person. */
 export type ChartSubject = 'self' | 'other';
@@ -253,15 +254,18 @@ export function useFormData({
       }
 
       // Keep the owner's "self" person in sync so the chart page shows the same data.
-      const selfPerson = people.find(p => p.isDefault && p.relationship === 'self') || people.find(p => p.relationship === 'self');
-      if (selfPerson) {
+      const selfPersonId = ownerPersonId(people);
+      if (selfPersonId) {
         try {
-          await updatePerson(selfPerson.id, name ? { birthData, name } : { birthData });
-          setSelectedPerson(selfPerson.id);
+          await updatePerson(selfPersonId, name ? { birthData, name } : { birthData });
         } catch (syncError) {
           console.warn('useFormData: could not sync your saved person:', syncError);
         }
       }
+      // Always point the chart at the owner. With no saved self entry, clearing the
+      // selection makes the chart page resolve the owner from the account profile,
+      // instead of keeping a previously selected friend on screen.
+      setSelectedPerson(selfPersonId);
 
       if (onSubmit) {
         await onSubmit(formData);

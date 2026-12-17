@@ -10,7 +10,6 @@ import { Person } from '../types/people';
 import { NatalChartData } from '../types/chart';
 import { trackChartGeneration } from '../lib/analytics';
 import { BRAND } from '../config/brand';
-import { takePendingChartGeneration } from '@/utils/chartGenerationHandoff';
 import { ChartApiService } from '@/services/chartApiService';
 import { resolveChartSubject, chartSubjectKey } from '@/lib/chart-session/subject';
 import type { ChartSubject } from '@/lib/chart-session/subject';
@@ -22,11 +21,13 @@ function sessionReducer(state: ChartSessionState<NatalChartData>, event: ChartSe
 }
 
 /**
- * Chart page controller (architecture batch 2).
+ * Chart page controller (architecture batch 3).
  * - WHO: resolveChartSubject() is the only subject decision.
  * - WHAT IS SHOWN: chartSessionReducer is the only chart state; a chart is visible
  *   only while it belongs to the current subject key.
  * - useNatalChart is used purely as a generation service (its own chart state is ignored).
+ * - Every entry point (home form, someone-else form, selector) only changes the selection;
+ *   this hook is the only place that starts a generation. There is no cross-page handoff.
  */
 export const useChartPage = () => {
   const router = useRouter();
@@ -46,11 +47,10 @@ export const useChartPage = () => {
   const selected: Person | null = storeSelectedPerson ||
     (sharedPerson && selectedPersonId === sharedPerson.id ? sharedPerson : null);
 
-  const { generateChart, shareChart } = useNatalChart(selected);
+  const { generateChart } = useNatalChart(selected);
 
   const [session, dispatch] = useReducer(sessionReducer, initialChartSession<NatalChartData>());
   const [retryNonce, setRetryNonce] = useState(0);
-  const [isHandoffPending, setIsHandoffPending] = useState(false);
 
   useEffect(() => {
     if (!user && !isUserLoading) void loadProfile();
@@ -82,21 +82,14 @@ export const useChartPage = () => {
     dispatch({ type: 'GENERATE', subjectKey: key, requestId });
 
     const b = current.birthData;
-    let handoff = false;
     try {
-      // The home page may already be generating the owner's chart; reuse it once.
-      const pending = !force && current.kind === 'owner' ? takePendingChartGeneration(ownerId, b) : null;
-      if (pending) {
-        handoff = true;
-        setIsHandoffPending(true);
-      }
-      const chart = await (pending || generateRef.current({
+      const chart = await generateRef.current({
         name: current.name,
         dateOfBirth: b.dateOfBirth,
         timeOfBirth: b.timeOfBirth,
         locationOfBirth: b.locationOfBirth || 'Unknown',
         coordinates: b.coordinates,
-      }, force));
+      }, force);
       if (chart) {
         dispatch({ type: 'RESOLVED', requestId, chart });
         if (process.env.NODE_ENV !== 'production') {
@@ -108,8 +101,6 @@ export const useChartPage = () => {
     } catch (error) {
       console.error('[chart-session] generation failed', error);
       dispatch({ type: 'FAILED', requestId, error: ChartApiService.getLastError() || 'Unable to generate this chart. Please try again.' });
-    } finally {
-      if (handoff) setIsHandoffPending(false);
     }
   }, []);
 
@@ -182,8 +173,9 @@ export const useChartPage = () => {
   const cachedChart = visibleChart(session);
 
   const handleShare = async () => {
-    if (!cachedChart?.id) return;
-    const shareUrl = await shareChart(cachedChart.id);
+    if (!cachedChart?.id || !user?.id) return;
+    // Share exactly the chart on screen (no lookup by birth data, which can match another person).
+    const shareUrl = await ChartApiService.shareChart(cachedChart.id, user.id);
     if (!shareUrl) return;
     const copy = async () => {
       try {
@@ -217,7 +209,7 @@ export const useChartPage = () => {
   const personToShow = activeSelectedPerson;
   const birthDataToShow = cachedChart?.metadata?.birthData || subject?.birthData || personToShow?.birthData;
   const hasBirthData = Boolean(subject);
-  const isGenerating = session.status === 'generating' || isHandoffPending;
+  const isGenerating = session.status === 'generating';
   const chartError = session.status === 'error' ? session.error : null;
 
   const isLoading = isUserLoading ||

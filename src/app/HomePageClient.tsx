@@ -14,7 +14,6 @@ import { useRouter } from 'next/navigation';
 import { useStatusToast } from '@/hooks/useStatusToast';
 import StatusToast from '@/components/reusable/StatusToast';
 import HomePageStructuredData from '@/components/SEO/HomePageStructuredData';
-import { setPendingChartGeneration } from '@/utils/chartGenerationHandoff';
 
 const AstrologicalEvents = lazy(() => import('@/components/AstrologicalEvents'));
 
@@ -25,27 +24,24 @@ export default function HomePageClient() {
     rootMargin: '400px'
   });
   const { user, hasStoredData, isProfileComplete } = useUserStore();
-  const { cachedChart, generateChart, isGenerating } = useNatalChart();
+  const { cachedChart } = useNatalChart();
   const [showingForm, setShowingForm] = useState(false);
+  const [isOpeningChart, setIsOpeningChart] = useState(false);
 
   // Use status toast hook
   const { toast: statusToast, showLoading, showError, hideStatus } = useStatusToast();
 
-  const handleFormSubmit = useCallback((formData: NatalChartFormData) => {
-    showLoading('Generating Chart', 'Creating your personalized natal chart...', true);
-
+  // The form has already saved the birth data and selected the owner (useFormData).
+  // The chart page is the only place that generates, so here we just navigate.
+  const handleFormSubmit = useCallback((_formData: NatalChartFormData) => {
     if (!user) {
       showError('Profile Error', 'User profile not loaded. Please refresh the page.');
       return;
     }
-
-    setPendingChartGeneration({
-      userId: user.id,
-      birthData: formData,
-      result: generateChart({ ...formData, name: formData.name.trim() || user.username || 'Natal Chart' }),
-    });
+    showLoading('Opening Chart', 'Taking you to your natal chart...', true);
+    setIsOpeningChart(true);
     router.push('/chart');
-  }, [user, generateChart, showLoading, showError, router]);
+  }, [user, showLoading, showError, router]);
 
   // Show chart preview if user has complete data and a cached chart
   const shouldShowChart = useMemo(() => 
@@ -63,7 +59,7 @@ export default function HomePageClient() {
           user={user}
           cachedChart={cachedChart}
           shouldShowChart={shouldShowChart}
-          isGenerating={isGenerating}
+          isGenerating={isOpeningChart}
           onFormSubmit={handleFormSubmit}
           onEditData={() => setShowingForm(true)}
         />
