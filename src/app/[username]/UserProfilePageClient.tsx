@@ -15,7 +15,7 @@ import { useParams } from 'next/navigation';
 import { useUserStore } from '../../store/userStore';
 import { getAvatarByIdentifier } from '../../utils/avatarUtils';
 import NatalChartForm from '../../components/forms/NatalChartForm';
-import { NatalChartFormData } from '../../hooks/useNatalChartForm';
+import { NatalChartFormData } from '../../hooks/dataHooks/useFormData';
 import UserActivitySection from '../../components/profile/UserActivitySection';
 import UserDiscussionsSection from '../../components/profile/UserDiscussionsSection';
 import ProfileStelliums from '../../components/profile/ProfileStelliums';

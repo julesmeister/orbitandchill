@@ -1,7 +1,7 @@
 "use client";
 
 import { lazy, Suspense, useState, useMemo, useCallback } from 'react';
-import { NatalChartFormData } from '@/hooks/useNatalChartForm';
+import { NatalChartFormData } from '@/hooks/dataHooks/useFormData';
 import { useProgressiveLoad } from '@/hooks/useProgressiveLoad';
 import { Skeleton } from '@/components/base/skeleton/skeleton';
 

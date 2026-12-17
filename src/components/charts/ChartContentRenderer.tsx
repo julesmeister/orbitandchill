@@ -1,12 +1,15 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-
-import { useEffect, useRef } from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { useUserStore } from '@/store/userStore';
-import LoadingSpinner from '@/components/reusable/LoadingSpinner';
-import ChartDisplayContainer from './ChartDisplayContainer';
-import ChartEmptyState from './ChartEmptyState';
 import { Button } from '@/components/base/buttons/button';
 import type { Person } from '@/types/people';
+import NatalChartDisplay from './NatalChartDisplay';
+import ChartPanelLayout from './ChartPanelLayout';
+import ChartQuickActions from './ChartQuickActions';
+import BirthDataSummary from './BirthDataSummary';
+import InterpretationSidebar from './InterpretationSidebar';
+import ChartEmptyState from './ChartEmptyState';
+import { chartMainView, showChartSidebar } from '@/lib/chart-session/chartView';
 
 interface BirthData {
   dateOfBirth: string;
@@ -21,7 +24,8 @@ interface CachedChart {
   metadata?: {
     name?: string;
     chartData?: any;
-    userId?: string; // Add userId for contamination checking
+    timeZone?: string;
+    utcOffset?: number;
   };
 }
 
@@ -50,8 +54,20 @@ interface ChartContentRendererProps {
   onShare: () => void;
 }
 
+const EMPTY_BIRTH_DATA: BirthData = {
+  dateOfBirth: '',
+  timeOfBirth: '',
+  locationOfBirth: '',
+  coordinates: { lat: '', lon: '' },
+};
+
 /**
- * Main content renderer for chart page that handles loading, empty, and loaded states
+ * Chart page renderer (architecture batch 4).
+ * - One persistent layout: the sidebar (people selector + quick actions) stays mounted
+ *   in every state, so you can switch or add people while a chart loads or fails.
+ * - Only the main panel changes, decided by chartMainView().
+ * - Chart ownership is guaranteed upstream by the chart session (useChartPage),
+ *   so there is no second "contamination" check here.
  */
 export default function ChartContentRenderer({
   isLoading,
@@ -75,81 +91,95 @@ export default function ChartContentRenderer({
 }: ChartContentRendererProps) {
   const { user } = useUserStore();
 
-  // CRITICAL: Clear contaminated cache in useEffect to prevent setState during render
-  useEffect(() => {
-    if (cachedChart && user) {
-      const chartUserId = cachedChart.metadata?.userId;
-      const currentUserId = user.id;
+  const view = chartMainView({
+    hasUser: Boolean(user),
+    hasChart: Boolean(cachedChart),
+    hasError: Boolean(error),
+    isLoading,
+    isGenerating,
+  });
 
-      // Check if chart belongs to a different user (admin contamination)
-      if (chartUserId && chartUserId !== currentUserId) {
-        onClearCache();
-      }
-    }
-  }, [cachedChart?.id, user?.id, onClearCache]);
+  const loadingState = (
+    <ChartEmptyState
+      isLoading={true}
+      loadingTitle={loadingTitle}
+      loadingDescription={loadingDescription}
+      isGenerating={isGenerating}
+      hasBirthData={hasBirthData}
+    />
+  );
 
-  // CRITICAL: Final validation layer before rendering
-  // Prevent displaying wrong user's chart
-  if (cachedChart && user) {
-    const chartUserId = cachedChart.metadata?.userId;
-    const currentUserId = user.id;
-
-    // Check if chart belongs to a different user - show empty state, useEffect handles clearing
-    if (chartUserId && chartUserId !== currentUserId) {
-      return <ChartEmptyState />;
-    }
+  if (!showChartSidebar(view)) {
+    return loadingState;
   }
-  if (error && !cachedChart) {
-    return (
+
+  let main;
+  if (view === 'chart' && cachedChart) {
+    main = (
+      <NatalChartDisplay
+        key={cachedChart.id || 'chart'}
+        svgContent={cachedChart.svg}
+        chartName={cachedChart.metadata?.name || personToShow?.name || 'Natal Chart'}
+        birthData={birthDataToShow || EMPTY_BIRTH_DATA}
+        chartData={cachedChart.metadata?.chartData}
+        personName={cachedChart.metadata?.name || personToShow?.name}
+        personAvatar={chartSubjectAvatar}
+        onShare={onShare}
+      />
+    );
+  } else if (view === 'error') {
+    main = (
       <div role="alert" className="mx-auto flex max-w-lg flex-col items-center gap-4 rounded-3xl border border-border-error-default bg-background-primary-default p-8 text-center">
         <h2 className="text-title-3-semibold text-text-primary">Chart generation failed</h2>
         <p className="text-body-regular text-text-secondary">{error}</p>
         <Button onClick={onRetry}>Try again</Button>
       </div>
     );
-  }
-  // Loading state - use dynamic ChartEmptyState instead of blank spinner
-  if (isLoading) {
-    return (
-      <ChartEmptyState
-        isLoading={true}
-        loadingTitle={loadingTitle}
-        loadingDescription={loadingDescription}
-        isGenerating={isGenerating}
-        hasBirthData={hasBirthData}
-      />
-    );
+  } else if (view === 'loading') {
+    main = loadingState;
+  } else {
+    main = <ChartEmptyState hasBirthData={hasBirthData} />;
   }
 
-  // Chart available state
-  if (cachedChart) {
-    return (
-      <ChartDisplayContainer
-        key={cachedChart.id || 'chart'}
-        cachedChart={cachedChart}
-        personToShow={personToShow}
-        chartPerson={chartPerson}
-        birthDataToShow={birthDataToShow}
-        chartSubjectAvatar={chartSubjectAvatar}
-        activeTab={activeTab}
-        isGenerating={isGenerating}
-        onRegenerateChart={onRegenerateChart}
-        onPersonChange={onPersonChange}
-        onAddPersonClick={onAddPersonClick}
-        onClearCache={onClearCache}
-        onShare={onShare}
-      />
-    );
-  }
-
-  // Empty state - no chart available (but might be loading/generating)
   return (
-    <ChartEmptyState
-      isLoading={isLoading || isGenerating}
-      loadingTitle={loadingTitle}
-      loadingDescription={loadingDescription}
-      isGenerating={isGenerating}
-      hasBirthData={hasBirthData}
-    />
+    <ChartPanelLayout sidebar={
+      <>
+        <div className="rounded-3xl border border-border-button-default bg-background-primary-default">
+          <ChartQuickActions
+            chartPerson={chartPerson}
+            onRegenerateChart={onRegenerateChart}
+            isGenerating={isGenerating}
+            onPersonChange={onPersonChange}
+            onAddPersonClick={onAddPersonClick}
+            chartId={cachedChart?.id}
+          />
+        </div>
+
+        {birthDataToShow && (
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+            <BirthDataSummary
+              birthData={birthDataToShow}
+              personName={cachedChart?.metadata?.name || personToShow?.name}
+              timeZone={cachedChart?.metadata?.timeZone}
+              utcOffset={cachedChart?.metadata?.utcOffset}
+            />
+          </div>
+        )}
+
+        {activeTab === 'interpretation' && cachedChart?.metadata?.chartData && (
+          <div className="overflow-hidden rounded-3xl border border-border-button-default bg-background-primary-default">
+            <InterpretationSidebar
+              className="border-0"
+              onSectionClick={(sectionId) => {
+                const element = document.getElementById(`section-${sectionId}`);
+                element?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              }}
+            />
+          </div>
+        )}
+      </>
+    }>
+      {main}
+    </ChartPanelLayout>
   );
 }

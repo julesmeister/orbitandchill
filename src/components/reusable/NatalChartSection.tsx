@@ -7,7 +7,7 @@ import { useRouter } from "next/navigation";
 import { RiHashtag, RiHome4Line, RiPlanetLine } from "@remixicon/react";
 import { Button } from "@/components/base/buttons/button";
 import NatalChartForm from "@/components/forms/NatalChartForm";
-import { NatalChartFormData } from "@/hooks/useNatalChartForm";
+import { NatalChartFormData } from "@/hooks/dataHooks/useFormData";
 import ChartPreview from "@/components/charts/ChartPreview";
 import { NatalChartSectionConfig } from "@/config/sectionConfigs";
 import { User } from "@/types/user";

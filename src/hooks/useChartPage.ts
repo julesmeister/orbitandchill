@@ -11,7 +11,7 @@ import { NatalChartData } from '../types/chart';
 import { trackChartGeneration } from '../lib/analytics';
 import { BRAND } from '../config/brand';
 import { ChartApiService } from '@/services/chartApiService';
-import { resolveChartSubject, chartSubjectKey } from '@/lib/chart-session/subject';
+import { resolveChartSubject, chartSubjectKey, isOwnerPerson } from '@/lib/chart-session/subject';
 import type { ChartSubject } from '@/lib/chart-session/subject';
 import { chartSessionReducer, initialChartSession, visibleChart } from '@/lib/chart-session/sessionMachine';
 import type { ChartSessionState, ChartSessionEvent } from '@/lib/chart-session/sessionMachine';
@@ -21,7 +21,7 @@ function sessionReducer(state: ChartSessionState<NatalChartData>, event: ChartSe
 }
 
 /**
- * Chart page controller (architecture batch 3).
+ * Chart page controller (architecture batch 4).
  * - WHO: resolveChartSubject() is the only subject decision.
  * - WHAT IS SHOWN: chartSessionReducer is the only chart state; a chart is visible
  *   only while it belongs to the current subject key.
@@ -205,7 +205,9 @@ export const useChartPage = () => {
   };
 
   // ---- View model (same shape as before) ----
-  const activeSelectedPerson = selected || defaultPerson;
+  // A default entry that is NOT the owner (e.g. a friend marked default) must not be shown
+  // as the chart person while the chart itself shows the owner.
+  const activeSelectedPerson = selected || (isOwnerPerson(defaultPerson) ? defaultPerson : null);
   const personToShow = activeSelectedPerson;
   const birthDataToShow = cachedChart?.metadata?.birthData || subject?.birthData || personToShow?.birthData;
   const hasBirthData = Boolean(subject);

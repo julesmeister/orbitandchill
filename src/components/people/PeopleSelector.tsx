@@ -13,7 +13,7 @@ import type { UsePeopleAPIReturn } from '../../hooks/usePeopleAPI';
 import { useUserStore } from '../../store/userStore';
 import { useSharedCharts } from '../../hooks/useSharedCharts';
 import { useDropdownState } from '../../hooks/useDropdownState';
-import { useAutoSelection } from '../../hooks/useAutoSelection';
+import { isOwnerPerson } from '../../lib/chart-session/subject';
 import { DuplicateDetectionService } from '../../services/duplicateDetectionService';
 import PersonListItem from './PersonListItem';
 import DuplicateManager from './DuplicateManager';
@@ -79,15 +79,8 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
     editingPersonId
   });
 
-  // Auto-selection logic
-  useAutoSelection({
-    people,
-    defaultPerson,
-    isLoading,
-    storeSelectedPersonId,
-    setSelectedPerson,
-    setDefaultPerson
-  });
+  // No auto-selection: an empty selection means "the account owner" (see resolveChartSubject).
+  // Auto-picking people[0] used to put a friend on screen after the Me form cleared it.
   // userAddedRef removed - auto-add logic now handled by usePeopleAPI hook
   
   // Component state logging removed for cleaner output
@@ -129,9 +122,10 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
     return { uniquePeople: unique, duplicateGroups: duplicates };
   }, [people]);
 
-  // Use selectedPersonId prop or fall back to store's selectedPersonId or defaultPerson
-  const currentSelectedId = selectedPersonId || storeSelectedPersonId || defaultPerson?.id;
-  const selectedPerson = uniquePeople.find(p => p.id === currentSelectedId) || defaultPerson;
+  // Show exactly what the chart shows: the explicit selection, else the owner's own entry.
+  const ownerEntry = uniquePeople.find(p => isOwnerPerson(p)) || null;
+  const currentSelectedId = selectedPersonId || storeSelectedPersonId || ownerEntry?.id || null;
+  const selectedPerson = uniquePeople.find(p => p.id === currentSelectedId) || ownerEntry;
 
   const handlePersonSelect = (person: Person | null) => {
     setSelectedPerson(person?.id || null);
@@ -190,7 +184,8 @@ const PeopleSelector: React.FC<PeopleSelectorProps> = ({
       await deletePerson(person.id);
       if (person.id === currentSelectedId) {
         const remaining = uniquePeople.filter(item => item.id !== person.id && item.userId === user.id);
-        const next = remaining.find(item => item.isDefault) || remaining[0] || null;
+        // Fall back to the owner (or no selection = owner), never to an arbitrary person.
+        const next = remaining.find(item => isOwnerPerson(item)) || null;
         setSelectedPerson(next?.id || null);
         onPersonSelect(next);
       }
