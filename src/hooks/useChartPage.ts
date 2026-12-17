@@ -21,7 +21,7 @@ function sessionReducer(state: ChartSessionState<NatalChartData>, event: ChartSe
 }
 
 /**
- * Chart page controller (architecture batch 4).
+ * Chart page controller (architecture batch 5).
  * - WHO: resolveChartSubject() is the only subject decision.
  * - WHAT IS SHOWN: chartSessionReducer is the only chart state; a chart is visible
  *   only while it belongs to the current subject key.
@@ -47,7 +47,7 @@ export const useChartPage = () => {
   const selected: Person | null = storeSelectedPerson ||
     (sharedPerson && selectedPersonId === sharedPerson.id ? sharedPerson : null);
 
-  const { generateChart } = useNatalChart(selected);
+  const { generateChart } = useNatalChart();
 
   const [session, dispatch] = useReducer(sessionReducer, initialChartSession<NatalChartData>());
   const [retryNonce, setRetryNonce] = useState(0);
@@ -89,7 +89,7 @@ export const useChartPage = () => {
         timeOfBirth: b.timeOfBirth,
         locationOfBirth: b.locationOfBirth || 'Unknown',
         coordinates: b.coordinates,
-      }, force);
+      }, force, { owner: current.kind === 'owner' });
       if (chart) {
         dispatch({ type: 'RESOLVED', requestId, chart });
         if (process.env.NODE_ENV !== 'production') {

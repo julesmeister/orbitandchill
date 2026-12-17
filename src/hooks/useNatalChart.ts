@@ -2,102 +2,78 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { useState, useCallback, useRef } from 'react';
 import { useUserStore } from '@/store/userStore';
-import { usePeopleAPI } from '@/hooks/usePeopleAPI';
-import { Person } from '@/types/people';
-import { BirthData } from '@/types/user';
+import { useOwnerChartStore } from '@/store/ownerChartStore';
 import { NatalChartData, ChartData, GenerateChartRequest, GenerateChartParams } from '@/types/chart';
 import { ChartApiService } from '@/services/chartApiService';
 import { getValidCoordinates, areCoordinatesValid } from '@/utils/geocoding';
+import { ownerChartFor, shouldPublishOwnerChart } from '@/lib/chart-session/ownerChart';
+
+export interface GenerateChartOptions {
+  /** True when the caller is charting the account owner. Only these charts become the shared owner chart. */
+  owner?: boolean;
+}
 
 /**
- * Chart hook with a bounded in-memory cache backed by the chart API.
- * Failures return null and record a user-facing reason in ChartApiService.getLastError().
+ * Chart generation service (architecture batch 5).
+ * - It NEVER decides whose chart to draw: callers always pass the birth data.
+ *   (The chart page decides via resolveChartSubject; other callers pass the owner's data.)
+ * - cachedChart is the account owner's chart shared across pages, and only while it
+ *   still matches the owner's current birth data.
+ * - Failures return null and record a user-facing reason in ChartApiService.getLastError().
  */
-export const useNatalChart = (selectedPerson?: Person | null) => {
+export const useNatalChart = () => {
   const { user } = useUserStore();
-  const { defaultPerson } = usePeopleAPI();
-
-  const [currentChart, setCurrentChart] = useState<NatalChartData | null>(null);
+  const entry = useOwnerChartStore(s => s.entry);
+  const publish = useOwnerChartStore(s => s.publish);
+  const clearOwnerChart = useOwnerChartStore(s => s.clear);
   const [isGenerating, setIsGenerating] = useState(false);
   const [isLoadingChart, setIsLoadingChart] = useState(false);
-  const latestRequest = useRef(0);
   const pendingRequests = useRef(0);
 
-  const activePerson = selectedPerson || defaultPerson;
+  const cachedChart = ownerChartFor(entry, user?.id, user?.birthData);
 
-  const activePersonData = (() => {
-    if (selectedPerson?.birthData?.dateOfBirth && !(selectedPerson.relationship === 'self' && selectedPerson.isDefault)) {
-      return selectedPerson.birthData;
-    }
-    if (user?.birthData?.dateOfBirth && user?.birthData?.timeOfBirth &&
-        user?.birthData?.coordinates?.lat && user?.birthData?.coordinates?.lon) {
-      return user.birthData;
-    }
-    if (selectedPerson?.birthData) {
-      return selectedPerson.birthData;
-    }
-    return (defaultPerson?.userId === user?.id ? defaultPerson?.birthData : null);
-  })();
-
-  /**
-   * Generate a chart via API. Identical concurrent requests are shared by ChartApiService,
-   * so a second call while generating no longer fails.
-   */
   const generateChart = useCallback(async (
     formData?: GenerateChartParams,
-    forceRegenerate: boolean = false
+    forceRegenerate: boolean = false,
+    options?: GenerateChartOptions
   ): Promise<NatalChartData | null> => {
-    const requestId = ++latestRequest.current;
     ChartApiService.setLastError(null);
     const fail = (message: string): null => {
       ChartApiService.setLastError(message);
       return null;
     };
 
-    let currentUser = user;
+    if (!formData) {
+      return fail('No birth details were provided for this chart.');
+    }
+
+    let currentUser = useUserStore.getState().user;
     if (!currentUser?.id) {
       try {
         await useUserStore.getState().ensureAnonymousUser();
       } catch (error) {
         console.error('generateChart: ensureAnonymousUser failed', error);
       }
-      // Read a fresh snapshot - a state object captured before the await is stale.
       currentUser = useUserStore.getState().user;
       if (!currentUser?.id) {
-        console.error('generateChart: Failed to create anonymous user');
         return fail('Your profile is still loading. Please wait a moment and try again.');
       }
     }
+
     const userId = currentUser.id;
     const fallbackName = currentUser.username || 'Natal Chart';
+    let dataToUse: GenerateChartParams = formData;
 
-    let dataToUse: GenerateChartParams | null = formData || (activePersonData ? {
-      name: ((activePerson as any)?.name || fallbackName) as string,
-      dateOfBirth: activePersonData.dateOfBirth,
-      timeOfBirth: activePersonData.timeOfBirth,
-      locationOfBirth: activePersonData.locationOfBirth,
-      coordinates: activePersonData.coordinates
-    } : null);
-
-    if (dataToUse && !areCoordinatesValid(dataToUse.coordinates) && dataToUse.locationOfBirth) {
+    if (!areCoordinatesValid(dataToUse.coordinates) && dataToUse.locationOfBirth) {
       try {
-        const geocodedCoordinates = await getValidCoordinates(dataToUse.locationOfBirth, dataToUse.coordinates);
-        if (geocodedCoordinates) {
-          dataToUse = { ...dataToUse, coordinates: geocodedCoordinates };
-        }
+        const geocoded = await getValidCoordinates(dataToUse.locationOfBirth, dataToUse.coordinates);
+        if (geocoded) dataToUse = { ...dataToUse, coordinates: geocoded };
       } catch (error) {
         console.error('Failed to geocode location:', error);
       }
     }
 
-    if (!dataToUse || !dataToUse.dateOfBirth || !dataToUse.timeOfBirth || !areCoordinatesValid(dataToUse.coordinates)) {
-      console.error('generateChart: Invalid or incomplete birth data after geocoding attempt', {
-        hasData: !!dataToUse,
-        dateOfBirth: dataToUse?.dateOfBirth,
-        timeOfBirth: dataToUse?.timeOfBirth,
-        coordinates: dataToUse?.coordinates,
-        locationOfBirth: dataToUse?.locationOfBirth
-      });
+    if (!dataToUse.dateOfBirth || !dataToUse.timeOfBirth || !areCoordinatesValid(dataToUse.coordinates)) {
       return fail('Birth date, time, or place is incomplete. Please pick your birth place from the suggestions and try again.');
     }
 
@@ -112,10 +88,27 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       forceRegenerate
     };
 
+    if (process.env.NODE_ENV !== 'production') {
+      console.info('[chart-gen] request', {
+        subject: requestData.subjectName,
+        date: requestData.dateOfBirth,
+        time: requestData.timeOfBirth,
+        owner: options?.owner === true,
+        force: forceRegenerate,
+      });
+    }
+
+    const publishIfOwner = (chart: NatalChartData) => {
+      const ownerBirth = useUserStore.getState().user?.birthData;
+      if (ownerBirth && shouldPublishOwnerChart(options?.owner === true, ownerBirth, dataToUse)) {
+        publish(userId, ownerBirth, chart);
+      }
+    };
+
     const cached = !forceRegenerate ? ChartApiService.getCachedChart(requestData) : null;
     if (cached) {
       const chartData = ChartApiService.transformApiChartToLocal(cached);
-      if (requestId === latestRequest.current) setCurrentChart(chartData);
+      publishIfOwner(chartData);
       return chartData;
     }
 
@@ -127,8 +120,7 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
         throw new Error('The chart service returned no chart.');
       }
       const chartData = ChartApiService.transformApiChartToLocal(result.chart);
-      // Only the newest request updates the display; callers still get their data.
-      if (requestId === latestRequest.current) setCurrentChart(chartData);
+      publishIfOwner(chartData);
       return chartData;
     } catch (error) {
       console.error('Chart generation failed:', error);
@@ -137,11 +129,8 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
       pendingRequests.current -= 1;
       if (pendingRequests.current === 0) setIsGenerating(false);
     }
-  }, [user, activePerson, activePersonData]);
+  }, [publish]);
 
-  /**
-   * Load existing charts for the user
-   */
   const getUserCharts = useCallback(async (): Promise<ChartData[]> => {
     if (!user?.id) return [];
     setIsLoadingChart(true);
@@ -156,60 +145,50 @@ export const useNatalChart = (selectedPerson?: Person | null) => {
     }
   }, [user?.id]);
 
-  /**
-   * Delete a chart
-   */
   const deleteChart = useCallback(async (chartId: string): Promise<boolean> => {
     if (!user?.id) return false;
     try {
       const success = await ChartApiService.deleteChart(chartId, user.id);
-      if (success && currentChart?.id === chartId) {
-        setCurrentChart(null);
+      if (success && useOwnerChartStore.getState().entry?.chart.id === chartId) {
+        clearOwnerChart();
       }
       return success;
     } catch (error) {
       console.error('Error deleting chart:', error);
       return false;
     }
-  }, [user?.id, currentChart?.id]);
+  }, [user?.id, clearOwnerChart]);
 
-  /**
-   * Generate share link for a chart
-   */
+  /** Share exactly the given chart; no lookup by birth data (which can match another person). */
   const shareChart = useCallback(async (chartId: string): Promise<string | null> => {
-    if (!user?.id) return null;
+    if (!user?.id || !chartId) return null;
     try {
-      const userCharts = await getUserCharts();
-      const latestChart = activePersonData ?
-        ChartApiService.findMatchingChart(userCharts, activePersonData) :
-        null;
-      const actualChartId = latestChart?.id || chartId || currentChart?.id;
-      if (!actualChartId) return null;
-      return await ChartApiService.shareChart(actualChartId, user.id);
+      return await ChartApiService.shareChart(chartId, user.id);
     } catch (error) {
       console.error('Error generating share link:', error);
       return null;
     }
-  }, [user?.id, activePersonData, getUserCharts, currentChart?.id]);
+  }, [user?.id]);
 
-  /**
-   * Clear current chart (for person switching)
-   */
-  const clearChart = useCallback(() => {
-    latestRequest.current += 1;
-    setCurrentChart(null);
-  }, []);
+  const setChart = useCallback((chart: NatalChartData | null) => {
+    const current = useUserStore.getState().user;
+    if (!chart) {
+      clearOwnerChart();
+      return;
+    }
+    if (current?.id && current.birthData) publish(current.id, current.birthData, chart);
+  }, [publish, clearOwnerChart]);
 
   return {
-    cachedChart: currentChart,
+    cachedChart,
     isGenerating,
     isLoadingCache: isLoadingChart,
-    hasExistingChart: !!currentChart,
+    hasExistingChart: !!cachedChart,
     generateChart,
     getUserCharts,
     deleteChart,
     shareChart,
-    clearCache: clearChart,
-    setChart: setCurrentChart,
+    clearCache: clearOwnerChart,
+    setChart,
   };
 };
