@@ -125,6 +125,7 @@ export default function ChartContentRenderer({
   if (cachedChart) {
     return (
       <ChartDisplayContainer
+        key={cachedChart.id || 'chart'}
         cachedChart={cachedChart}
         personToShow={personToShow}
         chartPerson={chartPerson}

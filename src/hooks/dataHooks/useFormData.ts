@@ -116,6 +116,37 @@ export function useFormData({
     }
   }, [user?.id, user?.birthData, mode, editingPerson?.id, subject, fillFromUser]);
 
+  // "Someone else" keeps its own saved draft, separate from your own details.
+  const OTHER_DRAFT_KEY = 'orbitandchill:someone-else-draft';
+  const readOtherDraft = (): NatalChartFormData => {
+    try {
+      const raw = typeof window !== 'undefined' ? window.localStorage.getItem(OTHER_DRAFT_KEY) : null;
+      if (!raw) return EMPTY_FORM;
+      const parsed = JSON.parse(raw);
+      return {
+        name: typeof parsed.name === 'string' ? parsed.name : '',
+        dateOfBirth: typeof parsed.dateOfBirth === 'string' ? parsed.dateOfBirth : '',
+        timeOfBirth: typeof parsed.timeOfBirth === 'string' ? parsed.timeOfBirth : '',
+        locationOfBirth: typeof parsed.locationOfBirth === 'string' ? parsed.locationOfBirth : '',
+        coordinates: {
+          lat: parsed.coordinates && parsed.coordinates.lat ? String(parsed.coordinates.lat) : '',
+          lon: parsed.coordinates && parsed.coordinates.lon ? String(parsed.coordinates.lon) : '',
+        },
+      };
+    } catch {
+      return EMPTY_FORM;
+    }
+  };
+
+  useEffect(() => {
+    if (mode !== 'user' || subject !== 'other') return;
+    try {
+      window.localStorage.setItem(OTHER_DRAFT_KEY, JSON.stringify(formData));
+    } catch {
+      // Storage unavailable (private mode); the draft just won't persist.
+    }
+  }, [formData, mode, subject]);
+
   const handleInputChange = useCallback((field: keyof NatalChartFormData, value: string | { lat: string; lon: string }) => {
     setFormData(prev => ({ ...prev, [field]: value }));
   }, []);
@@ -137,7 +168,7 @@ export function useFormData({
     setSubject(value);
     setSubmitError(null);
     if (value === 'other') {
-      setFormData(EMPTY_FORM);
+      setFormData(readOtherDraft());
     } else if (!fillFromUser()) {
       setFormData(EMPTY_FORM);
     }
