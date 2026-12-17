@@ -8,11 +8,10 @@ test('a chart owned by the requester is accepted', () => {
   assert.equal(r.chart?.userId, 'user-1');
 });
 
-test('a saved chart without an owner field is stamped with the requester', () => {
+test('a saved chart without an owner field is rejected', () => {
   const r = ownedChart({ id: 'c1' } as { id: string; userId?: string }, 'user-1');
   assert.equal(r.issue, 'missing-owner');
-  assert.equal(r.chart?.userId, 'user-1');
-  assert.equal(r.chart?.id, 'c1');
+  assert.equal(r.chart, null);
 });
 
 test('snake_case and padded owner fields still match', () => {
@@ -30,3 +29,4 @@ test("another user's chart is rejected, never returned", () => {
 test('no chart means nothing to check', () => {
   assert.deepEqual(ownedChart(null, 'user-1'), { chart: null, issue: null, owner: null });
 });
+

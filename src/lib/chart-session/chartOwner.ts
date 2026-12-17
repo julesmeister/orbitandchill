@@ -3,7 +3,7 @@
  * Pure function. Covered by chartOwner.test.ts.
  *
  * A saved chart must belong to the user who asked for it.
- *  - Owner field missing (some DB/driver paths return rows without it): stamp the requester.
+ *  - Owner field missing: reject because ownership cannot be established.
  *  - Owner present but different: reject, so the caller recalculates or returns a fresh chart.
  *  - Owner equal after string normalisation: accept.
  */
@@ -28,10 +28,11 @@ export function ownedChart<T extends object>(chart: T | null | undefined, reques
   const requested = String(requestedUserId).trim();
   const owner = readOwner(chart as unknown as Record<string, unknown>);
   if (owner === null) {
-    return { chart: { ...chart, userId: requested }, issue: 'missing-owner', owner: null };
+    return { chart: null, issue: 'missing-owner', owner: null };
   }
   if (owner !== requested) {
     return { chart: null, issue: 'mismatch', owner };
   }
   return { chart: { ...chart, userId: requested }, issue: null, owner };
 }
+
