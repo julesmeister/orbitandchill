@@ -9,6 +9,7 @@ import { useUserStore } from '../store/userStore';
 import { usePeopleStore } from '../store/peopleStore';
 import { db } from '../store/database';
 import { useNatalChart } from './useNatalChart';
+import { ChartApiService } from '../services/chartApiService';
 import { useStatusToast } from './useStatusToast';
 import { useDateTimeInput } from './useDateTimeInput';
 import { trackChartGeneration } from '../lib/analytics';
@@ -474,7 +475,7 @@ export function useNatalChartForm({
         } else {
           showError(
             "Chart Generation Failed",
-            "Unable to generate your natal chart. Please check your data and try again.",
+            ChartApiService.getLastError() || "Unable to generate your natal chart. Please check your data and try again.",
             5000
           );
         }

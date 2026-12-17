@@ -267,7 +267,9 @@ export const useUserStore = create<UserState>()(
           
           if (localUser?.id) {
             // Fetch from Turso database via API
-            const response = await fetch(`/api/users/profile?userId=${localUser.id}`);
+            const profileResponse = await fetch(`/api/users/profile?userId=${encodeURIComponent(localUser.id)}`);
+              // 404 = this browser's saved user has no database row yet; fall through to the create branch.
+              const response = profileResponse.status === 404 ? new Response(JSON.stringify({ success: true, user: null }), { status: 200 }) : profileResponse;
             
             if (response.ok) {
               const result = await response.json();

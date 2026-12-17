@@ -1,11 +1,11 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
+/* eslint-disable @typescript-eslint/no-explicit-any */
 import { after, NextRequest, NextResponse } from 'next/server';
 import { ChartService } from '@/db/services/chartService';
 import { UserService } from '@/db/services/userService';
-
-// Import the natal chart generation functionality
 import { generateNatalChart } from '@/utils/natalChart';
 import { detectStelliums } from '@/utils/stelliumDetection';
+import { normalizeChartRequest, NormalizedChartRequest } from '@/utils/chartRequestValidation';
 
 // Global type for loop detection
 declare global {
@@ -16,307 +16,331 @@ declare global {
   } | undefined;
 }
 
-interface ChartGenerationRequest {
-  userId: string;
-  subjectName: string;
-  dateOfBirth: string; // YYYY-MM-DD
-  timeOfBirth: string; // HH:MM
-  locationOfBirth: string;
-  coordinates: {
-    lat: string;
-    lon: string;
+interface CalculatedChart {
+  svg: string;
+  metadata: any;
+}
+
+const CALCULATION_TIMEOUT_MS = 20000;
+const LOOKUP_TIMEOUT_MS = 5000;
+const SAVE_TIMEOUT_MS = 8000;
+
+// Identical requests arriving together share one calculation.
+const inFlightCalculations = new Map<string, Promise<CalculatedChart>>();
+
+function newRequestId(): string {
+  return Date.now().toString(36) + Math.random().toString(36).slice(2, 8);
+}
+
+function describe(error: unknown): string {
+  return error instanceof Error ? error.message : String(error);
+}
+
+function isTimeout(error: unknown): boolean {
+  return error instanceof Error && error.name === 'TimeoutError';
+}
+
+function withTimeout<T>(work: Promise<T>, ms: number, label: string): Promise<T> {
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  const timeout = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      const error = new Error(`${label} timed out after ${ms}ms`);
+      error.name = 'TimeoutError';
+      reject(error);
+    }, ms);
+  });
+  return Promise.race([work, timeout]).finally(() => {
+    if (timer) clearTimeout(timer);
+  });
+}
+
+function errorResponse(status: number, code: string, message: string, requestId: string, detail?: string) {
+  const body: Record<string, unknown> = { success: false, error: message, code, requestId };
+  if (detail && process.env.NODE_ENV !== 'production') body.detail = detail;
+  return NextResponse.json(body, { status });
+}
+
+async function calculateChart(req: NormalizedChartRequest): Promise<CalculatedChart> {
+  const result: any = await generateNatalChart({
+    name: req.subjectName,
+    dateOfBirth: req.dateOfBirth,
+    timeOfBirth: req.timeOfBirth,
+    locationOfBirth: req.locationOfBirth,
+    coordinates: req.coordinates,
+  });
+
+  const svg = result && typeof result.svg === 'string' ? result.svg : '';
+  if (!svg.includes('<svg')) {
+    throw new Error('Calculation finished but produced no chart drawing');
+  }
+
+  const meta = result.metadata || {};
+  return {
+    svg,
+    metadata: {
+      name: req.subjectName,
+      birthData: {
+        dateOfBirth: req.dateOfBirth,
+        timeOfBirth: req.timeOfBirth,
+        locationOfBirth: req.locationOfBirth,
+        coordinates: req.coordinates,
+      },
+      chartData: meta.chartData,
+      generatedAt: meta.generatedAt || new Date().toISOString(),
+      // CRITICAL: Include timezone data for birth details display
+      timeZone: meta.timeZone,
+      utcOffset: meta.utcOffset,
+      version: '1.1.0',
+    },
   };
-  chartType?: 'natal' | 'transit' | 'synastry' | 'composite';
-  title?: string;
-  description?: string;
-  theme?: string;
-  isPublic?: boolean;
-  forceRegenerate?: boolean;
+}
+
+function calculateOnce(req: NormalizedChartRequest): Promise<CalculatedChart> {
+  const key = [req.subjectName, req.dateOfBirth, req.timeOfBirth, req.latitude.toFixed(6), req.longitude.toFixed(6)].join('|');
+  const existing = inFlightCalculations.get(key);
+  if (existing) return existing;
+  const pending = withTimeout(calculateChart(req), CALCULATION_TIMEOUT_MS, 'Chart calculation').finally(() => {
+    inFlightCalculations.delete(key);
+  });
+  inFlightCalculations.set(key, pending);
+  return pending;
+}
+
+async function findSavedChart(req: NormalizedChartRequest, requestId: string): Promise<any | null> {
+  if (req.forceRegenerate) return null;
+  try {
+    const chart: any = await withTimeout(
+      Promise.resolve(ChartService.findExistingChart(
+        req.userId,
+        req.subjectName,
+        req.dateOfBirth,
+        req.timeOfBirth,
+        req.locationOfBirth,
+        req.latitude,
+        req.longitude,
+        req.chartType
+      )),
+      LOOKUP_TIMEOUT_MS,
+      'Saved chart lookup'
+    );
+    if (chart && typeof chart.chartData === 'string' && chart.chartData.includes('<svg')) return chart;
+  } catch (error) {
+    console.warn(`[chart ${requestId}] saved chart lookup skipped: ${describe(error)}`);
+  }
+  return null;
 }
 
 /**
- * Generate chart using real astronomical calculations
+ * Charts reference users.id. Browsers can hold an anonymous user that never
+ * reached the database, so recreate that row before saving.
  */
-async function generateChartSVG(request: ChartGenerationRequest): Promise<{ svg: string; metadata: any }> {
+async function ensureChartOwner(req: NormalizedChartRequest, requestId: string): Promise<void> {
+  if (!req.userId.startsWith('anon_')) return;
   try {
-    // Use the same chart generation logic as the frontend
-    const result = await generateNatalChart({
-      name: request.subjectName,
-      dateOfBirth: request.dateOfBirth,
-      timeOfBirth: request.timeOfBirth,
-      locationOfBirth: request.locationOfBirth,
-      coordinates: request.coordinates
-    });
-
-    return {
-      svg: result.svg,
-      metadata: {
-        name: request.subjectName,
-        birthData: {
-          dateOfBirth: request.dateOfBirth,
-          timeOfBirth: request.timeOfBirth,
-          locationOfBirth: request.locationOfBirth,
-          coordinates: request.coordinates,
-        },
-        chartData: result.metadata.chartData,
-        generatedAt: result.metadata.generatedAt,
-        // CRITICAL: Include timezone data for birth details display
-        timeZone: result.metadata.timeZone,
-        utcOffset: result.metadata.utcOffset,
-        version: '1.0.0',
-      }
-    };
+    const owner = await withTimeout(Promise.resolve(UserService.getUserById(req.userId)), LOOKUP_TIMEOUT_MS, 'Owner lookup');
+    if (owner) return;
+    await withTimeout(
+      Promise.resolve(UserService.createUser({ id: req.userId, username: 'Anonymous', authProvider: 'anonymous' })),
+      SAVE_TIMEOUT_MS,
+      'Owner creation'
+    );
+    console.info(`[chart ${requestId}] recreated missing anonymous user ${req.userId}`);
   } catch (error) {
-    console.error('❌ API generateChartSVG error:', error);
-    throw new Error(`Chart generation failed: ${error instanceof Error ? error.message : 'Unknown error'}`);
+    console.warn(`[chart ${requestId}] owner check skipped: ${describe(error)}`);
+  }
+}
+
+async function saveChart(
+  req: NormalizedChartRequest,
+  calculated: CalculatedChart,
+  requestId: string
+): Promise<{ chart: any | null; warning?: string }> {
+  try {
+    const saved = await withTimeout(
+      Promise.resolve(ChartService.createChart({
+        userId: req.userId,
+        subjectName: req.subjectName,
+        dateOfBirth: req.dateOfBirth,
+        timeOfBirth: req.timeOfBirth,
+        locationOfBirth: req.locationOfBirth,
+        latitude: req.latitude,
+        longitude: req.longitude,
+        chartType: req.chartType,
+        title: req.title,
+        description: req.description,
+        theme: req.theme,
+        isPublic: req.isPublic,
+        chartData: calculated.svg,
+        metadata: calculated.metadata,
+      })),
+      SAVE_TIMEOUT_MS,
+      'Chart save'
+    );
+    if (saved) return { chart: saved };
+    return { chart: null, warning: 'Database unavailable' };
+  } catch (error) {
+    console.error(`[chart ${requestId}] save failed, returning temporary chart: ${describe(error)}`);
+    return { chart: null, warning: describe(error) };
+  }
+}
+
+function buildTemporaryChart(req: NormalizedChartRequest, calculated: CalculatedChart) {
+  const now = new Date();
+  return {
+    id: 'temp-' + now.getTime(),
+    userId: req.userId,
+    subjectName: req.subjectName,
+    dateOfBirth: req.dateOfBirth,
+    timeOfBirth: req.timeOfBirth,
+    locationOfBirth: req.locationOfBirth,
+    latitude: req.latitude,
+    longitude: req.longitude,
+    chartType: req.chartType,
+    title: req.title,
+    description: req.description,
+    theme: req.theme || 'default',
+    isPublic: false,
+    chartData: calculated.svg,
+    metadata: calculated.metadata,
+    createdAt: now,
+    updatedAt: now,
+  };
+}
+
+function scheduleAnalytics(data: Record<string, unknown>): void {
+  after(async () => {
+    try {
+      const baseUrl = process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000';
+      const response = await fetch(`${baseUrl}/api/analytics/track`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ event: 'chart_generated', data }),
+      });
+      if (!response.ok) console.warn('Chart analytics tracking failed:', response.status);
+    } catch (analyticsError) {
+      console.debug('Analytics tracking failed (non-critical):', analyticsError);
+    }
+  });
+}
+
+async function updateUserChartProfile(userId: string, metadata: any, requestId: string): Promise<void> {
+  if (!metadata?.chartData) return;
+  try {
+    const stelliumResult: any = detectStelliums(metadata.chartData);
+    const userUpdateData: any = { hasNatalChart: true };
+    if (stelliumResult?.signStelliums?.length > 0) userUpdateData.stelliumSigns = stelliumResult.signStelliums;
+    if (stelliumResult?.houseStelliums?.length > 0) userUpdateData.stelliumHouses = stelliumResult.houseStelliums;
+    if (stelliumResult?.sunSign) userUpdateData.sunSign = stelliumResult.sunSign;
+    if (stelliumResult?.detailedStelliums?.length > 0) userUpdateData.detailedStelliums = stelliumResult.detailedStelliums;
+    await withTimeout(Promise.resolve(UserService.updateUser(userId, userUpdateData)), LOOKUP_TIMEOUT_MS, 'Profile update');
+  } catch (error) {
+    console.warn(`[chart ${requestId}] profile update skipped: ${describe(error)}`);
   }
 }
 
 export async function POST(request: NextRequest) {
+  const requestId = newRequestId();
+  const startedAt = Date.now();
+
+  let raw: unknown;
   try {
-    // Check if request has body content
-    const contentLength = request.headers.get('content-length');
-    const contentType = request.headers.get('content-type');
-
-    if (!contentLength || contentLength === '0') {
-      return NextResponse.json(
-        { error: 'Request body is required' },
-        { status: 400 }
-      );
+    const bodyText = await request.text();
+    if (!bodyText.trim()) {
+      return errorResponse(400, 'EMPTY_BODY', 'Request body is required', requestId);
     }
+    raw = JSON.parse(bodyText);
+  } catch (error) {
+    return errorResponse(400, 'INVALID_JSON', 'Invalid JSON in request body', requestId, describe(error));
+  }
 
-    let body: ChartGenerationRequest;
-    try {
-      body = await request.json();
-    } catch (jsonError) {
-      console.error('Chart Generation API: Failed to parse JSON body:', jsonError);
-      return NextResponse.json(
-        { error: 'Invalid JSON in request body' },
-        { status: 400 }
-      );
-    }
+  const parsed = normalizeChartRequest(raw);
+  if (!parsed.ok) {
+    console.warn(`[chart ${requestId}] validation failed: ${parsed.issues.join('; ')}`);
+    return NextResponse.json(
+      {
+        success: false,
+        error: 'Invalid birth details: ' + parsed.issues.join('; '),
+        code: 'VALIDATION_ERROR',
+        issues: parsed.issues,
+        requestId,
+      },
+      { status: 400 }
+    );
+  }
+  const req = parsed.value;
 
-    // Track requests to prevent loops
-    const isLikelyLoop = global.lastChartRequest &&
-      global.lastChartRequest.userId === body.userId &&
-      global.lastChartRequest.timestamp > Date.now() - 5000; // Within 5 seconds
+  // Track requests to prevent analytics loops
+  const isLikelyLoop = !!global.lastChartRequest &&
+    global.lastChartRequest.userId === req.userId &&
+    global.lastChartRequest.timestamp > Date.now() - 5000;
+  global.lastChartRequest = { userId: req.userId, timestamp: Date.now() };
 
-    global.lastChartRequest = {
-      userId: body.userId,
-      timestamp: Date.now()
-    };
-
-    // Validate required fields
-    if (!body.userId || !body.subjectName || !body.dateOfBirth || !body.timeOfBirth || !body.locationOfBirth || !body.coordinates) {
-      console.error('Validation failed - missing required fields:', {
-        userId: !!body.userId,
-        subjectName: !!body.subjectName,
-        dateOfBirth: !!body.dateOfBirth,
-        timeOfBirth: !!body.timeOfBirth,
-        locationOfBirth: !!body.locationOfBirth,
-        coordinates: !!body.coordinates
-      });
-      return NextResponse.json(
-        { error: 'Missing required fields: userId, subjectName, dateOfBirth, timeOfBirth, locationOfBirth, coordinates' },
-        { status: 400 }
-      );
-    }
-
-    const { lat, lon } = body.coordinates;
-    const latitude = parseFloat(lat);
-    const longitude = parseFloat(lon);
-
-    if (isNaN(latitude) || isNaN(longitude)) {
-      return NextResponse.json(
-        { error: 'Invalid coordinates' },
-        { status: 400 }
-      );
-    }
-
-    // Check if chart already exists (unless force regenerate is true)
-    if (!body.forceRegenerate) {
-      const existingChart = await ChartService.findExistingChart(
-        body.userId,
-        body.subjectName,
-        body.dateOfBirth,
-        body.timeOfBirth,
-        body.locationOfBirth,
-        latitude,
-        longitude,
-        body.chartType || 'natal'
-      );
-
-      if (existingChart) {
-        // Track cached chart analytics (only if not in loop)
-        if (!isLikelyLoop) {
-          after(async () => {
-            try {
-              const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                  event: 'chart_generated',
-                  data: {
-                    chartType: body.chartType || 'natal',
-                    userId: body.userId,
-                    chartId: existingChart.id,
-                    title: body.title || 'Natal Chart',
-                    theme: body.theme || 'default',
-                    cached: true,
-                    source: 'api_cache'
-                  }
-                })
-              });
-              if (!response.ok) console.warn('Chart analytics tracking failed:', response.status);
-            } catch (analyticsError) {
-              console.debug('Analytics tracking failed (non-critical):', analyticsError);
-            }
-          });
-        }
-
-        return NextResponse.json({
-          success: true,
-          chart: existingChart,
+  try {
+    const savedChart = await findSavedChart(req, requestId);
+    if (savedChart) {
+      if (!isLikelyLoop) {
+        scheduleAnalytics({
+          chartType: req.chartType,
+          userId: req.userId,
+          chartId: savedChart.id,
+          title: req.title || 'Natal Chart',
+          theme: req.theme || 'default',
           cached: true,
+          source: 'api_cache',
         });
       }
+      return NextResponse.json({ success: true, chart: savedChart, cached: true, requestId });
     }
 
-    // Generate the chart SVG and metadata
-    const { svg, metadata } = await generateChartSVG(body);
-
-    // Validate that we have valid chart data before attempting to save
-    if (!svg || svg.length === 0) {
-      console.error('Chart generation failed: Empty SVG returned');
-      return NextResponse.json(
-        { error: 'Chart generation failed: No SVG content generated' },
-        { status: 500 }
+    let calculated: CalculatedChart;
+    try {
+      calculated = await calculateOnce(req);
+    } catch (error) {
+      const timedOut = isTimeout(error);
+      console.error(`[chart ${requestId}] calculation failed: ${describe(error)}`);
+      return errorResponse(
+        timedOut ? 504 : 500,
+        timedOut ? 'CALCULATION_TIMEOUT' : 'CALCULATION_FAILED',
+        timedOut
+          ? 'Chart calculation took too long. Please try again.'
+          : 'We could not calculate this chart. Please check the birth date, time, and place.',
+        requestId,
+        describe(error)
       );
     }
 
-    if (!svg.includes('<svg')) {
-      console.error('Chart generation failed: Invalid SVG format');
-      return NextResponse.json(
-        { error: 'Chart generation failed: Invalid SVG format' },
-        { status: 500 }
-      );
-    }
+    await ensureChartOwner(req, requestId);
+    const saveResult = await saveChart(req, calculated, requestId);
 
-    // Save to database
-    const savedChart = await ChartService.createChart({
-      userId: body.userId,
-      subjectName: body.subjectName,
-      dateOfBirth: body.dateOfBirth,
-      timeOfBirth: body.timeOfBirth,
-      locationOfBirth: body.locationOfBirth,
-      latitude,
-      longitude,
-      chartType: body.chartType || 'natal',
-      title: body.title,
-      description: body.description,
-      theme: body.theme,
-      isPublic: body.isPublic || false,
-      chartData: svg,
-      metadata,
-    });
-
-
-    // Track chart generation analytics (only if not in loop)
-    if (savedChart && !isLikelyLoop) {
-      after(async () => {
-        try {
-          const response = await fetch(`${process.env.NEXT_PUBLIC_SITE_URL || 'http://localhost:3000'}/api/analytics/track`, {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              event: 'chart_generated',
-              data: {
-                chartType: body.chartType || 'natal',
-                userId: body.userId,
-                chartId: savedChart.id,
-                title: body.title || 'Natal Chart',
-                theme: body.theme || 'default',
-                isPublic: body.isPublic || false,
-                hasCoordinates: !!(latitude && longitude),
-                source: 'api_endpoint'
-              }
-            })
-          });
-          if (!response.ok) console.warn('Chart analytics tracking failed:', response.status);
-        } catch (analyticsError) {
-          console.debug('Analytics tracking failed (non-critical):', analyticsError);
-        }
-      });
-    }
-
-    // Update user stellium data if this is their own chart and we have chart data
-    if (savedChart && metadata?.chartData) {
-      try {
-        const stelliumResult = detectStelliums(metadata.chartData);
-
-        // Prepare user update data
-        const userUpdateData: any = { hasNatalChart: true };
-
-        if (stelliumResult.signStelliums.length > 0) {
-          userUpdateData.stelliumSigns = stelliumResult.signStelliums;
-        }
-
-        if (stelliumResult.houseStelliums.length > 0) {
-          userUpdateData.stelliumHouses = stelliumResult.houseStelliums;
-        }
-
-        if (stelliumResult.sunSign) {
-          userUpdateData.sunSign = stelliumResult.sunSign;
-        }
-
-        if (stelliumResult.detailedStelliums && stelliumResult.detailedStelliums.length > 0) {
-          userUpdateData.detailedStelliums = stelliumResult.detailedStelliums;
-        }
-
-        // Update user profile with extracted chart data
-        await UserService.updateUser(body.userId, userUpdateData);
-      } catch (stelliumError) {
-        console.error('Error detecting/updating stelliums:', stelliumError);
-        // Don't fail the chart generation if stellium detection fails
+    if (saveResult.chart) {
+      if (!isLikelyLoop) {
+        scheduleAnalytics({
+          chartType: req.chartType,
+          userId: req.userId,
+          chartId: saveResult.chart.id,
+          title: req.title || 'Natal Chart',
+          theme: req.theme || 'default',
+          isPublic: req.isPublic,
+          hasCoordinates: true,
+          source: 'api_endpoint',
+        });
       }
+      await updateUserChartProfile(req.userId, calculated.metadata, requestId);
+      console.info(`[chart ${requestId}] generated and saved in ${Date.now() - startedAt}ms`);
+      return NextResponse.json({ success: true, chart: saveResult.chart, cached: false, requestId });
     }
 
-    // If database save failed, still return the chart data for immediate use
-    if (!savedChart) {
-      console.warn('Database save failed, returning temporary chart data');
-      return NextResponse.json({
-        success: true,
-        chart: {
-          id: 'temp-' + Date.now(),
-          userId: body.userId,
-          subjectName: body.subjectName,
-          dateOfBirth: body.dateOfBirth,
-          timeOfBirth: body.timeOfBirth,
-          locationOfBirth: body.locationOfBirth,
-          latitude,
-          longitude,
-          chartType: body.chartType || 'natal',
-          chartData: svg,
-          metadata,
-          createdAt: new Date(),
-          updatedAt: new Date(),
-        },
-        cached: false,
-        temporary: true, // Indicate this wasn't saved to DB
-      });
-    }
-
+    console.warn(`[chart ${requestId}] generated but not saved in ${Date.now() - startedAt}ms`);
     return NextResponse.json({
       success: true,
-      chart: savedChart,
+      chart: buildTemporaryChart(req, calculated),
       cached: false,
+      temporary: true,
+      warning: 'Chart generated but not saved: ' + (saveResult.warning || 'unknown reason'),
+      requestId,
     });
-
   } catch (error) {
-    console.error('Chart generation error:', error);
-    return NextResponse.json(
-      { error: 'Failed to generate chart' },
-      { status: 500 }
-    );
+    console.error(`[chart ${requestId}] unexpected failure: ${describe(error)}`);
+    return errorResponse(500, 'INTERNAL_ERROR', 'Unexpected error while generating the chart. Please try again.', requestId, describe(error));
   }
 }

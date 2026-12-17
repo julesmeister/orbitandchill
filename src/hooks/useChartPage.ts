@@ -9,6 +9,7 @@ import { Person } from '../types/people';
 import { trackChartGeneration } from '../lib/analytics'; // Use Google Analytics
 import { BRAND } from '../config/brand';
 import { takePendingChartGeneration } from '@/utils/chartGenerationHandoff';
+import { ChartApiService } from '@/services/chartApiService';
 
 export const useChartPage = () => {
   const router = useRouter();
@@ -106,13 +107,13 @@ export const useChartPage = () => {
           if (chartData) {
             if (pending) setChart(chartData);
           } else {
-            setChartError('Unable to generate your chart. Please try again.');
+            setChartError(ChartApiService.getLastError() || 'Unable to generate your chart. Please try again.');
           }
         }
       } catch (error: any) {
         console.error('Error in controlled chart loading:', error);
         if (activeRequestKeyRef.current === personKey) {
-          setChartError('Unable to generate your chart. Please try again.');
+          setChartError(ChartApiService.getLastError() || 'Unable to generate your chart. Please try again.');
         }
       } finally {
         if (handoffPending) setIsHandoffPending(false);
@@ -203,7 +204,7 @@ export const useChartPage = () => {
 
       const chartData = await generateChart(
         {
-          name: personToUse.name || "",
+          name: personToUse.name || user?.username || "Natal Chart",
           dateOfBirth: personToUse.birthData.dateOfBirth,
           timeOfBirth: personToUse.birthData.timeOfBirth,
           locationOfBirth: personToUse.birthData.locationOfBirth,
