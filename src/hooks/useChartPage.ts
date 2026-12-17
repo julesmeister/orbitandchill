@@ -1,304 +1,228 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
-import { useState, useEffect, useRef } from 'react';
+/* eslint-disable @typescript-eslint/no-explicit-any */
+import { useState, useEffect, useRef, useReducer, useCallback } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { useUserStore } from '../store/userStore';
 import { useChartTab } from '../store/chartStore';
 import { useNatalChart } from './useNatalChart';
 import { usePeopleAPI } from './usePeopleAPI';
 import { Person } from '../types/people';
-import { trackChartGeneration } from '../lib/analytics'; // Use Google Analytics
+import { NatalChartData } from '../types/chart';
+import { trackChartGeneration } from '../lib/analytics';
 import { BRAND } from '../config/brand';
 import { takePendingChartGeneration } from '@/utils/chartGenerationHandoff';
 import { ChartApiService } from '@/services/chartApiService';
+import { resolveChartSubject, chartSubjectKey } from '@/lib/chart-session/subject';
+import type { ChartSubject } from '@/lib/chart-session/subject';
+import { chartSessionReducer, initialChartSession, visibleChart } from '@/lib/chart-session/sessionMachine';
+import type { ChartSessionState, ChartSessionEvent } from '@/lib/chart-session/sessionMachine';
 
+function sessionReducer(state: ChartSessionState<NatalChartData>, event: ChartSessionEvent<NatalChartData>): ChartSessionState<NatalChartData> {
+  return chartSessionReducer(state, event);
+}
+
+/**
+ * Chart page controller (architecture batch 2).
+ * - WHO: resolveChartSubject() is the only subject decision.
+ * - WHAT IS SHOWN: chartSessionReducer is the only chart state; a chart is visible
+ *   only while it belongs to the current subject key.
+ * - useNatalChart is used purely as a generation service (its own chart state is ignored).
+ */
 export const useChartPage = () => {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const { user, isProfileComplete, isLoading: isUserLoading, loadProfile } = useUserStore();
+  const { user, isLoading: isUserLoading, loadProfile } = useUserStore();
   const { activeTab, setActiveTab } = useChartTab();
-  const { defaultPerson, selectedPerson: peopleSelectedPerson, setSelectedPerson: setApiSelectedPerson } = usePeopleAPI();
-  
-  // Local state
-  const [selectedPerson, setSelectedPerson] = useState<Person | null>(null);
-  const [sharedChartLoaded, setSharedChartLoaded] = useState(false);
-  const [chartError, setChartError] = useState<string | null>(null);
-  const [retryCount, setRetryCount] = useState(0);
-  const [isHandoffPending, setIsHandoffPending] = useState(false);
-  
-  // The chart subject is the person picked in the people list; otherwise the account owner.
-  const explicitSelectedPerson = peopleSelectedPerson || selectedPerson;
-  const activeSelectedPerson = explicitSelectedPerson || defaultPerson;
-
-  // Chart management
   const {
-    generateChart,
-    isGenerating,
-    cachedChart: hookChart,
-    shareChart,
-    hasExistingChart,
-    clearCache,
-    setChart,
-  } = useNatalChart(activeSelectedPerson);
+    defaultPerson,
+    selectedPerson: storeSelectedPerson,
+    selectedPersonId,
+    setSelectedPerson: setStoreSelectedPerson,
+  } = usePeopleAPI();
+
+  // Shared charts are not in the people list, so they are held here and selected by id.
+  const [sharedPerson, setSharedPerson] = useState<Person | null>(null);
+  const [sharedChartLoaded, setSharedChartLoaded] = useState(false);
+  const selected: Person | null = storeSelectedPerson ||
+    (sharedPerson && selectedPersonId === sharedPerson.id ? sharedPerson : null);
+
+  const { generateChart, shareChart } = useNatalChart(selected);
+
+  const [session, dispatch] = useReducer(sessionReducer, initialChartSession<NatalChartData>());
+  const [retryNonce, setRetryNonce] = useState(0);
+  const [isHandoffPending, setIsHandoffPending] = useState(false);
 
   useEffect(() => {
-    const initializeData = async () => {
-      if (!user && !isUserLoading) {
-        await loadProfile();
-      }
-    };
-
-    initializeData();
+    if (!user && !isUserLoading) void loadProfile();
   }, [user, isUserLoading, loadProfile]);
 
-  // Birth data of the CURRENT subject. A selected non-owner person always uses their own data.
-  const isOwnerSubject = !explicitSelectedPerson || (explicitSelectedPerson.relationship === 'self' && Boolean(explicitSelectedPerson.isDefault));
-  const subjectBirthData = (!isOwnerSubject ? explicitSelectedPerson?.birthData : (user?.birthData?.dateOfBirth ? user.birthData : activeSelectedPerson?.birthData)) || null;
-  const subjectName = (activeSelectedPerson?.name || user?.username || 'Natal Chart').trim() || 'Natal Chart';
-  const subjectReady = Boolean(
-    user?.id && subjectBirthData?.dateOfBirth && subjectBirthData.timeOfBirth &&
-    ((subjectBirthData.coordinates?.lat && subjectBirthData.coordinates?.lon) || subjectBirthData.locationOfBirth)
-  );
-  const subjectKey = subjectReady && subjectBirthData
-    ? JSON.stringify([user?.id, explicitSelectedPerson?.id || 'owner', subjectName, subjectBirthData.dateOfBirth, subjectBirthData.timeOfBirth, subjectBirthData.locationOfBirth, subjectBirthData.coordinates?.lat, subjectBirthData.coordinates?.lon])
-    : null;
+  // ---- Subject (single decision point) ----
+  const subject: ChartSubject | null = resolveChartSubject({
+    owner: user ? { id: user.id, username: user.username, birthData: user.birthData } : null,
+    selected,
+    defaultPerson,
+  });
+  const subjectKey = subject && user?.id ? chartSubjectKey(user.id, subject) : null;
 
-  // The chart on screen always belongs to the key it was generated for.
-  const [displayedKey, setDisplayedKey] = useState<string | null>(null);
-  const cachedChart = hookChart && displayedKey !== null && displayedKey === subjectKey ? hookChart : null;
-
-  // Latest values for the generation effect without re-triggering it.
+  const subjectRef = useRef<ChartSubject | null>(subject);
+  subjectRef.current = subject;
   const generateRef = useRef(generateChart);
   generateRef.current = generateChart;
-  const subjectRef = useRef({ subjectName, subjectBirthData });
-  subjectRef.current = { subjectName, subjectBirthData };
-  const sequenceRef = useRef(0);
+  const requestSeq = useRef(0);
 
-  // ONE generation per subject change. Newer subjects always win; no skip-sets, no busy gates.
   useEffect(() => {
-    if (!subjectKey || !user?.id) return;
-    const sequence = ++sequenceRef.current;
-    const ownerId = user.id;
-    const { subjectName: name, subjectBirthData: birth } = subjectRef.current;
-    if (!birth) return;
+    dispatch({ type: 'SUBJECT_CHANGED', subjectKey });
+  }, [subjectKey]);
 
-    console.info('[chart-subject] generating', { sequence, name, dateOfBirth: birth.dateOfBirth, timeOfBirth: birth.timeOfBirth, place: birth.locationOfBirth });
-    setChartError(null);
-    clearCache();
+  const runGeneration = useCallback(async (key: string, force: boolean) => {
+    const current = subjectRef.current;
+    const ownerId = useUserStore.getState().user?.id;
+    if (!current || !ownerId) return;
+    const requestId = ++requestSeq.current;
+    dispatch({ type: 'GENERATE', subjectKey: key, requestId });
 
-    const run = async () => {
-      let handoffPending = false;
-      try {
-        const pending = takePendingChartGeneration(ownerId, birth);
-        if (pending) {
-          handoffPending = true;
-          setIsHandoffPending(true);
-        }
-        const chartData = await (pending || generateRef.current({
-          name,
-          dateOfBirth: birth.dateOfBirth,
-          timeOfBirth: birth.timeOfBirth,
-          locationOfBirth: birth.locationOfBirth || 'Unknown',
-          coordinates: birth.coordinates
-        }));
-
-        if (sequence !== sequenceRef.current || useUserStore.getState().user?.id !== ownerId) {
-          console.info('[chart-subject] discarded outdated result', { sequence });
-          return;
-        }
-        if (chartData) {
-          setChart(chartData);
-          setDisplayedKey(subjectKey);
-          console.info('[chart-subject] showing', { sequence, name: chartData.metadata?.name, dateOfBirth: chartData.metadata?.birthData?.dateOfBirth });
-        } else {
-          setChartError(ChartApiService.getLastError() || 'Unable to generate this chart. Please try again.');
-        }
-      } catch (error: any) {
-        console.error('Error in controlled chart loading:', error);
-        if (sequence === sequenceRef.current) {
-          setChartError(ChartApiService.getLastError() || 'Unable to generate this chart. Please try again.');
-        }
-      } finally {
-        if (handoffPending) setIsHandoffPending(false);
+    const b = current.birthData;
+    let handoff = false;
+    try {
+      // The home page may already be generating the owner's chart; reuse it once.
+      const pending = !force && current.kind === 'owner' ? takePendingChartGeneration(ownerId, b) : null;
+      if (pending) {
+        handoff = true;
+        setIsHandoffPending(true);
       }
-    };
+      const chart = await (pending || generateRef.current({
+        name: current.name,
+        dateOfBirth: b.dateOfBirth,
+        timeOfBirth: b.timeOfBirth,
+        locationOfBirth: b.locationOfBirth || 'Unknown',
+        coordinates: b.coordinates,
+      }, force));
+      if (chart) {
+        dispatch({ type: 'RESOLVED', requestId, chart });
+        if (process.env.NODE_ENV !== 'production') {
+          console.info('[chart-session] showing', { requestId, kind: current.kind, name: chart.metadata?.name });
+        }
+      } else {
+        dispatch({ type: 'FAILED', requestId, error: ChartApiService.getLastError() || 'Unable to generate this chart. Please try again.' });
+      }
+    } catch (error) {
+      console.error('[chart-session] generation failed', error);
+      dispatch({ type: 'FAILED', requestId, error: ChartApiService.getLastError() || 'Unable to generate this chart. Please try again.' });
+    } finally {
+      if (handoff) setIsHandoffPending(false);
+    }
+  }, []);
 
-    void run();
-  }, [subjectKey, user?.id, retryCount, clearCache, setChart]);
+  // ONE generation per subject key (and per explicit retry).
+  useEffect(() => {
+    if (!subjectKey) return;
+    void runGeneration(subjectKey, false);
+  }, [subjectKey, retryNonce, runGeneration]);
 
-  // Handle share token from URL
+  // ---- Shared chart via ?shareToken= ----
   useEffect(() => {
     const shareToken = searchParams.get('shareToken');
-    if (shareToken && !sharedChartLoaded) {
-      const loadSharedChart = async () => {
-        try {
-          const response = await fetch(`/api/charts/shared?shareToken=${shareToken}`);
-          const result = await response.json();
-          
-          if (result.success && result.chart) {
-            const sharedChart = result.chart;
-            // Convert shared chart to person format
-            const sharedPerson: Person = {
-              id: `shared_${shareToken}`,
-              userId: 'shared',
-              name: sharedChart.subjectName || 'Shared Chart',
-              relationship: 'other',
-              birthData: {
-                dateOfBirth: sharedChart.dateOfBirth,
-                timeOfBirth: sharedChart.timeOfBirth,
-                locationOfBirth: sharedChart.locationOfBirth,
-                coordinates: {
-                  lat: sharedChart.latitude?.toString() || '',
-                  lon: sharedChart.longitude?.toString() || '',
-                },
-              },
-              createdAt: new Date(sharedChart.createdAt),
-              updatedAt: new Date(sharedChart.createdAt),
-              notes: `Shared chart from ${new Date(sharedChart.createdAt).toLocaleDateString()}`,
-            };
-            
-            // Set as selected person
-            setSelectedPerson(sharedPerson);
-            setApiSelectedPerson(sharedPerson.id);
-            setSharedChartLoaded(true);
-            
-            // Show success message
-            
-            // Clean up URL by removing the share token
-            const newUrl = new URL(window.location.href);
-            newUrl.searchParams.delete('shareToken');
-            router.replace(newUrl.pathname + newUrl.search);
-          } else {
-          }
-        } catch (error) {
-          console.error('Error loading shared chart:', error);
+    if (!shareToken || sharedChartLoaded) return;
+    const loadSharedChart = async () => {
+      try {
+        const response = await fetch(`/api/charts/shared?shareToken=${shareToken}`);
+        const result = await response.json();
+        if (result.success && result.chart) {
+          const c = result.chart;
+          const person: Person = {
+            id: `shared_${shareToken}`,
+            userId: 'shared',
+            name: c.subjectName || 'Shared Chart',
+            relationship: 'other',
+            birthData: {
+              dateOfBirth: c.dateOfBirth,
+              timeOfBirth: c.timeOfBirth,
+              locationOfBirth: c.locationOfBirth,
+              coordinates: { lat: c.latitude?.toString() || '', lon: c.longitude?.toString() || '' },
+            },
+            createdAt: new Date(c.createdAt),
+            updatedAt: new Date(c.createdAt),
+            notes: `Shared chart from ${new Date(c.createdAt).toLocaleDateString()}`,
+          };
+          setSharedPerson(person);
+          setStoreSelectedPerson(person.id);
+          setSharedChartLoaded(true);
+          const newUrl = new URL(window.location.href);
+          newUrl.searchParams.delete('shareToken');
+          router.replace(newUrl.pathname + newUrl.search);
         }
-      };
-      
-      loadSharedChart();
-    }
-  }, [searchParams, sharedChartLoaded, router, setApiSelectedPerson]);
+      } catch (error) {
+        console.error('Error loading shared chart:', error);
+      }
+    };
+    void loadSharedChart();
+  }, [searchParams, sharedChartLoaded, router, setStoreSelectedPerson]);
 
-  // Track page view analytics
-  useEffect(() => {
-    // Page view tracking handled by Google Analytics automatically
-  }, []);
-  
-  // Handler functions
+  // ---- Handlers ----
+  const handleRegenerateChart = async () => {
+    if (!subjectKey) return;
+    await runGeneration(subjectKey, true);
+    trackChartGeneration('natal', { isRegeneration: true, personName: subjectRef.current?.name });
+  };
+
   const handleClearAllCaches = async () => {
     if (!user) return;
-    
-    try {
-      await handleRegenerateChart();
-    } catch (error) {
-    }
-  };
-  
-  const handleRegenerateChart = async () => {
-    const { subjectName: name, subjectBirthData: birth } = subjectRef.current;
-    if (!birth || !subjectKey) {
-      return;
-    }
-    const sequence = ++sequenceRef.current;
-
-    try {
-      clearCache();
-      const chartData = await generateChart(
-        {
-          name,
-          dateOfBirth: birth.dateOfBirth,
-          timeOfBirth: birth.timeOfBirth,
-          locationOfBirth: birth.locationOfBirth,
-          coordinates: birth.coordinates,
-        },
-        true // forceRegenerate
-      );
-      if (sequence === sequenceRef.current && chartData) {
-        setChart(chartData);
-        setDisplayedKey(subjectKey);
-      }
-
-      trackChartGeneration('natal', {
-        isRegeneration: true,
-        personName: name
-      });
-    } catch (error: any) {
-      console.error('Chart regeneration error:', error.message);
-    }
+    await handleRegenerateChart();
   };
 
   const handlePersonChange = (person: Person | null) => {
-    setChartError(null);
-    setSelectedPerson(person);
-    setApiSelectedPerson(person?.id || null);
-    // The generation effect reacts to the new subject key.
+    if (person && person.id.indexOf('shared_') === 0) setSharedPerson(person);
+    setStoreSelectedPerson(person?.id || null);
   };
 
   const handleAddPersonClick = () => {
-    // This is now handled by ChartQuickActions component
+    // Handled by ChartQuickActions
   };
-  
+
+  const cachedChart = visibleChart(session);
+
   const handleShare = async () => {
-    if (cachedChart?.id) {
-      const shareUrl = await shareChart(cachedChart.id);
-      if (shareUrl) {
-        if (navigator.share) {
-          try {
-            await navigator.share({
-              title: `${cachedChart.metadata?.name || 'My'} Natal Chart`,
-              text: `Check out ${cachedChart.metadata?.name || 'my'} natal chart from ${BRAND.name}!`,
-              url: shareUrl,
-            });
-          } catch {
-            // User cancelled sharing or sharing failed, copy to clipboard
-            try {
-              await navigator.clipboard.writeText(shareUrl);
-            } catch (clipboardError) {
-              // Fallback: try to focus the document and retry
-              try {
-                window.focus();
-                await navigator.clipboard.writeText(shareUrl);
-                } catch (retryError) {
-                // Final fallback: show the URL to user
-              }
-            }
-          }
-        } else {
-          // Fallback to clipboard
-          try {
-            await navigator.clipboard.writeText(shareUrl);
-          } catch (clipboardError) {
-            // Fallback: try to focus the document and retry
-            try {
-              window.focus();
-              await navigator.clipboard.writeText(shareUrl);
-            } catch (retryError) {
-              // Final fallback: show the URL to user
-            }
-          }
+    if (!cachedChart?.id) return;
+    const shareUrl = await shareChart(cachedChart.id);
+    if (!shareUrl) return;
+    const copy = async () => {
+      try {
+        await navigator.clipboard.writeText(shareUrl);
+      } catch {
+        try {
+          window.focus();
+          await navigator.clipboard.writeText(shareUrl);
+        } catch {
+          // Final fallback: nothing more we can do silently.
         }
       }
+    };
+    if (navigator.share) {
+      try {
+        await navigator.share({
+          title: `${cachedChart.metadata?.name || 'My'} Natal Chart`,
+          text: `Check out ${cachedChart.metadata?.name || 'my'} natal chart from ${BRAND.name}!`,
+          url: shareUrl,
+        });
+      } catch {
+        await copy();
+      }
+    } else {
+      await copy();
     }
   };
-  
-  // Use the activeSelectedPerson which properly includes the default person with relationship: 'self'
+
+  // ---- View model (same shape as before) ----
+  const activeSelectedPerson = selected || defaultPerson;
   const personToShow = activeSelectedPerson;
+  const birthDataToShow = cachedChart?.metadata?.birthData || subject?.birthData || personToShow?.birthData;
+  const hasBirthData = Boolean(subject);
+  const isGenerating = session.status === 'generating' || isHandoffPending;
+  const chartError = session.status === 'error' ? session.error : null;
 
-  const birthDataToShow = cachedChart?.metadata?.birthData || subjectBirthData || personToShow?.birthData;
-
-  // Determine if user has birth data (form was submitted)
-  // Check both personToShow and user birthData to catch all cases
-  const hasBirthData = subjectReady;
-
-  // OPTIMIZED: Smarter loading state that reduces perceived loading time
-  // Show loading when:
-  // 1. User is loading
-  // 2. No user and no cached chart
-  // 3. Currently generating and no cached chart
-  // 4. Has birth data but no chart yet (post-form submission)
   const isLoading = isUserLoading ||
-                    (!user && !cachedChart) ||
-                    (isGenerating && !cachedChart) ||
-                    (hasBirthData && !cachedChart && !isGenerating && !chartError && Boolean(user?.id));
+    (!user && !cachedChart) ||
+    (hasBirthData && !cachedChart && !chartError);
 
   const loadingTitle = isUserLoading ? 'Loading Your Profile' :
     isGenerating && !cachedChart ? 'Generating Your Chart' :
@@ -311,13 +235,12 @@ export const useChartPage = () => {
     cachedChart && isGenerating ? 'Refreshing your chart with latest calculations...' :
     hasBirthData ? 'Calculating planetary positions and aspects...' :
     'Retrieving your cosmic blueprint...';
-  
-  
+
   return {
     // State
     router,
     user,
-    selectedPerson,
+    selectedPerson: selected,
     activeSelectedPerson,
     activeTab,
     cachedChart,
@@ -338,10 +261,7 @@ export const useChartPage = () => {
     handlePersonChange,
     handleAddPersonClick,
     handleShare,
-    retryChart: () => {
-      setChartError(null);
-      setRetryCount((count) => count + 1);
-    },
+    retryChart: () => setRetryNonce(n => n + 1),
     setActiveTab,
   };
 };
