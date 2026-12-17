@@ -8,6 +8,27 @@ import { Person } from '@/types/people';
  */
 export class PersonDataTransformers {
   /**
+   * The people table stores coordinates as JSON text in `coordinates`.
+   * Older rows may use latitude/longitude columns instead.
+   */
+  static readCoordinate(dbRecord: any, axis: 'lat' | 'lon'): string {
+    const raw = dbRecord ? dbRecord.coordinates : undefined;
+    let parsed: any = raw;
+    if (typeof raw === 'string') {
+      try {
+        parsed = JSON.parse(raw);
+      } catch (parseError) {
+        parsed = null;
+      }
+    }
+    const fromJson = parsed && typeof parsed === 'object' ? parsed[axis] : undefined;
+    if (fromJson !== undefined && fromJson !== null && String(fromJson).trim() !== '') {
+      return String(fromJson).trim();
+    }
+    const legacy = axis === 'lat' ? dbRecord?.latitude : dbRecord?.longitude;
+    return legacy === undefined || legacy === null ? '' : String(legacy);
+  }
+  /**
    * Transform database person record to Person interface
    */
   static fromDatabase(dbRecord: any): Person {
@@ -21,12 +42,12 @@ export class PersonDataTransformers {
         timeOfBirth: dbRecord.time_of_birth,
         locationOfBirth: dbRecord.location_of_birth,
         coordinates: {
-          lat: dbRecord.latitude?.toString() || '',
-          lon: dbRecord.longitude?.toString() || '',
+          lat: PersonDataTransformers.readCoordinate(dbRecord, 'lat'),
+          lon: PersonDataTransformers.readCoordinate(dbRecord, 'lon'),
         },
       },
       notes: dbRecord.notes || undefined,
-      isDefault: dbRecord.is_default || false,
+      isDefault: Boolean(Number(dbRecord.is_default)),
       createdAt: new Date(dbRecord.created_at),
       updatedAt: new Date(dbRecord.updated_at),
     };

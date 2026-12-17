@@ -36,7 +36,7 @@ export async function GET(request: NextRequest) {
 
     // Return successful response
     return HttpResponseUtils.success({ people: result.data! }, {
-      'Cache-Control': 'private, max-age=300' // Cache for 5 minutes
+      'Cache-Control': 'no-store' // Always return the current people list
     });
 
   } catch (error) {

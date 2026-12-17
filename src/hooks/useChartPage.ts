@@ -65,11 +65,11 @@ export const useChartPage = () => {
     }
 
     const birthDataSource = explicitSelectedPerson?.birthData || user?.birthData || defaultPerson?.birthData;
-    if (!birthDataSource?.dateOfBirth || !birthDataSource.timeOfBirth || !birthDataSource.coordinates?.lat || !birthDataSource.coordinates?.lon) {
+    if (!birthDataSource?.dateOfBirth || !birthDataSource.timeOfBirth || (!(birthDataSource.coordinates?.lat && birthDataSource.coordinates?.lon) && !birthDataSource.locationOfBirth)) {
       activeRequestKeyRef.current = null;
       return;
     }
-    const personKey = JSON.stringify([user.id, selectedPerson?.id || peopleSelectedPerson?.id || 'default', explicitSelectedPerson?.name || '', birthDataSource.dateOfBirth, birthDataSource.timeOfBirth, birthDataSource.locationOfBirth, birthDataSource.coordinates.lat, birthDataSource.coordinates.lon]);
+    const personKey = JSON.stringify([user.id, selectedPerson?.id || peopleSelectedPerson?.id || 'default', explicitSelectedPerson?.name || '', birthDataSource.dateOfBirth, birthDataSource.timeOfBirth, birthDataSource.locationOfBirth, birthDataSource.coordinates?.lat, birthDataSource.coordinates?.lon]);
     activeRequestKeyRef.current = personKey;
 
     // Skip if we've already generated a chart with this exact data
