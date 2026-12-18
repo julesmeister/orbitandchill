@@ -970,7 +970,7 @@ Enhanced API Architecture
 
 ### Analytics System Optimization - COMPLETED (Round 19)
 
-> **📚 Analytics Documentation**: See [GOOGLE_ANALYTICS_SETUP.md](./GOOGLE_ANALYTICS_SETUP.md) for Google Analytics implementation
+> **📚 Analytics Documentation**: See [GOOGLE_ANALYTICS_SETUP.md](./docs/operations/GOOGLE_ANALYTICS_SETUP.md) for Google Analytics implementation
 
 **Key Improvements:**
 - **Eliminated Redundancy**: Removed custom analytics system in favor of Google Analytics
@@ -1270,7 +1270,7 @@ Documentation Hierarchy & Responsibility
 │   ├── Updates: SEO fixes, Google Search Console issues
 │   └── Cross-references: SITEMAP-DOCUMENTATION.md
 │
-├── 📊 GOOGLE_ANALYTICS_SETUP.md (Analytics)
+├── 📊 docs/operations/GOOGLE_ANALYTICS_SETUP.md (Analytics)
 │   ├── Role: Google Analytics implementation guide
 │   ├── Updates: Analytics configuration and tracking
 │   └── Cross-references: Admin documentation
