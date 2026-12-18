@@ -132,7 +132,7 @@ const NatalChartForm = ({
               Me
             </PillTab>
             {personTabs.map((tab) => (
-              <span key={tab.key} className="relative flex shrink-0 items-center">
+              <span key={tab.key} className="flex shrink-0 items-center">
                 <PillTab variant="gray" className="pr-8" isSelected={activeTab === tab.key} onSelect={() => handleTabChange(tab.key)}>
                   <span title={tab.fullName}>{tab.label}</span>
                 </PillTab>
@@ -140,7 +140,7 @@ const NatalChartForm = ({
                   size="xs"
                   aria-label={`Remove ${tab.fullName}`}
                   onClick={() => setPendingRemoval(tab)}
-                  className="absolute right-1.5 top-1/2 z-20 -translate-y-1/2 bg-transparent hover:bg-background-secondary-default"
+                  className="relative z-20 -ml-7 mr-2 bg-transparent hover:bg-background-secondary-default"
                 />
               </span>
             ))}
