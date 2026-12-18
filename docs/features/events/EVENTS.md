@@ -1208,5 +1208,5 @@ The recent implementation of normalized state structure provides significant imp
 ## Related Documentation
 
 - [EVENT_CLEARING_FIX.md](./EVENT_CLEARING_FIX.md) - Details on the event clearing bug fix
-- [CLAUDE.md](./CLAUDE.md) - General codebase guidelines
+- [CLAUDE.md](../../../CLAUDE.md) - General codebase guidelines
 - API documentation in `/src/app/api/events/`
