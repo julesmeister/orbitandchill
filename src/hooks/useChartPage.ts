@@ -93,7 +93,7 @@ export const useChartPage = () => {
       }, force, { owner: current.kind === 'owner' });
       if (chart) {
         if (!chartShowsBirth(chart.metadata?.birthData, b)) {
-          console.error('[chart-session] chart does not match the selected person', { asked: { name: current.name, ...b }, got: { name: chart.metadata?.name, ...chart.metadata?.birthData } });
+          console.error('[chart-session] chart does not match the selected person');
           dispatch({ type: 'FAILED', requestId, error: 'The chart service returned a different person\'s chart. Press Regenerate to recalculate.' });
           return;
         }

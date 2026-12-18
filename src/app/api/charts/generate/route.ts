@@ -289,7 +289,7 @@ export async function POST(request: NextRequest) {
     if (savedLookup.issue) console.warn(`[chart ${requestId}] found chart owner ${savedLookup.issue} (owner ${savedLookup.owner ?? 'none'})`);
     const savedChart = savedLookup.chart && savedChartMatches(savedLookup.chart, req) ? savedLookup.chart : null;
     if (savedLookup.chart && !savedChart) {
-      console.warn(`[chart ${requestId}] saved chart ${savedLookup.chart.id} is for ${savedLookup.chart.subjectName} ${savedLookup.chart.dateOfBirth}, not ${req.subjectName} ${req.dateOfBirth}; recalculating`);
+      console.warn(`[chart ${requestId}] saved chart subject mismatch; recalculating`);
     }
     if (savedChart) {
       if (!isLikelyLoop) {
