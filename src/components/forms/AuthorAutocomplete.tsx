@@ -191,7 +191,7 @@ export default function AuthorAutocomplete({
     // Check if it's a local avatar (safe for Next.js Image)
     const isLocalAvatar = avatarSrc.startsWith('/avatars/');
     
-    if (imageError || !isLocalAvatar) {
+    if (imageError) {
       // Show initials for external URLs or failed images
       return (
         <div className="w-12 h-12 rounded-full bg-background-primary-default border border-separator-border flex items-center justify-center">
@@ -207,6 +207,7 @@ export default function AuthorAutocomplete({
       <div className="w-12 h-12 rounded-full overflow-hidden">
         <Image
           src={avatarSrc}
+            unoptimized={!isLocalAvatar}
           alt={user.username}
           width={48}
           height={48}

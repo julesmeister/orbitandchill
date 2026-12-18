@@ -6,6 +6,8 @@ import LoadingSpinner from "../../components/reusable/LoadingSpinner";
 import ChartContentRenderer from "../../components/charts/ChartContentRenderer";
 import { useChartPage } from "../../hooks/useChartPage";
 import { getAvatarByIdentifier } from "../../utils/avatarUtils";
+import { resolveAvatarSrc } from "../../lib/avatar/resolveAvatar";
+import { isOwnerPerson } from "../../lib/chart-session/subject";
 
 function ChartContent() {
   const {
@@ -33,7 +35,11 @@ function ChartContent() {
 
   // Chart avatar logic - using the same pattern as navbar
   const chartSubjectName = cachedChart?.metadata?.name || personToShow?.name || "Unknown";
-  const chartSubjectAvatar = user?.preferredAvatar || user?.profilePictureUrl || getAvatarByIdentifier(chartSubjectName);
+  // The owner's chart shows the owner's photo; anyone else gets their own generated avatar.
+  const isOwnerChart = !activeSelectedPerson || isOwnerPerson(activeSelectedPerson);
+  const chartSubjectAvatar = isOwnerChart
+    ? resolveAvatarSrc({ preferredAvatar: user?.preferredAvatar, profilePictureUrl: user?.profilePictureUrl, name: chartSubjectName }, getAvatarByIdentifier)
+    : getAvatarByIdentifier(chartSubjectName);
 
   return (
     <>

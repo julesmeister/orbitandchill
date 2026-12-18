@@ -189,7 +189,7 @@ const NatalChartDisplay: React.FC<NatalChartDisplayProps> = ({
           <div className="mb-4 flex items-center gap-3">
             <div className="size-8 overflow-hidden rounded-full border border-separator-border bg-background-primary-default">
               <NextImage
-                src={personAvatar || user?.preferredAvatar || user?.profilePictureUrl || getAvatarByIdentifier(personName || user?.username || 'Anonymous')}
+                src={personAvatar || getAvatarByIdentifier(personName || 'Anonymous')}
                 alt={`${personName || user?.username}'s avatar`}
                 width={32}
                 height={32}

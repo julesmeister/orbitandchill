@@ -1,6 +1,7 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
 import { formatTimestamp, generateAvatarFromName } from '@/utils/timestampFormatting';
+import { isUsableAvatarUrl } from '@/lib/avatar/resolveAvatar';
 import { organizeReplies, getReplyStats } from '@/utils/replyThreading';
 
 export interface RawReply {
@@ -47,7 +48,7 @@ export class ReplyTransformationService {
     // Batch process all transformations to avoid repeated work
     const transformedReplies = rawReplies.map((reply) => {
       const authorName = reply.authorName || 'Anonymous User';
-      const hasValidAvatar = reply.authorAvatar && reply.authorAvatar.startsWith('/');
+      const hasValidAvatar = isUsableAvatarUrl(reply.authorAvatar);
       const avatarInitials = generateAvatarFromName(authorName);
       
       return {
@@ -77,7 +78,7 @@ export class ReplyTransformationService {
    */
   static transformSingleReply(reply: RawReply, authorName?: string): EnhancedReply {
     const effectiveAuthorName = authorName || reply.authorName || 'Anonymous User';
-    const hasValidAvatar = reply.authorAvatar && reply.authorAvatar.startsWith('/');
+    const hasValidAvatar = isUsableAvatarUrl(reply.authorAvatar);
     const avatarInitials = generateAvatarFromName(effectiveAuthorName);
 
     return {
