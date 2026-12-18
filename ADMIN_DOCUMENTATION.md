@@ -3,7 +3,7 @@
 > **📚 Related Documentation:**
 > - **Real Data Integration**: See [ADMIN_DASHBOARD_INTEGRATION.md](./ADMIN_DASHBOARD_INTEGRATION.md) for real data implementation
 > - **API Endpoints**: See [API_PROGRESS.md](./API_PROGRESS.md) for complete API reference
-> - **Traffic Analytics**: See [TRAFFIC_ANALYTICS_IMPLEMENTATION.md](./TRAFFIC_ANALYTICS_IMPLEMENTATION.md) for analytics details
+> - **Traffic Analytics**: Legacy system deprecated. Google Analytics 4 replaces it.
 
 ## Overview
 
