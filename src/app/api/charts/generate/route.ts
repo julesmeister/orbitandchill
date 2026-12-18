@@ -7,6 +7,7 @@ import { generateNatalChart } from '@/utils/natalChart';
 import { detectStelliums } from '@/utils/stelliumDetection';
 import { normalizeChartRequest, NormalizedChartRequest } from '@/utils/chartRequestValidation';
 import { ownedChart } from '@/lib/chart-session/chartOwner';
+import { savedChartMatches } from '@/lib/chart-session/chartMatch';
 
 // Global type for loop detection
 declare global {
@@ -286,7 +287,10 @@ export async function POST(request: NextRequest) {
   try {
     const savedLookup = ownedChart(await findSavedChart(req, requestId), req.userId);
     if (savedLookup.issue) console.warn(`[chart ${requestId}] found chart owner ${savedLookup.issue} (owner ${savedLookup.owner ?? 'none'})`);
-    const savedChart = savedLookup.chart;
+    const savedChart = savedLookup.chart && savedChartMatches(savedLookup.chart, req) ? savedLookup.chart : null;
+    if (savedLookup.chart && !savedChart) {
+      console.warn(`[chart ${requestId}] saved chart ${savedLookup.chart.id} is for ${savedLookup.chart.subjectName} ${savedLookup.chart.dateOfBirth}, not ${req.subjectName} ${req.dateOfBirth}; recalculating`);
+    }
     if (savedChart) {
       if (!isLikelyLoop) {
         scheduleAnalytics({

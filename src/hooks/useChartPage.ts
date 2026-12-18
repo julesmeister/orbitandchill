@@ -14,6 +14,7 @@ import { ChartApiService } from '@/services/chartApiService';
 import { resolveChartSubject, chartSubjectKey, isOwnerPerson } from '@/lib/chart-session/subject';
 import type { ChartSubject } from '@/lib/chart-session/subject';
 import { chartSessionReducer, initialChartSession, visibleChart } from '@/lib/chart-session/sessionMachine';
+import { chartShowsBirth } from '@/lib/chart-session/chartMatch';
 import type { ChartSessionState, ChartSessionEvent } from '@/lib/chart-session/sessionMachine';
 
 function sessionReducer(state: ChartSessionState<NatalChartData>, event: ChartSessionEvent<NatalChartData>): ChartSessionState<NatalChartData> {
@@ -91,6 +92,11 @@ export const useChartPage = () => {
         coordinates: b.coordinates,
       }, force, { owner: current.kind === 'owner' });
       if (chart) {
+        if (!chartShowsBirth(chart.metadata?.birthData, b)) {
+          console.error('[chart-session] chart does not match the selected person', { asked: { name: current.name, ...b }, got: { name: chart.metadata?.name, ...chart.metadata?.birthData } });
+          dispatch({ type: 'FAILED', requestId, error: 'The chart service returned a different person\'s chart. Press Regenerate to recalculate.' });
+          return;
+        }
         dispatch({ type: 'RESOLVED', requestId, chart });
         if (process.env.NODE_ENV !== 'production') {
           console.info('[chart-session] showing', { requestId, kind: current.kind, name: chart.metadata?.name });
